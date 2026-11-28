@@ -175,15 +175,20 @@ ${LINKS}`,
       "Jiu-jitsu em Cotia e na Granja Viana: onde procurar, como escolher a academia, turmas infantis, defesa pessoal e quantas calorias gasta uma aula.",
     category: "Treinamento",
     date: "2026-11-16",
+    updatedAt: "2026-11-28",
     readTime: "6 min",
     author: "Montinho Personal Trainer",
     tags: ["jiu-jitsu Cotia", "jiu-jitsu Granja Viana", "academia de luta", "Cotia", "Granja Viana"],
     content: `<img src="/blog-images/academias-de-jiu-jitsu-em-cotia-capa.webp" alt="Capa: Jiu-jitsu em Cotia. Granja Viana e como escolher. Ilustração de uma faixa de jiu-jitsu com nó" title="Academias de jiu-jitsu em Cotia e Granja Viana: como escolher e infantil — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;"/>
 
-<p>Em Cotia, a procura por jiu-jitsu se concentra na Granja Viana, onde está boa parte das academias de luta da cidade. Veja onde procurar e o que perguntar antes de se matricular.</p>
+<p>Em Cotia, dá para treinar jiu-jitsu no Centro, onde ficam a Ryan Gracie Cotia e a Gracie Barra Cotia, e na Granja Viana, que concentra boa parte das academias de luta da cidade. Veja onde procurar, o que há para crianças e o que perguntar antes de se matricular.</p>
 
-<h2>Onde treinar jiu-jitsu na Granja Viana e em Cotia</h2>
+<h2>Onde treinar jiu-jitsu em Cotia: Centro e Granja Viana</h2>
 <ul>
+<li><strong>Ryan Gracie Cotia (Centro)</strong>: na Avenida Antônio Mathias de Camargo, 736, Vila São Joaquim, com jiu-jitsu adulto e infantil, boxe e muay thai, segundo a página de parceira no Wellhub, que mostra funcionamento de segunda a sábado, das 6h às 22h, com agendamento.</li>
+<li><strong>Gracie Barra Cotia (Centro)</strong>: unidade com perfil próprio no Instagram (@graciebarracotia_). Confirme endereço e horários por lá.</li>
+<li><strong>Ares Jiu-Jitsu Cotia</strong>: equipe com perfil próprio no Instagram (@aresbjjsaopaulo).</li>
+<li><strong>Academia Municipal de Lutas</strong>: numa notícia de 2017, a Prefeitura de Cotia descreveu aulas de jiu-jitsu para crianças e adolescentes de 5 a 17 anos, ao lado de judô, capoeira, muay thai, caratê e taekwondo. Confirme com a Secretaria de Esportes se o projeto continua e como se inscrever.</li>
 <li><strong>Gracie Barra Granja Vianna</strong>: na Avenida José Giorgi, com jiu-jitsu, jiu-jitsu infantil, muay thai e defesa pessoal, segundo a página de parceira no Wellhub.</li>
 <li><strong>Outras equipes:</strong> a Granja Viana tem academias de várias equipes, e elas mudam de endereço com alguma frequência. Antes de ir, confirme no site ou no Instagram oficial da equipe se a unidade está ativa e onde fica.</li>
 </ul>
@@ -192,10 +197,16 @@ ${LINKS}`,
 ${ESCOLHER("Cotia")}
 
 <h2>Jiu-jitsu infantil e defesa pessoal</h2>
-<p>Muitas famílias da Granja Viana procuram o jiu-jitsu para as crianças pela disciplina e pela confiança. Pergunte a idade mínima, quantas crianças por professor e se a aula é só de técnica e brincadeira ou já inclui luta. Para adultos, algumas academias têm turma de defesa pessoal, que ensina o básico sem a parte de competição. Para a parte física das crianças, veja <a href="/blog/exercicio-para-criancas">exercício para crianças</a>.</p>
+<p>Muitas famílias procuram o jiu-jitsu para as crianças pela disciplina e pela confiança. No Centro, a Ryan Gracie Cotia tem turma kids, segundo o Wellhub; na Granja Viana, a Gracie Barra também tem turma infantil; e a academia municipal já atendeu crianças de 5 a 17 anos. Pergunte a idade mínima, quantas crianças por professor e se a aula é só de técnica e brincadeira ou já inclui luta. Para adultos, algumas academias têm turma de defesa pessoal, que ensina o básico sem a parte de competição. Para a parte física das crianças, veja <a href="/blog/exercicio-para-criancas">exercício para crianças</a>.</p>
 
 <h2>Quanto custa jiu-jitsu em Cotia?</h2>
-<p>Depende da academia, de quantas vezes por semana você treina e se o plano inclui outras modalidades, como muay thai. Some o kimono e, se for competir, a filiação e as inscrições. Algumas academias são parceiras de aplicativos de benefício corporativo; vale perguntar se a sua empresa oferece.</p>
+<p>Depende da academia, de quantas vezes por semana você treina e se o plano inclui outras modalidades, como muay thai. Some o kimono e, se for competir, a filiação e as inscrições. Algumas academias são parceiras de aplicativos de benefício corporativo: a Ryan Gracie Cotia e a Gracie Barra Granja Vianna aparecem no Wellhub, e a Ryan Gracie entra a partir do plano Basic, que o site do Wellhub mostrava a R$ 69,99 por mês em 28/11/2026. Vale perguntar se a sua empresa oferece.</p>
+
+<h2>Como fica o corpo de quem faz jiu-jitsu?</h2>
+<p>O jiu-jitsu trabalha pegada, tronco, quadril e condicionamento: boa parte da luta é puxar, segurar e sair de baixo de alguém. O que muda no espelho depende de quantas vezes por semana você treina, do sono e da alimentação, e leva meses, não semanas. Quanto o treino gasta e o que ele faz pelo emagrecimento estão em <a href="/blog/jiu-jitsu-emagrece">jiu-jitsu emagrece?</a></p>
+
+<h2>Muay thai e boxe em Cotia</h2>
+<p>Quem quer luta em pé também encontra opções na cidade: a Ryan Gracie Cotia, no Centro, oferece boxe e muay thai além do jiu-jitsu, segundo o Wellhub. A diferença entre as duas lutas e o que cada uma trabalha está em <a href="/blog/beneficios-do-muay-thai">benefícios do muay thai</a>.</p>
 
 ${CALORIAS}
 
@@ -204,6 +215,9 @@ ${CALORIAS}
 
 ${LINKS}`,
     faq: [
+      { question: "Tem jiu-jitsu no centro de Cotia?", answer: "Tem. A Ryan Gracie Cotia fica na Avenida Antônio Mathias de Camargo, 736, no Centro, com jiu-jitsu adulto e infantil, e a Gracie Barra tem unidade no Centro, com perfil no Instagram (@graciebarracotia_). Confirme horários direto com cada uma." },
+      { question: "Tem jiu-jitsu gratuito em Cotia?", answer: "A Prefeitura de Cotia já ofereceu jiu-jitsu gratuito para crianças e adolescentes de 5 a 17 anos na Academia Municipal de Lutas, segundo notícia de 2017. Confirme com a Secretaria de Esportes se o projeto continua. Nas academias particulares, muitas oferecem aula experimental." },
+      { question: "Quem treina jiu-jitsu é o quê?", answer: "É praticante de jiu-jitsu; no tatame, muita gente usa jiu-jiteiro. Quem compete costuma ser chamado de atleta ou lutador, mas a maioria treina sem competir, pelo condicionamento e pela defesa pessoal." },
       { question: "Onde treinar jiu-jitsu na Granja Viana?", answer: "A Granja Viana tem boa parte das academias de luta de Cotia, como a Gracie Barra Granja Vianna, na Avenida José Giorgi. Confirme endereço, horários e valores direto com cada academia." },
       { question: "Tem jiu-jitsu infantil em Cotia?", answer: "Sim, com turmas separadas por idade. Pergunte a idade mínima e quantas crianças por professor." },
       { question: "Jiu-jitsu serve como defesa pessoal?", answer: "Serve, e algumas academias têm turma específica de defesa pessoal, que ensina o básico sem a parte de competição." },

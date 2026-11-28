@@ -2277,3 +2277,27 @@ Pedido do Montinho (27/11): "onde fica as academias no GTA 6 ... se der faz até
 - ATUAL: GTA 6 Tem Academia? O Treino do Jogo e o da Vida Real
 - PROPOSTA: Academias no GTA 6: Onde Ficam e o Treino da Vida Real
 - MOTIVO: "academias gta 6" e "localização" são as buscas com mais impressões; CTR 0,14% com o título que só responde "se tem". Linha de base: 2.098 impressões, 3 cliques, posição 11 (20 a 27/11).
+
+
+## 2026-11-28 (rotina diária) — Revisão de `academias-de-jiu-jitsu-em-cotia`
+
+Evidência: `docs/seo/serp/jiu-jitsu-cotia-2026-11-28.json` (SerpApi, celular, Cotia; 2 da cota; sem visão de IA). O SerpApi voltou depois de 2 dias com limite de requisições.
+
+**Formato:** busca local (mapa com 3 academias) e orgânicos de Instagram, prefeitura, Wellhub e Facebook: concorrentes fracos (rede social e página de 2017), prioridade boa.
+
+- Autocompletar: ✅ "centro" (H2 e FAQ: Ryan Gracie e Gracie Barra no Centro); ✅ "infantil" (já havia; entrou Ryan Gracie kids e a academia municipal de 5 a 17 anos); ✅ "academia", "escola", "aula" (a lista); ✅ "gracie" (Gracie Barra Centro e Granja Vianna, Ryan Gracie); ✅ "ares" (perfil oficial no Instagram); ❌ "bem avaliados" (nota do mapa muda; não é fonte); ❌ "guigo", "mb", "alliance", "fratres", "js" (sem site ou página oficial aberta; MBJJ só no mapa, Fratres só no Facebook); ❌ "campeonato" (evento, não cabe no guia).
+- PAA: ✅ "Quanto custa jiu-jitsu por mês?" (já; entrou o plano do Wellhub com data); ✅ "Como fica o corpo de quem faz jiu-jitsu?" (H2, link para `jiu-jitsu-emagrece`); ✅ "Quem treina jiu-jitsu é o quê?" (FAQ); ❌ "Quais são os 3 pilares do Jiu Jitsu?" (sem fonte que defina; não é treino).
+- Outras pesquisas: ✅ "centro", "infantil", "Ryan Gracie Cotia", "Gracie Barra Cotia"; ✅ "Muay thai cotia", "Boxe cotia" (H2 curta: a Ryan Gracie oferece os dois, pelo Wellhub; link para `beneficios-do-muay-thai`); ❌ "Academia cotia", "Bluefit cotia" (outro tema); ❌ "perto de mim" (é do mapa).
+- Visão de IA: não apareceu.
+- Quem ranqueia: Instagram da Gracie Barra Cotia Centro (1), notícia da Prefeitura de 2017 (2), Instagram da Ares (3), site da Salvino BJJ (4, não abre neste ambiente), Wellhub Ryan Gracie Centro (5), Facebook da Fratres (6), Brajiu (7). Mapa: Academia MBJJ (4,9; 66), Ares BJJ Academy Cotia (5,0; 73), Gracie centro (4,9; 72).
+- Fontes usadas: página de parceira da Ryan Gracie Cotia no Wellhub (endereço, modalidades, horário, plano Basic a R$ 69,99/mês em 28/11) e notícia da Prefeitura de Cotia (22/03/2017, Academia Municipal de Lutas, 5 a 17 anos), com o aviso de confirmar se continua.
+- updatedAt 28/11.
+
+**Ficou de fora:** nada que valha artigo. "Muay thai Cotia" e "boxe Cotia" cabem como seção (feito); "campeonato de jiu-jitsu Cotia" é evento sem calendário com fonte.
+
+**Itens de "viram seção":** nenhum aplicado. Os 3 que restam seguem sem fonte (academia mais cara de Alphaville, diária da Gaviões e da Bluefit, sopa de macarrão).
+
+**Proposta de título (espera aprovação):**
+- ATUAL: Jiu-Jitsu em Cotia e Granja Viana: Academias e Infantil
+- PROPOSTA: Jiu-Jitsu em Cotia: Centro, Granja Viana e Infantil
+- MOTIVO: "jiu jitsu cotia centro" é a primeira sugestão do autocompletar e a primeira das outras pesquisas; o título atual não fala do Centro.

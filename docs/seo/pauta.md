@@ -131,7 +131,7 @@ que ficou de fora.
 | 15/11 | ~~`feijao-engorda`, `pao-de-queijo-engorda`~~ revisados em 18/11; ~~`maca-engorda`~~ revisado em 19/11 |
 | 15/11 | ~~`rosca-alternada`~~ revisado em 19/11; ~~`remada-cavalinho`, `desenvolvimento-arnold`~~ revisados em 20/11 |
 | 15/11 | 8 de consultoria online e dúvidas de treino (~~`consultoria-online-ou-personal-presencial`, `avaliacao-fisica-consultoria-online`~~ revisados em 21/11, ~~`personal-online-smart-fit`, `treinar-sozinho-na-academia-da-resultado`~~ revisados em 22/11, ~~`como-saber-se-a-ficha-de-treino-e-boa`, `treino-abc-ou-upper-lower`~~ revisados em 24/11, ~~`musculacao-para-emagrecer-quantas-vezes-por-semana`, `como-saber-se-o-treino-esta-funcionando`~~ revisados em 24/11): os 8 revisados |
-| 16/11 | ~~`academias-de-jiu-jitsu-em-osasco`, `-carapicuiba`~~ revisados em 25/11; `-cotia`, `-santana-de-parnaiba` (busca na cidade de cada página; 26/11: SerpApi com "Rate limit exceeded" em 6 tentativas; 27/11: "Rate limit exceeded" de novo na primeira chamada; ficam para a próxima rodada) |
+| 16/11 | ~~`academias-de-jiu-jitsu-em-osasco`, `-carapicuiba`~~ revisados em 25/11; ~~`-cotia`~~ revisado em 28/11; `-santana-de-parnaiba` (busca na cidade de cada página; 26/11: SerpApi com "Rate limit exceeded" em 6 tentativas; 27/11: "Rate limit exceeded" de novo na primeira chamada; ficam para a próxima rodada) |
 | ~~05/11~~ | ~~`crucifixo-inverso`, `treino-tabata`~~ revisados em 16/11 |
 - `quanto-custa-personal-trainer-alphaville` (18/11): as faixas do artigo (R$ 120 a mais de R$ 600 por sessão) não têm fonte e não batem com a referência usada na calculadora de preço. Alinhar na revisão; a busca principal já foi feita em 18/11 (`docs/seo/serp/calculadora-preco-personal-alphaville-2026-11-18.json`).
 
