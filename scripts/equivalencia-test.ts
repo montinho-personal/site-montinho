@@ -7,6 +7,8 @@
  */
 
 import { baseEq } from "../lib/alimentos/equivalencia-base";
+import { leGramas } from "../lib/alimentos/escala";
+import { readFileSync } from "node:fs";
 import {
   APELIDOS,
   GRUPOS,
@@ -16,6 +18,7 @@ import {
   arredondaGramas,
   estadoDe,
   gramasEquivalentes,
+  grupoDe,
   macrosDe,
   medidaCaseira,
   trocaDireta,
@@ -180,6 +183,29 @@ ok("whey: 30 g têm 23 g de proteína", Math.abs(macrosDe(A("whey-protein-concen
   ok("arroz por carboidrato inclui granola, com aviso de calorias", trocas(A("arroz-tipo-1-cozido"), 100, "carboidrato", B).trocas.some((t) => t.alimento.slug === "granola" && t.avisos.length > 0));
   ok("arroz por carboidrato inclui abóbora cabotiá", trocas(A("arroz-tipo-1-cozido"), 100, "carboidrato", B).trocas.some((t) => t.alimento.slug === "abobora-cabotian-cozida"));
   ok("tilápia crua só troca com cru", trocas(A("tilapia-file-cru"), 150, "proteina", B).trocas.every((t) => /cru/.test(t.alimento.slug)));
+}
+
+secao("CORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
+{
+  const d1 = trocaDireta(A("frango-peito-sem-pele-grelhado"), 150, A("iogurte-natural"), "proteina");
+  ok("troca direta sem teto: 150 g de frango por iogurte não devolve 1.180 g", d1.troca === null && d1.motivo === "destino-nao-e-fonte" && d1.pesoPorPeso !== null);
+  const d2 = trocaDireta(A("whey-protein-concentrado"), 100, A("feijao-carioca-cozido"), "proteina");
+  ok("100 g de whey por feijão não devolve 1.610 g", d2.troca === null && d2.motivo === "destino-nao-e-fonte");
+  const d3 = trocaDireta(A("arroz-tipo-1-cozido"), 100, A("batata-doce-cozida"), "carboidrato");
+  ok("troca direta normal continua: arroz 100 g por batata-doce", d3.troca !== null && d3.troca.gramas > 100 && d3.troca.gramas < 200);
+  ok("biscoito recheado não é do grupo de carboidratos", grupoDe(A("biscoito-doce-recheado-com-chocolate"), "energia") === null && trocas(A("biscoito-doce-recheado-com-chocolate"), 100, "energia", B).recusa === "sem-grupo");
+  ok("açúcar e refrigerante não viram arroz", grupoDe(A("acucar-refinado"), "carboidrato") === null && grupoDe(A("refrigerante-tipo-cola"), "carboidrato") === null);
+  ok("arroz continua no grupo de carboidratos", grupoDe(A("arroz-tipo-1-cozido"), "carboidrato") === "carboidratos");
+  ok("gramas: '1.000' e '1 000' são milhar", leGramas("1.000") === 1000 && leGramas("1 000") === 1000 && leGramas("5.000") === 5000);
+  ok("gramas: decimal com vírgula e ponto", leGramas("100,5") === 100.5 && leGramas("9.5") === 9.5);
+  ok("gramas: '1e3', '0x64', texto e zero recusados", leGramas("1e3") === null && leGramas("0x64") === null && leGramas("abc") === null && leGramas("0") === null && leGramas("6000") === null);
+  const comp = readFileSync("components/alimentos/TrocaCerta.tsx", "utf8");
+  const pag = readFileSync("app/ferramentas/substituicao-de-alimentos/page.tsx", "utf8");
+  ok("gramas na tela com vírgula decimal (gr / gs)", /\{gr\(t\.gramas\)\} g/.test(comp) && /\{gr\(direto\.troca\.gramas\)\} g/.test(comp) && !/\{r\.gramas\} g|\{t\.gramas\} g/.test(pag));
+  ok("valor inválido não mostra a conta antiga", /lida \?\? \(texto\.trim\(\) === "" \? ultimaValida\.current : null\)/.test(comp));
+  ok("busca acha pelo nome exibido ('Arroz branco cru')", /NOME_EXIBICAO\[x\.slug\] \? \[NOME_EXIBICAO\[x\.slug\]\]/.test(comp));
+  ok("regra de arredondamento escrita inclui o meio grama", /meio em meio grama abaixo de 10 g/.test(pag) && arredondaGramas(9.8) === 10 && arredondaGramas(9.4) === 9.5);
+  ok("texto da página: 'Arroz branco cru' e itens secos citados", /Arroz branco cru/.test(pag) && !/Todos os alimentos estão no estado em que são comidos/.test(pag));
 }
 
 console.log(`\n${"=".repeat(64)}\n${falhas === 0 ? "TODOS OS TESTES PASSARAM" : `${falhas} FALHA(S)`}`);

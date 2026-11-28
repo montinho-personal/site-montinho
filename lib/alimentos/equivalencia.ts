@@ -468,7 +468,12 @@ export function grupoDe(a: AlimentoEq, criterio: Criterio): GrupoTroca | null {
   if (m) return m.grupo;
   switch (a.categoria) {
     case "cereais-e-derivados":
-      return "carboidratos";
+      /* Biscoito e bolo não são troca de prato (auditoria de 28/11/2026): sem isso, biscoito recheado virava arroz. */
+      return /(^|-)(biscoito|bolo|wafer)(-|$)/.test(a.slug) ? null : "carboidratos";
+    case "bebidas":
+    case "produtos-acucarados":
+      /* Refrigerante e açúcar entravam em "carboidratos" pela proporção e eram trocados por arroz. */
+      return null;
     case "leguminosas-e-derivados":
       return "leguminosas";
     case "carnes-e-derivados":
@@ -733,6 +738,9 @@ export function trocas(origem: AlimentoEq, gramas: number, criterio: Criterio, b
   return { ...vazio, trocas: lista, recusa: lista.length ? null : "sem-troca-pratica" };
 }
 
+/** Teto da troca direta quando o destino não tem grupo. */
+export const TETO_DIRETA = 600;
+
 export type MotivoDireta = MotivoRecusa | "destino-sem-dado" | "destino-nao-e-fonte" | "estados-diferentes";
 
 export interface ResultadoDireto {
@@ -758,9 +766,12 @@ export function trocaDireta(origem: AlimentoEq, gramas: number, destino: Aliment
   if (alvo < MINIMO_ORIGEM[criterio]) return { troca: null, pesoPorPeso, motivo: "origem-nao-e-fonte" };
   const por100 = valor(destino, criterio);
   if (por100 === null) return { troca: null, pesoPorPeso, motivo: "destino-sem-dado" };
-  if (por100 < minimoSubstituto(MEMBRO_POR_SLUG.get(destino.slug)?.grupo ?? null, criterio)) return { troca: null, pesoPorPeso, motivo: "destino-nao-e-fonte" };
+  const grupoDestino = grupoDe(destino, criterio);
+  if (por100 < minimoSubstituto(grupoDestino, criterio)) return { troca: null, pesoPorPeso, motivo: "destino-nao-e-fonte" };
   const t = trocaPara(macrosOrigem, alvo, destino, criterio);
   if (!t) return { troca: null, pesoPorPeso, motivo: "destino-sem-dado" };
+  /* Teto do grupo do destino (ou 600 g): 1.180 g de iogurte para igualar 150 g de frango não é troca (auditoria de 28/11/2026). */
+  if (t.gramas > (grupoDestino ? GRUPOS[grupoDestino].max : TETO_DIRETA)) return { troca: null, pesoPorPeso, motivo: "destino-nao-e-fonte" };
   const motivo = estadoDe(origem) !== estadoDe(destino) ? "estados-diferentes" : null;
   return { troca: t, pesoPorPeso: null, motivo };
 }

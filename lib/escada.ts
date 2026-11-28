@@ -32,6 +32,7 @@
 import {
   FONTE_ACSM,
   FONTE_HALL,
+  FONTE_WISHNOFSKY,
   KCAL_POR_KG_GORDURA,
   arredondaKcal,
   formataTempo,
@@ -61,7 +62,7 @@ export const FONTE_COMPENDIO_SIMULADOR: Fonte = {
   resumo: "mede o simulador de escada da academia (stair treadmill ergometer, código 02065) em 9,3 METs.",
 };
 
-export const FONTES_ESCADA: Fonte[] = [FONTE_COMPENDIO_ESCADA, FONTE_COMPENDIO_SIMULADOR, FONTE_ACSM, FONTE_HALL];
+export const FONTES_ESCADA: Fonte[] = [FONTE_COMPENDIO_ESCADA, FONTE_COMPENDIO_SIMULADOR, FONTE_ACSM, FONTE_WISHNOFSKY, FONTE_HALL];
 
 /* ───────────────────────── Ritmos ───────────────────────── */
 
@@ -100,6 +101,24 @@ export const ANDARES_MAX = 60;
 export const SUBIDAS_MAX = 30;
 export const DIAS_SEMANA = [2, 3, 5, 7] as const;
 
+/** Acima disso de escada por dia, a tela avisa que o número é fora do comum (auditoria de 28/11/2026). */
+export const MINUTOS_ALERTA_ESCADA = 60;
+export const NOTA_VOLUME_ALTO_ESCADA =
+  "Mais de uma hora de escada por dia é muito acima do que se costuma fazer: confira os andares e as subidas. Quanto mais longe do comum, mais otimista fica a conta linear do mês.";
+
+/** Quanto o ritmo de treino gasta a mais por andar do que o passo do dia a dia, em % (sai das constantes: ~22%). */
+export const PCT_TREINO_POR_ANDAR = Math.round(((ritmo("treino").met * ritmo("treino").segundosPorAndar) / (ritmo("dia").met * ritmo("dia").segundosPorAndar) - 1) * 100);
+
+/**
+ * Inteiro de andar ou de subida: "1.000" é milhar (e cai no limite), não 1
+ * andar com casas decimais, como lia o parseNumero (auditoria de 28/11/2026).
+ */
+export function parseInteiroEscada(texto: string): number | null {
+  const t = texto.trim();
+  if (/^\d{1,3}([. ]\d{3})+$/.test(t)) return Number(t.replace(/[. ]/g, ""));
+  return /^\d+$/.test(t) ? Number(t) : null;
+}
+
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
 export const andaresValidos = (a: number | null): a is number => a !== null && Number.isInteger(a) && a >= 1 && a <= ANDARES_MAX;
 export const subidasValidas = (s: number | null): s is number => s !== null && Number.isInteger(s) && s >= 1 && s <= SUBIDAS_MAX;
@@ -132,6 +151,8 @@ export interface Resultado {
   minutosTotais: number;
   kcalSubida: number;
   kcalDescida: number;
+  /** Descida sem o gasto de repouso, na mesma base de kcalLiquida. */
+  kcalDescidaLiquida: number;
   kcal: number;
   kcalLiquida: number;
 }
@@ -155,6 +176,8 @@ export function calcula(pesoKg: number, r: RitmoId, andares: number, subidas: nu
     kcalDescida,
     kcal,
     kcalLiquida: kcal - kcalPorMinuto(1, pesoKg) * minutosTotais,
+    /* A parte líquida da descida: a frase "X kcal, Y delas na descida" somava líquido com bruto (auditoria de 28/11/2026). */
+    kcalDescidaLiquida: kcalDescida - kcalPorMinuto(1, pesoKg) * minutosDescendo,
   };
 }
 
