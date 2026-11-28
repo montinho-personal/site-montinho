@@ -194,7 +194,9 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
           ? `Use de 1 a ${ANDARES_MAX} andares, em número inteiro.`
           : !subidasOk && subidasTexto.trim() !== ""
             ? `Use de 1 a ${SUBIDAS_MAX} subidas por dia, em número inteiro.`
-            : "Andares de cada subida, e quantas vezes você sobe no dia."}
+            : pesoOk && (andaresTexto.trim() === "" || subidasTexto.trim() === "")
+              ? "Falta preencher os andares e quantas vezes você sobe no dia (ou escolha uma situação acima)."
+              : "Andares de cada subida, e quantas vezes você sobe no dia."}
       </p>
 
       <div className="mb-6">
@@ -255,7 +257,7 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
               Descontando o que você gastaria parado, a escada acrescenta cerca de{" "}
               <strong className="text-white">{kc(resultado.kcalLiquida)} kcal</strong> ao seu dia
-              {resultado.kcalDescida > 0 && <> — {kc(resultado.kcalDescidaLiquida)} delas na descida</>}.
+              {resultado.kcalDescidaLiquida >= 0.5 && <> — {kc(resultado.kcalDescidaLiquida)} delas na descida</>}.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-andar">
               Cada andar subido custa cerca de <strong className="text-white">{um(porAndar)} kcal</strong> no{" "}

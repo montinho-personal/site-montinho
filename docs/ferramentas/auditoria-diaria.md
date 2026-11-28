@@ -13,8 +13,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 2 | `/ferramentas/calculadora-creatina` | 19150 | 55 | 26/11/2026 | Contas certas (mais de 40 casos, nenhum acima de 0,1 g). 6 correções de texto e dosador; pendente de decisão: saturação sem teto em pesos altos e fontes Gann/Candow/Cribb não verificadas |
 | 3 | `/ferramentas/calculadora-calorias-pular-corda` | 18909 | 109 | 27/11/2026 | Contas certas (11 casos e tabelas, METs do Compêndio 2011 conferidos). 5 correções: tempo '1 h 60 min', descanso vazio, alerta acima de 1 h, '1.800', fonte da corrida no FAQ |
 | 4 | `/ferramentas/calculadora-calorias-caminhada` | 16905 | 14 | 27/11/2026 | Contas certas nos modos tempo, km, passos e meta (24 casos). 7 correções de texto e validação; MET da esteira passou a ser o da faixa do Compêndio e abaixo de 4 km/h usa 2,3 e 2,8 (decidido e aplicado em 27/11) |
-| 5 | `/ferramentas/calculadora-calorias-escada` | 16892 | 85 |  |  |
-| 6 | `/ferramentas/substituicao-de-alimentos` | 16090 | 77 |  |  |
+| 5 | `/ferramentas/calculadora-calorias-escada` | 16892 | 85 | 28/11/2026 | Contas certas (13 casos e tabelas; METs 4,0/8,8/3,5 do Compêndio 2011). 9 correções de texto e validação (mês líquido, descida líquida, '22% a mais por andar', alerta acima de 1 h, '1.000' andares, plural, 'até 0 g', falta de campos); pendente de decisão: edição 2011 x 2024 dos METs da escada |
+| 6 | `/ferramentas/substituicao-de-alimentos` | 16090 | 77 | 28/11/2026 | Contas certas (18 casos e 6 tabelas pela TACO). 8 correções (teto da troca direta, biscoito/açúcar/bebida fora de carboidratos, '1.000' g, vírgula decimal, conta antiga sob o erro, busca pelo nome exibido, textos); pendente de decisão: link "Montar meu cardápio" e medidas caseiras não conferidas na POF |
 | 7 | `/ferramentas/calculadora-whey` | 14463 | 173 |  |  |
 | 8 | `/ferramentas/calculadora-polichinelos` | 14035 | 119 |  |  |
 | 9 | `/ferramentas/calculadora-calorias-natacao` | 6809 | 22 |  |  |
@@ -75,6 +75,39 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 28/11/2026: calculadora de calorias da escada e substituição de alimentos (Troca Certa)
+
+Especialistas: fisiologista do exercício (escada, só página e Compêndio), nutricionista esportiva (Troca Certa, só página e TACO), QA no navegador (computador e iPhone 13) e revisor de código.
+
+**Contas refeitas:**
+
+| Ferramenta | Caso | Esperado | Mostrado |
+|---|---|---|---|
+| Escada | 70 kg, 2 andares × 4, passo do dia a dia, desce a pé | 18,6 kcal; líquido 13,7; mês (5×) 297,3 | 19; 14; 297 |
+| Escada | 70 kg, treino 5 × 10, desce a pé | 132,7 kcal; 18,3 min; mês 2.388,6 | 135; 18 min; 2.389 |
+| Escada | 30 kg, 10 andares, elevador | 6,3 kcal; mês 102,4 | 6; 102 |
+| Escada | 250 kg, 10 andares, elevador | 52,5 kcal; mês 853,1 | 53; 853 |
+| Escada | 70 kg, 60 andares, treino, desce a pé, todo dia | 159,3 kcal; 22 min; mês 4.013 | 160; 22 min; 4.013 |
+| Troca | 100 g arroz cozido → batata-doce cozida | 152,7 → 150 g; 115 kcal | 150 g; 115 kcal |
+| Troca | 100 g frango grelhado → ovo cozido | 240,6 → 240 g; 350 kcal | 240 g; 350 kcal |
+| Troca | 50 g pão francês por calorias → arroz | 117 → 120 g | 120 g |
+| Troca | 1.000 g arroz → pão francês | 478,8 → 480 g | 480 g |
+| Troca | 50 g arroz cru → batata-doce crua | 139,7 → 140 g | 140 g |
+
+**Corrigido (com teste em `scripts/escada-test.ts` e `scripts/equivalencia-test.ts`):**
+- Escada: cartão do mês e compartilhar dizem "líquidas"; frase da descida usava a descida bruta dentro do total líquido (70 kg, 2×4: "7 delas" → ~5).
+- Escada: "quase o mesmo por andar" virou "cerca de 22% a mais"; alerta acima de 1 h de escada por dia; andares e subidas só inteiros ("1.000" é milhar, cai no limite); "1 andar"; "menos de 10 g" no lugar de "até 0 g"; ajuda diz o que falta quando só o peso foi preenchido; "0 delas na descida" some.
+- Escada: Wishnofsky (7.700 kcal/kg) nas fontes; descida e "100 degraus" vêm das constantes (~6 andares com 17 degraus).
+- Troca: troca direta respeita o teto do grupo do destino (150 g de frango por iogurte dava 1.180 g; whey por feijão, 1.610 g).
+- Troca: biscoito, bolo, açúcar e bebidas saem do grupo de carboidratos (biscoito recheado e açúcar viravam arroz).
+- Troca: "1.000" g é milhar (era 1 g); "1e3" e "0x64" recusados; gramas com vírgula decimal ("9,5 g"); valor inválido não mostra mais a conta antiga; busca acha "Arroz branco cru"; textos da página (arredondamento de meio grama, itens pesados secos, "Arroz branco cru").
+
+**Espera decisão do Montinho:**
+1. Escada: os METs da escada são do Compêndio 2011 (4,0 / 8,8), e o simulador e a caminhada usam o de 2024. Pelo 2024 (17133 = 4,5; 17134 = 9,3), o andar sobe de 1,47 para 1,65 kcal (passo) e de 1,80 para 1,90 (treino), para 70 kg. Proposta: passar para 2024 e citar os códigos.
+2. Elíptico (fora da auditoria de hoje): `lib/eliptico.ts` usa 6,0 METs para esforço moderado, mas o Compêndio 2024 dá 5,0 (02048); o 6,0 é do código seguinte (02050). Superestima uns 20% em toda a calculadora do elíptico e no FAQ da escada.
+3. Troca: o convite "Montar meu cardápio" depois do resultado esbarra na regra de não sugerir cardápio.
+4. Troca: medidas caseiras estranhas não conferidas na POF (abacate 1 colher de sopa = 45 g, lentilha em escumadeiras).
 
 ### 27/11/2026: calculadora de calorias pulando corda e calculadora de calorias da caminhada
 

@@ -103,6 +103,8 @@ console.log("\nCORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
   ok("fontes incluem Wishnofsky (7.700 kcal/kg)", FONTES_ESCADA.some((f) => /Wishnofsky/i.test(f.rotulo)));
   const r24 = calcula(70, "dia", 2, 4, true);
   ok("descida líquida: 70 kg, 2×4 descendo a pé → ~5 kcal (não 7, bruta)", Math.abs(r24.kcalDescidaLiquida - 5) < 0.6 && r24.kcalDescidaLiquida < r24.kcalDescida);
+  ok("só com o peso, a ajuda diz o que falta", /Falta preencher os andares/.test(comp));
+  ok("não mostra '0 delas na descida'", /kcalDescidaLiquida >= 0\.5/.test(comp));
   ok("frase da descida usa a parte líquida", /kc\(resultado\.kcalDescidaLiquida\)/.test(comp));
   ok("'1 andar' no singular e 'menos de 10 g' no lugar de 'até 0 g'", /"andar" : "andares"/.test(comp) && /menos de 10 g/.test(comp));
   ok("100 degraus: ~6 andares com 17 degraus", /100 \/ 17/.test(pag));
