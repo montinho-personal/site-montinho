@@ -574,12 +574,16 @@ const PREFERENCIA = Object.keys(NOMES);
  */
 export const MEDIDAS_EXCLUIDAS: Record<string, string[]> = {
   "mamao-formosa-cru": ["1 unidade"],
-  "batata-doce-cozida": ["1 unidade"],
+  /* Auditoria de 28/11/2026: medidas da POF que soam estranhas no prato e não foram conferidas de novo. */
+  "batata-doce-cozida": ["1 unidade", "1 concha"],
+  "abacate-cru": ["1 colher de sopa", "1 pedaco"],
+  "lentilha-cozida": ["1 escumadeira"],
+  "carne-bovina-patinho-sem-gordura-grelhado": ["1 fatia", "1 pedaco"],
   "melancia-crua": ["1 copo americano"],
   "tapioca-com-manteiga": ["1 fatia", "1 pedaco", "1 banda"],
   "carne-bovina-acem-moido-cozido": ["1 bife", "1 pedaco"],
   "frango-peito-sem-pele-grelhado": ["1 fatia"],
-  "banana-nanica-crua": ["1 unidade"],
+  "banana-nanica-crua": ["1 unidade", "1 fatia"],
 };
 
 /** As medidas de um alimento que podem aparecer na tela. */

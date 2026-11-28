@@ -52,7 +52,7 @@ export const FONTE_COMPENDIO_ELIPTICO: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2024)",
   url: "https://pacompendium.com/conditioning-exercise/",
   resumo:
-    "lista o elíptico em duas entradas de exercício de condicionamento: esforço moderado, 6,0 METs, e esforço vigoroso, 9,0 METs. Não há entrada de esforço leve.",
+    "lista o elíptico em duas entradas de exercício de condicionamento: esforço moderado, 5,0 METs (código 02048), e esforço vigoroso, 9,0 METs (02049). Não há entrada de esforço leve.",
 };
 
 export const FONTES_ELIPTICO: Fonte[] = [FONTE_COMPENDIO_ELIPTICO, FONTE_ACSM, FONTE_HALL];
@@ -72,7 +72,10 @@ export interface Esforco {
 /**
  * Os dois esforços do Compêndio, copiados.
  *
- * Conferidos na fonte em 22/09/2026: moderado 6,0 e vigoroso 9,0. O
+ * Conferidos na fonte em 22/09/2026 e de novo em 28/11/2026: moderado 5,0
+ * (02048) e vigoroso 9,0 (02049). Até 28/11 o moderado estava em 6,0, que é
+ * o valor da linha seguinte do Compêndio (02050, musculação); a auditoria da
+ * escada achou e o Montinho mandou corrigir. O
  * teste `scripts/eliptico-test.ts` trava estes valores; mudar aqui exige
  * conferir o Compêndio de novo e mudar lá.
  */
@@ -80,7 +83,7 @@ export const ESFORCOS: Esforco[] = [
   {
     id: "moderado",
     nome: "Moderado",
-    met: 6.0,
+    met: 5.0,
     comoReconhecer: "Dá para falar frases, com pausas para respirar. É o jeito como a maioria usa o aparelho.",
     origem: "elíptico, esforço moderado, no Compêndio de Atividades Físicas",
   },
