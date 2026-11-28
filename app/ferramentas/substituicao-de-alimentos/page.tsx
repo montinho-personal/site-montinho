@@ -85,7 +85,9 @@ function troca(origem: string, gramas: number, criterio: Criterio, destino: stri
   if (!t) throw new Error(`Troca ${origem} → ${destino} (${criterio}) sumiu da base.`);
   return t;
 }
-const gm = (t: { gramas: number; medida: { texto: string } | null }) => `${t.gramas} g${t.medida ? ` (≈ ${t.medida.texto})` : ""}`;
+/* Gramas com vírgula decimal ("9,5 g"), não "9.5 g" (auditoria de 28/11/2026). */
+const gs = (v: number) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+const gm = (t: { gramas: number; medida: { texto: string } | null }) => `${gs(t.gramas)} g${t.medida ? ` (≈ ${t.medida.texto})` : ""}`;
 const n0 = (v: number | null) => formataNumero(v ?? 0, "kcal");
 const n1 = (v: number | null) => formataNumero(v ?? 0, "g");
 
@@ -121,7 +123,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quantas fatias de pão equivalem a 100 g de arroz?",
-    answer: `Em carboidrato, 100 g de arroz branco cozido equivalem a cerca de ${PAO_FORMA.gramas} g de pão de forma integral. O peso da fatia muda de marca para marca: confira no rótulo quantos gramas tem a sua e divida. Em pão francês, são cerca de ${gm(PAO)}. O pão francês tem cerca de ${n0(PAO.macros.energia)} kcal nessa quantidade, contra ${n0(ARROZ_100.energia)} kcal do arroz, e um pouco mais de proteína e de gordura.`,
+    answer: `Em carboidrato, 100 g de arroz branco cozido equivalem a cerca de ${gs(PAO_FORMA.gramas)} g de pão de forma integral. O peso da fatia muda de marca para marca: confira no rótulo quantos gramas tem a sua e divida. Em pão francês, são cerca de ${gm(PAO)}. O pão francês tem cerca de ${n0(PAO.macros.energia)} kcal nessa quantidade, contra ${n0(ARROZ_100.energia)} kcal do arroz, e um pouco mais de proteína e de gordura.`,
   },
   {
     question: "Quantos ovos substituem 100 g de frango?",
@@ -133,11 +135,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Posso substituir arroz por batata-doce?",
-    answer: `Pode. Para manter o carboidrato de 100 g de arroz branco cozido, use cerca de ${gm(BATATA_DOCE)} de batata-doce cozida. Também funcionam mandioca (${MANDIOCA.gramas} g), cuscuz de milho (${CUSCUZ.gramas} g) e batata inglesa (${BATATA.gramas} g).`,
+    answer: `Pode. Para manter o carboidrato de 100 g de arroz branco cozido, use cerca de ${gm(BATATA_DOCE)} de batata-doce cozida. Também funcionam mandioca (${gs(MANDIOCA.gramas)} g), cuscuz de milho (${gs(CUSCUZ.gramas)} g) e batata inglesa (${gs(BATATA.gramas)} g).`,
   },
   {
     question: "Substituir arroz por cuscuz emagrece?",
-    answer: `Não por si só. Na quantidade que mantém o carboidrato, as calorias ficam praticamente iguais: 150 g de arroz cozido têm cerca de ${n0(ARROZ_150.energia)} kcal, e ${CUSCUZ_KCAL.gramas} g de cuscuz, cerca de ${n0(CUSCUZ_KCAL.macros.energia)} kcal. Trocar um pelo outro muda o gosto do prato, não o saldo do dia.`,
+    answer: `Não por si só. Na quantidade que mantém o carboidrato, as calorias ficam praticamente iguais: 150 g de arroz cozido têm cerca de ${n0(ARROZ_150.energia)} kcal, e ${gs(CUSCUZ_KCAL.gramas)} g de cuscuz, cerca de ${n0(CUSCUZ_KCAL.macros.energia)} kcal. Trocar um pelo outro muda o gosto do prato, não o saldo do dia.`,
   },
   {
     question: "Trocar arroz por couve-flor emagrece?",
@@ -161,7 +163,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto de macarrão substitui o arroz?",
-    answer: `A TACO traz o macarrão cru, então a conta é feita com os dois crus: 50 g de arroz cru equivalem a cerca de ${MAC_CRU.gramas} g de macarrão cru em carboidrato. Pese antes de cozinhar.`,
+    answer: `A TACO traz o macarrão cru, então a conta é feita com os dois crus: 50 g de arroz cru equivalem a cerca de ${gs(MAC_CRU.gramas)} g de macarrão cru em carboidrato. Pese antes de cozinhar.`,
   },
 ];
 
@@ -203,7 +205,7 @@ function TabelaGrupo({ r }: { r: (typeof REFERENCIAS)[number] }) {
           <tbody>
             <tr className="border-b border-white/10">
               <td className="text-white py-2.5 pr-4 font-medium">{nomeExibicao(origem)}</td>
-              <td className="text-white py-2.5 pr-4 font-medium tabular-nums">{r.gramas} g</td>
+              <td className="text-white py-2.5 pr-4 font-medium tabular-nums">{gs(r.gramas)} g</td>
               <td className={td}>referência</td>
               <td className="text-gray-300 py-2.5 tabular-nums">{n0(macrosDe(origem, r.gramas).energia)} kcal</td>
             </tr>
@@ -217,7 +219,7 @@ function TabelaGrupo({ r }: { r: (typeof REFERENCIAS)[number] }) {
                   )}
                   {t.alimento.fonte && <span className="text-gray-400"> *</span>}
                 </td>
-                <td className="text-white py-2.5 pr-4 tabular-nums">{t.gramas} g</td>
+                <td className="text-white py-2.5 pr-4 tabular-nums">{gs(t.gramas)} g</td>
                 <td className={td}>{t.medida ? `≈ ${t.medida.texto}` : "—"}</td>
                 <td className="text-gray-300 py-2.5 tabular-nums">{n0(t.macros.energia)} kcal</td>
               </tr>
@@ -294,7 +296,7 @@ export default function SubstituicaoDeAlimentosPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Lista de substituição de alimentos por grupo</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               A lista pronta, calculada pela TACO, com medidas caseiras da POF/IBGE quando existem. Cada grupo parte de uma porção de
-              referência e mantém o nutriente principal do grupo. Todos os alimentos estão no estado em que são comidos.
+              referência e mantém o nutriente principal do grupo. Quase todos estão no estado em que são comidos; os que se pesam secos, como a aveia e a goma de tapioca, aparecem assim na lista.
             </p>
             <div className="mb-8"><BotaoImprimirLista /></div>
             {REFERENCIAS.map((r) => <TabelaGrupo key={r.grupo} r={r} />)}
@@ -311,7 +313,7 @@ export default function SubstituicaoDeAlimentosPage() {
               Não é outro alimento: é a água que o arroz absorve. O mesmo vale para carnes, que perdem água no fogo e ficam mais concentradas.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Por isso a calculadora só troca alimentos no mesmo estado. Se você pesa o arroz cru, escolha &ldquo;Arroz, tipo 1, cru&rdquo; e
+              Por isso a calculadora só troca alimentos no mesmo estado. Se você pesa o arroz cru, escolha &ldquo;Arroz branco cru&rdquo; e
               as trocas virão cruas também, como o macarrão cru.
             </p>
           </div>

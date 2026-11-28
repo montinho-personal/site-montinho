@@ -28,6 +28,10 @@ import {
   kcalPorMes,
   kgPorMes,
   parseNumero,
+  parseInteiroEscada,
+  MINUTOS_ALERTA_ESCADA,
+  NOTA_VOLUME_ALTO_ESCADA,
+  PCT_TREINO_POR_ANDAR,
   pesoValido,
   ritmo,
   subidasValidas,
@@ -64,7 +68,8 @@ const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
 const um = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const int = (n: number) => Math.round(n).toLocaleString("pt-BR");
 /** Abaixo de 1 kg, gramas: "0,0 kg" esconderia que o hábito soma alguma coisa. */
-const peso = (kg: number) => (kg < 1 ? `${int(Math.round(kg * 1000 / 10) * 10)} g` : `${um(kg)} kg`);
+/* Abaixo de 10 g, "menos de 10 g"; antes saía "até 0 g" (auditoria de 28/11/2026). */
+const peso = (kg: number) => (kg < 0.01 ? "menos de 10 g" : kg < 1 ? `${int(Math.round(kg * 1000 / 10) * 10)} g` : `${um(kg)} kg`);
 
 export default function CalculadoraEscada({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -80,9 +85,9 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
 
   const pesoKg = parseNumero(pesoTexto);
   const pesoOk = pesoValido(pesoKg);
-  const andares = parseNumero(andaresTexto);
+  const andares = parseInteiroEscada(andaresTexto);
   const andaresOk = andaresValidos(andares);
-  const subidas = parseNumero(subidasTexto);
+  const subidas = parseInteiroEscada(subidasTexto);
   const subidasOk = subidasValidas(subidas);
 
   const resultado = pesoOk && andaresOk && subidasOk ? calcula(pesoKg, rt, andares, subidas, desce) : null;
@@ -130,8 +135,9 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
     (s) => andaresTexto === String(s.andares) && subidasTexto === String(s.subidas) && rt === s.ritmo && desce === s.desceDeEscada,
   )?.id;
 
-  const resumoWhats = resultado ? `${resultado.andaresTotais} andares de escada por dia ≈ ${kc(resultado.kcal)} kcal` : null;
-  const linhasShare = resultado ? [`${resultado.andaresTotais} andares por dia`, `≈ ${kc(resultado.kcal)} kcal`, `≈ ${int(mesKcal)} kcal por mês`] : [];
+  const nAnd = (n: number) => `${n} ${n === 1 ? "andar" : "andares"}`;
+  const resumoWhats = resultado ? `${nAnd(resultado.andaresTotais)} de escada por dia ≈ ${kc(resultado.kcal)} kcal` : null;
+  const linhasShare = resultado ? [`${nAnd(resultado.andaresTotais)} por dia`, `≈ ${kc(resultado.kcal)} kcal`, `≈ ${int(mesKcal)} kcal líquidas por mês`] : [];
   const idc = (s: string) => `${s}-escada-${placement}`;
 
   return (
@@ -234,7 +240,7 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
-                  {int(resultado.andaresTotais)} andares em cerca de {formataTempo(resultado.minutosTotais)}
+                  {int(resultado.andaresTotais)} {resultado.andaresTotais === 1 ? "andar" : "andares"} em cerca de {formataTempo(resultado.minutosTotais)}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -242,20 +248,25 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
                   {int(mesKcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
-                <p className="text-gray-400 text-sm mt-2">até {peso(mesKg)} de gordura, pela conta linear</p>
+                <p className="text-gray-400 text-sm mt-2">líquidas, descontando o repouso: {mesKg < 0.01 ? "" : "até "}{peso(mesKg)} de gordura, pela conta linear</p>
               </div>
             </div>
 
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
               Descontando o que você gastaria parado, a escada acrescenta cerca de{" "}
               <strong className="text-white">{kc(resultado.kcalLiquida)} kcal</strong> ao seu dia
-              {resultado.kcalDescida > 0 && <> — {kc(resultado.kcalDescida)} delas na descida</>}.
+              {resultado.kcalDescida > 0 && <> — {kc(resultado.kcalDescidaLiquida)} delas na descida</>}.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-andar">
               Cada andar subido custa cerca de <strong className="text-white">{um(porAndar)} kcal</strong> no{" "}
-              {ritmo(rt).nome.toLowerCase()}, e {um(porAndarOutro)} no {ritmo(outro).nome.toLowerCase()}. A pressa gasta mais por
-              minuto, mas quase o mesmo por andar — o que soma é quantos andares você sobe, não a velocidade.
+              {ritmo(rt).nome.toLowerCase()}, e {um(porAndarOutro)} no {ritmo(outro).nome.toLowerCase()}. A pressa gasta bem mais por
+              minuto, mas só cerca de {PCT_TREINO_POR_ANDAR}% a mais por andar — o que soma é quantos andares você sobe, não a velocidade.
             </p>
+            {resultado.minutosTotais > MINUTOS_ALERTA_ESCADA && (
+              <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="alerta-volume">
+                {NOTA_VOLUME_ALTO_ESCADA}
+              </p>
+            )}
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl" data-testid="nota-mes">
               No mês são cerca de {int(andaresMes)} andares
               {andaresMes >= ANDARES_EDIFICIO_ITALIA && <> — {(andaresMes / ANDARES_EDIFICIO_ITALIA).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} vezes o Edifício Itália, em São Paulo</>}.
@@ -282,7 +293,7 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
                     {ritmo("treino").segundosPorAndar} no ritmo de treino e {SEGUNDOS_DESCIDA_POR_ANDAR} descendo — um andar com uns 17
                     degraus. É a parte mais incerta da conta.
                   </p>
-                  <p>O mês soma os dias escolhidos, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa parte do gasto.</p>
+                  <p>O mês soma o gasto líquido (sem o que você gastaria parado) dos dias escolhidos, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa parte do gasto.</p>
                 </div>
               )}
             </div>

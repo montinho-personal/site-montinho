@@ -19,6 +19,8 @@ import {
   kcalPorMinuto,
   ritmo,
   tabelaSituacoes,
+  PCT_TREINO_POR_ANDAR,
+  SEGUNDOS_DESCIDA_POR_ANDAR,
 } from "@/lib/escada";
 import { metDoRitmo } from "@/lib/corrida";
 import { metDoEsforco } from "@/lib/bicicleta";
@@ -100,7 +102,7 @@ const minF = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 0
 const faq: ItemFAQ[] = [
   {
     question: "Quantas calorias gasta subir um andar de escada?",
-    answer: `Cerca de ${metF(ANDAR_DIA)} kcal para quem pesa ${PESO} kg, no passo do dia a dia, e ${metF(ANDAR_TREINO)} kcal subindo rápido. A pressa gasta mais por minuto, mas quase o mesmo por andar.`,
+    answer: `Cerca de ${metF(ANDAR_DIA)} kcal para quem pesa ${PESO} kg, no passo do dia a dia, e ${metF(ANDAR_TREINO)} kcal subindo rápido. A pressa gasta bem mais por minuto, mas só cerca de ${PCT_TREINO_POR_ANDAR}% a mais por andar.`,
   },
   {
     question: "Quantas calorias se gasta subindo escada por minuto?",
@@ -116,7 +118,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Subir 100 degraus gasta quantas calorias?",
-    answer: `Um andar costuma ter entre 15 e 20 degraus, então 100 degraus dão perto de 5 a 6 andares: cerca de ${kc(ANDAR_DIA * 5.5)} a ${kc(ANDAR_TREINO * 5.5)} kcal para ${PESO} kg, conforme o ritmo. Conte os degraus do seu prédio para acertar a conta.`,
+    answer: `Um andar costuma ter entre 15 e 20 degraus, então 100 degraus dão perto de 6 andares (com 17 degraus por andar): cerca de ${kc(ANDAR_DIA * 100 / 17)} a ${kc(ANDAR_TREINO * 100 / 17)} kcal para ${PESO} kg, conforme o ritmo. Conte os degraus do seu prédio para acertar a conta.`,
   },
   {
     question: "20 minutos de escada ajudam a emagrecer?",
@@ -274,10 +276,10 @@ export default function CalculadoraEscadaPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Subir rápido gasta mais?</h2>
             <p className="text-gray-300 leading-relaxed">
-              Por minuto, muito mais: {metF(ritmo("treino").met)} METs contra {metF(ritmo("dia").met)}. Por andar, quase o mesmo — cerca de{" "}
+              Por minuto, muito mais: {metF(ritmo("treino").met)} METs contra {metF(ritmo("dia").met)}. Por andar, só cerca de {PCT_TREINO_POR_ANDAR}% a mais — cerca de{" "}
               {metF(ANDAR_TREINO)} kcal subindo rápido e {metF(ANDAR_DIA)} no passo do dia a dia, para {PESO} kg, porque quem sobe rápido
               chega antes. <strong className="text-white">O que soma é quantos andares você sobe</strong>, não a pressa. Para quem quer usar a
-              escada como hábito, isso é boa notícia: o passo tranquilo, que dá para repetir todo dia, rende quase o mesmo.
+              escada como hábito, isso é boa notícia: o passo tranquilo, que dá para repetir todo dia, rende quase tanto quanto.
             </p>
           </div>
 
@@ -300,7 +302,7 @@ export default function CalculadoraEscadaPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               Os METs vêm do {FONTE_COMPENDIO_ESCADA.rotuloCurto}, que {FONTE_COMPENDIO_ESCADA.resumo} O tempo por andar é estimativa —
               cerca de {ritmo("dia").segundosPorAndar} segundos no passo do dia a dia, {ritmo("treino").segundosPorAndar} em ritmo de treino e
-              12 descendo, para um andar de uns 17 degraus — e é a parte mais incerta da conta.
+              {SEGUNDOS_DESCIDA_POR_ANDAR} descendo, para um andar de uns 17 degraus — e é a parte mais incerta da conta.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
               Revisado em 23 de setembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal

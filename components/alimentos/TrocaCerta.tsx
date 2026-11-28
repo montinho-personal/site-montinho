@@ -43,7 +43,8 @@ const OURO = "#BA9E50";
 const VISIVEIS = 6;
 
 /** Gramas inteiras sem ",0": "100 g", não "100,0 g". */
-const gr = (v: number) => (Number.isInteger(v) ? String(v) : formataNumero(v, "g"));
+/* Gramas com vírgula e ponto de milhar: "9,5" e "1.200" (antes saía "9.5"). */
+const gr = (v: number) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 const g1 = (v: number | null) => (v === null ? "—" : `${formataNumero(v, "g")} g`);
 const kc = (v: number | null) => (v === null ? "—" : `${formataNumero(v, "kcal")} kcal`);
 const fmt = (c: Criterio, v: number | null) => (c === "energia" ? kc(v) : g1(v));
@@ -202,7 +203,7 @@ function CartaoTroca({ t, criterio, linkavel }: { t: Troca; criterio: Criterio; 
         )}
       </p>
       {t.alimento.fonte ? <p className="text-gray-400 text-xs mb-2">{t.alimento.fonte}</p> : nomeExibicao(t.alimento) !== t.alimento.nome && <p className="text-gray-400 text-xs mb-2">TACO: {t.alimento.nome}</p>}
-      <p className="text-3xl font-bold text-white tabular-nums mb-1" style={h}>{t.gramas} g</p>
+      <p className="text-3xl font-bold text-white tabular-nums mb-1" style={h}>{gr(t.gramas)} g</p>
       {t.medida && (
         <p className="text-gray-300 text-sm mb-3">≈ {t.medida.texto} <span className="text-gray-400">({gr(t.medida.gramasCada)} g cada)</span></p>
       )}
@@ -285,12 +286,16 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
     requestAnimationFrame(() => campoGramas.current?.focus({ preventScroll: true }));
   }
 
-  /* Com a quantidade apagada no meio da edição, a tela mantém a última conta válida. */
+  /*
+   * Com a quantidade apagada no meio da edição, a tela mantém a última conta
+   * válida. Com um valor inválido digitado ("6000"), não: a conta antiga
+   * ficava embaixo do erro como se fosse a do número novo (auditoria de 28/11/2026).
+   */
   const ultimaValida = useRef<number | null>(null);
 
   const lida = leGramas(texto);
   if (lida !== null) ultimaValida.current = lida;
-  const gramas = lida ?? ultimaValida.current;
+  const gramas = lida ?? (texto.trim() === "" ? ultimaValida.current : null);
   const gramasInvalidas = texto !== "" && lida === null;
   const resultado = useMemo(
     () => (origem && gramas !== null ? trocas(origem, gramas, criterio, porSlug) : null),
@@ -401,7 +406,7 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
 
       <div className="mt-8">
         {!origem && <p className="text-gray-400 text-sm">Escolha um alimento para ver as trocas.</p>}
-        {origem && gramas === null && <p className="text-gray-400 text-sm">Informe a quantidade em gramas (de 1 a 5.000).</p>}
+        {origem && gramas === null && !gramasInvalidas && <p className="text-gray-400 text-sm">Informe a quantidade em gramas (de 1 a 5.000).</p>}
 
         {resultado && (
           <>
@@ -465,7 +470,7 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
                         <>
                           <p className="text-gray-300 mb-4">
                             {gr(resultado.gramas)} g de {nomeExibicao(origem!).toLowerCase()} ≈{" "}
-                            <strong className="text-white">{direto.troca.gramas} g de {nomeExibicao(destino).toLowerCase()}</strong>
+                            <strong className="text-white">{gr(direto.troca.gramas)} g de {nomeExibicao(destino).toLowerCase()}</strong>
                             {direto.troca.medida ? ` (≈ ${direto.troca.medida.texto})` : ""}, em {nc.curto}.
                           </p>
                           <Comparacao

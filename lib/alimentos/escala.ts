@@ -34,9 +34,15 @@ export const GRAMAS_PADRAO = 100;
  * chegar na tela: quem chama nunca recebe um número em que não pode confiar.
  */
 export function leGramas(texto: string): number | null {
-  const limpo = texto.trim().replace(",", ".");
-  if (limpo === "") return null;
-  /* Number("") é 0 e Number(" ") é 0: o teste de vazio precisa vir antes. */
+  const t = texto.trim();
+  if (t === "") return null;
+  /*
+   * Ponto ou espaço de milhar ("1.000", "1 500") é milhar, não decimal: antes
+   * "1.000" virava 1 g. Fora isso, só dígitos com uma vírgula ou ponto decimal;
+   * "1e3" e "0x64" não são gramas (auditoria de 28/11/2026).
+   */
+  const limpo = /^\d{1,3}([. ]\d{3})+$/.test(t) ? t.replace(/[. ]/g, "") : t.replace(",", ".");
+  if (!/^\d+(\.\d+)?$/.test(limpo)) return null;
   const n = Number(limpo);
   if (!Number.isFinite(n)) return null;
   if (n < GRAMAS_MIN || n > GRAMAS_MAX) return null;

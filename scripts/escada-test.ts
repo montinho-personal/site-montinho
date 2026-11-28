@@ -8,6 +8,7 @@ import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_ESCADA, MET_DESCIDA, RITMOS, SITUACOES, andaresValidos, calcula, kcalPorAndar, kcalPorMes,
   kcalPorMinuto, kgPorMes, pesoValido, ritmo, subidasValidas, tabelaSituacoes,
+  PCT_TREINO_POR_ANDAR, parseInteiroEscada, MINUTOS_ALERTA_ESCADA, FONTES_ESCADA, SEGUNDOS_DESCIDA_POR_ANDAR,
 } from "../lib/escada";
 import { ARTIGOS_COM_CALCULADORA_ATIVIDADES, ARTIGOS_COM_LINK_ATIVIDADES, ATIVIDADES } from "../lib/atividades";
 import { CANONICA } from "../lib/ferramentas/canonica";
@@ -39,7 +40,7 @@ ok("mês = líquido × dias × 52/12", perto(kcalPorMes(r, 5), r.kcalLiquida * 5
   /* O achado da página: a pressa gasta mais por minuto, quase o mesmo por andar. */
   const d = kcalPorAndar(70, "dia"), t = kcalPorAndar(70, "treino");
   ok(`por andar, 70 kg: ${d.toFixed(2)} no dia a dia e ${t.toFixed(2)} no treino — diferença menor que 30%`, t > d && t / d < 1.3);
-  ok("e a nota da calculadora diz isso", /quase o mesmo por andar/.test(readFileSync("components/escada/CalculadoraEscada.tsx", "utf8")));
+  ok("e a nota da calculadora diz a diferença (cerca de 22%), não 'quase o mesmo'", /PCT_TREINO_POR_ANDAR/.test(readFileSync("components/escada/CalculadoraEscada.tsx", "utf8")) && !/quase o mesmo por andar/.test(readFileSync("components/escada/CalculadoraEscada.tsx", "utf8")));
 }
 
 bloco("3. LIMITES");
@@ -89,6 +90,24 @@ const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
 ok("os ritmos estão em ordem de gasto", RITMOS.every((x, i) => i === 0 || x.met > RITMOS[i - 1].met));
+
+console.log("\nCORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
+{
+  const comp = readFileSync("components/escada/CalculadoraEscada.tsx", "utf8");
+  const pag = readFileSync("app/ferramentas/calculadora-calorias-escada/page.tsx", "utf8");
+  ok("ritmo de treino gasta ~22% a mais por andar", PCT_TREINO_POR_ANDAR === 22);
+  ok("andares '1.000' é milhar (1000, cai no limite), não 1 andar", parseInteiroEscada("1.000") === 1000 && !andaresValidos(parseInteiroEscada("1.000")));
+  ok("andares só inteiros: '2.5', 'abc' e '' recusados; '12' aceito", parseInteiroEscada("2.5") === null && parseInteiroEscada("abc") === null && parseInteiroEscada("") === null && parseInteiroEscada("12") === 12);
+  ok("cartão do mês diz que é líquido", /líquidas, descontando o repouso/.test(comp) && /kcal líquidas por mês/.test(comp));
+  ok("alerta acima de 1 h de escada por dia", MINUTOS_ALERTA_ESCADA === 60 && /resultado\.minutosTotais > MINUTOS_ALERTA_ESCADA/.test(comp));
+  ok("fontes incluem Wishnofsky (7.700 kcal/kg)", FONTES_ESCADA.some((f) => /Wishnofsky/i.test(f.rotulo)));
+  const r24 = calcula(70, "dia", 2, 4, true);
+  ok("descida líquida: 70 kg, 2×4 descendo a pé → ~5 kcal (não 7, bruta)", Math.abs(r24.kcalDescidaLiquida - 5) < 0.6 && r24.kcalDescidaLiquida < r24.kcalDescida);
+  ok("frase da descida usa a parte líquida", /kc\(resultado\.kcalDescidaLiquida\)/.test(comp));
+  ok("'1 andar' no singular e 'menos de 10 g' no lugar de 'até 0 g'", /"andar" : "andares"/.test(comp) && /menos de 10 g/.test(comp));
+  ok("100 degraus: ~6 andares com 17 degraus", /100 \/ 17/.test(pag));
+  ok("descida na página vem da constante", /\{SEGUNDOS_DESCIDA_POR_ANDAR\} descendo/.test(pag) && SEGUNDOS_DESCIDA_POR_ANDAR === 12);
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);
