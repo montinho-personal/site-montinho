@@ -584,6 +584,7 @@ export type AnalyticsEvent =
   | "food_swap_direct_comparison"
   | "food_swap_print"
   | "food_swap_fitchef_clicked"
+  | "food_swap_table_clicked"
   | "food_portion_select"
   | "food_protein_target_change"
   /* O critério é categoria de produto, não dado da pessoa — pode ir. */

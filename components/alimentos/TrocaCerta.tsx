@@ -509,14 +509,15 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
             <p className="text-gray-400 text-xs mt-8 leading-relaxed">{AVISO_GERAL}</p>
 
             <div className="mt-8 border border-white/15 p-5">
-              <p className="text-gray-200 mb-4">Quer montar refeições inteiras com alimentos de que você gosta, já com as porções?</p>
+              {/* Antes: "Montar meu cardápio", que esbarrava na regra de o site não sugerir cardápio (auditoria de 28/11/2026). */}
+              <p className="text-gray-200 mb-4">Quer ver calorias, proteína, carboidrato e gordura de outros alimentos, para comparar antes de trocar?</p>
               <Link
-                href="/ferramentas/monte-seu-cardapio"
-                onClick={() => trackEvent("food_swap_fitchef_clicked", { criterion: criterio })}
+                href="/alimentos"
+                onClick={() => trackEvent("food_swap_table_clicked", { criterion: criterio })}
                 className="inline-flex items-center min-h-[48px] px-6 font-semibold text-black"
                 style={{ background: OURO }}
               >
-                Montar meu cardápio →
+                Abrir a tabela de alimentos →
               </Link>
             </div>
           </>

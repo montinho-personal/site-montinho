@@ -21,8 +21,8 @@ const bloco = (t: string) => console.log("\n" + "=".repeat(64) + "\n" + t + "\n"
 const perto = (a: number, b: number, t = 0.01) => Math.abs(a - b) <= t;
 
 bloco("1. OS METs (Compêndio de 2011), TRAVADOS");
-ok("subir no passo do dia a dia = 4,0 (17133)", ritmo("dia").met === 4.0);
-ok("subir rápido = 8,8 (17134)", ritmo("treino").met === 8.8);
+ok("subir no passo do dia a dia = 4,5 (17133, Compêndio 2024)", ritmo("dia").met === 4.5);
+ok("subir rápido = 9,3 (17134, Compêndio 2024)", ritmo("treino").met === 9.3);
 ok("descer = 3,5 (17070)", MET_DESCIDA === 3.5);
 ok("o ritmo de treino gasta mais por minuto", ritmo("treino").met > ritmo("dia").met);
 ok("e sobe um andar mais rápido", ritmo("treino").segundosPorAndar < ritmo("dia").segundosPorAndar);
@@ -40,7 +40,7 @@ ok("mês = líquido × dias × 52/12", perto(kcalPorMes(r, 5), r.kcalLiquida * 5
   /* O achado da página: a pressa gasta mais por minuto, quase o mesmo por andar. */
   const d = kcalPorAndar(70, "dia"), t = kcalPorAndar(70, "treino");
   ok(`por andar, 70 kg: ${d.toFixed(2)} no dia a dia e ${t.toFixed(2)} no treino — diferença menor que 30%`, t > d && t / d < 1.3);
-  ok("e a nota da calculadora diz a diferença (cerca de 22%), não 'quase o mesmo'", /PCT_TREINO_POR_ANDAR/.test(readFileSync("components/escada/CalculadoraEscada.tsx", "utf8")) && !/quase o mesmo por andar/.test(readFileSync("components/escada/CalculadoraEscada.tsx", "utf8")));
+  ok("e a nota da calculadora diz a diferença (PCT_TREINO_POR_ANDAR), não 'quase o mesmo'", /PCT_TREINO_POR_ANDAR/.test(readFileSync("components/escada/CalculadoraEscada.tsx", "utf8")) && !/quase o mesmo por andar/.test(readFileSync("components/escada/CalculadoraEscada.tsx", "utf8")));
 }
 
 bloco("3. LIMITES");
@@ -58,11 +58,11 @@ ok("a situação 'trocar o elevador' é a do artigo (três ou quatro subidas de 
   ok(`o artigo publica ${tab[0].kcal70} e ${tab[0].kcal90} kcal para trocar o elevador`,
     art.content.includes(`<strong>${tab[0].kcal70} kcal por dia</strong> para quem pesa 70 kg e ${tab[0].kcal90} para 90 kg`));
   const m80 = Math.round(kcalPorMinuto(ritmo("treino").met, 80));
-  ok(`80 kg em ritmo de treino: cerca de ${m80} kcal/min, como o artigo diz`, m80 === 12 && (texto.match(/cerca de 12 calorias por minuto/g) ?? []).length >= 2);
+  ok(`80 kg em ritmo de treino: cerca de ${m80} kcal/min, como o artigo diz`, m80 === 13 && (texto.match(/cerca de 13 calorias por minuto/g) ?? []).length >= 2);
   ok("por andar, 80 kg em treino: cerca de 2 kcal", Math.round(kcalPorAndar(80, "treino")) === 2 && /Por andar, são cerca de 2 calorias/.test(texto));
-  const cinco = [kcalPorMinuto(8.8, 70) * 5, kcalPorMinuto(8.8, 80) * 5];
-  ok(`cinco minutos de escada: 50 a 60 kcal cabem (${Math.round(cinco[0])}–${Math.round(cinco[1])})`, cinco[0] >= 50 && cinco[1] <= 65 && /50 a 60 calorias/.test(texto));
-  ok("8 a 9 METs, como o artigo diz", ritmo("treino").met >= 8 && ritmo("treino").met <= 9 && /8 a 9 METs/.test(texto));
+  const cinco = [kcalPorMinuto(ritmo("treino").met, 70) * 5, kcalPorMinuto(ritmo("treino").met, 80) * 5];
+  ok(`cinco minutos de escada: 55 a 65 kcal cabem (${Math.round(cinco[0])}–${Math.round(cinco[1])})`, cinco[0] >= 55 && cinco[1] <= 66 && /55 a 65 calorias/.test(texto));
+  ok("em torno de 9 METs (9,3), como o artigo diz", /em torno de 9 METs \(9,3/.test(texto) && ritmo("treino").met === 9.3);
 }
 ok("o artigo não publica mais a faixa antiga", !/10 a 12 calorias/.test(texto));
 ok("o artigo liga para a calculadora", art.content.includes('href="/ferramentas/calculadora-calorias-escada"'));
@@ -95,7 +95,7 @@ console.log("\nCORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
 {
   const comp = readFileSync("components/escada/CalculadoraEscada.tsx", "utf8");
   const pag = readFileSync("app/ferramentas/calculadora-calorias-escada/page.tsx", "utf8");
-  ok("ritmo de treino gasta ~22% a mais por andar", PCT_TREINO_POR_ANDAR === 22);
+  ok("ritmo de treino gasta ~15% a mais por andar (Compêndio 2024)", PCT_TREINO_POR_ANDAR === 15);
   ok("andares '1.000' é milhar (1000, cai no limite), não 1 andar", parseInteiroEscada("1.000") === 1000 && !andaresValidos(parseInteiroEscada("1.000")));
   ok("andares só inteiros: '2.5', 'abc' e '' recusados; '12' aceito", parseInteiroEscada("2.5") === null && parseInteiroEscada("abc") === null && parseInteiroEscada("") === null && parseInteiroEscada("12") === 12);
   ok("cartão do mês diz que é líquido", /líquidas, descontando o repouso/.test(comp) && /kcal líquidas por mês/.test(comp));

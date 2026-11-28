@@ -102751,7 +102751,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "Subir escada é um dos exercícios mais subestimados que existem: gratuito, acessível e com gasto calórico real por minuto. Sozinho não emagrece ninguém — quem decide é o déficit —, mas como aumento de NEAT foi uma das ferramentas que usei para perder mais de 40kg.",
     category: "Emagrecimento",
     date: "2026-07-30",
-    updatedAt: "2026-09-23",
+    updatedAt: "2026-11-28",
     readTime: "9 min",
     author: "Montinho Personal Trainer",
     tags: ["subir escada", "NEAT", "gasto calórico", "emagrecimento", "atividade física"],
@@ -102760,7 +102760,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
         question:
           "Quantas calorias se gasta subindo escada?",
         answer:
-          "Em ritmo de treino, uma pessoa de 80kg gasta cerca de 12 calorias por minuto subindo escadas — mais que o dobro de uma caminhada moderada. Por andar, são cerca de 2 calorias. O valor varia com peso corporal, velocidade e altura dos degraus.",
+          "Em ritmo de treino, uma pessoa de 80kg gasta cerca de 13 calorias por minuto subindo escadas — mais que o dobro de uma caminhada moderada. Por andar, são cerca de 2 calorias. O valor varia com peso corporal, velocidade e altura dos degraus.",
       },
       {
         question:
@@ -102798,9 +102798,9 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h2>Quanto se gasta subindo escada, de verdade</h2>
 
-<p>Subir escada é surpreendentemente caro em energia. Em termos de intensidade, fica na faixa de 8 a 9 METs — mais que corrida leve e muito acima da caminhada no plano, que fica em torno de 3 a 4 METs.</p>
+<p>Subir escada é surpreendentemente caro em energia. Em termos de intensidade, fica em torno de 9 METs (9,3 no ritmo rápido, pelo Compêndio de Atividades Físicas de 2024) — mais que corrida leve e muito acima da caminhada no plano, que fica em torno de 3 a 4 METs.</p>
 
-<p>Na prática, para uma pessoa de 80kg, subir escadas em ritmo de treino gasta cerca de 12 calorias por minuto. Uma caminhada moderada, a metade disso. Por quê? Porque a cada degrau você eleva o próprio peso contra a gravidade usando os maiores músculos do corpo: glúteos, quadríceps e panturrilhas.</p>
+<p>Na prática, para uma pessoa de 80kg, subir escadas em ritmo de treino gasta cerca de 13 calorias por minuto. Uma caminhada moderada, a metade disso. Por quê? Porque a cada degrau você eleva o próprio peso contra a gravidade usando os maiores músculos do corpo: glúteos, quadríceps e panturrilhas.</p>
 
 <p>Claro, quase ninguém sobe escada por 30 minutos seguidos. E é aí que entra o conceito que muda o jogo.</p>
 
@@ -102810,7 +102810,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <p>A ciência por trás disso é sólida. As pesquisas de James Levine na Mayo Clinic mostraram que o NEAT é um dos fatores que mais explicam por que algumas pessoas resistem ao ganho de peso e outras não (<a href="https://pubmed.ncbi.nlm.nih.gov/12468415/" target="_blank" rel="noopener">Levine, 2002</a>).</p>
 
-<p>A escada é NEAT concentrado: pequenas doses de alta intensidade espalhadas pelo dia, sem roupa de treino, sem agendamento, sem custo. Três ou quatro subidas de dois andares por dia, todos os dias, somam um gasto que a maioria das pessoas joga fora apertando o botão do elevador. Na conta, quatro subidas de dois andares, descendo a pé, dão cerca de <strong>19 kcal por dia</strong> para quem pesa 70 kg e 24 para 90 kg — pouco no dia, mas é um hábito que soma todo dia. Para a sua conta, com os seus andares, use a <a href="/ferramentas/calculadora-calorias-escada">calculadora de calorias subindo escada</a>.</p>
+<p>A escada é NEAT concentrado: pequenas doses de alta intensidade espalhadas pelo dia, sem roupa de treino, sem agendamento, sem custo. Três ou quatro subidas de dois andares por dia, todos os dias, somam um gasto que a maioria das pessoas joga fora apertando o botão do elevador. Na conta, quatro subidas de dois andares, descendo a pé, dão cerca de <strong>20 kcal por dia</strong> para quem pesa 70 kg e 26 para 90 kg — pouco no dia, mas é um hábito que soma todo dia. Para a sua conta, com os seus andares, use a <a href="/ferramentas/calculadora-calorias-escada">calculadora de calorias subindo escada</a>.</p>
 
 <h2>Além das calorias: o que a escada faz pelo seu corpo</h2>
 
@@ -102867,7 +102867,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h2>O que a escada não faz</h2>
 
-<p>Vamos manter a honestidade até o fim. Subir escada não compensa uma alimentação sem controle: cinco minutos de escada por dia gastam em torno de 50 a 60 calorias — um biscoito recheado anula tudo. Ela também não substitui o treino de força, que é quem preserva e constrói massa muscular durante o emagrecimento.</p>
+<p>Vamos manter a honestidade até o fim. Subir escada não compensa uma alimentação sem controle: cinco minutos de escada por dia gastam em torno de 55 a 65 calorias, em ritmo de treino — um biscoito recheado anula tudo. Ela também não substitui o treino de força, que é quem preserva e constrói massa muscular durante o emagrecimento.</p>
 
 <p>A escada é uma peça do quebra-cabeça: aumenta seu gasto diário, melhora seu condicionamento e custa zero. O déficit calórico continua sendo o juiz — e o treino de força, a alimentação e o sono continuam sendo os outros pilares.</p>
 
@@ -105928,7 +105928,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "O elíptico (ou transport) é um dos aparelhos mais usados — e mais mal usados — da academia. Ele emagrece? Sim, dentro de um déficit calórico, e com a vantagem do baixo impacto nas articulações. Mostro quantas calorias ele gasta de verdade e como montar treinos que funcionam.",
     category: "Emagrecimento",
     date: "2026-08-02",
-    updatedAt: "2026-08-12",
+    updatedAt: "2026-11-28",
     readTime: "10 min",
     author: "Montinho Personal Trainer",
     tags: ["elíptico", "transport", "cardio", "emagrecimento", "queima de gordura"],
@@ -105937,7 +105937,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
         question:
           "Elíptico emagrece mesmo?",
         answer:
-          "Sim, desde que dentro de um déficit calórico. Trinta minutos em intensidade moderada gastam de 220 a 380 kcal, dependendo do seu peso e da resistência. O aparelho ajuda a criar o déficit, mas a alimentação continua sendo o fator principal do emagrecimento.",
+          "Sim, desde que dentro de um déficit calórico. Trinta minutos em intensidade moderada gastam cerca de 185 kcal para quem pesa 70 kg e 235 para 90 kg; no esforço vigoroso, de 330 a 425 kcal. O aparelho ajuda a criar o déficit, mas a alimentação continua sendo o fator principal do emagrecimento.",
       },
       {
         question:
@@ -105976,12 +105976,10 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   <img src="/blog-images/eliptico-emagrece.webp" alt="Elíptico emagrece: gasto calórico do aparelho elíptico e como usar no treino de emagrecimento" title="Elíptico emagrece? — Montinho Personal Trainer Alphaville" width="1536" height="1024" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;" />
 </figure>
 <h2>Quantas calorias o elíptico gasta?</h2>
-<p>O gasto depende do seu peso, da resistência, da cadência e do uso (ou não) dos braços. Valores aproximados para 30 minutos:</p>
+<p>O gasto depende do seu peso, da resistência, da cadência e do uso (ou não) dos braços. Valores aproximados para 30 minutos, pelo Compêndio de Atividades Físicas de 2024 (5,0 METs no esforço moderado e 9,0 no vigoroso; o Compêndio não tem entrada de esforço leve):</p>
 <table>
 <tr><th>Intensidade</th><th>Pessoa de 70 kg</th><th>Pessoa de 90 kg</th></tr>
-<tr><td>Leve (conversa fácil)</td><td>150-200 kcal</td><td>190-260 kcal</td></tr>
-<tr><td>Moderada (conversa com pausas)</td><td>220-300 kcal</td><td>280-380 kcal</td></tr>
-<tr><td>Intensa / intervalada</td><td>300-400 kcal</td><td>380-500 kcal</td></tr>
+<tr><td>Moderada (dá para falar frases, com pausas)</td><td>cerca de 185 kcal</td><td>cerca de 235 kcal</td></tr> <tr><td>Vigorosa (só palavras soltas)</td><td>cerca de 330 kcal</td><td>cerca de 425 kcal</td></tr>
 </table>
 <p>Dois avisos importantes. Primeiro: o visor do aparelho costuma <strong>superestimar em 20-30%</strong> — ele não sabe sua eficiência de movimento e muitas vezes nem pede seu peso. Segundo: pesquisas de percepção de esforço mostram algo interessante sobre o elíptico — o gasto energético é comparável ao da esteira em intensidades semelhantes, mas a percepção de esforço tende a ser menor. Traduzindo: você queima parecido <em>sentindo</em> que trabalha menos. Para quem odeia cardio, isso é ouro.</p>
 <h2>As vantagens reais do elíptico</h2>
@@ -106025,7 +106023,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <li><strong>Intermediários:</strong> 30-40 min contínuos ou 25 min intervalados, 4-5x por semana;</li>
 <li><strong>Meta de referência:</strong> 150-300 minutos semanais de atividade aeróbica, como recomenda a OMS, somando todas as modalidades.</li>
 </ul>
-<p>E lembre: o cardio é o ajudante, não o protagonista. O protagonista do emagrecimento é o <a href="/blog/deficit-calorico-como-calcular">déficit calórico</a>, construído principalmente na cozinha. Trinta minutos de elíptico gastam ~250 kcal; um combo de fast food repõe 1.000 em dez minutos. A conta precisa fechar no dia inteiro, não só na academia.</p>
+<p>E lembre: o cardio é o ajudante, não o protagonista. O protagonista do emagrecimento é o <a href="/blog/deficit-calorico-como-calcular">déficit calórico</a>, construído principalmente na cozinha. Trinta minutos de elíptico em ritmo moderado gastam ~185 kcal para 70 kg; um combo de fast food repõe 1.000 em dez minutos. A conta precisa fechar no dia inteiro, não só na academia.</p>
 <p>Um último cuidado: se você é sedentário há muito tempo, tem hipertensão, problemas cardíacos ou muitos quilos a perder, faça uma avaliação médica antes de começar qualquer programa de exercícios. Não é burocracia — é o que permite treinar forte com tranquilidade.</p>
 <h2>Minha conclusão honesta</h2>
 <p>Sim, o elíptico emagrece — como qualquer cardio bem feito dentro de um déficit calórico. Seus diferenciais são o baixo impacto, o trabalho de corpo inteiro e a percepção de esforço menor, que facilita a constância, especialmente para quem carrega mais peso ou tem articulações sensíveis. Use resistência de verdade, varie os protocolos, combine com musculação e alimentação ajustada, e o transport vira uma ferramenta poderosa. Sem estratégia, ele é só um lugar caro de assistir televisão.</p>

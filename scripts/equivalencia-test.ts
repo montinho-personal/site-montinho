@@ -205,6 +205,12 @@ secao("CORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
   ok("valor inválido não mostra a conta antiga", /lida \?\? \(texto\.trim\(\) === "" \? ultimaValida\.current : null\)/.test(comp));
   ok("busca acha pelo nome exibido ('Arroz branco cru')", /NOME_EXIBICAO\[x\.slug\] \? \[NOME_EXIBICAO\[x\.slug\]\]/.test(comp));
   ok("regra de arredondamento escrita inclui o meio grama", /meio em meio grama abaixo de 10 g/.test(pag) && arredondaGramas(9.8) === 10 && arredondaGramas(9.4) === 9.5);
+  const med = (slug: string, g: number) => medidaCaseira(A(slug), g)?.texto ?? "";
+  ok("abacate não sai em colher de sopa de 45 g", !/colher de sopa/.test(med("abacate-cru", 75)));
+  ok("lentilha não sai em escumadeira", !/escumadeira/.test(med("lentilha-cozida", 120)));
+  ok("batata-doce não sai em concha", !/concha/.test(med("batata-doce-cozida", 150)));
+  ok("patinho não mistura bife e fatia", !/fatia/.test(med("carne-bovina-patinho-sem-gordura-grelhado", 75)));
+  ok("convite de cardápio trocado pela tabela de alimentos", !/Montar meu cardápio →/.test(comp) && /href="\/alimentos"/.test(comp));
   ok("texto da página: 'Arroz branco cru' e itens secos citados", /Arroz branco cru/.test(pag) && !/Todos os alimentos estão no estado em que são comidos/.test(pag));
 }
 

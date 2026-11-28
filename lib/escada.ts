@@ -45,13 +45,18 @@ export { arredondaKcal, formataTempo, kcalPorMinuto, parseNumero, KCAL_POR_KG_GO
 
 /* ───────────────────────── Fontes ───────────────────────── */
 
+/*
+ * Até 28/11/2026 a escada usava o Compêndio 2011 (4,0 e 8,8 METs) e o
+ * simulador o de 2024. A auditoria de 28/11 propôs unificar em 2024, e o
+ * Montinho aprovou: 17133 = 4,5, 17134 = 9,3, 17070 = 3,5.
+ */
 export const FONTE_COMPENDIO_ESCADA: Fonte = {
   rotulo:
-    "Ainsworth BE, Haskell WL, Herrmann SD, et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine & Science in Sports & Exercise, 2011",
-  rotuloCurto: "Compêndio de Atividades Físicas (2011)",
-  url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
+    "Herrmann SD, Willis EA, Ainsworth BE, et al. 2024 Adult Compendium of Physical Activities. Journal of Sport and Health Science, 2024",
+  rotuloCurto: "Compêndio de Atividades Físicas (2024)",
+  url: "https://pacompendium.com/walking/",
   resumo:
-    "mede subir escada em 4,0 METs no passo do dia a dia e em 8,8 METs em ritmo rápido, e descer escada em 3,5 METs.",
+    "mede subir escada em 4,5 METs no passo lento (código 17133) e em 9,3 METs em ritmo rápido (17134), e descer escada em 3,5 METs (17070).",
 };
 
 export const FONTE_COMPENDIO_SIMULADOR: Fonte = {
@@ -78,8 +83,8 @@ export interface Ritmo {
 }
 
 export const RITMOS: Ritmo[] = [
-  { id: "dia", nome: "Passo do dia a dia", met: 4.0, segundosPorAndar: 18, descricao: "Subindo no seu passo, sem pressa — o trajeto de casa ou do trabalho." },
-  { id: "treino", nome: "Ritmo de treino", met: 8.8, segundosPorAndar: 10, descricao: "Subida apressada e contínua, feita como exercício. Chega ofegante." },
+  { id: "dia", nome: "Passo do dia a dia", met: 4.5, segundosPorAndar: 18, descricao: "Subindo no seu passo, sem pressa — o trajeto de casa ou do trabalho." },
+  { id: "treino", nome: "Ritmo de treino", met: 9.3, segundosPorAndar: 10, descricao: "Subida apressada e contínua, feita como exercício. Chega ofegante." },
 ];
 
 export const ritmo = (id: RitmoId): Ritmo => RITMOS.find((r) => r.id === id)!;
