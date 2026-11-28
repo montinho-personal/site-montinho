@@ -16,6 +16,7 @@ import {
   grupoDe,
   macrosDe,
   APELIDOS,
+  NOME_EXIBICAO,
   MEMBRO_POR_SLUG,
   medidasValidas,
   nomeCriterio,
@@ -223,7 +224,8 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
         alimentos.map(
           (x) =>
             ({
-              id: x.slug, slug: x.slug, nome: x.nome, categoria: x.categoria, aliases: [...(x.aliases ?? []), ...(APELIDOS[x.slug] ?? [])],
+              id: x.slug, slug: x.slug, nome: x.nome, categoria: x.categoria, /* O nome que a tela mostra também acha o alimento: "arroz branco cru" não achava nada (auditoria de 28/11/2026). */
+              aliases: [...(x.aliases ?? []), ...(APELIDOS[x.slug] ?? []), ...(NOME_EXIBICAO[x.slug] ? [NOME_EXIBICAO[x.slug]] : [])],
               preparo: "cru", nutrientes: [], porcoes: [],
               proveniencia: { fonte: "TACO", idNaFonte: "", descricaoOriginal: "", versao: "", verificadoEm: "" },
               /* O bônus de curadoria da busca vale aqui também, como no comparador. */

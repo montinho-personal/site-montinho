@@ -287,8 +287,8 @@ export default function SubstituicaoDeAlimentosPage() {
             <p className="text-gray-300 leading-relaxed">
               Três cuidados separam uma troca útil de uma conta qualquer: <strong className="text-white">o mesmo grupo</strong> (arroz troca
               com batata, não com chocolate), <strong className="text-white">o mesmo estado</strong> (cru com cru, cozido com cozido) e{" "}
-              <strong className="text-white">quantidades que alguém come</strong>. As gramas saem arredondadas (ao grama nas porções pequenas, de 5 em 5 ou
-              de 10 em 10 nas maiores), e o nutriente igualado é recalculado com a quantidade já arredondada.
+              <strong className="text-white">quantidades que alguém come</strong>. As gramas saem arredondadas (de meio em meio grama abaixo de 10 g, ao grama até 50 g,
+              de 5 em 5 ou de 10 em 10 nas maiores), e o nutriente igualado é recalculado com a quantidade já arredondada.
             </p>
           </div>
 

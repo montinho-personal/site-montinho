@@ -203,6 +203,8 @@ secao("CORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
   const pag = readFileSync("app/ferramentas/substituicao-de-alimentos/page.tsx", "utf8");
   ok("gramas na tela com vírgula decimal (gr / gs)", /\{gr\(t\.gramas\)\} g/.test(comp) && /\{gr\(direto\.troca\.gramas\)\} g/.test(comp) && !/\{r\.gramas\} g|\{t\.gramas\} g/.test(pag));
   ok("valor inválido não mostra a conta antiga", /lida \?\? \(texto\.trim\(\) === "" \? ultimaValida\.current : null\)/.test(comp));
+  ok("busca acha pelo nome exibido ('Arroz branco cru')", /NOME_EXIBICAO\[x\.slug\] \? \[NOME_EXIBICAO\[x\.slug\]\]/.test(comp));
+  ok("regra de arredondamento escrita inclui o meio grama", /meio em meio grama abaixo de 10 g/.test(pag) && arredondaGramas(9.8) === 10 && arredondaGramas(9.4) === 9.5);
   ok("texto da página: 'Arroz branco cru' e itens secos citados", /Arroz branco cru/.test(pag) && !/Todos os alimentos estão no estado em que são comidos/.test(pag));
 }
 
