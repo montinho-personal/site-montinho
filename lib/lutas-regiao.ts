@@ -234,6 +234,7 @@ ${LINKS}`,
       "Jiu-jitsu em Santana de Parnaíba: academias da Fazendinha, do Centro e do Tamboré, como escolher, turmas infantis e quantas calorias gasta uma aula.",
     category: "Treinamento",
     date: "2026-11-16",
+    updatedAt: "2026-12-03",
     readTime: "6 min",
     author: "Montinho Personal Trainer",
     tags: ["jiu-jitsu Santana de Parnaíba", "academia de luta", "Santana de Parnaíba", "Fazendinha", "Tamboré"],
@@ -252,11 +253,17 @@ ${ESCOLHER("Santana de Parnaíba")}
 <h2>Jiu-jitsu infantil em Santana de Parnaíba</h2>
 <p>As academias costumam separar as crianças por idade. Pergunte a idade mínima, quantas crianças por professor e se a aula é só de técnica e brincadeira ou já inclui luta. Para a parte física, veja <a href="/blog/exercicio-para-criancas">exercício para crianças</a> e <a href="/blog/musculacao-para-adolescentes">musculação para adolescentes</a>.</p>
 
-<h2>Quanto custa jiu-jitsu em Santana de Parnaíba?</h2>
+<h2>Quanto é a mensalidade de jiu-jitsu em Santana de Parnaíba?</h2>
 <p>Depende da academia, de quantas vezes por semana você treina e de quais modalidades entram no plano. Some o kimono e, se for competir, a filiação e as inscrições nos campeonatos.</p>
 
 <h2>Jiu-jitsu gratuito em Santana de Parnaíba</h2>
 <p>Aulas gratuitas costumam vir de projetos sociais e de programas da prefeitura, que mudam de ano para ano. Confirme na Secretaria de Esportes e nas associações do seu bairro quais estão com vagas.</p>
+
+<h2>Jiu-jitsu tem socos?</h2>
+<p>No jiu-jitsu esportivo, não: socos, chutes e outros golpes de impacto são proibidos nas competições, e a luta é decidida por posição, imobilização, chave e estrangulamento, segundo o <a href="https://www.todamateria.com.br/jiu-jitsu/" target="_blank" rel="noopener noreferrer">Toda Matéria</a> e o <a href="https://www.opovo.com.br/agencia/flipar/2026/01/18/selecao-de-artes-marciais-qual-combina-com-voce.html" target="_blank" rel="noopener noreferrer">O Povo</a>. Turmas de defesa pessoal costumam treinar como se defender de quem tenta bater, mas isso varia de academia para academia: se é o que você procura, pergunte antes de se matricular. Quem quer aprender a golpear também procura muay thai ou boxe.</p>
+
+<h2>Jiu-jitsu deixa a pessoa musculosa?</h2>
+<p>O jiu-jitsu fortalece, principalmente pegada, costas, quadril e core, porque você empurra, puxa e segura o peso de outra pessoa o treino inteiro. Mas ganhar volume muscular pede carga que sobe com o tempo, e no tatame a carga é o parceiro, que muda a cada rola. Por isso quem quer ganhar massa costuma juntar o jiu-jitsu com musculação. Veja <a href="/blog/como-ganhar-massa-muscular">como ganhar massa muscular</a> e, se o objetivo é perder gordura, <a href="/blog/jiu-jitsu-emagrece">jiu-jitsu emagrece?</a></p>
 
 ${CALORIAS}
 
@@ -268,6 +275,8 @@ ${LINKS}`,
       { question: "Onde treinar jiu-jitsu em Santana de Parnaíba?", answer: "Há opções em vários bairros, como a Leão Jiu-Jitsu, na Fazendinha, a Team Cruz Santana de Parnaíba, no Centro, e a G13 BJJ Alphaville, perto do Tamboré. Confirme endereço, horários e valores direto com cada academia." },
       { question: "Tem jiu-jitsu no Tamboré?", answer: "Uma opção perto do Tamboré é a G13 BJJ Alphaville, na Avenida Marcos Penteado de Ulhoa Rodrigues. Do lado de Barueri e Alphaville também há academias, listadas no guia de Barueri." },
       { question: "Tem jiu-jitsu infantil em Santana de Parnaíba?", answer: "Sim, com turmas separadas por idade. Pergunte a idade mínima e quantas crianças por professor." },
+      { question: "Jiu-jitsu tem socos?", answer: "No jiu-jitsu esportivo, não: socos e chutes são proibidos nas competições, e a luta é decidida por imobilização, chave e estrangulamento. Turmas de defesa pessoal podem treinar a defesa contra golpes; pergunte na academia." },
+      { question: "Jiu-jitsu deixa a pessoa musculosa?", answer: "Fortalece pegada, costas, quadril e core, mas ganhar volume pede carga progressiva. Quem quer ganhar massa costuma juntar o jiu-jitsu com musculação." },
       { question: "Tem jiu-jitsu gratuito em Santana de Parnaíba?", answer: "Aulas gratuitas vêm de projetos sociais e programas da prefeitura, que mudam de ano para ano. Confirme na Secretaria de Esportes e nas associações do bairro." },
     ],
   },
