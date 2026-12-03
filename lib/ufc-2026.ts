@@ -14,12 +14,13 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
+    updatedAt: "2026-12-03",
     readTime: "4 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Arábia Saudita", "Israel Adesanya", "Shara Magomedov", "Mairon Santos"],
     content: `<img src="/blog-images/ufc-arabia-saudita-adesanya-magomedov-capa.webp" alt="Capa: UFC Arábia Saudita, sábado 5/12, às 15h, com uma luva de boxe" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<blockquote><p>Informações verificadas em 25 de novembro de 2026 na página oficial do evento. O card ainda pode mudar; esta página é atualizada até a luta.</p></blockquote>
-<p>O <strong>UFC Arábia Saudita</strong> é no <strong>sábado, 5 de dezembro de 2026</strong>, no The Venue, em Riade. A luta principal é <strong>Israel Adesanya x Shara Magomedov</strong>, no peso-médio. O brasileiro <strong>Mairon Santos</strong> está no card principal, contra Akbar Abdullaev, e outros seis brasileiros lutam nas preliminares.</p>
+<blockquote><p>Informações verificadas em 3 de dezembro de 2026 na página oficial do evento. O card ainda pode mudar; esta página é atualizada até a luta.</p></blockquote>
+<p>O <strong>UFC Arábia Saudita</strong> é no <strong>sábado, 5 de dezembro de 2026</strong>, no The Venue, em Riade. A luta principal é <strong>Israel Adesanya x Shara Magomedov</strong>, no peso-médio. Dois brasileiros estão no card principal, <strong>Mairon Santos</strong>, contra Akbar Abdullaev, e <strong>Gabriel Santos</strong>, contra Luke Riley, e outros cinco lutam nas preliminares.</p>
 
 <h2>Que horas é o UFC Arábia Saudita?</h2>
 <p>Como a luta é em Riade, o evento é de dia no Brasil: o card preliminar começa às <strong>12h</strong> e o card principal às <strong>15h</strong>, no horário de Brasília, pela página oficial do UFC.</p>
@@ -33,23 +34,23 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <table><thead><tr><th>Luta</th><th>Categoria</th></tr></thead><tbody>
 <tr><td>Israel Adesanya x Shara Magomedov</td><td>Peso-médio (luta principal)</td></tr>
 <tr><td>Ian Machado Garry x Yaroslav Amosov</td><td>Peso meio-médio</td></tr>
+<tr><td>Luke Riley x <strong>Gabriel Santos</strong></td><td>Peso-pena</td></tr>
 <tr><td>Levan Chokheli x Islam Dulatov</td><td>Peso meio-médio</td></tr>
-<tr><td>Serghei Spivac x Mario Pinto</td><td>Peso-pesado</td></tr>
 <tr><td><strong>Mairon Santos</strong> x Akbar Abdullaev</td><td>Peso-leve</td></tr>
 <tr><td>Magomed Tuchalov x Ion Cutelaba</td><td>Peso meio-pesado</td></tr>
 </tbody></table>
 <h3>Card preliminar (12h)</h3>
 <table><thead><tr><th>Luta</th><th>Categoria</th></tr></thead><tbody>
-<tr><td>Luke Riley x <strong>Gabriel Santos</strong></td><td>Peso-pena</td></tr>
-<tr><td><strong>Bruno Silva</strong> x <strong>Jafel Filho</strong></td><td>Peso-mosca</td></tr>
 <tr><td>Uran Satybaldiev x Ivan Gnizditskiy</td><td>Peso meio-pesado</td></tr>
-<tr><td><strong>Marco Tulio</strong> x Jun Yong Park</td><td>Peso-médio</td></tr>
-<tr><td>Pavel Andrusca x Mahammadali Osmanli</td><td>Peso-galo</td></tr>
-<tr><td><strong>Modestino Rodrigues</strong> x Matthieu Duclos</td><td>Peso-médio</td></tr>
 <tr><td>Abdul Hussein x Hecher Sosa</td><td>Peso-galo</td></tr>
 <tr><td>Mateusz Rębecki x <strong>Elves Brener</strong></td><td>Peso-leve</td></tr>
+<tr><td><strong>Modestino Rodrigues</strong> x Matthieu Duclos</td><td>Peso-médio</td></tr>
+<tr><td><strong>Bruno Silva</strong> x <strong>Jafel Filho</strong></td><td>Peso-mosca</td></tr>
+<tr><td>Pavel Andrusca x Mahammadali Osmanli</td><td>Peso-galo</td></tr>
+<tr><td><strong>Marco Tulio</strong> x Jun Yong Park</td><td>Peso-médio</td></tr>
+<tr><td>Anvarbek Daniyalbekov x Robert Bryczek</td><td>Peso-médio</td></tr>
 </tbody></table>
-<p>A ordem das lutas pode mudar até o dia do evento.</p>
+<p>A ordem das lutas pode mudar até o dia do evento. Em 1º de dezembro, o UFC tirou do card a luta Serghei Spivac x Mario Pinto, por lesão de Spivac, e passou Luke Riley x Gabriel Santos para o card principal.</p>
 
 <h2>Quem é Mairon Santos?</h2>
 <p>Mairon Santos nasceu em <strong>São João de Meriti, no Rio de Janeiro</strong>, e luta no <strong>peso-leve</strong> do UFC. Pelo perfil oficial, o cartel profissional é de <strong>18 vitórias e 1 derrota</strong>, ele treina na Xtreme Couture, em Las Vegas, e estreou no UFC em agosto de 2024, depois de vencer o reality The Ultimate Fighter.</p>
@@ -73,7 +74,8 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Magomedov (página oficial, card, categorias, horários e transmissão, conferida em 25/11/2026)</a></li>
+<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Magomedov (página oficial, card, categorias, horários e transmissão, conferida em 03/12/2026)</a></li>
+<li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (saída de Spivac x Pinto, 01/12/2026)</a></li>
 <li><a href="https://www.ufc.com.br/athlete/mairon-santos-alves" target="_blank" rel="noopener noreferrer">UFC — Mairon Santos (perfil oficial: cidade natal, cartel e últimas lutas)</a></li>
 </ul>`,
     faq: [
@@ -95,20 +97,21 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
+    updatedAt: "2026-12-03",
     readTime: "3 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Arábia Saudita", "brasileiros no UFC", "Mairon Santos", "Jafel Filho"],
     content: `<img src="/blog-images/brasileiros-ufc-arabia-saudita-capa.webp" alt="Capa: brasileiros no UFC de 5/12, sete no card da Arábia Saudita" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<p>Sete brasileiros estão no <strong>UFC Arábia Saudita</strong>, no <strong>sábado, 5 de dezembro de 2026</strong>, em Riade. <strong>Mairon Santos</strong> é o único no card principal; os outros seis lutam nas preliminares, incluindo um duelo brasileiro entre <strong>Bruno Silva</strong> e <strong>Jafel Filho</strong>. A luta principal é Israel Adesanya x Shara Magomedov. Horários, transmissão e o card completo em <a href="/blog/ufc-arabia-saudita-adesanya-magomedov">UFC Arábia Saudita: horário, card e onde assistir</a>.</p>
+<p>Sete brasileiros estão no <strong>UFC Arábia Saudita</strong>, no <strong>sábado, 5 de dezembro de 2026</strong>, em Riade. <strong>Mairon Santos</strong> e <strong>Gabriel Santos</strong> estão no card principal; os outros cinco lutam nas preliminares, incluindo um duelo brasileiro entre <strong>Bruno Silva</strong> e <strong>Jafel Filho</strong>. A luta principal é Israel Adesanya x Shara Magomedov. Horários, transmissão e o card completo em <a href="/blog/ufc-arabia-saudita-adesanya-magomedov">UFC Arábia Saudita: horário, card e onde assistir</a>.</p>
 
 <h2>Quem são os brasileiros do UFC Arábia Saudita</h2>
 <h3>Card principal (15h)</h3>
 <ul>
 <li><strong>Mairon Santos</strong> x Akbar Abdullaev: peso-leve.</li>
+<li><strong>Gabriel Santos</strong> x Luke Riley: peso-pena (passou para o card principal em 1º/12).</li>
 </ul>
 <h3>Card preliminar (12h)</h3>
 <ul>
-<li><strong>Gabriel Santos</strong> x Luke Riley: peso-pena.</li>
 <li><strong>Bruno Silva</strong> x <strong>Jafel Filho</strong>: duelo brasileiro no peso-mosca.</li>
 <li><strong>Marco Tulio</strong> x Jun Yong Park: peso-médio.</li>
 <li><strong>Modestino Rodrigues</strong> x Matthieu Duclos: peso-médio.</li>
@@ -133,7 +136,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <li>Nacionalidade pela bandeira de cada atleta na página oficial do evento; Mairon Santos também pelo perfil oficial (cidade natal), em 25/11/2026.</li>
 </ul>`,
     faq: [
-      { question: "Quais brasileiros lutam no UFC Arábia Saudita?", answer: "Sete: Mairon Santos no card principal; Gabriel Santos, Bruno Silva, Jafel Filho, Marco Tulio, Modestino Rodrigues e Elves Brener no preliminar." },
+      { question: "Quais brasileiros lutam no UFC Arábia Saudita?", answer: "Sete: Mairon Santos e Gabriel Santos no card principal; Bruno Silva, Jafel Filho, Marco Tulio, Modestino Rodrigues e Elves Brener no preliminar." },
       { question: "Contra quem luta Mairon Santos?", answer: "Contra Akbar Abdullaev, no peso-leve, no card principal do UFC Arábia Saudita, em 5 de dezembro de 2026." },
       { question: "Tem luta entre brasileiros no UFC Arábia Saudita?", answer: "Tem: Bruno Silva x Jafel Filho, no peso-mosca, no card preliminar." },
       { question: "Que horas lutam os brasileiros no UFC Arábia Saudita?", answer: "O card preliminar começa às 12h e o principal às 15h, horário de Brasília." },
@@ -183,6 +186,121 @@ export const UFC_2026_POSTS: BlogPost[] = [
     ],
   },
   {
+    slug: "ufc-335-charles-oliveira-diego-lopes",
+    title: "UFC 335: Charles Oliveira x Diego Lopes, horário, card e onde assistir",
+    metaTitle: "UFC 335: Charles do Bronx x Diego Lopes, Horário e Card",
+    metaDescription:
+      "UFC 335, sábado 12/12 em Las Vegas: Charles do Bronx x Diego Lopes pelo cinturão BMF e Poatan x Pavlovich. Horário de Brasília, onde assistir e o card.",
+    excerpt:
+      "Data, horário de Brasília, onde assistir e card do UFC 335, com Charles Oliveira x Diego Lopes pelo cinturão BMF e Alex Poatan x Sergei Pavlovich.",
+    category: "Treinamento",
+    tipo: "noticia",
+    date: "2026-12-03",
+    readTime: "4 min",
+    author: "Montinho Personal Trainer",
+    tags: ["UFC", "UFC 335", "Charles do Bronx", "Diego Lopes", "Alex Poatan"],
+    content: `<img src="/blog-images/ufc-335-charles-oliveira-diego-lopes-capa.webp" alt="Capa: UFC 335, sábado 12/12, às 23h, com uma luva de boxe" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
+<blockquote><p>Informações verificadas em 3 de dezembro de 2026 na página oficial do evento. O card ainda pode mudar; esta página é atualizada até a luta.</p></blockquote>
+<p>O <strong>UFC 335</strong> é no <strong>sábado, 12 de dezembro de 2026</strong>, na T-Mobile Arena, em Las Vegas. A luta principal é <strong>Charles Oliveira x Diego Lopes</strong>, no peso-leve, valendo o cinturão BMF, e a co-principal é <strong>Alex Poatan x Sergei Pavlovich</strong>, no peso-pesado. Pela bandeira da página oficial, são quatro brasileiros no card.</p>
+
+<h2>Que horas é o UFC 335?</h2>
+<p>As preliminares iniciais começam às <strong>19h</strong>, as preliminares às <strong>21h</strong> e o card principal às <strong>23h</strong>, no horário de Brasília, pela página oficial do UFC.</p>
+
+<h2>Onde assistir ao UFC 335 ao vivo</h2>
+<p>No <strong>Paramount+</strong>, que a página oficial do UFC indica para o Brasil.</p>
+
+<h2>Card do UFC 335</h2>
+<p>Os brasileiros estão em negrito. Veja todos eles em <a href="/blog/brasileiros-ufc-335">brasileiros no UFC 335</a>.</p>
+<h3>Card principal (23h)</h3>
+<table><thead><tr><th>Luta</th><th>Categoria</th></tr></thead><tbody>
+<tr><td><strong>Charles Oliveira</strong> x <strong>Diego Lopes</strong></td><td>Peso-leve (luta principal, cinturão BMF)</td></tr>
+<tr><td><strong>Alex Pereira</strong> x Sergei Pavlovich</td><td>Peso-pesado</td></tr>
+<tr><td>Brandon Moreno x Charles Johnson</td><td>Peso-mosca</td></tr>
+<tr><td>Damian Pinas x Baisangur Susurkaev</td><td>Peso meio-pesado</td></tr>
+<tr><td>Kyler Phillips x Ethyn Ewing</td><td>Peso-galo</td></tr>
+</tbody></table>
+<h3>Card preliminar (21h)</h3>
+<table><thead><tr><th>Luta</th><th>Categoria</th></tr></thead><tbody>
+<tr><td>Chase Hooper x Chris Padilla</td><td>Peso-leve</td></tr>
+<tr><td>Chris Gutierrez x Cody Haddon</td><td>Peso-galo</td></tr>
+</tbody></table>
+<h3>Preliminares iniciais (19h)</h3>
+<table><thead><tr><th>Luta</th><th>Categoria</th></tr></thead><tbody>
+<tr><td>Jacqueline Cavalcanti x Michelle Montague</td><td>Peso-galo feminino</td></tr>
+<tr><td>Quentin Pasley x Junior Tafa</td><td>Peso meio-pesado</td></tr>
+<tr><td><strong>Roque Conceição</strong> x Nilson Rojas</td><td>Peso-mosca</td></tr>
+</tbody></table>
+<p>A ordem das lutas pode mudar até o dia do evento.</p>
+
+<h2>O que está em jogo na luta principal</h2>
+<p>Charles do Bronx e Diego Lopes disputam o cinturão BMF, o título simbólico do "lutador mais casca-grossa" do UFC. Segundo o próprio UFC, é a quinta disputa desse cinturão. Os dois aparecem com a bandeira do Brasil na página oficial, então a luta principal é entre brasileiros. Para entender como os lutadores chegam ao peso, veja <a href="/blog/corte-de-peso-ufc">corte de peso no UFC</a>, e como treinam, <a href="/blog/treino-de-lutador-mma">treino de lutador de MMA</a>.</p>
+
+<h2>Quem ganhou?</h2>
+<p>O resultado entra no dia do evento em <a href="/blog/resultado-ufc-335">resultado do UFC 335</a>.</p>
+
+<h2>Quanto se gasta numa aula de boxe</h2>
+<p>Poatan é um dos maiores trocadores do UFC, e boa parte do treino de quem luta de pé é com luvas. Se você treina boxe ou muay thai e quer saber quanto gasta numa aula, faça a conta com o seu peso na calculadora abaixo.</p>
+
+<h2>Não se compare</h2>
+<p>Cada lutador tem a sua história, e você tem a sua. O que dá certo é um treino que você consiga seguir por anos. Se quiser montar o seu comigo, <a href="/consultoria-online">conheça o acompanhamento</a> ou fale comigo pelo WhatsApp no fim da página.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.ufc.com.br/event/ufc-335" target="_blank" rel="noopener noreferrer">UFC — UFC 335: Oliveira x Lopes (página oficial: card, categorias, bandeiras, horários e transmissão, conferida em 03/12/2026)</a></li>
+</ul>`,
+    faq: [
+      { question: "Quando é o UFC 335?", answer: "No sábado, 12 de dezembro de 2026, na T-Mobile Arena, em Las Vegas." },
+      { question: "Que horas começa o UFC 335?", answer: "Preliminares iniciais às 19h, preliminares às 21h e card principal às 23h, horário de Brasília." },
+      { question: "Onde assistir ao UFC 335?", answer: "No Paramount+, que a página oficial do UFC indica para o Brasil." },
+      { question: "Qual é a luta principal do UFC 335?", answer: "Charles Oliveira x Diego Lopes, no peso-leve, valendo o cinturão BMF. A co-principal é Alex Poatan x Sergei Pavlovich, no peso-pesado." },
+    ],
+  },
+  {
+    slug: "brasileiros-ufc-335",
+    title: "Brasileiros no UFC 335: quem luta, contra quem e que horas",
+    metaTitle: "Brasileiros no UFC 335: Quem Luta, Contra Quem e Que Horas",
+    metaDescription:
+      "Os brasileiros do UFC 335 (12/12): Charles do Bronx x Diego Lopes na luta principal, Poatan no co-principal e Roque Conceição. Adversários e horários.",
+    excerpt:
+      "Charles Oliveira, Diego Lopes, Alex Poatan e Roque Conceição no UFC 335: contra quem lutam e a que horas, no horário de Brasília.",
+    category: "Treinamento",
+    tipo: "noticia",
+    date: "2026-12-03",
+    readTime: "3 min",
+    author: "Montinho Personal Trainer",
+    tags: ["UFC", "UFC 335", "brasileiros no UFC", "Charles do Bronx", "Alex Poatan"],
+    content: `<img src="/blog-images/brasileiros-ufc-335-capa.webp" alt="Capa: brasileiros no UFC 335, quatro no card de 12/12" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
+<p>Pela bandeira da página oficial, quatro brasileiros estão no <strong>UFC 335</strong>, no <strong>sábado, 12 de dezembro de 2026</strong>, em Las Vegas. Três estão no card principal, incluindo a luta principal entre dois brasileiros.</p>
+
+<h2>Quem são os brasileiros do UFC 335</h2>
+<h3>Card principal (23h)</h3>
+<ul>
+<li><strong>Charles Oliveira</strong> x <strong>Diego Lopes</strong>: luta principal, peso-leve, valendo o cinturão BMF.</li>
+<li><strong>Alex Pereira</strong> x Sergei Pavlovich: co-principal, peso-pesado.</li>
+</ul>
+<h3>Preliminares iniciais (19h)</h3>
+<ul>
+<li><strong>Roque Conceição</strong> x Nilson Rojas: peso-mosca.</li>
+</ul>
+
+<h2>Que horas lutam os brasileiros</h2>
+<p>As preliminares iniciais começam às <strong>19h</strong>, as preliminares às <strong>21h</strong> e o card principal às <strong>23h</strong>, no horário de Brasília. A transmissão é no Paramount+. A ordem exata das lutas pode mudar até o dia do evento.</p>
+<p>O card completo está em <a href="/blog/ufc-335-charles-oliveira-diego-lopes">UFC 335: horário, card e onde assistir</a>, e o resultado de cada luta entra no dia em <a href="/blog/resultado-ufc-335">resultado do UFC 335</a>. Para entender a preparação, veja <a href="/blog/corte-de-peso-ufc">corte de peso no UFC</a> e <a href="/blog/treino-de-lutador-mma">treino de lutador de MMA</a>.</p>
+
+<h2>Não se compare</h2>
+<p>Cada lutador tem a sua história, e você tem a sua. O que dá certo é um treino que você consiga seguir por anos. Se quiser montar o seu comigo, <a href="/consultoria-online">conheça o acompanhamento</a> ou fale comigo pelo WhatsApp no fim da página.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.ufc.com.br/event/ufc-335" target="_blank" rel="noopener noreferrer">UFC — UFC 335: Oliveira x Lopes (página oficial: card, categorias, bandeiras, horários e transmissão, conferida em 03/12/2026)</a></li>
+</ul>`,
+    faq: [
+      { question: "Quais brasileiros lutam no UFC 335?", answer: "Pela bandeira da página oficial: Charles Oliveira e Diego Lopes, na luta principal, Alex Pereira, no co-principal, e Roque Conceição, nas preliminares iniciais." },
+      { question: "Contra quem luta o Poatan no UFC 335?", answer: "Contra o russo Sergei Pavlovich, no peso-pesado, na luta co-principal de 12 de dezembro de 2026." },
+      { question: "Que horas lutam os brasileiros no UFC 335?", answer: "As preliminares iniciais começam às 19h, as preliminares às 21h e o card principal às 23h, horário de Brasília." },
+    ],
+  },
+  {
     slug: "resultado-ufc-335",
     title: "Resultado do UFC 335: quem ganhou Charles Oliveira x Diego Lopes",
     metaTitle: "Resultado UFC 335: Quem Ganhou Oliveira x Diego Lopes",
@@ -211,14 +329,17 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <tr><td><strong>Charles Oliveira</strong> x <strong>Diego Lopes</strong></td><td>Peso-leve (cinturão BMF)</td><td>Aguardando o evento (12/12)</td></tr>
 <tr><td><strong>Alex Pereira</strong> x Sergei Pavlovich</td><td>Peso-pesado</td><td>Aguardando o evento (12/12)</td></tr>
 <tr><td>Brandon Moreno x Charles Johnson</td><td>Peso-mosca</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td>Damian Pinas x Baisangur Susurkaev</td><td>Peso-médio</td><td>Aguardando o evento (12/12)</td></tr>
+<tr><td>Damian Pinas x Baisangur Susurkaev</td><td>Peso meio-pesado</td><td>Aguardando o evento (12/12)</td></tr>
 <tr><td>Kyler Phillips x Ethyn Ewing</td><td>Peso-galo</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td colspan="3"><strong>Card preliminar (a partir das 19h)</strong></td></tr>
+<tr><td colspan="3"><strong>Card preliminar (21h)</strong></td></tr>
+<tr><td>Chase Hooper x Chris Padilla</td><td>Peso-leve</td><td>Aguardando o evento (12/12)</td></tr>
+<tr><td>Chris Gutierrez x Cody Haddon</td><td>Peso-galo</td><td>Aguardando o evento (12/12)</td></tr>
+<tr><td colspan="3"><strong>Preliminares iniciais (19h)</strong></td></tr>
 <tr><td>Jacqueline Cavalcanti x Michelle Montague</td><td>Peso-galo feminino</td><td>Aguardando o evento (12/12)</td></tr>
 <tr><td>Quentin Pasley x Junior Tafa</td><td>Peso meio-pesado</td><td>Aguardando o evento (12/12)</td></tr>
 <tr><td><strong>Roque Conceição</strong> x Nilson Rojas</td><td>Peso-mosca</td><td>Aguardando o evento (12/12)</td></tr>
 </tbody></table>
-<p>O card é o publicado na página oficial do UFC em 27/11. Até a pesagem ainda pode haver troca de lutador, e a página é ajustada se isso acontecer.</p>
+<p>O card é o publicado na página oficial do UFC em 03/12. Até a pesagem ainda pode haver troca de lutador, e a página é ajustada se isso acontecer.</p>
 
 <h2>Resultados dos brasileiros no UFC 335</h2>
 <p>Pela bandeira da página oficial, são quatro brasileiros no card: <strong>Charles Oliveira</strong> e <strong>Diego Lopes</strong>, na luta principal, <strong>Alex Pereira</strong>, no co-principal, e <strong>Roque Conceição</strong>, no card preliminar. Quem vencer entra aqui no dia.</p>
@@ -238,7 +359,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.ufc.com.br/event/ufc-335" target="_blank" rel="noopener noreferrer">UFC — UFC 335: Oliveira x Lopes (página oficial: card, categorias, bandeiras, horários e transmissão, conferida em 27/11/2026)</a></li>
+<li><a href="https://www.ufc.com.br/event/ufc-335" target="_blank" rel="noopener noreferrer">UFC — UFC 335: Oliveira x Lopes (página oficial: card, categorias, bandeiras, horários e transmissão, conferida em 03/12/2026)</a></li>
 <li><a href="https://www.bjpenn.com/mma-news/charles-oliveira/ufc-335-main-card-confirmed-charles-oliveira-vs-diego-lopes-officially-headlines/" target="_blank" rel="noopener noreferrer">BJPenn.com — UFC 335 main card confirmed, Oliveira x Lopes pelo cinturão BMF</a></li>
 <li><a href="https://bloodyelbow.com/2026/11/15/ufc-335-gets-new-main-card-matchup-announced-less-than-a-month-out-via-released-bout-order/" target="_blank" rel="noopener noreferrer">Bloody Elbow — ordem das lutas do UFC 335</a></li>
 </ul>`,
