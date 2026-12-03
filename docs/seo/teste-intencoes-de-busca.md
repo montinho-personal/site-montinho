@@ -1425,6 +1425,7 @@ e a medição de 28 dias (24/11) olha impressões, cliques e as consultas que en
 | /blog/jantar-leve-para-emagrecer | Jantar Leve Para Emagrecer: O Que Comer à Noite | Jantar Leve Para Emagrecer: 10 Ideias Que Saciam | Deixa "o que comer à noite" para o artigo novo e fica com "jantar leve", que é o que o texto entrega (10 ideias) |
 
 - Linha de base no dia da troca (GSC, 28 dias até 01/11): `/blog/jantar-leve-para-emagrecer` 63 impressões, 1 clique, CTR 1,6%, posição 13,9. Comparar em 28 dias (≈29/11); se o clique não subir, voltar.
+- **Medição de 28 dias (feita em 03/12/2026, GSC pelo Supermetrics, 02/11 a 29/11):** `/blog/jantar-leve-para-emagrecer` 84 impressões, 0 clique, posição 15,5 (antes: 63, 1, 13,9; a releitura de 05/10 a 01/11 hoje dá 62, 0, 14,1, então o "1 clique" da linha de base era de uma janela um dia diferente). `/blog/o-que-comer-a-noite-para-nao-engordar`: 779 impressões, 4 cliques, posição 20,9, e é a página que recebe "o que comer à noite para não engordar" (56 impressões, posição 11,4) e as variações. Não há sobreposição: o jantar leve só aparece em buscas de "jantar/janta para emagrecer". Leitura: o clique não subiu (1 → 0, ruído com esse volume), mas a troca cumpriu o objetivo de separar as buscas, e voltar o título antigo recolocaria "o que comer à noite" nas duas páginas. Proposta ao Montinho: manter o título e medir de novo em 28 dias; a regra manda voltar se o clique não subir, então a decisão é dele.
 
 ## 2026-11-01 — Sem prints: rabanada engorda e calorias da ceia de Natal
 
