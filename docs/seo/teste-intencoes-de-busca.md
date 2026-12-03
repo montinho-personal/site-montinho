@@ -2278,6 +2278,7 @@ Pedido do Montinho (27/11): "onde fica as academias no GTA 6 ... se der faz até
 - ATUAL: GTA 6 Tem Academia? O Treino do Jogo e o da Vida Real
 - PROPOSTA: Academias no GTA 6: Onde Ficam e o Treino da Vida Real
 - MOTIVO: "academias gta 6" e "localização" são as buscas com mais impressões; CTR 0,14% com o título que só responde "se tem". Linha de base: 2.098 impressões, 3 cliques, posição 11 (20 a 27/11).
+- **Aprovado pelo Montinho em 03/12/2026 e trocado no metaTitle (o H1 continua).** Linha de base do dia (GSC, 05/11 a 02/12): 3.016 impressões, 4 cliques, CTR 0,13%, posição 12,3. Medir em 28 dias (≈31/12); se o clique não subir, voltar.
 
 
 ## 2026-11-28 (rotina diária) — Revisão de `academias-de-jiu-jitsu-em-cotia`
@@ -2302,3 +2303,4 @@ Evidência: `docs/seo/serp/jiu-jitsu-cotia-2026-11-28.json` (SerpApi, celular, C
 - ATUAL: Jiu-Jitsu em Cotia e Granja Viana: Academias e Infantil
 - PROPOSTA: Jiu-Jitsu em Cotia: Centro, Granja Viana e Infantil
 - MOTIVO: "jiu jitsu cotia centro" é a primeira sugestão do autocompletar e a primeira das outras pesquisas; o título atual não fala do Centro.
+- **Aprovado pelo Montinho em 03/12/2026 e trocado no metaTitle.** Linha de base do dia (GSC, 05/11 a 02/12): 32 impressões, 0 clique, posição 15,6. Medir em 28 dias (≈31/12); com esse volume, olhar também se "cotia centro" entra nas consultas.
