@@ -2304,3 +2304,23 @@ Evidência: `docs/seo/serp/jiu-jitsu-cotia-2026-11-28.json` (SerpApi, celular, C
 - PROPOSTA: Jiu-Jitsu em Cotia: Centro, Granja Viana e Infantil
 - MOTIVO: "jiu jitsu cotia centro" é a primeira sugestão do autocompletar e a primeira das outras pesquisas; o título atual não fala do Centro.
 - **Aprovado pelo Montinho em 03/12/2026 e trocado no metaTitle.** Linha de base do dia (GSC, 05/11 a 02/12): 32 impressões, 0 clique, posição 15,6. Medir em 28 dias (≈31/12); com esse volume, olhar também se "cotia centro" entra nas consultas.
+
+## 2026-12-03 (rotina diária) — Revisão de `academias-de-jiu-jitsu-em-santana-de-parnaiba`
+
+Evidência: `docs/seo/serp/jiu-jitsu-santana-de-parnaiba-2026-12-03.json` (SerpApi, celular, Santana de Parnaíba; 2 da cota; sem visão de IA e sem "Outras pessoas pesquisaram").
+
+**Formato:** busca local (mapa com 3 academias) e orgânicos de Facebook, Instagram e diretório (Local Treino): concorrentes fracos, prioridade boa.
+
+- Autocompletar: ✅ "fazendinha" (já: Leão Jiu-Jitsu); ✅ "academia de jiu jitsu" (a lista); ✅ "g13bjj alphaville" (já: G13 BJJ Alphaville); ❌ "jiu jitsu santana sp" e "santana são paulo" (bairro de Santana, na Zona Norte de São Paulo: outra cidade).
+- PAA: ✅ "Quanto é a mensalidade de jiu-jitsu?" (o H2 de preço passou a usar "mensalidade"; sem valor, porque nenhuma academia da cidade publica preço com fonte); ✅ "O jiu-jitsu tem socos?" (H2 e FAQ, com Toda Matéria e O Povo); ✅ "O Jiu Jitsu deixa a pessoa musculosa?" (H2 e FAQ, sem número, com link para `como-ganhar-massa-muscular` e `jiu-jitsu-emagrece`); ❌ "Como se chama o instrutor de jiu-jitsu?" (título de professor e mestre varia por federação; não achei fonte aberta e não é treino).
+- Visão de IA: não apareceu.
+- Quem ranqueia: Facebook do C.T Jitsu-Hara (1), Facebook do CT Chiozzi (2), Local Treino da Team Cruz (3), posts e local do Instagram (4 a 9). Mapa: Team Cruz Santana de Parnaíba (4,6; 72), CT Team Silvério (5,0; 98), Blackbox Escola de jiu-jitsu (5,0; 51).
+- ❌ Academias novas na lista (Team Silvério, Blackbox, Jitsu-Hara, Chiozzi): só mapa ou Facebook, sem site ou página oficial aberta; mesmo critério da revisão de Cotia.
+- A regra da IBJJF não abriu neste ambiente (host bloqueado); a resposta sobre socos usa dois veículos.
+- updatedAt 03/12.
+
+**Ficou de fora:** nada que valha artigo. "Jiu jitsu Santana SP" é de outra cidade (não cabe); "instrutor de jiu-jitsu" não tem fonte (não cabe).
+
+**Itens de "viram seção":** nenhum aplicado; os 3 que restam seguem sem fonte.
+
+**Título:** sem proposta. O atual ("Jiu-Jitsu em Santana de Parnaíba: Academias e Infantil") já usa os termos do autocompletar; "mensalidade" ficou no H2.
