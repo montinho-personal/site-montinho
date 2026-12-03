@@ -171,8 +171,13 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
   const pb = { preco: numero(prodB.preco), pacoteG: numero(prodB.pacote), porcaoG: numero(prodB.porcao), proteinaG: numero(prodB.prot) };
   const cmp = comparaAberto && produtoValido(pa) && produtoValido(pb) ? compara(pa, pb) : null;
 
-  const outros = numero(outrosTexto) ?? 0;
+  const outrosNum = numero(outrosTexto);
+  const outrosInvalido = outrosTexto.trim() !== "" && (outrosNum === null || outrosNum > CONSUMO_MAX);
+  const outros = outrosInvalido ? 0 : outrosNum ?? 0;
   const estimado = estimaConsumo(porcoes, outros);
+  /* Acima do teto do consumo, o botão não confirma nada: antes ele rolava a
+     tela para um bloco que não existia e disparava o evento mesmo assim. */
+  const estimadoOk = consumoValido(estimado);
 
   /* ── Analytics: uma vez por resultado, nunca a cada tecla ── */
   function medir(chave: string, evento: Parameters<typeof trackEvent>[0], params: Record<string, string> = {}) {
@@ -260,6 +265,7 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
   }
 
   function usarEstimativa() {
+    if (!estimadoOk || outrosInvalido) return;
     setConsumoTexto(String(estimado));
     setEstimadorAberto(false);
     if (!m) return;
@@ -489,13 +495,17 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
                 </label>
                 <input id={idc("outros")} type="text" inputMode="decimal" autoComplete="off" placeholder="0" value={outrosTexto}
                   onChange={(e) => setOutrosTexto(e.target.value)} className={`max-w-[140px] ${campoP}`} />
+                {outrosInvalido && <p className="text-gray-400 text-sm mt-2">Use um número entre 0 e {CONSUMO_MAX} g.</p>}
                 <div className="flex flex-wrap items-center gap-4 mt-4 pt-4 border-t border-white/10">
                   <p className="text-white">Estimativa: <strong className="text-2xl" style={h}>{estimado} g</strong> por dia</p>
-                  <button type="button" onClick={usarEstimativa} disabled={estimado === 0}
+                  <button type="button" onClick={usarEstimativa} disabled={estimado === 0 || !estimadoOk || outrosInvalido}
                     className="bg-white text-black px-6 py-3 font-semibold min-h-[48px] disabled:opacity-40">
                     Usar este valor
                   </button>
                 </div>
+                {!estimadoOk && estimado > 0 && (
+                  <p className="text-gray-400 text-sm mt-2">Passou de {CONSUMO_MAX} g por dia: confira as porções marcadas.</p>
+                )}
                 <p className="text-gray-500 text-xs mt-3">Proteína da TACO (NEPA/Unicamp); porções caseiras aproximadas. Varia com corte, marca e preparo.</p>
               </div>
             )}
@@ -510,7 +520,7 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
                   </div>
                   <div>
                     <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">Já come</p>
-                    <p className="text-white font-bold text-2xl" style={h}>{f.consumoG} g</p>
+                    <p className="text-white font-bold text-2xl" style={h}>{g(f.consumoG)} g</p>
                   </div>
                   <div>
                     <p className="text-xs uppercase tracking-wider mb-1" style={{ color: "#BA9E50" }}>Faltam</p>
@@ -536,7 +546,7 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
                       </div>
                     )}
                     <p className="text-gray-300 mt-5 pt-5 border-t border-white/10">
-                      Quer descobrir quanto do <strong className="text-white">seu</strong> whey fornece esses {f.faltaG} g? Pegue o rótulo.
+                      Quer descobrir quanto do <strong className="text-white">seu</strong> whey fornece {f.faltaG === 1 ? "esse" : "esses"} {f.faltaG} g? Pegue o rótulo.
                     </p>
                   </>
                 )}
@@ -600,7 +610,7 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
                           <span className="text-gray-300">g</span>
                         </div>
                         {medOk && (
-                          <p className="text-gray-300 mt-3">{d.produtoG} g ≈ <strong className="text-white">{g2(medidas(d.produtoG, med))} medidas</strong>.</p>
+                          <p className="text-gray-300 mt-3">{d.produtoG} g ≈ <strong className="text-white">{g2(medidas(d.produtoG, med))} {medidas(d.produtoG, med) === 1 ? "medida" : "medidas"}</strong>.</p>
                         )}
                         <p className="text-gray-400 text-sm mt-2 max-w-xl">
                           Confira a gramatura no rótulo. Dosadores de marcas diferentes têm tamanhos diferentes, e a colher cheia ou rasa muda o
@@ -659,7 +669,7 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
                         ) : (
                           <>
                             <p className="text-white font-bold text-3xl" style={h}>
-                              {dur.diasCorridos} dias <span className="text-lg font-normal text-gray-300">≈ {g(dur.semanas)} semanas</span>
+                              {dur.diasCorridos} {dur.diasCorridos === 1 ? "dia" : "dias"} <span className="text-lg font-normal text-gray-300">≈ {g(dur.semanas)} {dur.semanas < 2 ? "semana" : "semanas"}</span>
                             </p>
                             <p className="text-gray-300 text-sm mt-2">
                               {dur.usos} {dur.usos === 1 ? "utilização" : "utilizações"} de {d.produtoG} g
@@ -722,9 +732,10 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
               <input id={idc("qtd")} type="text" inputMode="decimal" autoComplete="off" value={qtdTexto} onChange={(e) => setQtdTexto(e.target.value)} className={`max-w-[100px] ${campoP}`} />
               <span className="text-gray-300">g</span>
             </div>
+            {qtdTexto.trim() !== "" && !qtdOk && <p className="text-gray-400 text-sm mt-3">Use uma quantidade entre 1 e 500 g.</p>}
             {inverso !== null && (
               <p className="text-gray-300 mt-4" data-testid="resultado-inverso">
-                {g(qtd!)} g desse whey fornecem aproximadamente <strong className="text-white text-xl">{g(inverso)} g de proteína</strong>.
+                {g(qtd!)} g desse whey {qtd! < 2 ? "fornece" : "fornecem"} aproximadamente <strong className="text-white text-xl">{g(inverso)} g de proteína</strong>.
               </p>
             )}
             {!rotuloOk && !rotuloTocado && <p className="text-gray-500 text-sm mt-3">Preencha os dois números do rótulo para ver a conta.</p>}
@@ -754,6 +765,9 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
                 </fieldset>
               ))}
             </div>
+            {!cmp && [pa, pb].some((p, i) => Object.values(i === 0 ? prodA : prodB).every((t) => t.trim() !== "") && !produtoValido(p)) && (
+              <p className="text-gray-400 text-sm mt-3">Confira os números: a proteína não pode passar da porção, e preço e pacote precisam ser maiores que zero.</p>
+            )}
             {cmp && (
               <div className="mt-4 text-gray-300" data-testid="resultado-comparador">
                 <div className="grid grid-cols-2 gap-4 max-w-xl">
@@ -767,7 +781,7 @@ export default function CalculadoraWhey({ placement }: { placement: string }) {
                   ))}
                 </div>
                 <p className="mt-3">
-                  {cmp.maisBarato === "empate"
+                  {cmp.maisBarato === "empate" || Math.round(cmp.diferencaPct * 100) < 1
                     ? "Pelo custo por grama de proteína, os dois saem praticamente iguais."
                     : <>Pelo critério de custo por grama de proteína, o <strong className="text-white">produto {cmp.maisBarato.toUpperCase()}</strong> custa menos — cerca de {Math.round(cmp.diferencaPct * 100)}%.</>}
                 </p>

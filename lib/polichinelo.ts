@@ -119,9 +119,10 @@ export interface Intensidade {
  * As três faixas.
  *
  * Leve e intensa são valores do Compêndio, copiados, não ajustados.
- * Moderada é interpolação declarada entre as duas: o Compêndio não tem uma
- * terceira linha de calistenia entre 3,5 e 7,5, e fingir que tem seria
- * inventar precisão. A cadência de cada faixa é o que traduz o MET em algo
+ * Moderada é interpolação declarada entre as duas. O Compêndio 2024 tem uma
+ * calistenia moderada (02022, 3,8 METs), mas ela lista flexão, abdominal,
+ * barra e avanço, não polichinelo; usar ou não esse valor está em proposta
+ * ao Montinho (auditoria de 03/12/2026). A cadência de cada faixa é o que traduz o MET em algo
  * que a pessoa consegue reconhecer — e é ela que converte quantidade em
  * tempo.
  */
@@ -140,7 +141,7 @@ export const INTENSIDADES: Intensidade[] = [
     met: 5.5,
     cadencia: 45,
     comoReconhecer: "Dá para falar frases curtas, mas não conversar. É o ritmo mais comum.",
-    origem: "interpolado entre as duas entradas do Compêndio (3,5 e 7,5 METs)",
+    origem: "interpolado entre 3,5 e 7,5 METs; a calistenia moderada do Compêndio (3,8 METs) não cita polichinelo",
   },
   {
     id: "intenso",
@@ -222,7 +223,12 @@ export const MINUTOS_ALERTA = 30;
 
 /** Aceita vírgula decimal, que é como se escreve peso em português. */
 export function parseNumero(texto: string): number | null {
-  const limpo = texto.trim().replace(",", ".");
+  const bruto = texto.trim().replace(/^R\$\s*/i, "");
+  // Ponto de milhar à brasileira ("1.000", "1.299,90"): sem isso, "1.000"
+  // virava 1 e a conta saía de 1 polichinelo, em silêncio.
+  const limpo = /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(bruto)
+    ? bruto.replace(/\./g, "").replace(",", ".")
+    : bruto.replace(",", ".");
   if (limpo === "") return null;
   if (!/^\d+(\.\d+)?$/.test(limpo)) return null;
   const n = Number(limpo);
@@ -352,17 +358,42 @@ export function formataTempo(minutos: number): string {
 }
 
 /**
+ * Quantidade para a tela, com ponto de milhar. Exata quando foi a pessoa que
+ * digitou (125 continua 125); arredondada quando é a ferramenta que calcula.
+ */
+export function formataQuantidade(q: number, exata = false): string {
+  return (exata ? Math.round(q) : arredondaQuantidade(q)).toLocaleString("pt-BR");
+}
+
+/** Peso como a pessoa digitou: 72,5 kg não vira 73 kg. */
+export function formataPeso(p: number): string {
+  return p.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+}
+
+/** Gasto para a frase: "menos de 1 kcal" no lugar de "0 kcal". */
+export function formataKcal(kcal: number): string {
+  return kcal < 0.5 ? "menos de 1 kcal" : `aproximadamente ${arredondaKcal(kcal).toLocaleString("pt-BR")} kcal`;
+}
+
+/** MET com vírgula decimal (5,5, não 5.5). */
+export function formataMet(m: number): string {
+  return m.toLocaleString("pt-BR");
+}
+
+/**
  * A frase de contexto.
  *
  * Existe para responder a busca em linguagem natural — "para uma pessoa de
  * 80 kg, 500 polichinelos..." — porque é assim que a pergunta é feita, e é
  * assim que um mecanismo de resposta consegue citar.
  */
-export function fraseContexto(pesoKg: number, r: Resultado, nomeIntensidade: string): string {
+export function fraseContexto(pesoKg: number, r: Resultado, nomeIntensidade: string, quantidadeExata = false): string {
+  const umSo = formataQuantidade(r.quantidade, quantidadeExata) === "1";
   return (
-    `Para uma pessoa de ${Math.round(pesoKg)} kg, ${arredondaQuantidade(r.quantidade)} polichinelos ` +
-    `em ritmo ${nomeIntensidade.toLowerCase()} levam cerca de ${formataTempo(r.minutos)} e ` +
-    `representam um gasto estimado de aproximadamente ${arredondaKcal(r.kcal)} kcal.`
+    `Para uma pessoa de ${formataPeso(pesoKg)} kg, ${formataQuantidade(r.quantidade, quantidadeExata)} ` +
+    `${umSo ? "polichinelo" : "polichinelos"} em ritmo ${nomeIntensidade.toLowerCase()} ` +
+    `${umSo ? "leva" : "levam"} cerca de ${formataTempo(r.minutos)} e ` +
+    `${umSo ? "representa" : "representam"} um gasto estimado de ${formataKcal(r.kcal)}.`
   );
 }
 

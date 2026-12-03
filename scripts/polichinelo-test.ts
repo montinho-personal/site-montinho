@@ -1,3 +1,4 @@
+import * as PAUD from "../lib/polichinelo";
 import { readFileSync } from "fs";
 /**
  * O motor da Calculadora de Polichinelos.
@@ -332,6 +333,28 @@ bloco("12. O CONVITE DO TOPO FICA ONDE A PESSOA QUER A CONTA");
     const primeiraSecao = h2.length >= 2 ? html.slice(0, h2[1]) : "";
     ok(`${slug}: a primeira seção faz a conta para 70 kg`, /70\s?kg/.test(primeiraSecao));
   }
+}
+
+/* Auditoria de 03/12/2026: casos travados */
+{
+  const P = PAUD;
+  const comp = readFileSync("components/polichinelo/CalculadoraPolichinelos.tsx", "utf8");
+  const pag = readFileSync("app/ferramentas/calculadora-polichinelos/page.tsx", "utf8");
+  ok("auditoria: '1.000' é mil, não 1", P.parseNumero("1.000") === 1000 && P.parseNumero("10.000") === 10000);
+  ok("auditoria: 'R$ 1.299,90' e '1.800' com ponto de milhar", P.parseNumero("R$ 1.299,90") === 1299.9 && P.parseNumero("1.800") === 1800);
+  ok("auditoria: ponto decimal continua decimal", P.parseNumero("72.5") === 72.5 && P.parseNumero("2.5") === 2.5);
+  ok("auditoria: quantidade digitada aparece como foi digitada", P.formataQuantidade(125, true) === "125" && P.formataQuantidade(1234, true) === "1.234");
+  ok("auditoria: quantidade calculada arredonda com ponto de milhar", P.formataQuantidade(1234) === "1.250" && P.formataQuantidade(125) === "130");
+  ok("auditoria: peso 72,5 não vira 73", P.formataPeso(72.5) === "72,5" && P.formataPeso(70) === "70");
+  ok("auditoria: MET com vírgula", P.formataMet(5.5) === "5,5");
+  const r = P.deQuantidade(125, 70, 5.5, 45);
+  ok("auditoria: a frase usa os 125 digitados", P.fraseContexto(70, r, "Moderado", true).includes("125 polichinelos"));
+  ok("auditoria: sem MET em formato americano na tela", !/\{inten\.met\}/.test(comp) && !/\{i\.met\}|\{MOD\.met\}/.test(pag));
+  ok("auditoria: sem 'quase o dobro' (5,5 ÷ 3,5 = 1,57)", !/quase o dobro/.test(pag));
+  ok("auditoria: sem 'não existe uma terceira medição'", !/terceira medição/.test(pag));
+  ok("auditoria: 1 polichinelo no singular e 'menos de 1 kcal'", (() => { const f = P.fraseContexto(30, P.deQuantidade(1, 30, 3.5, 30), "Leve", true); return f.includes("1 polichinelo em") && f.includes("leva cerca") && f.includes("menos de 1 kcal"); })());
+  ok("auditoria: o tempo da metodologia sai da quantidade mostrada (1.200 a 45/min = 27 min)", P.formataTempo(P.arredondaQuantidade(1185) / 45) === P.formataTempo(1200 / 45));
+  ok("auditoria: cadência inválida não deixa resultado na tela", /cadenciaInvalida\) return null/.test(comp));
 }
 
 console.log("\n" + "=".repeat(64));

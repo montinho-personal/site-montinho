@@ -18,6 +18,7 @@ import {
   arredondaQuantidade,
   deKcal,
   deQuantidade,
+  formataMet,
   kcalPorMinuto,
   equivalenteACaminhada,
   formataTempo,
@@ -436,8 +437,8 @@ export default function CalculadoraPolichinelosPage() {
               Polichinelo ou caminhada: qual gasta mais calorias?
             </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Por minuto, o polichinelo gasta mais: em ritmo moderado ele fica em {MOD.met} METs contra{" "}
-              {RITMOS_CAMINHADA[1].met} da caminhada moderada — quase o dobro. Só que essa comparação esconde o
+              Por minuto, o polichinelo gasta mais: em ritmo moderado ele fica em {formataMet(MOD.met)} METs contra{" "}
+              {formataMet(RITMOS_CAMINHADA[1].met)} da caminhada moderada, cerca de uma vez e meia. Só que essa comparação esconde o
               que decide o resultado na vida real: <strong className="text-white">quanto tempo você mantém</strong>.
             </p>
             <p className="text-gray-300 leading-relaxed">
@@ -478,7 +479,7 @@ export default function CalculadoraPolichinelosPage() {
             <div className="border border-white/15 p-4 font-mono text-sm text-gray-300 mb-4 overflow-x-auto">
               <p>kcal/min = MET × 3,5 × peso (kg) ÷ 200</p>
               <p className="mt-2">
-                {MOD.met} × 3,5 × {PESO_EX} ÷ 200 ={" "}
+                {formataMet(MOD.met)} × 3,5 × {PESO_EX} ÷ 200 ={" "}
                 <span className="text-white">
                   ≈ {(EX_100.kcal / Math.max(EX_100.minutos, 0.0001)).toFixed(1).replace(".", ",")} kcal/min
                 </span>
@@ -487,8 +488,8 @@ export default function CalculadoraPolichinelosPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               Os valores de MET vêm do {FONTE_COMPENDIO.rotuloCurto}, que {FONTE_COMPENDIO.resumo} Uma ressalva
               importante e que raramente é dita: <strong className="text-white">o Compêndio não tem uma linha
-              exclusiva para polichinelo</strong> — ele aparece nomeado como exemplo dentro das entradas de
-              calistenia, que é a categoria fisiologicamente mais próxima. As três faixas desta calculadora são:
+              exclusiva para polichinelo</strong> — ele aparece nomeado como exemplo dentro da entrada de
+              calistenia vigorosa, que é a categoria fisiologicamente mais próxima. As três faixas desta calculadora são:
             </p>
             <div className="overflow-x-auto mb-4">
               <table className="w-full text-sm border-collapse">
@@ -513,7 +514,7 @@ export default function CalculadoraPolichinelosPage() {
                         {i.nome}
                         <span className="block text-gray-500 text-xs font-normal">~{i.cadencia}/min</span>
                       </td>
-                      <td className="text-gray-300 py-2.5 pr-4 tabular-nums align-top">{i.met}</td>
+                      <td className="text-gray-300 py-2.5 pr-4 tabular-nums align-top">{formataMet(i.met)}</td>
                       <td className="text-gray-400 py-2.5 leading-relaxed">{i.origem}</td>
                     </tr>
                   ))}
@@ -522,8 +523,8 @@ export default function CalculadoraPolichinelosPage() {
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
               A faixa moderada é <strong className="text-white">interpolada</strong> entre as duas do Compêndio,
-              e está marcada como tal porque não existe uma terceira medição entre elas. Fingir que existe seria
-              inventar precisão — o mesmo motivo pelo qual a ferramenta devolve &ldquo;aproximadamente 74
+              e está marcada como tal: o Compêndio tem uma calistenia moderada (3,8 METs), mas ela é medida com
+              flexão, abdominal e barra, não com polichinelo. Fingir que o número é medido seria inventar precisão — o mesmo motivo pelo qual a ferramenta devolve &ldquo;aproximadamente 74
               kcal&rdquo; e nunca &ldquo;74,382 kcal&rdquo;.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">

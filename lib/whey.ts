@@ -129,7 +129,7 @@ export interface Faixa {
  */
 export const FAIXAS: Record<"treina" | "naoTreina", Record<Objetivo, Faixa>> = {
   treina: {
-    ganhar: { min: 1.6, max: 2.2, ref: 2.0, fonte: FONTE_MORTON, porque: "o meio da faixa em que os estudos de musculação encontraram o benefício." },
+    ganhar: { min: 1.6, max: 2.2, ref: 2.0, fonte: FONTE_MORTON, porque: "um valor dentro da faixa em que os estudos de musculação encontraram o benefício (o efeito se estabiliza perto de 1,6 g/kg, com intervalo que vai até 2,2)." },
     emagrecer: { min: 1.6, max: 2.2, ref: 2.2, fonte: FONTE_ISSN, porque: "no déficit calórico, o consenso da ISSN recomenda o topo da faixa para preservar massa magra." },
     manter: { min: 1.4, max: 2.0, ref: 1.6, fonte: FONTE_ISSN, porque: "a faixa da ISSN para quem se exercita, no ponto em que o benefício para massa magra se estabiliza." },
   },

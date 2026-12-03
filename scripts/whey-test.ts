@@ -1,3 +1,4 @@
+import * as WAUD from "../lib/whey";
 import { existsSync, readFileSync, readdirSync } from "fs";
 /**
  * O motor e a página da Calculadora de Whey.
@@ -129,6 +130,20 @@ if (pag && comp) {
 ok("o blog embute e linka pelos registros", /ARTIGOS_COM_CALCULADORA_WHEY\.includes\(post\.slug\)/.test(blog) && /ARTIGOS_COM_LINK_WHEY\.includes\(post\.slug\) && <LinkFerramentaWhey/.test(blog));
 ok("a Calculadora de Proteína leva ao whey", /\/ferramentas\/calculadora-whey/.test(readFileSync("components/proteina/CalculadoraProteina.tsx", "utf8")));
 ok("no sitemap", /calculadora-whey/.test(readFileSync("app/sitemap.ts", "utf8")));
+
+/* Auditoria de 03/12/2026: casos travados */
+{
+  const W = WAUD;
+  const comp = readFileSync("components/whey/CalculadoraWhey.tsx", "utf8");
+  ok("auditoria: 2,0 g/kg não é chamado de 'meio da faixa' (o meio de 1,6–2,2 é 1,9)", !/meio da faixa/.test(W.FAIXAS.treina.ganhar.porque));
+  ok("auditoria: preço com ponto de milhar e R$", W.parseNumero("R$ 1.299,90") === 1299.9 && W.parseNumero("1.800") === 1800 && W.parseNumero("1.000") === 1000);
+  ok("auditoria: estimativa acima de 400 g não confirma", /if \(!estimadoOk \|\| outrosInvalido\) return;/.test(comp) && !W.consumoValido(679));
+  ok("auditoria: plural de medida, dia e semana", /=== 1 \? "medida" : "medidas"/.test(comp) && /=== 1 \? "dia" : "dias"/.test(comp) && /< 2 \? "semana" : "semanas"/.test(comp));
+  ok("auditoria: consumo com vírgula na tela (40,5, não 40.5) e singular", /\{g\(f\.consumoG\)\} g/.test(comp) && /"esse" : "esses"/.test(comp) && /"fornece" : "fornecem"/.test(comp));
+  ok("auditoria: comparador não diz 'cerca de 0%'", /Math\.round\(cmp\.diferencaPct \* 100\) < 1/.test(comp));
+  ok("auditoria: quantidade do inverso fora do limite avisa", /Use uma quantidade entre 1 e 500 g/.test(comp));
+  ok("auditoria: caso típico 80 kg, come 125, rótulo 24/30 → 44 g e 1,46 porção", (() => { const m = W.meta(80, "ganhar", true); const f = W.falta(m.refG, 125); const d = W.dose(f.faltaG, 30, 24); return m.refG === 160 && f.faltaG === 35 && d.produtoG === 44 && d.porcoes === 1.46; })());
+}
 
 console.log(falhas ? `\n${falhas} FALHA(S)\n` : "\nTUDO OK\n");
 process.exit(falhas ? 1 : 0);
