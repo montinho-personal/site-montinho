@@ -17,6 +17,7 @@
  * Não importa dados.ts nem visao.ts de propósito: os dois puxam o cliente
  * do Supabase, e este módulo precisa rodar em teste puro.
  */
+import { ehContratoPacote } from "./visao";
 import type { Base, Catalogo } from "./dados";
 import { diasEntre } from "./metricas";
 import { cicloDeFollowUps } from "./ciclo";
@@ -224,7 +225,6 @@ export function contextoDoContato(b: Base, cat: Catalogo, ref: Referencia, agora
   const servicoId = opp?.service_id ?? lead?.service_id ?? cliente?.service_id ?? null;
   const planoId = cliente?.current_plan_id ?? opp?.plan_id ?? null;
   const valorProposta = opp?.proposal_value ?? opp?.expected_value ?? null;
-  const renovaEm = cliente?.renewal_date ? Math.ceil(diasEntre(agora, cliente.renewal_date)) : null;
   const diasProposta = opp?.proposal_sent_at ? Math.round(diasEntre(opp.proposal_sent_at, agora)) : null;
   const ultimoContato = lead?.last_contact_at ?? null;
   const pagina = handoff?.page_title ? limparTitulo(handoff.page_title) : "";
@@ -235,6 +235,9 @@ export function contextoDoContato(b: Base, cat: Catalogo, ref: Referencia, agora
     ? b.aulas.filter((a) => a.client_id === cliente!.id && (a.contract_id === contratoAtivo.id || (!a.contract_id && a.data >= contratoAtivo.inicio))).map((a) => a.data).sort()
     : [];
   const pacote = resumoDoPacote(aulasDoPacote.length, contratoAtivo?.sessoes_contratadas ?? null);
+  // Pacote flexível renova quando as aulas acabam, não numa data: a data antiga não gera cobrança.
+  const ehPacote = contratoAtivo ? ehContratoPacote(contratoAtivo, cat.planos) : false;
+  const renovaEm = cliente?.renewal_date && !ehPacote ? Math.ceil(diasEntre(agora, cliente.renewal_date)) : null;
 
   const servico = cat.servicos.find((s) => s.id === servicoId);
   const sinais: Sinais = {
