@@ -372,7 +372,9 @@ export async function marcarGanho(fd: FormData) {
   await sb.from("crm_leads").update({ status: "ganho", next_action: null, next_action_at: null }).eq("id", opp.lead_id);
   // Cliente: um por contato. Se já existe (cliente que voltou), reativa; senão cria.
   const { data: existente } = await sb.from("crm_clients").select("*").eq("contact_id", opp.contact_id).maybeSingle();
-  const renovacao = addMeses(new Date(data + "T12:00:00"), ciclo).toISOString().slice(0, 10);
+  // Pacote flexível renova pelo número de aulas, não pela data: sem data de renovação.
+  const { data: planoGanho } = await sb.from("crm_plans").select("tipo_cobranca").eq("id", planId).maybeSingle();
+  const renovacao = planoGanho?.tipo_cobranca === "pacote" ? null : addMeses(new Date(data + "T12:00:00"), ciclo).toISOString().slice(0, 10);
   let clientId: string;
   if (existente) {
     clientId = existente.id;
@@ -553,7 +555,10 @@ export async function renovarContrato(fd: FormData) {
   const { data: c } = await sb.from("crm_clients").select("*").eq("id", clientId).single();
   const { data: atual } = await sb.from("crm_contracts").select("*").eq("client_id", clientId).eq("status", "ativo").order("inicio", { ascending: false }).limit(1).maybeSingle();
   if (atual) await sb.from("crm_contracts").update({ status: "renovado", fim: atual.fim ?? addDias(new Date(inicio + "T12:00:00"), -1).toISOString().slice(0, 10) }).eq("id", atual.id);
-  const renovacao = addMeses(new Date(inicio + "T12:00:00"), ciclo).toISOString().slice(0, 10);
+  // Pacote flexível renova pelo número de aulas, não pela data: sem data de renovação.
+  const { data: planoNovo } = await sb.from("crm_plans").select("tipo_cobranca").eq("id", planId).maybeSingle();
+  const ehPacoteNovo = planoNovo ? planoNovo.tipo_cobranca === "pacote" : !!(pacote && pacote > 0) || atual?.sessoes_contratadas != null;
+  const renovacao = ehPacoteNovo ? null : addMeses(new Date(inicio + "T12:00:00"), ciclo).toISOString().slice(0, 10);
   const { data: novo, error } = await sb.from("crm_contracts").insert({ client_id: clientId, service_id: s(fd, "service_id") ?? c.service_id, plan_id: planId, valor, ciclo_meses: ciclo, inicio, renovacao_prevista: renovacao, status: "ativo", contrato_anterior_id: atual?.id ?? null, sessoes_contratadas: pacote && pacote > 0 ? Math.round(pacote) : (atual?.sessoes_contratadas ?? null), created_by: u.id }).select("id").single();
   if (error) throw new Error(`contrato: ${error.message}`);
   await sb.from("crm_clients").update({ status: "ativo", current_plan_id: planId, renewal_date: renovacao, end_date: null }).eq("id", clientId);

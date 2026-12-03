@@ -255,6 +255,16 @@ const b = {
   toques: [], gastos: [], historicoEtapas: [],
 } as unknown as Base;
 
+
+/* Pacote flexível renova pelo número de aulas (pedido do Montinho, 03/12/2026):
+   a data antiga do cliente não pode virar "renovação vencida". */
+{
+  const bp = { ...b, clientes: [{ ...(b.clientes[0] as object), renewal_date: "2026-08-01" }],
+    contratos: [{ id: "kp", client_id: "k2", plan_id: "p-pacote-sem-cadastro", status: "ativo", inicio: "2026-08-01", sessoes_contratadas: 10, valor: 700, ciclo_meses: 1 }],
+    aulas: [{ id: "s1", client_id: "k2", contract_id: "kp", data: "2026-08-05" }] } as unknown as Base;
+  const cp = contextoDoContato(bp, cat, { contactId: "c2" }, agora);
+  ok("pacote: data antiga não gera renovação vencida", cp.sinais.renovaEm === null && cp.sinais.pacoteTerminou === false, String(cp.sinais.renovaEm));
+}
 const d = contextoDoContato(b, cat, { contactId: "c1", leadId: "l1" }, agora);
 ok("Denise: primeiro nome", d.vars.nome === "Denise");
 ok("Denise: página limpa", d.vars.pagina === "Consultoria Online de Treino", d.vars.pagina);

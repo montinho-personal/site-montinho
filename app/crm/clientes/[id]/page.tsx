@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { exigirUsuario } from "@/lib/crm/auth";
 import { base, catalogo, urlWhatsAppContato } from "@/lib/crm/dados";
 import { mensagemPara } from "@/lib/crm/copy";
-import { ehContratoPacote } from "@/lib/crm/visao";
+import { ehContratoPacote, pacoteDoCliente } from "@/lib/crm/visao";
 import { ehEstimado, ltvPorConfianca, mrrDoContrato, diasEntre } from "@/lib/crm/metricas";
 import { Badge, Btn, Campo, Card, Detalhes, Input, Pagina, Select, Stat, Tabela, Textarea, brl, dataBr, dataHoraBr, dataInput } from "@/components/crm/ui";
 import { cancelarCliente, concluirTarefa, criarEnviosIniciais, criarTarefa, definirPacote, gerarCodigoIndicacao, marcarRecebido, registrarAtividade, registrarReceita, removerAula, renovarContrato } from "../../actions";
@@ -104,7 +104,10 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
           ? <Stat rotulo="Valor do pacote" valor={brl(contratoAtivo.valor)} sub={contratoAtivo.sessoes_contratadas ? `${brl(contratoAtivo.valor / contratoAtivo.sessoes_contratadas)} por aula · ${contratoAtivo.sessoes_contratadas} aulas` : plano?.nome} />
           : <Stat rotulo="MRR deste cliente" valor={contratoAtivo ? brl(mrrDoContrato(contratoAtivo.valor, contratoAtivo.ciclo_meses)) : "—"} sub={plano?.nome} />}
         <Stat rotulo="Tempo como cliente" valor={`${meses.toFixed(1)} m`} />
-        <Stat rotulo="Renovação" valor={dataBr(c.renewal_date)} tom={c.renewal_date && diasEntre(new Date(), c.renewal_date) <= 14 ? "alerta" : "neutro"} />
+        {/* Pacote flexível renova pelo número de aulas, não pela data. */}
+        {(() => { const pk = pacoteDoCliente(b, c.id); return pk
+          ? <Stat rotulo="Renovação" valor={`${pk.usadas} de ${pk.contratadas} aulas`} sub={pk.usadas >= pk.contratadas ? "pacote terminou" : `faltam ${pk.contratadas - pk.usadas}`} tom={pk.contratadas - pk.usadas <= 2 ? "alerta" : "neutro"} />
+          : <Stat rotulo="Renovação" valor={dataBr(c.renewal_date)} tom={c.renewal_date && diasEntre(new Date(), c.renewal_date) <= 14 ? "alerta" : "neutro"} />; })()}
       </div>
       {/* No celular, enquanto falta envio, o card vem antes da receita: é o que se usa no dia do fechamento. */}
       {(onbAberto || (legado && pendente)) && <div className="mb-4 space-y-4 lg:hidden">{onbAberto ? cardOnboarding : cardEnvios}</div>}
