@@ -63,7 +63,7 @@ export const GTA_6_POSTS: BlogPost[] = [
   {
     slug: "gta-6-tem-academia",
     title: T_G2,
-    metaTitle: "GTA 6 Tem Academia? O Treino do Jogo e o da Vida Real",
+    metaTitle: "Academias no GTA 6: Onde Ficam e o Treino da Vida Real",
     metaDescription:
       "Tem: no GTA 6, treino, comida e sono mudam o corpo de Jason e Lucia. Veja o que foi confirmado e quanto tempo o mesmo resultado leva fora do jogo.",
     excerpt:

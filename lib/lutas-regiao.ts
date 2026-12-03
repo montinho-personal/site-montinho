@@ -168,7 +168,7 @@ ${LINKS}`,
   {
     slug: "academias-de-jiu-jitsu-em-cotia",
     title: "Academias de jiu-jitsu em Cotia e Granja Viana: como escolher e infantil",
-    metaTitle: "Jiu-Jitsu em Cotia e Granja Viana: Academias e Infantil",
+    metaTitle: "Jiu-Jitsu em Cotia: Centro, Granja Viana e Infantil",
     metaDescription:
       "Onde treinar jiu-jitsu em Cotia e na Granja Viana: como escolher a academia, turmas infantis, defesa pessoal, o que entra no preço e quanto gasta uma aula.",
     excerpt:
