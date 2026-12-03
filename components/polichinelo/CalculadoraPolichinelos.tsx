@@ -27,6 +27,9 @@ import {
   TEMPOS_CAMINHADA,
   arredondaKcal,
   arredondaQuantidade,
+  formataQuantidade,
+  formataPeso,
+  formataMet,
   cadenciaValida,
   deKcal,
   deQuantidade,
@@ -122,21 +125,26 @@ export default function CalculadoraPolichinelos({ placement }: { placement: stri
   const ritmo = ritmoCaminhada(ritmoId);
 
   /* O resultado de cada modo. Null enquanto faltar dado — a view não inventa zero. */
+  /* Cadência aberta e preenchida com valor inválido: sem conta, para não
+     mostrar um resultado feito com outra cadência embaixo da mensagem de erro. */
+  const cadenciaInvalida = mostrarCadencia && cadenciaTexto.trim() !== "" && !cadenciaValida(cadenciaCustom);
   const resultado = useMemo(() => {
-    if (!pesoOk) return null;
+    if (!pesoOk || cadenciaInvalida) return null;
     if (modo === "calorias") return qtdOk ? deQuantidade(qtd, peso, inten.met, cadencia) : null;
     if (modo === "quantidade" || modo === "tempo")
       return kcalOk ? deKcal(alvoKcal, peso, inten.met, cadencia) : null;
     return equivalenteACaminhada(minutosCaminhada, peso, ritmo.met, inten.met, cadencia).polichinelo;
-  }, [modo, pesoOk, peso, qtdOk, qtd, kcalOk, alvoKcal, inten.met, cadencia, minutosCaminhada, ritmo.met]);
+  }, [modo, pesoOk, cadenciaInvalida, peso, qtdOk, qtd, kcalOk, alvoKcal, inten.met, cadencia, minutosCaminhada, ritmo.met]);
 
   const kcalCaminhada = useMemo(
     () => (pesoOk && modo === "caminhada"
+      && !cadenciaInvalida
       ? equivalenteACaminhada(minutosCaminhada, peso, ritmo.met, inten.met, cadencia).kcalCaminhada
       : null),
-    [pesoOk, peso, modo, minutosCaminhada, ritmo.met, inten.met, cadencia],
+    [cadenciaInvalida, pesoOk, peso, modo, minutosCaminhada, ritmo.met, inten.met, cadencia],
   );
 
+  const qtdExata = modo === "calorias";
   const volumeAlto = resultado !== null && resultado.minutos > MINUTOS_ALERTA;
 
   /** View: só quando o bloco entra de fato na tela. */
@@ -176,14 +184,14 @@ export default function CalculadoraPolichinelos({ placement }: { placement: stri
    */
   const linhasShare = resultado
     ? [
-        `${arredondaQuantidade(resultado.quantidade)} polichinelos`,
+        `${formataQuantidade(resultado.quantidade, qtdExata)} polichinelos`,
         `≈ ${formataTempo(resultado.minutos)}`,
-        `≈ ${arredondaKcal(resultado.kcal)} kcal`,
+        `≈ ${arredondaKcal(resultado.kcal).toLocaleString("pt-BR")} kcal`,
       ]
     : [];
 
   const resumoWhats = resultado
-    ? `${arredondaQuantidade(resultado.quantidade)} polichinelos ≈ ${arredondaKcal(resultado.kcal)} kcal`
+    ? `${formataQuantidade(resultado.quantidade, qtdExata)} polichinelos ≈ ${arredondaKcal(resultado.kcal).toLocaleString("pt-BR")} kcal`
     : null;
 
   return (
@@ -289,7 +297,7 @@ export default function CalculadoraPolichinelos({ placement }: { placement: stri
             aria-describedby={`qtd-ajuda-${placement}`}
           />
           <p id={`qtd-ajuda-${placement}`} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-            {qtdTexto.trim() !== "" && !qtdOk ? `Use um número inteiro entre ${QTD_MIN} e ${QTD_MAX}.` : ""}
+            {qtdTexto.trim() !== "" && !qtdOk ? `Use um número inteiro entre ${QTD_MIN} e ${QTD_MAX.toLocaleString("pt-BR")}.` : ""}
           </p>
         </div>
       )}
@@ -451,14 +459,14 @@ export default function CalculadoraPolichinelos({ placement }: { placement: stri
                 <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                   <p className="text-gray-400 text-xs mb-1">Gasto estimado</p>
                   <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
-                    {arredondaKcal(resultado.kcal)}
+                    {arredondaKcal(resultado.kcal).toLocaleString("pt-BR")}
                     <span className="text-lg font-normal text-gray-300"> kcal</span>
                   </p>
                 </div>
                 <div className="border border-white/15 p-5">
                   <p className="text-gray-400 text-xs mb-1">Polichinelos</p>
                   <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
-                    {arredondaQuantidade(resultado.quantidade)}
+                    {formataQuantidade(resultado.quantidade, qtdExata)}
                   </p>
                 </div>
                 <div className="border border-white/15 p-5">
@@ -473,16 +481,16 @@ export default function CalculadoraPolichinelos({ placement }: { placement: stri
               {modo === "caminhada" && kcalCaminhada !== null ? (
                 <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
                   {minutosCaminhada} minutos de caminhada {ritmo.nome.toLowerCase()} para alguém de{" "}
-                  {Math.round(peso)} kg representam cerca de{" "}
-                  <strong className="text-white">{arredondaKcal(kcalCaminhada)} kcal</strong>. Para chegar a um
+                  {formataPeso(peso)} kg representam cerca de{" "}
+                  <strong className="text-white">{arredondaKcal(kcalCaminhada).toLocaleString("pt-BR")} kcal</strong>. Para chegar a um
                   gasto energético parecido com polichinelos seriam{" "}
-                  <strong className="text-white">{arredondaQuantidade(resultado.quantidade)}</strong>, em torno de{" "}
+                  <strong className="text-white">{formataQuantidade(resultado.quantidade, qtdExata)}</strong>, em torno de{" "}
                   {formataTempo(resultado.minutos)}. É equivalência aproximada de gasto, não de efeito: os dois
                   exercícios pedem coisas diferentes do corpo.
                 </p>
               ) : (
                 <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
-                  {fraseContexto(peso, resultado, inten.nome)}
+                  {fraseContexto(peso, resultado, inten.nome, qtdExata)}
                 </p>
               )}
 
@@ -516,18 +524,18 @@ export default function CalculadoraPolichinelos({ placement }: { placement: stri
                     <p>
                       O gasto por minuto vem da equação de METs:{" "}
                       <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>. Para{" "}
-                      {Math.round(peso)} kg em ritmo {inten.nome.toLowerCase()} ({inten.met} METs), isso dá cerca
+                      {formataPeso(peso)} kg em ritmo {inten.nome.toLowerCase()} ({formataMet(inten.met)} METs), isso dá cerca
                       de {(resultado.kcal / Math.max(resultado.minutos, 0.0001)).toFixed(1).replace(".", ",")}{" "}
                       kcal por minuto.
                     </p>
                     <p>
-                      O MET de {inten.met} é {inten.origem}. O Compêndio não tem uma linha só para polichinelo —
-                      ele aparece como exemplo dentro das entradas de calistenia, que é a categoria
+                      O MET de {formataMet(inten.met)} é {inten.origem}. O Compêndio não tem uma linha só para polichinelo —
+                      ele aparece como exemplo dentro da entrada de calistenia vigorosa, que é a categoria
                       fisiologicamente mais próxima.
                     </p>
                     <p>
-                      O tempo sai da cadência: {arredondaQuantidade(resultado.quantidade)} polichinelos a{" "}
-                      {cadencia} por minuto dão {formataTempo(resultado.minutos)}.
+                      O tempo sai da cadência: {formataQuantidade(resultado.quantidade, qtdExata)} polichinelos a{" "}
+                      {cadencia} por minuto dão {formataTempo(qtdExata ? resultado.minutos : arredondaQuantidade(resultado.quantidade) / cadencia)}.
                     </p>
                   </div>
                 )}

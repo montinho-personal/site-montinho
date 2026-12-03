@@ -15,8 +15,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 4 | `/ferramentas/calculadora-calorias-caminhada` | 16905 | 14 | 27/11/2026 | Contas certas nos modos tempo, km, passos e meta (24 casos). 7 correções de texto e validação; MET da esteira passou a ser o da faixa do Compêndio e abaixo de 4 km/h usa 2,3 e 2,8 (decidido e aplicado em 27/11) |
 | 5 | `/ferramentas/calculadora-calorias-escada` | 16892 | 85 | 28/11/2026 | Contas certas (13 casos e tabelas; METs 4,0/8,8/3,5 do Compêndio 2011). 9 correções de texto e validação (mês líquido, descida líquida, '22% a mais por andar', alerta acima de 1 h, '1.000' andares, plural, 'até 0 g', falta de campos); METs passaram para o Compêndio 2024 (aprovado e aplicado em 28/11) |
 | 6 | `/ferramentas/substituicao-de-alimentos` | 16090 | 77 | 28/11/2026 | Contas certas (18 casos e 6 tabelas pela TACO). 8 correções (teto da troca direta, biscoito/açúcar/bebida fora de carboidratos, '1.000' g, vírgula decimal, conta antiga sob o erro, busca pelo nome exibido, textos); convite de cardápio trocado e medidas estranhas excluídas (aprovado e aplicado em 28/11) |
-| 7 | `/ferramentas/calculadora-whey` | 14463 | 173 |  |  |
-| 8 | `/ferramentas/calculadora-polichinelos` | 14035 | 119 |  |  |
+| 7 | `/ferramentas/calculadora-whey` | 14463 | 173 | 03/12/2026 | Contas certas (6 casos e todas as tabelas da página; Morton e ISSN conferidos). 9 correções de texto e validação (ponto de milhar e R$, "meio da faixa", botão da estimativa acima de 400 g, plurais, "40.5", "cerca de 0%", avisos do inverso, do comparador e do campo "outros"); pendente de decisão: faixa e fonte de "emagrecer com treino" |
+| 8 | `/ferramentas/calculadora-polichinelos` | 14035 | 119 | 03/12/2026 | Contas certas pela fórmula da página (todos os casos e tabelas). 10 correções ("1.000" virava 1 polichinelo, quantidade digitada arredondada, "5.5 METs", milhar, peso 72,5→73, "quase o dobro", "não existe uma terceira medição", cadência inválida, singular e "0 kcal", tempo da metodologia); pendente de decisão: MET do moderado (5,5 interpolado x 3,8 do 02022) e da caminhada moderada (3,5 de 2011 x 3,8 de 2024) |
 | 9 | `/ferramentas/calculadora-calorias-natacao` | 6809 | 22 |  |  |
 | 10 | `/ferramentas/calculadora-passos` | 6311 | 13 |  |  |
 | 11 | `/ferramentas/calculadora-calorias-musculacao` | 5744 | 7 |  |  |
@@ -75,6 +75,38 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 03/12/2026: calculadora de whey e calculadora de polichinelos
+
+Especialistas: nutricionista esportivo (whey, só página, Morton 2018 e ISSN 2017), fisiologista do exercício (polichinelos, só página e Compêndio 2024), QA no navegador (computador e iPhone 13) e revisor de código.
+
+**Contas refeitas:**
+
+| Ferramenta | Caso | Esperado | Mostrado |
+|---|---|---|---|
+| Whey | 80 kg, ganhar, treina; come 125; rótulo 30/24 | meta 160; falta 35; 43,75 → 44 g; 1,46 porção | 160; 35; 44 g; 1,46 |
+| Whey | 40 kg, manter, não treina; come 0; rótulo 30/18 | meta 32; 53,3 → 53 g; 1,78 porção | 32; 53 g; 1,78 |
+| Whey | 150 kg, emagrecer, treina; come 200; rótulo 30/27 | meta 330 (faixa 240–330); 144 g; 4,81 porções | 330; 144 g; 4,81 |
+| Whey | 70 kg, ganhar; come 150 | meta 140; falta 0 | 140; 0 ("já atinge") |
+| Whey | pacote 900 g, R$ 120, 30/24, dose 44 g | R$ 0,133/g; R$ 4,00 a porção; R$ 4,17 por 25 g de proteína | R$ 0,133; R$ 4,00; R$ 4,17 |
+| Whey | comparador 30/24 R$ 120 x 30/27 R$ 150 (900 g) | A R$ 4,17 x B R$ 4,63 por 25 g | iguais |
+| Polichinelo | 70 kg, 100, moderado | 14,97 kcal; 2,22 min | 15 kcal; 2 min |
+| Polichinelo | 30 kg, 1, leve | 0,06 kcal; 2 s | "menos de 1 kcal" (antes "0 kcal") |
+| Polichinelo | 250 kg, 10.000, moderado | 5.347 kcal; 222 min | 5.345 kcal; 3 h 42 min |
+| Polichinelo | 70 kg, meta 100 kcal, moderado | 14,84 min; 668 | 15 min; 670 |
+| Polichinelo | 70 kg, 30 min de caminhada moderada | 128,6 kcal; 859 | 130 kcal; 860 |
+| Polichinelo | 72,5 kg, "1.000", moderado | 155,1 kcal; 22,2 min | 155 kcal; 22 min (antes: 1 polichinelo, 0 kcal) |
+
+**Corrigido (com teste em `scripts/whey-test.ts` e `scripts/polichinelo-test.ts`):**
+- Leitura de número (usada pelas calculadoras do site): "1.000", "1.800" e "R$ 1.299,90" passam a ser milhar; "72.5" continua decimal.
+- Polichinelos: quantidade digitada aparece como foi digitada (125 não vira 130); MET com vírgula; ponto de milhar nos cards, na frase e no limite; peso 72,5 não vira 73; "quase o dobro" → "cerca de uma vez e meia"; o texto não diz mais que "não existe uma terceira medição" (existe a calistenia moderada 02022, sem polichinelo); polichinelo nomeado só na entrada vigorosa; cadência inválida esconde o resultado; singular e "menos de 1 kcal"; tempo da metodologia sai da quantidade mostrada.
+- Whey: 2,0 g/kg não é mais "o meio da faixa"; "Usar este valor" não confirma estimativa acima de 400 g (nem dispara o evento); "outros" inválido avisa; plurais de medida, dia e semana; "40,5 g" com vírgula; "esse 1 g" e "1 g fornece"; comparador abaixo de 1% diz "praticamente iguais"; aviso no inverso fora de 1–500 g e no comparador com dado impossível.
+
+**Espera decisão do Montinho:**
+- Whey, "emagrecer com treino": usa 1,6–2,2 g/kg com referência 2,2 e atribui à ISSN, mas a faixa da ISSN é 1,4–2,0 (e 2,3–3,1 g/kg de massa magra em déficit); 1,6–2,2 é do Morton. Proposta: manter os números e trocar a fonte e o texto para "faixa de Morton, no topo por causa do déficit".
+- Polichinelos, MET do moderado: 5,5 (interpolação) ou 3,8 (02022, calistenia moderada, sem polichinelo nos exemplos). Mudar baixa cerca de 30% todos os números do ritmo padrão.
+- Polichinelos, caminhada moderada (5 km/h): 3,5 (Compêndio 2011) ou 3,8 (17190, Compêndio 2024, já usado na Calculadora de Caminhada).
+- Pontos menores para decidir junto: cadências (30/45/60 por minuto) sem fonte; os modos "Quantos polichinelos" e "Quanto tempo" fazem a mesma conta; no modo calorias, cadência maior diminui o gasto da mesma quantidade (o MET fica preso à intensidade).
 
 ### 28/11/2026: calculadora de calorias da escada e substituição de alimentos (Troca Certa)
 
