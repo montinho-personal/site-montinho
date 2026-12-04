@@ -105,6 +105,8 @@ ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.le
   ok("auditoria: '600 kcal' só nadando a aula inteira em ritmo de treino", /em ritmo de treino/.test(pagN));
   ok("auditoria: kg/mês pequeno aparece como '< 0,1'", /kgMes < 0\.05 \? "< 0,1"/.test(compN));
   ok("auditoria: lazer não se chama 'nado livre' (nado livre é o crawl)", !/Nado livre, de lazer/.test(libN));
+  ok("auditoria: sem 'Se os 1 h' (concordância)", !/Se os \{formataTempo/.test(compN) && /Se todo esse tempo/.test(compN));
+  ok("auditoria: compartilhar e WhatsApp citam a borda quando ela entra no total", /na borda` : ""/.test(compN) && /resumoWhats = resultado \? `\$\{descricaoTreino\}/.test(compN));
   ok("auditoria: Wishnofsky (7.700 kcal/kg) nas fontes", /FONTE_WISHNOFSKY, FONTE_HALL\]/.test(libN));
 }
 
