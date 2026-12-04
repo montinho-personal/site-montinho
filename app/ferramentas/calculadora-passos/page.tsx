@@ -57,7 +57,8 @@ const breadcrumbSchema = {
 const g10 = gasto(10000, 70, "moderado");
 const g7 = gasto(7000, 70, "moderado");
 const g1 = gasto(1000, 70, "moderado");
-const passosUmKg = Math.round((7700 / g1.kcal) * 1000 / 1000) * 1000;
+// Gasto líquido (sem o que a pessoa gastaria parada), arredondado ao milhar.
+const passosUmKg = Math.round((7700 / g1.kcalLiquida) * 1000 / 1000) * 1000;
 
 const faq: ItemFAQ[] = [
   { question: "Quantos passos por dia é o ideal?", answer: "Depende da idade. Numa análise de 15 estudos com quase 50 mil adultos, o risco de morte caiu até cerca de 8.000 a 10.000 passos por dia em quem tem menos de 60 anos e até 6.000 a 8.000 em quem tem 60 ou mais. Acima disso, o ganho praticamente para de crescer." },

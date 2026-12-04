@@ -19,7 +19,7 @@
  */
 
 import { dePassos, ritmo, RITMOS, type RitmoId } from "./caminhada";
-import { KCAL_POR_KG_GORDURA, arredondaKcal, formataTempo, parseNumero } from "./polichinelo";
+import { KCAL_POR_KG_GORDURA, arredondaKcal, formataTempo, kcalPorMinuto, parseNumero } from "./polichinelo";
 
 export { RITMOS, arredondaKcal, formataTempo, parseNumero, type RitmoId };
 
@@ -68,13 +68,27 @@ export function nivel(passos: number): Nivel {
   return NIVEIS[4];
 }
 
-export interface Gasto { passos: number; minutos: number; kcal: number; km: number }
+/**
+ * kcal: gasto bruto (o que aparece no cartão). kcalLiquida: descontado o
+ * 1 MET que a pessoa gastaria parada; é a que entra na conta de "1 kg"
+ * (decisão do Montinho, 04/12/2026, igual à Calculadora de Natação).
+ */
+export interface Gasto { passos: number; minutos: number; kcal: number; kcalLiquida: number; km: number; passadaPadrao: boolean }
+
+/**
+ * Passada usada quando a pessoa não informa a dela. 70 cm é o que a própria
+ * página trata como típico de adulto ("10 mil passos ≈ 7 km"); antes o km
+ * saía do ritmo, o que equivalia a passadas de 78 a 87 cm (decisão do
+ * Montinho, 04/12/2026).
+ */
+export const PASSADA_PADRAO_CM = 70;
 
 /** Calorias, tempo e km dos passos, como se fossem caminhados seguidos no ritmo. */
 export function gasto(passos: number, pesoKg: number, ritmoId: RitmoId, passadaCm?: number | null): Gasto {
   const r = ritmo(ritmoId);
   const g = dePassos(passos, pesoKg, r.velocidade, 0, r.cadencia);
-  return { passos, minutos: g.minutos, kcal: g.kcal, km: passadaCm ? (passos * passadaCm) / 100000 : g.km };
+  const kcalLiquida = Math.max(0, g.kcal - kcalPorMinuto(1, pesoKg) * g.minutos);
+  return { passos, minutos: g.minutos, kcal: g.kcal, kcalLiquida, km: (passos * (passadaCm || PASSADA_PADRAO_CM)) / 100000, passadaPadrao: !passadaCm };
 }
 
 /** Passos por km para uma passada medida. */
