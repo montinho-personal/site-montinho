@@ -5,22 +5,22 @@ import type { BlogPost } from "./blog";
 export const UFC_2026_POSTS: BlogPost[] = [
   {
     slug: "ufc-arabia-saudita-adesanya-magomedov",
-    title: "UFC Arábia Saudita 2026: Adesanya x Magomedov, horário, card e onde assistir",
+    title: "UFC Arábia Saudita 2026: Adesanya x Kopylov, horário, card e onde assistir",
     metaTitle: "UFC Arábia Saudita 2026: Horário, Card e Onde Assistir",
     metaDescription:
-      "UFC Arábia Saudita, sábado 5/12: Adesanya x Magomedov na principal e Mairon Santos no card principal. Horário de Brasília, onde assistir e o card.",
+      "UFC Arábia Saudita, sábado 5/12: Adesanya x Kopylov na principal e Mairon Santos no card principal. Horário de Brasília, onde assistir e o card.",
     excerpt:
-      "Data, horário de Brasília, onde assistir e card do UFC Arábia Saudita de 5 de dezembro, com Israel Adesanya x Shara Magomedov e sete brasileiros.",
+      "Data, horário de Brasília, onde assistir e card do UFC Arábia Saudita de 5 de dezembro, com Israel Adesanya x Roman Kopylov e sete brasileiros.",
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
-    updatedAt: "2026-12-03",
+    updatedAt: "2026-12-04",
     readTime: "4 min",
     author: "Montinho Personal Trainer",
-    tags: ["UFC", "UFC Arábia Saudita", "Israel Adesanya", "Shara Magomedov", "Mairon Santos"],
+    tags: ["UFC", "UFC Arábia Saudita", "Israel Adesanya", "Roman Kopylov", "Mairon Santos"],
     content: `<img src="/blog-images/ufc-arabia-saudita-adesanya-magomedov-capa.webp" alt="Capa: UFC Arábia Saudita, sábado 5/12, às 15h, com uma luva de boxe" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<blockquote><p>Informações verificadas em 3 de dezembro de 2026 na página oficial do evento. O card ainda pode mudar; esta página é atualizada até a luta.</p></blockquote>
-<p>O <strong>UFC Arábia Saudita</strong> é no <strong>sábado, 5 de dezembro de 2026</strong>, no The Venue, em Riade. A luta principal é <strong>Israel Adesanya x Shara Magomedov</strong>, no peso-médio. Dois brasileiros estão no card principal, <strong>Mairon Santos</strong>, contra Akbar Abdullaev, e <strong>Gabriel Santos</strong>, contra Luke Riley, e outros cinco lutam nas preliminares.</p>
+<blockquote><p><strong>Mudança na luta principal (3/12):</strong> Shara Magomedov saiu por doença, e Roman Kopylov entrou no lugar dele, segundo o UFC e a ESPN. Informações verificadas em 4 de dezembro de 2026; esta página é atualizada até a luta.</p></blockquote>
+<p>O <strong>UFC Arábia Saudita</strong> é no <strong>sábado, 5 de dezembro de 2026</strong>, no The Venue, em Riade. A luta principal é <strong>Israel Adesanya x Roman Kopylov</strong>, no peso-médio. Dois brasileiros estão no card principal, <strong>Mairon Santos</strong>, contra Akbar Abdullaev, e <strong>Gabriel Santos</strong>, contra Luke Riley, e outros cinco lutam nas preliminares.</p>
 
 <h2>Que horas é o UFC Arábia Saudita?</h2>
 <p>Como a luta é em Riade, o evento é de dia no Brasil: o card preliminar começa às <strong>12h</strong> e o card principal às <strong>15h</strong>, no horário de Brasília, pela página oficial do UFC.</p>
@@ -32,7 +32,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <p>Os brasileiros estão em negrito. Veja todos eles em <a href="/blog/brasileiros-ufc-arabia-saudita">brasileiros no UFC Arábia Saudita</a>.</p>
 <h3>Card principal (15h)</h3>
 <table><thead><tr><th>Luta</th><th>Categoria</th></tr></thead><tbody>
-<tr><td>Israel Adesanya x Shara Magomedov</td><td>Peso-médio (luta principal)</td></tr>
+<tr><td>Israel Adesanya x Roman Kopylov</td><td>Peso-médio (luta principal)</td></tr>
 <tr><td>Ian Machado Garry x Yaroslav Amosov</td><td>Peso meio-médio</td></tr>
 <tr><td>Luke Riley x <strong>Gabriel Santos</strong></td><td>Peso-pena</td></tr>
 <tr><td>Levan Chokheli x Islam Dulatov</td><td>Peso meio-médio</td></tr>
@@ -74,7 +74,9 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Magomedov (página oficial, card, categorias, horários e transmissão, conferida em 03/12/2026)</a></li>
+<li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (troca da luta principal)</a></li>
+<li><a href="https://www.espn.com/mma/story/_/id/50666818/adesanya-face-kopylov-magomedov-pulls-illness" target="_blank" rel="noopener noreferrer">ESPN — Adesanya to face Kopylov after UFC pulls Magomedov from bout with illness</a></li>
+<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Kopylov (página oficial, card, categorias, horários e transmissão, conferida em 03/12/2026)</a></li>
 <li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (saída de Spivac x Pinto, 01/12/2026)</a></li>
 <li><a href="https://www.ufc.com.br/athlete/mairon-santos-alves" target="_blank" rel="noopener noreferrer">UFC — Mairon Santos (perfil oficial: cidade natal, cartel e últimas lutas)</a></li>
 </ul>`,
@@ -82,7 +84,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
       { question: "Quando é o UFC Arábia Saudita?", answer: "No sábado, 5 de dezembro de 2026, no The Venue, em Riade, na Arábia Saudita." },
       { question: "Que horas começa o UFC Arábia Saudita?", answer: "O card preliminar às 12h e o card principal às 15h, horário de Brasília." },
       { question: "Onde assistir ao UFC Arábia Saudita?", answer: "No Paramount+, que transmite o card preliminar e o principal no Brasil." },
-      { question: "Qual é a luta principal do UFC Arábia Saudita?", answer: "Israel Adesanya x Shara Magomedov, no peso-médio." },
+      { question: "Qual é a luta principal do UFC Arábia Saudita?", answer: "Israel Adesanya x Roman Kopylov, no peso-médio. Kopylov entrou no lugar de Shara Magomedov, que saiu por doença na semana da luta." },
       { question: "Quem é Mairon Santos?", answer: "Um peso-leve brasileiro de São João de Meriti (RJ), com cartel de 18 vitórias e 1 derrota pelo perfil oficial do UFC. Ele enfrenta Akbar Abdullaev no card principal." },
     ],
   },
@@ -97,12 +99,12 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
-    updatedAt: "2026-12-03",
+    updatedAt: "2026-12-04",
     readTime: "3 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Arábia Saudita", "brasileiros no UFC", "Mairon Santos", "Jafel Filho"],
     content: `<img src="/blog-images/brasileiros-ufc-arabia-saudita-capa.webp" alt="Capa: brasileiros no UFC de 5/12, sete no card da Arábia Saudita" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<p>Sete brasileiros estão no <strong>UFC Arábia Saudita</strong>, no <strong>sábado, 5 de dezembro de 2026</strong>, em Riade. <strong>Mairon Santos</strong> e <strong>Gabriel Santos</strong> estão no card principal; os outros cinco lutam nas preliminares, incluindo um duelo brasileiro entre <strong>Bruno Silva</strong> e <strong>Jafel Filho</strong>. A luta principal é Israel Adesanya x Shara Magomedov. Horários, transmissão e o card completo em <a href="/blog/ufc-arabia-saudita-adesanya-magomedov">UFC Arábia Saudita: horário, card e onde assistir</a>.</p>
+<p>Sete brasileiros estão no <strong>UFC Arábia Saudita</strong>, no <strong>sábado, 5 de dezembro de 2026</strong>, em Riade. <strong>Mairon Santos</strong> e <strong>Gabriel Santos</strong> estão no card principal; os outros cinco lutam nas preliminares, incluindo um duelo brasileiro entre <strong>Bruno Silva</strong> e <strong>Jafel Filho</strong>. A luta principal é Israel Adesanya x Roman Kopylov, que entrou no lugar de Shara Magomedov, fora por doença. Horários, transmissão e o card completo em <a href="/blog/ufc-arabia-saudita-adesanya-magomedov">UFC Arábia Saudita: horário, card e onde assistir</a>.</p>
 
 <h2>Quem são os brasileiros do UFC Arábia Saudita</h2>
 <h3>Card principal (15h)</h3>
@@ -132,7 +134,9 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Magomedov (página oficial, card, categorias e horários, conferida em 25/11/2026)</a></li>
+<li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (troca da luta principal)</a></li>
+<li><a href="https://www.espn.com/mma/story/_/id/50666818/adesanya-face-kopylov-magomedov-pulls-illness" target="_blank" rel="noopener noreferrer">ESPN — Adesanya to face Kopylov after UFC pulls Magomedov from bout with illness</a></li>
+<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Kopylov (página oficial, card, categorias e horários, conferida em 25/11/2026)</a></li>
 <li>Nacionalidade pela bandeira de cada atleta na página oficial do evento; Mairon Santos também pelo perfil oficial (cidade natal), em 25/11/2026.</li>
 </ul>`,
     faq: [
@@ -147,9 +151,9 @@ export const UFC_2026_POSTS: BlogPost[] = [
     title: "Resultado UFC Arábia Saudita 2026: quem venceu e os brasileiros",
     metaTitle: "Resultado UFC Arábia Saudita 2026: Quem Venceu",
     metaDescription:
-      "Resultado do UFC Arábia Saudita (5/12): Adesanya x Magomedov, Mairon Santos x Abdullaev e como foram os sete brasileiros. Atualizado no dia.",
+      "Resultado do UFC Arábia Saudita (5/12): Adesanya x Kopylov, Mairon Santos x Abdullaev e como foram os sete brasileiros. Atualizado no dia.",
     excerpt:
-      "Quem venceu Adesanya x Magomedov e o resultado de cada brasileiro do UFC Arábia Saudita. Atualizado no dia do evento.",
+      "Quem venceu Adesanya x Kopylov e o resultado de cada brasileiro do UFC Arábia Saudita. Atualizado no dia do evento.",
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
@@ -159,7 +163,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
     content: `<img src="/blog-images/resultado-ufc-arabia-saudita-2026-capa.webp" alt="Capa: resultado do UFC Arábia Saudita, quem venceu em 5/12" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
 <blockquote><p><strong>O resultado entra aqui no dia do evento.</strong> O UFC Arábia Saudita é no sábado, 5 de dezembro de 2026, em Riade, com card principal às 15h (Brasília). Cada resultado é publicado quando houver fonte oficial ou dois veículos.</p></blockquote>
 
-<h2>Quem ganhou Adesanya x Magomedov?</h2>
+<h2>Quem ganhou Adesanya x Kopylov?</h2>
 <p>Aguardando o evento (5/12).</p>
 
 <h2>Resultados dos brasileiros no UFC Arábia Saudita</h2>
@@ -178,10 +182,12 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Magomedov (página oficial, conferida em 25/11/2026)</a></li>
+<li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (troca da luta principal)</a></li>
+<li><a href="https://www.espn.com/mma/story/_/id/50666818/adesanya-face-kopylov-magomedov-pulls-illness" target="_blank" rel="noopener noreferrer">ESPN — Adesanya to face Kopylov after UFC pulls Magomedov from bout with illness</a></li>
+<li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Kopylov (página oficial, conferida em 25/11/2026)</a></li>
 </ul>`,
     faq: [
-      { question: "Quem ganhou Adesanya x Magomedov?", answer: "A luta é no sábado, 5 de dezembro de 2026. O resultado entra nesta página no dia, com fonte oficial ou de dois veículos." },
+      { question: "Quem ganhou Adesanya x Kopylov?", answer: "A luta é no sábado, 5 de dezembro de 2026. O resultado entra nesta página no dia, com fonte oficial ou de dois veículos." },
       { question: "Quando é o UFC Arábia Saudita?", answer: "Sábado, 5 de dezembro de 2026, em Riade. Card preliminar às 12h e principal às 15h, horário de Brasília." },
     ],
   },
