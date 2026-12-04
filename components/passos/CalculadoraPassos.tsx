@@ -6,7 +6,7 @@ import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
 import {
-  IDADE_MAX, IDADE_MIN, NIVEIS, PASSADA_MAX, PASSADA_MIN, PASSOS_MAX, PASSOS_MIN, PESO_MAX, PESO_MIN, RITMOS,
+  IDADE_MAX, IDADE_MIN, NIVEIS, PASSADA_MAX, PASSADA_MIN, PASSOS_MAX, PASSOS_MIN, PASSADA_PADRAO_CM, PESO_MAX, PESO_MIN, RITMOS,
   arredondaKcal, arredondaPassos, diasParaUmQuilo, fmtInt, fmtKm, formataTempo, gasto, meta, nivel, parseNumero, passosPorKm, type RitmoId,
 } from "@/lib/passos";
 
@@ -127,9 +127,9 @@ export default function CalculadoraPassos() {
           </div>
           <p className="text-xs text-gray-500">
             {fmtInt(res.passos)} passos em ritmo {RITMOS.find((r) => r.id === res.ritmo)?.nome.toLowerCase()}, como se fossem caminhados seguidos. O gasto é bruto: inclui o que você gastaria parado nesse tempo.{" "}
-            {res.passada ? <>Com a sua passada de {fmtKm(res.passada)} cm, 1 km tem cerca de {fmtInt(passosPorKm(res.passada))} passos.</> : <>Sem a passada, o km vem do ritmo escolhido; meça a sua para um número mais fiel.</>}
+            {res.passada ? <>Com a sua passada de {fmtKm(res.passada)} cm, 1 km tem cerca de {fmtInt(passosPorKm(res.passada))} passos.</> : <>Sem a passada, o km usa {PASSADA_PADRAO_CM} cm, típica de adulto; meça a sua para um número mais fiel.</>}
           </p>
-          <p className="text-gray-300 text-sm">Se esse gasto entrasse num déficit sem ser compensado na comida, levaria {Math.round(diasParaUmQuilo(g.kcal)) <= 1 ? "cerca de 1 dia" : <>uns {fmtInt(diasParaUmQuilo(g.kcal))} dias</>} para somar o equivalente a 1 kg de gordura. Na vida real o corpo compensa parte disso, então use como ordem de grandeza. Para ver o tempo, a inclinação e a esteira em detalhe, use a <Link href="/ferramentas/calculadora-calorias-caminhada" className={ln}>calculadora de calorias da caminhada</Link>.</p>
+          <p className="text-gray-300 text-sm">Descontando o que você gastaria parado, se esse gasto entrasse num déficit sem ser compensado na comida, levaria {Math.round(diasParaUmQuilo(g.kcalLiquida)) <= 1 ? "cerca de 1 dia" : <>uns {fmtInt(diasParaUmQuilo(g.kcalLiquida))} dias</>} para somar o equivalente a 1 kg de gordura. Na vida real o corpo compensa parte disso, então use como ordem de grandeza. Para ver o tempo, a inclinação e a esteira em detalhe, use a <Link href="/ferramentas/calculadora-calorias-caminhada" className={ln}>calculadora de calorias da caminhada</Link>.</p>
 
           <div className="border border-white/15 p-4">
             <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-2" style={{ color: "#BA9E50" }}>{FECHAMENTO_COMPARACAO.titulo}</p>
