@@ -115,7 +115,7 @@ export default function CalculadoraPassosPage() {
               <li><strong className="text-white">Menos de 60 anos:</strong> de 8.000 a 10.000 passos por dia.</li>
               <li><strong className="text-white">60 anos ou mais:</strong> de 6.000 a 8.000 passos por dia.</li>
             </ul>
-            <p className="mt-3">Uma revisão de 2025, na mesma revista, comparou com quem dá 2.000 passos por dia: com 7.000, o risco de morte foi 47% menor, com menos doença cardiovascular, demência e quedas.</p>
+            <p className="mt-3">Uma revisão de 2025, na mesma revista, comparou com quem dá 2.000 passos por dia: com 7.000, o risco de morte foi 47% menor, com menos doença cardiovascular e, com evidência mais fraca, menos demência e quedas.</p>
           </div>
 
           <div>

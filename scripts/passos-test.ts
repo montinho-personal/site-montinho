@@ -37,6 +37,8 @@ ok("kcal com ponto de milhar no cartão e na tabela", /arredondaKcal\(g\.kcal\)\
 ok("'cerca de 1 dia' no singular", /cerca de 1 dia/.test(comp));
 ok("km menor que 0,05 aparece como '< 0,1'", /g\.km < 0\.05 \? "< 0,1"/.test(comp));
 ok("o erro some quando a pessoa corrige o campo", /setRes\(null\); setErro\(null\);/.test(comp));
+ok("passos só inteiros ('7500,5' é recusado)", /!Number\.isInteger\(p\)/.test(comp));
+ok("Ding 2025: demência e quedas com evidência mais fraca", /evidência mais fraca, menos demência e quedas/.test(pag));
 ok("o limite mínimo vem da constante (100)", P.PASSOS_MIN === 100 && /p < PASSOS_MIN/.test(comp));
 
 console.log(falhas ? `\n${falhas} FALHA(S)\n` : "\nTUDO OK\n");

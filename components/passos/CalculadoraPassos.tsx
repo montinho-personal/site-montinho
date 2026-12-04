@@ -46,7 +46,7 @@ export default function CalculadoraPassos() {
     const i = parseNumero(idade);
     const kg = parseNumero(peso);
     const pa = passada.trim() ? parseNumero(passada) : null;
-    if (p === null || p < PASSOS_MIN || p > PASSOS_MAX) return setErro("Digite quantos passos você dá por dia, entre 100 e 60.000. O número está no app de saúde do celular ou no relógio.");
+    if (p === null || !Number.isInteger(p) || p < PASSOS_MIN || p > PASSOS_MAX) return setErro("Digite quantos passos você dá por dia, entre 100 e 60.000. O número está no app de saúde do celular ou no relógio.");
     if (i === null || i < IDADE_MIN || i > IDADE_MAX) return setErro(`Digite a idade, entre ${IDADE_MIN} e ${IDADE_MAX} anos.`);
     if (kg === null || kg < PESO_MIN || kg > PESO_MAX) return setErro(`Digite o peso, entre ${PESO_MIN} e ${PESO_MAX} kg.`);
     if (passada.trim() && (pa === null || pa < PASSADA_MIN || pa > PASSADA_MAX)) return setErro(`A passada vai de ${PASSADA_MIN} a ${PASSADA_MAX} cm. Se não souber, deixe em branco.`);
