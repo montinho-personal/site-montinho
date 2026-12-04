@@ -33,6 +33,12 @@ export default function AnalyticsTracker() {
           lead_channel: "whatsapp",
           button_text: buttonText,
         });
+      } else if (href.includes("missoessecretasgta.com.br")) {
+        // Blog Missões Secretas GTA (também do Montinho): home ou página do app.
+        trackEvent("click_missoes_gta", {
+          destino: href.includes("/app/") ? "app" : "home",
+          button_text: buttonText,
+        });
       } else if (href.startsWith("tel:")) {
         trackEvent("click_phone", {
           phone_number: href.replace("tel:", ""),

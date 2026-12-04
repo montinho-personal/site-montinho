@@ -1,3 +1,4 @@
+import { blocoMissoesGta } from "./missoes-gta";
 import type { BlogPost } from "./blog";
 
 /**
@@ -186,6 +187,8 @@ ${NAO_SE_COMPARE("Não se compare com o Jason, com a Lucia nem com ninguém da a
 <li>Nedeltcheva AV, et al. Insufficient sleep undermines dietary efforts to reduce adiposity. Annals of Internal Medicine, 2010</li>
 </ul>
 
+${blocoMissoesGta("gta-6-tem-academia")}
+
 <h2>Leia também</h2>
 <ul>
 <li><a href="/blog/como-treinar-no-gta-6">Como treinar no GTA 6: força, cardio e foco</a></li>
@@ -286,6 +289,8 @@ ${NAO_SE_COMPARE("Não se compare com quem treina todo dia nem com o personagem 
 <li>Henson J, et al. Predictors of the acute postprandial response to breaking up prolonged sitting. Medicine &amp; Science in Sports &amp; Exercise, 2020</li>
 <li>Ekelund U, et al. Does physical activity attenuate, or even eliminate, the detrimental association of sitting time with mortality? The Lancet, 2016</li>
 </ul>
+
+${blocoMissoesGta("jogar-videogame-muito-tempo-faz-mal")}
 
 <h2>Leia também</h2>
 <ul>
@@ -409,6 +414,8 @@ ${NAO_SE_COMPARE("O Jason chega ao nível 4 em poucos dias de jogo; você não p
 <li>Nedeltcheva AV, et al. Insufficient sleep undermines dietary efforts to reduce adiposity. Annals of Internal Medicine, 2010</li>
 </ul>
 
+${blocoMissoesGta("como-treinar-no-gta-6")}
+
 <h2>Leia também</h2>
 <ul>
 <li><a href="/blog/gta-6-tem-academia">Academias do GTA 6: onde ficam e quanto custam</a></li>
@@ -497,6 +504,8 @@ ${NAO_SE_COMPARE("O peso do Jason muda numa noite de sono; o seu não, e tudo be
 <li>Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. The Lancet, 2011</li>
 <li>Nedeltcheva AV, et al. Insufficient sleep undermines dietary efforts to reduce adiposity. Annals of Internal Medicine, 2010</li>
 </ul>
+
+${blocoMissoesGta("como-engordar-e-emagrecer-no-gta-6")}
 
 <h2>Leia também</h2>
 <ul>
