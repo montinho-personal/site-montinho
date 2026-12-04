@@ -140,7 +140,7 @@ export default function CalculadoraPassosPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm border border-white/15">
                 <thead><tr className="text-white bg-white/5"><th className={th}>Passos</th>{PESOS_TABELA.map((p) => <th key={p} className={th}>{p} kg</th>)}<th className={th}>Tempo</th></tr></thead>
-                <tbody>{tabelaCalorias().map((l) => <tr key={l.passos} className="border-t border-white/10"><td className={td}>{fmtInt(l.passos)}</td>{l.kcal.map((k, i) => <td key={i} className={td}>{k}</td>)}<td className={td}>{formataTempo(l.minutos)}</td></tr>)}</tbody>
+                <tbody>{tabelaCalorias().map((l) => <tr key={l.passos} className="border-t border-white/10"><td className={td}>{fmtInt(l.passos)}</td>{l.kcal.map((k, i) => <td key={i} className={td}>{k.toLocaleString("pt-BR")}</td>)}<td className={td}>{formataTempo(l.minutos)}</td></tr>)}</tbody>
               </table>
             </div>
             <p className="text-sm text-gray-400 mt-3">Calorias pelo mesmo cálculo da <Link href="/ferramentas/calculadora-calorias-caminhada" className={ln}>calculadora de calorias da caminhada</Link>, com o MET do Compêndio de Atividades Físicas e cerca de 100 passos por minuto.</p>

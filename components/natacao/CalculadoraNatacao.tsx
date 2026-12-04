@@ -217,7 +217,7 @@ export default function CalculadoraNatacao({ placement }: { placement: string })
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Só da piscina, {vezes}× por semana</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
+                  {kgMes < 0.05 ? "< 0,1" : kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">no máximo, pela conta linear</p>
               </div>

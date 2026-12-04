@@ -29,6 +29,7 @@
 import {
   FONTE_ACSM,
   FONTE_HALL,
+  FONTE_WISHNOFSKY,
   KCAL_POR_KG_GORDURA,
   arredondaKcal,
   formataTempo,
@@ -50,7 +51,7 @@ export const FONTE_COMPENDIO_NATACAO: Fonte = {
     "mede a natação por estilo: crawl leve a moderado 5,8 METs, crawl rápido 9,8, costas em treino 9,5, peito em treino 10,3, borboleta 13,8 e natação de lazer, sem contar voltas, 6,0.",
 };
 
-export const FONTES_NATACAO: Fonte[] = [FONTE_COMPENDIO_NATACAO, FONTE_ACSM, FONTE_HALL];
+export const FONTES_NATACAO: Fonte[] = [FONTE_COMPENDIO_NATACAO, FONTE_ACSM, FONTE_WISHNOFSKY, FONTE_HALL];
 
 /* ───────────────────────── Os nados ───────────────────────── */
 
@@ -66,7 +67,7 @@ export interface Nado {
 /** Em ordem de gasto. O teste trava os valores. */
 export const NADOS: Nado[] = [
   { id: "crawl-leve", nome: "Crawl leve", met: 5.8, comoReconhecer: "Nado contínuo e confortável, dá para manter sem olhar o relógio." },
-  { id: "lazer", nome: "Nado livre, de lazer", met: 6.0, comoReconhecer: "Nadar sem contar voltas: ir, voltar, parar, brincar na água." },
+  { id: "lazer", nome: "Natação de lazer, sem contar voltas", met: 6.0, comoReconhecer: "Nadar sem contar voltas: ir, voltar, parar, brincar na água." },
   { id: "costas", nome: "Costas, em treino", met: 9.5, comoReconhecer: "Séries de costas com ritmo, como num treino de equipe." },
   { id: "crawl-forte", nome: "Crawl forte", met: 9.8, comoReconhecer: "Séries rápidas, respiração curta, pouco descanso." },
   { id: "peito", nome: "Peito, em treino", met: 10.3, comoReconhecer: "Séries de peito com ritmo — a pernada gasta mais do que parece." },

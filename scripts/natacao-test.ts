@@ -96,5 +96,17 @@ const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
 
+/* Auditoria de 04/12/2026 */
+{
+  const pagN = readFileSync("app/ferramentas/calculadora-calorias-natacao/page.tsx", "utf8");
+  const compN = readFileSync("components/natacao/CalculadoraNatacao.tsx", "utf8");
+  const libN = readFileSync("lib/natacao.ts", "utf8");
+  ok("auditoria: sem 'quase o dobro' (615 ÷ 365 = 1,7)", !/quase o dobro/.test(pagN));
+  ok("auditoria: '600 kcal' só nadando a aula inteira em ritmo de treino", /em ritmo de treino/.test(pagN));
+  ok("auditoria: kg/mês pequeno aparece como '< 0,1'", /kgMes < 0\.05 \? "< 0,1"/.test(compN));
+  ok("auditoria: lazer não se chama 'nado livre' (nado livre é o crawl)", !/Nado livre, de lazer/.test(libN));
+  ok("auditoria: Wishnofsky (7.700 kcal/kg) nas fontes", /FONTE_WISHNOFSKY, FONTE_HALL\]/.test(libN));
+}
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);
