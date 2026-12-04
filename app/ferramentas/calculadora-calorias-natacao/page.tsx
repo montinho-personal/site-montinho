@@ -35,7 +35,7 @@ import { TERRENOS } from "@/lib/bicicleta";
 const CAMINHO = "/ferramentas/calculadora-calorias-natacao";
 
 export const metadata: Metadata = {
-  title: "Natação Gasta Quantas Calorias? Calculadora por Nado e Tempo",
+  title: "Natação Gasta Quantas Calorias? Calculadora por Estilo",
   description:
     "Quantas calorias o seu treino na piscina gasta — crawl, costas, peito ou borboleta — com o seu peso, descontando o tempo parado na borda.",
   alternates: { canonical: `${SITE_URL}${CAMINHO}` },

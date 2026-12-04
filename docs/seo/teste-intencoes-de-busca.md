@@ -2335,3 +2335,11 @@ Evidência: `docs/seo/serp/gta-6-novas-pautas-2026-12-04.json` (SerpApi: 6 autoc
 - Não cabe: "gta 6 comer morango" / "morango mutante" (item de missão que melhora atributos; não é alimentação nem treino, e os primeiros resultados são Instagram e sites de jogo); autocompletar de "dormir", "nutri" e "personal trainer" não trouxe nada de treino.
 - 04/12, aplicado: H2 e FAQ "Como fazer cardio no GTA 6" e "Como treinar o foco no GTA 6" em `como-treinar-no-gta-6` (fatos do jogo em dois ou mais guias: Game Rant, KeenGamer, Metaforge, Game8, Dot Esports; basquete, meditação e "saco de pancada na casa do Jason" ficaram de fora por terem só um guia). updatedAt 04/12.
 - 04/12, G6 absorvido pela seção de cardio. G7 (anabolizante) pesquisado (`docs/seo/serp/anabolizante-2026-12-04.json`) e não recomendado: intenção de uso no autocompletar e concorrência de ABCD, SBEM e Dasa.
+
+## 2026-12-04 — Título da Calculadora de Calorias na Natação (aprovado pelo Montinho)
+
+| Página | ATUAL | NOVO | Motivo |
+|---|---|---|---|
+| /ferramentas/calculadora-calorias-natacao | Natação Gasta Quantas Calorias? Calculadora por Nado e Tempo | Natação Gasta Quantas Calorias? Calculadora por Estilo | 60 caracteres passavam do limite do teste (45 a 58); mantém a pergunta que as pessoas digitam e "estilo" é como se chamam crawl, costas, peito e borboleta |
+
+- Linha de base no dia da troca (GSC, 06/11 a 03/12): 7.314 impressões, 30 cliques, CTR 0,41%, posição 5,2. Comparar em 28 dias (≈01/01/2027); se o clique não subir, voltar.
