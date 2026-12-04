@@ -304,6 +304,7 @@ ${NAO_SE_COMPARE("Não se compare com quem treina todo dia nem com o personagem 
       "Como funciona o treino no GTA 6: os três atributos, as janelas de treino, a proteína e o cardio. E o que disso é igual (ou não) no seu treino de verdade.",
     category: "Treinamento",
     date: "2026-11-27",
+    updatedAt: "2026-12-04",
     readTime: "6 min",
     author: "Montinho",
     tags: ["GTA 6", "videogame", "musculação", "cardio", "frequência de treino"],
@@ -329,6 +330,16 @@ ${NAO_SE_COMPARE("Não se compare com quem treina todo dia nem com o personagem 
           "Treinando Cardio: esteira ou bicicleta na academia, saco de pancada, ou correr, pedalar e nadar pela cidade, sempre dentro da janela de treino do app Fitness, até o nível 4.",
       },
       {
+        question: "Como fazer cardio no GTA 6?",
+        answer:
+          "Correndo, pedalando, nadando ou remando de caiaque pela cidade, sem matrícula, ou na esteira, na bicicleta ergométrica e no saco de pancada, que sobem o Cardio mais rápido. O Cardio aumenta a barra de stamina.",
+      },
+      {
+        question: "Como treinar o foco no GTA 6?",
+        answer:
+          "Fora da academia: estande de tiro, sinuca, golfe e pesca, segundo os guias. O Foco aumenta o tempo de câmera lenta na mira.",
+      },
+      {
         question: "Proteína ajuda no treino do GTA 6?",
         answer:
           "Segundo os guias, tomar proteína depois do treino de força encurta a espera até a próxima janela. Na vida real, o que mais pesa é a proteína total do dia, não o minuto exato depois do treino.",
@@ -345,6 +356,18 @@ ${NAO_SE_COMPARE("Não se compare com quem treina todo dia nem com o personagem 
 <tr><td><strong>Foco</strong></td><td>Aumenta o tempo de câmera lenta no combate</td><td>Atividades fora da academia, como estande de tiro e meditação</td></tr>
 </tbody></table>
 <p>O treino só vale quando aparece a mensagem de treino completo. Se você sai no meio, perde o que fez naquela sessão. Para a esteira e a bicicleta, é preciso ser matriculado numa das <a href="/blog/gta-6-tem-academia">nove academias do GTA 6</a>. Correr, pedalar e nadar pela cidade também contam para o Cardio.</p>
+
+<h2>Como fazer cardio no GTA 6</h2>
+<p>O Cardio é o atributo que aumenta a stamina máxima, a barra de fôlego que se esvazia quando o personagem corre, nada ou pedala. Segundo os guias de Game Rant, KeenGamer e Metaforge, há dois caminhos:</p>
+<ul>
+<li><strong>Sem academia:</strong> correr, pedalar, nadar e remar de caiaque pela cidade. Não precisa de matrícula, mas sobe mais devagar.</li>
+<li><strong>Com academia ou em casa:</strong> esteira, bicicleta ergométrica e saco de pancada. O saco de pancada conta como Cardio, não como Força.</li>
+</ul>
+<p>Fora do jogo, a lista é a mesma e funciona: corrida, bicicleta, natação e boxe são cardio de verdade. A diferença é que o fôlego não aparece numa barra; aparece quando a escada que te cansava deixa de cansar. Para ter uma ideia de quanto cada um gasta no seu peso, use as calculadoras de <a href="/ferramentas/calculadora-corrida">corrida</a>, <a href="/ferramentas/calculadora-calorias-bicicleta">bicicleta</a> e <a href="/ferramentas/calculadora-calorias-natacao">natação</a>.</p>
+
+<h2>Como treinar o foco no GTA 6</h2>
+<p>O Foco aumenta quanto tempo dura a câmera lenta na hora de mirar. Ele não sobe na academia: sobe com atividades que pedem pontaria e calma. Os guias de Game Rant, Game8 e Dot Esports citam o estande de tiro (o mais rápido, segundo eles), a sinuca, o golfe e a pesca.</p>
+<p>Na vida real não existe um atributo de foco que suba com sinuca. O que a Organização Mundial da Saúde lista entre os benefícios da atividade física regular é a melhora da saúde cognitiva, junto com sono e humor. Ou seja: o treino da academia, que no jogo não mexe no Foco, fora dele ajuda.</p>
 
 <h2>Janela de treino: o jogo cobra constância</h2>
 <p>O app mostra uma janela para Força e outra para Cardio. Treinar dentro dela faz o atributo subir; deixar as janelas passarem, uma atrás da outra, faz o nível cair.</p>
@@ -370,6 +393,11 @@ ${NAO_SE_COMPARE("O Jason chega ao nível 4 em poucos dias de jogo; você não p
 <h2>Fontes</h2>
 <ul>
 <li>Dexerto. GTA 6 workout guide: How to get maximum health, stamina &amp; focus, 2026</li>
+<li>KeenGamer. GTA 6 Stamina Guide: How to Work Out and Increase Cardio, 2026</li>
+<li>Metaforge. How to Increase Stats in GTA 6: Strength, Cardio and Focus, 2026</li>
+<li>Game8. GTA 6: How to Increase Focus, 2026</li>
+<li>Dot Esports. GTA 6 Focus Guide: How to Increase Focus and Use It, 2026</li>
+<li>Organização Mundial da Saúde. Diretrizes sobre atividade física e comportamento sedentário, 2020</li>
 <li>Game8. GTA 6: How to Increase Stamina, 2026</li>
 <li>Push Square. GTA 6: Workouts Explained &amp; Why to Do Them, 2026</li>
 <li>TheGamer. How To Reach Max Health In GTA 6, 2026</li>
