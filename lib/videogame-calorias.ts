@@ -1,3 +1,4 @@
+import { blocoMissoesGta } from "./missoes-gta";
 import type { BlogPost } from "./blog";
 import { kcalPorMinuto } from "./polichinelo";
 import { TIPOS as TIPOS_MUSCULACAO } from "./musculacao";
@@ -151,6 +152,8 @@ ${tabelaComparacao}
 <li><a href="https://pacompendium.com/inactivity/" target="_blank" rel="noopener noreferrer">2024 Adult Compendium of Physical Activities: Inactivity</a> (código 07020, sentado vendo TV)</li>
 <li>American College of Sports Medicine. ACSM's Guidelines for Exercise Testing and Prescription (kcal/min = MET × 3,5 × peso ÷ 200)</li>
 </ul>
+
+${blocoMissoesGta("jogar-videogame-gasta-calorias")}
 
 <h2>Leia também</h2>
 <ul>

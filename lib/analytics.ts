@@ -7,6 +7,8 @@ export type AnalyticsEvent =
   | "click_whatsapp"
   /** Clique em cartão de afiliado da Amazon (produto e artigo, nada de saúde). */
   | "click_afiliado"
+  /** Clique para o blog Missões Secretas GTA (home ou app), nos artigos de GTA. */
+  | "click_missoes_gta"
   /** Vitrine de transformações (components/resultados): página e slug do aluno, nada pessoal. */
   | "vitrine_view"
   | "vitrine_comparador"
