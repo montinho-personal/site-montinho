@@ -2324,3 +2324,12 @@ Evidência: `docs/seo/serp/jiu-jitsu-santana-de-parnaiba-2026-12-03.json` (SerpA
 **Itens de "viram seção":** nenhum aplicado; os 3 que restam seguem sem fonte.
 
 **Título:** sem proposta. O atual ("Jiu-Jitsu em Santana de Parnaíba: Academias e Infantil") já usa os termos do autocompletar; "mensalidade" ficou no H2.
+
+## 2026-12-04 — Pesquisa de novas pautas de GTA 6 (pedido do Montinho)
+
+Evidência: `docs/seo/serp/gta-6-novas-pautas-2026-12-04.json` (SerpApi: 6 autocompletar exploratórios + 1 busca completa, 8 da cota) e Search Console de 19/11 a 02/12 (consultas com "gta", 117 linhas).
+
+- Vale artigo: G6 (atividades do jogo e quanto gastam na vida real, com as calculadoras) e G7 (anabolizante, gancho do Nate na missão Making Gainz).
+- Vira seção em `como-treinar-no-gta-6`: cardio e barra de stamina (a consulta de GTA com mais impressões sem seção própria) e foco.
+- Já coberto: academias e localização, personal trainer e o Nate, engordar e emagrecer, sono, proteína, janela de treino.
+- Não cabe: "gta 6 comer morango" / "morango mutante" (item de missão que melhora atributos; não é alimentação nem treino, e os primeiros resultados são Instagram e sites de jogo); autocompletar de "dormir", "nutri" e "personal trainer" não trouxe nada de treino.
