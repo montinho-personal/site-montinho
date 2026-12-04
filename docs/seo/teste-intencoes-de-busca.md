@@ -2343,3 +2343,16 @@ Evidência: `docs/seo/serp/gta-6-novas-pautas-2026-12-04.json` (SerpApi: 6 autoc
 | /ferramentas/calculadora-calorias-natacao | Natação Gasta Quantas Calorias? Calculadora por Nado e Tempo | Natação Gasta Quantas Calorias? Calculadora por Estilo | 60 caracteres passavam do limite do teste (45 a 58); mantém a pergunta que as pessoas digitam e "estilo" é como se chamam crawl, costas, peito e borboleta |
 
 - Linha de base no dia da troca (GSC, 06/11 a 03/12): 7.314 impressões, 30 cliques, CTR 0,41%, posição 5,2. Comparar em 28 dias (≈01/01/2027); se o clique não subir, voltar.
+
+## 2026-12-04 (rotina diária) — Revisão de `quanto-custa-personal-trainer-alphaville`
+
+Último item da fila de "Revisões pendentes". Pesquisa já feita em 18/11 (`docs/seo/serp/calculadora-preco-personal-alphaville-2026-11-18.json`, celular, Barueri); sem busca nova no SerpApi.
+
+- Autocompletar: vazio nas duas buscas (18/11).
+- PAA: ✅ "Quanto custa treinar com personal?" (FAQ de quanto custa, com as faixas); ✅ "Vale a pena pagar um personal trainer?" (FAQ já existia); ❌ "Quanto tempo dura uma aula com personal trainer?" (sem fonte; varia por profissional); ❌ "Qual é o melhor personal trainer online?" e "Quanto ganha um personal trainer com consultoria online?" (comparação de profissionais e salário de personal, fora do tema).
+- Outras pesquisas e visão de IA: não vieram.
+- Quem ranqueia: páginas indisponíveis, PedeGás e Guis (diretórios) e páginas do próprio site; mapa com três personais da região. Concorrência fraca.
+- Mudanças: a tabela "R$ 120 a R$ 600+ por sessão" por tempo de mercado (sem fonte) virou as faixas informadas pelo Montinho em 18/11, as mesmas da calculadora de preço (pacote R$ 50–300 / R$ 40–250 por aula; avulsa R$ 100–350 / R$ 90–220, esta de Barueri e Santana pela referência do Personal por Perto; online a partir de R$ 110/mês); saíram números sem fonte (deslocamento R$ 30–100, grupo 25–40% mais barato, "estagna em 3–4 meses", tabela de gastos comparativos, "resultado em 4 a 8 semanas"); saiu "revisão do planejamento alimentar" e "ajustar alimentação básica" (o Montinho não passa dieta); "interior de São Paulo" (Alphaville é Grande São Paulo) saiu com o trecho; "transformaram o corpo em menos de seis meses" virou "com constância". updatedAt 04/12.
+- Ficou de fora: nada que valha artigo.
+- Itens de "viram seção": os 2 do dia foram as seções de cardio e foco do GTA 6 (aplicadas hoje, a pedido do Montinho). Os 3 antigos seguem sem fonte.
+- Título: sem proposta; o atual já tem "quanto custa personal trainer em Alphaville".
