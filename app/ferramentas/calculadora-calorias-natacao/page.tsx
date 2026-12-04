@@ -118,7 +118,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quantas calorias gasta uma aula de natação para iniciante?",
-    answer: `Menos do que as tabelas prometem, porque a aula tem explicação, pausa e borda. Uma aula de 50 minutos com cerca de 30 minutos nadando de fato gasta perto de ${kc(AULA.kcal)} kcal para ${PESO_PADRAO} kg. O número de "600 kcal por aula" supõe nadar a aula inteira sem parar.`,
+    answer: `Menos do que as tabelas prometem, porque a aula tem explicação, pausa e borda. Uma aula de 50 minutos com cerca de 30 minutos nadando de fato gasta perto de ${kc(AULA.kcal)} kcal para ${PESO_PADRAO} kg. O número de "600 kcal por aula" só aparece nadando a aula inteira sem parar e em ritmo de treino.`,
   },
   {
     question: "Natação gasta mais calorias que corrida ou que academia?",
@@ -146,7 +146,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quantas calorias queimo em 45 minutos de natação intensa?",
-    answer: `Em crawl forte, com séries rápidas e pouco descanso, cerca de ${kc(FORTE_45.kcal)} kcal para ${PESO_PADRAO} kg — quase o dobro do crawl leve no mesmo tempo (${kc(M45.kcal)} kcal). Poucas pessoas sustentam 45 minutos contínuos nesse ritmo; num treino real, os intervalos baixam o total.`,
+    answer: `Em crawl forte, com séries rápidas e pouco descanso, cerca de ${kc(FORTE_45.kcal)} kcal para ${PESO_PADRAO} kg — cerca de ${(FORTE_45.kcal / M45.kcal).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} vez o crawl leve no mesmo tempo (${kc(M45.kcal)} kcal). Poucas pessoas sustentam 45 minutos contínuos nesse ritmo; num treino real, os intervalos baixam o total.`,
   },
   {
     question: "O que emagrece mais, nadar ou correr?",

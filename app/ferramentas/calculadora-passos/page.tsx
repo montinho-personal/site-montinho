@@ -115,7 +115,7 @@ export default function CalculadoraPassosPage() {
               <li><strong className="text-white">Menos de 60 anos:</strong> de 8.000 a 10.000 passos por dia.</li>
               <li><strong className="text-white">60 anos ou mais:</strong> de 6.000 a 8.000 passos por dia.</li>
             </ul>
-            <p className="mt-3">Uma revisão de 2025, na mesma revista, comparou com quem dá 2.000 passos por dia: com 7.000, o risco de morte foi 47% menor, com menos doença cardiovascular, demência e quedas.</p>
+            <p className="mt-3">Uma revisão de 2025, na mesma revista, comparou com quem dá 2.000 passos por dia: com 7.000, o risco de morte foi 47% menor, com menos doença cardiovascular e, com evidência mais fraca, menos demência e quedas.</p>
           </div>
 
           <div>
@@ -140,7 +140,7 @@ export default function CalculadoraPassosPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm border border-white/15">
                 <thead><tr className="text-white bg-white/5"><th className={th}>Passos</th>{PESOS_TABELA.map((p) => <th key={p} className={th}>{p} kg</th>)}<th className={th}>Tempo</th></tr></thead>
-                <tbody>{tabelaCalorias().map((l) => <tr key={l.passos} className="border-t border-white/10"><td className={td}>{fmtInt(l.passos)}</td>{l.kcal.map((k, i) => <td key={i} className={td}>{k}</td>)}<td className={td}>{formataTempo(l.minutos)}</td></tr>)}</tbody>
+                <tbody>{tabelaCalorias().map((l) => <tr key={l.passos} className="border-t border-white/10"><td className={td}>{fmtInt(l.passos)}</td>{l.kcal.map((k, i) => <td key={i} className={td}>{k.toLocaleString("pt-BR")}</td>)}<td className={td}>{formataTempo(l.minutos)}</td></tr>)}</tbody>
               </table>
             </div>
             <p className="text-sm text-gray-400 mt-3">Calorias pelo mesmo cálculo da <Link href="/ferramentas/calculadora-calorias-caminhada" className={ln}>calculadora de calorias da caminhada</Link>, com o MET do Compêndio de Atividades Físicas e cerca de 100 passos por minuto.</p>

@@ -17,8 +17,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 6 | `/ferramentas/substituicao-de-alimentos` | 16090 | 77 | 28/11/2026 | Contas certas (18 casos e 6 tabelas pela TACO). 8 correções (teto da troca direta, biscoito/açúcar/bebida fora de carboidratos, '1.000' g, vírgula decimal, conta antiga sob o erro, busca pelo nome exibido, textos); convite de cardápio trocado e medidas estranhas excluídas (aprovado e aplicado em 28/11) |
 | 7 | `/ferramentas/calculadora-whey` | 14463 | 173 | 03/12/2026 | Contas certas (6 casos e todas as tabelas da página; Morton e ISSN conferidos). 9 correções de texto e validação (ponto de milhar e R$, "meio da faixa", botão da estimativa acima de 400 g, plurais, "40.5", "cerca de 0%", avisos do inverso, do comparador e do campo "outros"); pendente de decisão: faixa e fonte de "emagrecer com treino" |
 | 8 | `/ferramentas/calculadora-polichinelos` | 14035 | 119 | 03/12/2026 | Contas certas pela fórmula da página (todos os casos e tabelas). 10 correções ("1.000" virava 1 polichinelo, quantidade digitada arredondada, "5.5 METs", milhar, peso 72,5→73, "quase o dobro", "não existe uma terceira medição", cadência inválida, singular e "0 kcal", tempo da metodologia); pendente de decisão: MET do moderado (5,5 interpolado x 3,8 do 02022) e da caminhada moderada (3,5 de 2011 x 3,8 de 2024) |
-| 9 | `/ferramentas/calculadora-calorias-natacao` | 6809 | 22 |  |  |
-| 10 | `/ferramentas/calculadora-passos` | 6311 | 13 |  |  |
+| 9 | `/ferramentas/calculadora-calorias-natacao` | 6809 | 22 | 04/12/2026 | Contas certas (6 casos e as tabelas; os 6 METs e a borda conferidos no Compêndio 2011 e 2024). 7 correções de texto (concordância "Se os 1 h", compartilhar sem a borda, "quase o dobro", "600 kcal", "nado livre de lazer", "0,0 kg/mês", Wishnofsky nas fontes); pendente: título com 60 caracteres (teste pede até 58) |
+| 10 | `/ferramentas/calculadora-passos` | 6311 | 13 | 04/12/2026 | Contas certas pela fórmula da página (6 casos e a tabela de 50 células; METs 3,0/3,8/4,8 do Compêndio 2024; Paluch, Ding e Tudor-Locke conferidos). 8 correções ("faltam 0 passos", milhar nas kcal, "1 dias", "0 km", erro que não sumia, passos decimais, ressalva do Ding) e teste novo `scripts/passos-test.ts`; pendente de decisão: gasto líquido no "1 kg" e passada padrão (km sobe 15 a 25%) |
 | 11 | `/ferramentas/calculadora-calorias-musculacao` | 5744 | 7 |  |  |
 | 12 | `/ferramentas/calculadora-corrida` | 4925 | 8 |  |  |
 | 13 | `/ferramentas/calculadora-calorias-danca` | 4730 | 41 |  |  |
@@ -75,6 +75,35 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 04/12/2026: calculadora de calorias da natação e calculadora de passos
+
+Especialistas: dois fisiologistas do exercício (cada um só com a página e o Compêndio 2024 / Paluch, Ding, Tudor-Locke), QA no navegador (computador e iPhone 13) para cada ferramenta e um revisor de código.
+
+**Contas refeitas:**
+
+| Ferramenta | Caso | Esperado | Mostrado |
+|---|---|---|---|
+| Natação | 80 kg, crawl leve, 40 min | 324,8 kcal; líquido 268,8; 0,3 kg/mês (2×) | 325; 270; 0,3 |
+| Natação | 80 kg, crawl leve, 25 min + 15 na borda | 230,3 kcal | 230 |
+| Natação | 72,5 kg, borboleta, 45 min + 10 na borda | 805 kcal (790 só nadando) | 805; tabela 790 |
+| Natação | 250 kg, borboleta 180 min + 120 na borda | 11.550 kcal; líquido 10.240 | 11.550; 10.240 |
+| Natação | tabela de 1 h, 70 e 80 kg | 1.015/1.160 … 425/485 | iguais |
+| Passos | 10.000 passos, 70 kg, moderado | 100 min; 465,5 kcal; 8,3 km | 1 h 40 min; 465; 8,3 |
+| Passos | 6.000 passos, 70 kg, moderado | 60 min; 279,3 kcal; 5 km | 1 h; 280; 5 |
+| Passos | 8.000 passos, 72,5 kg, leve, passada 72,5 cm | 94 min; 5,8 km | 1 h 34 min; 5,8 |
+| Passos | 60.000 passos, 250 kg, rápido, passada 120 | 72 km; 10.955 kcal | 72; 10955 (agora 10.955) |
+| Passos | tabela de kcal (50 células) | 3,8 MET × 3,5 × kg ÷ 200 × passos ÷ 100 | iguais |
+
+**Corrigido (testes em `scripts/natacao-test.ts` e no novo `scripts/passos-test.ts`):**
+- Natação: "Se os 1 h tivessem sido…" virou "Se todo esse tempo (1 h)…"; o texto de compartilhar e o do WhatsApp citam a borda quando ela entra no total; "quase o dobro" virou a razão calculada (1,7); "600 kcal por aula" só nadando a aula inteira em ritmo de treino; "Nado livre, de lazer" virou "Natação de lazer, sem contar voltas" (nado livre é o crawl); kg/mês abaixo de 0,05 aparece como "< 0,1"; Wishnofsky nas fontes.
+- Passos: "Faltam cerca de 0 passos" não aparece mais (arredonda para cima na centena); kcal com ponto de milhar no cartão e na tabela; "cerca de 1 dia"; "< 0,1 km"; a mensagem de erro some ao corrigir o campo; passos só inteiros; o limite mínimo vem da constante; ressalva de que demência e quedas têm evidência mais fraca no Ding 2025.
+
+**Espera decisão do Montinho:**
+- Passos, "dias para 1 kg" e o FAQ "quantos passos para perder 1 kg": usam gasto bruto (inclui o repouso); a natação usa líquido. Com líquido, 10.000 passos a 70 kg passam de ~17 para ~22 dias, e 1 kg de ~165 mil para ~224 mil passos.
+- Passos, km sem passada: sai do ritmo, o que equivale a passada de 78 a 87 cm; a própria página trata 70 a 80 cm como típico e diz "10.000 passos ≈ 7 km". Opções: padrão de 70 cm ou pedir a altura (0,413/0,415 × altura).
+- Natação: título com 60 caracteres (o teste pede 45 a 58); proposta de título a fazer junto.
+- Pontos menores: crawl "forte" usa o 18230 (9,8) e não o 18280 (10,5); falta opção de crawl médio (8,0); costas e peito recreativos (4,8 e 5,3) existem no Compêndio.
 
 ### 03/12/2026: calculadora de whey e calculadora de polichinelos
 

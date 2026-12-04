@@ -110,8 +110,12 @@ export default function CalculadoraNatacao({ placement }: { placement: string })
     }
   }, [temResultado, placement, nadoId, vezes]);
 
-  const resumoWhats = resultado ? `${formataTempo(resultado.minutosNadando)} de ${nd.nome.toLowerCase()} ≈ ${kc(resultado.kcal)} kcal` : null;
-  const linhasShare = resultado ? [`${formataTempo(resultado.minutosNadando)} de ${nd.nome.toLowerCase()}`, `≈ ${kc(resultado.kcal)} kcal`] : [];
+  /* O total inclui a borda: o texto também, senão "45 min de borboleta ≈ 805 kcal" contradiz a tabela (790). */
+  const descricaoTreino = resultado
+    ? `${formataTempo(resultado.minutosNadando)} de ${nd.nome.toLowerCase()}${resultado.minutosBorda > 0 ? ` + ${formataTempo(resultado.minutosBorda)} na borda` : ""}`
+    : "";
+  const resumoWhats = resultado ? `${descricaoTreino} ≈ ${kc(resultado.kcal)} kcal` : null;
+  const linhasShare = resultado ? [descricaoTreino, `≈ ${kc(resultado.kcal)} kcal`] : [];
   const idc = (s: string) => `${s}-nat-${placement}`;
 
   return (
@@ -217,7 +221,7 @@ export default function CalculadoraNatacao({ placement }: { placement: string })
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Só da piscina, {vezes}× por semana</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
+                  {kgMes < 0.05 ? "< 0,1" : kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">no máximo, pela conta linear</p>
               </div>
@@ -229,7 +233,7 @@ export default function CalculadoraNatacao({ placement }: { placement: string })
             </p>
             {resultado.minutosBorda > 0 && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-borda">
-                Se os {formataTempo(resultado.minutosNadando + resultado.minutosBorda)} tivessem sido todos nadando, seriam cerca de{" "}
+                Se todo esse tempo ({formataTempo(resultado.minutosNadando + resultado.minutosBorda)}) tivesse sido nadando, seriam cerca de{" "}
                 {kc(calcula(peso!, resultado.minutosNadando + resultado.minutosBorda, nd.met).kcal)} kcal. {NOTA_BORDA}
               </p>
             )}

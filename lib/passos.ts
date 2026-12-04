@@ -36,7 +36,7 @@ export const FONTE_TUDOR_LOCKE_2008 = {
   url: "https://pubmed.ncbi.nlm.nih.gov/18562971/",
 };
 
-export const PASSOS_MIN = 0;
+export const PASSOS_MIN = 100;
 export const PASSOS_MAX = 60000;
 export const IDADE_MIN = 18;
 export const IDADE_MAX = 100;
@@ -84,7 +84,8 @@ export const diasParaUmQuilo = (kcalPorDia: number) => (kcalPorDia > 0 ? KCAL_PO
 
 export const fmtInt = (n: number) => Math.round(n).toLocaleString("pt-BR");
 export const fmtKm = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-export const arredondaPassos = (n: number) => Math.round(n / 100) * 100;
+/** Passos que faltam, arredondados para cima na centena: 30 que faltam viram 100, nunca "0". */
+export const arredondaPassos = (n: number) => (n > 0 ? Math.ceil(n / 100) * 100 : 0);
 
 export const PASSOS_TABELA = [1000, 2000, 5000, 6000, 7000, 8000, 10000, 12000, 15000, 20000] as const;
 export const PESOS_TABELA = [60, 70, 80, 90, 100] as const;
