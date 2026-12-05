@@ -19,8 +19,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 8 | `/ferramentas/calculadora-polichinelos` | 14035 | 119 | 03/12/2026 | Contas certas pela fórmula da página (todos os casos e tabelas). 10 correções ("1.000" virava 1 polichinelo, quantidade digitada arredondada, "5.5 METs", milhar, peso 72,5→73, "quase o dobro", "não existe uma terceira medição", cadência inválida, singular e "0 kcal", tempo da metodologia); pendente de decisão: MET do moderado (5,5 interpolado x 3,8 do 02022) e da caminhada moderada (3,5 de 2011 x 3,8 de 2024) |
 | 9 | `/ferramentas/calculadora-calorias-natacao` | 6809 | 22 | 04/12/2026 | Contas certas (6 casos e as tabelas; os 6 METs e a borda conferidos no Compêndio 2011 e 2024). 7 correções de texto (concordância "Se os 1 h", compartilhar sem a borda, "quase o dobro", "600 kcal", "nado livre de lazer", "0,0 kg/mês", Wishnofsky nas fontes); pendente: título com 60 caracteres (teste pede até 58) |
 | 10 | `/ferramentas/calculadora-passos` | 6311 | 13 | 04/12/2026 | Contas certas pela fórmula da página (6 casos e a tabela de 50 células; METs 3,0/3,8/4,8 do Compêndio 2024; Paluch, Ding e Tudor-Locke conferidos). 8 correções ("faltam 0 passos", milhar nas kcal, "1 dias", "0 km", erro que não sumia, passos decimais, ressalva do Ding) e teste novo `scripts/passos-test.ts`; gasto líquido no "1 kg" e passada padrão de 70 cm aplicados em 04/12 (aprovados pelo Montinho) |
-| 11 | `/ferramentas/calculadora-calorias-musculacao` | 5744 | 7 |  |  |
-| 12 | `/ferramentas/calculadora-corrida` | 4925 | 8 |  |  |
+| 11 | `/ferramentas/calculadora-calorias-musculacao` | 5744 | 7 | 05/12/2026 | Contas certas (6 casos, 39 células das tabelas e o FAQ; METs 3,5/5,0/5,8 do Compêndio 2024 conferidos no PDF). 8 correções de texto e formato (milhar nas kcal, "representa" no singular, "cardio contínuo ganha", "o maior é o circuito", "os dois" sem referência, "Compêndio mediu a sessão inteira" sem fonte, parênteses duplos) e teste novo `scripts/musculacao-test.ts`; pendente: corrida a 8 km/h usa 8,62 (ACSM) e não 8,5 (Compêndio), meta de kcal sem teto de tempo |
+| 12 | `/ferramentas/calculadora-corrida` | 4925 | 8 | 05/12/2026 | Contas certas pela equação da ACSM (6 casos, tabelas e 44 tempos de prova). 9 correções: botão "Maratona" quebrado desde 03/12 (42.195 lido como milhar), pace e km calculados sem limite (600 km/h), teclado do pace, "sobe -4%", METs de 2011 rotulados como 2024, "exatamente 1 kcal/kg/km" onde não vale, "custa quase o mesmo", milhar nas kcal, "/km" no compartilhar; pendente: equação abaixo de 8 km/h e tempo em h:mm |
 | 13 | `/ferramentas/calculadora-calorias-danca` | 4730 | 41 |  |  |
 | 14 | `/ferramentas/quanto-tempo-para-ter-shape` | 4685 | 40 |  |  |
 | 15 | `/ferramentas/simulador-ganho-massa-muscular` | 4305 | 47 |  |  |
@@ -75,6 +75,34 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 05/12/2026: calculadora de calorias da musculação e calculadora de corrida
+
+Especialistas: dois fisiologistas do exercício (cada um só com a página e o Compêndio 2024 / equação da ACSM), QA no navegador (computador e iPhone 13) para cada ferramenta e um revisor de código.
+
+**Contas refeitas:**
+
+| Ferramenta | Caso | Esperado | Mostrado |
+|---|---|---|---|
+| Musculação | 70 kg, 60 min, tradicional | 257,25 kcal | 255 |
+| Musculação | 72,5 kg, 45 min, pesado | 285,5 kcal | 285 |
+| Musculação | 150 kg, 120 min, circuito | 1.827 kcal | 1.825 |
+| Musculação | 85 kg, 500 kcal, circuito | 58 min | 58 minutos |
+| Musculação | 1 kg, tradicional, 70 kg | 29 h 56 min | 29 h 56 min |
+| Corrida | 70 kg, 10 km a 5:30 | 767,4 kcal; 55:00; 10,9 km/h | 765; 55:00; 10,9 |
+| Corrida | 80 kg, 45 min a 6:00 | 7,5 km; 663 kcal | 7,5 km; 665 |
+| Corrida | 70 kg, 5 km a 6:00 | 385,9 kcal; maratona 4:13:10 | 385; 4:13:10 |
+| Corrida | 75 kg, 10 km a 6:00, 10% | 1.166 kcal; 14,8 MET | 1.165; 14,8 |
+
+**Corrigido (testes em `scripts/corrida-test.ts` e no novo `scripts/musculacao-test.ts`):**
+- Corrida: o botão "Maratona" não calculava desde 03/12 (a leitura de número passou a tratar "42.195" como 42 mil); o campo de km agora lê ponto como decimal e o botão grava "42,195". Pace e km calculados passam pelos limites (5 km em 1 min dava 600 km/h e 700 kcal), com aviso. Teclado do pace com vírgula. "O gasto sobe pouco mais de -4%" virou "praticamente não muda (varia 4%)". METs do Compêndio citados com os valores de 2024 (8,5 / 9,3 / 11,8), não os de 2011, e a fonte deixa de dizer "6,5 METs a 8 km/h". "Exatamente 1 kcal por quilo por km" só aparece quando vale (corrida no plano). "A mesma distância custa quase o mesmo" saiu (corrida gasta 38% mais). Milhar nas kcal e "/km" no compartilhar.
+- Musculação: milhar nas kcal (tela, frase, compartilhar e WhatsApp); "1 h … representa"; "por minuto, o cardio contínuo ganha" virou "a corrida ganha; a caminhada fica acima só do tradicional"; "o maior é o circuito" só entre os três tipos da calculadora; o líquido do circuito entra para "os dois" ter referência; saiu "o Compêndio mediu a sessão inteira" (sem fonte); parênteses duplos.
+
+**Espera decisão do Montinho:**
+- Corrida abaixo de 8 km/h: a calculadora troca para a tabela da caminhada (5,5 METs) e o gasto cai 57% de 7:30 para 7:31/km. Para quem trota a 7–8 km/h, o Compêndio 2024 dá 7,8 METs (código 12029). Proposta: manter a equação da corrida até cerca de 6,4 km/h, ou usar o Compêndio nesse trecho.
+- Corrida, campo de tempo só em minutos ("45:30" e "1:05:00" são recusados). Proposta: aceitar h:mm:ss.
+- Musculação, corrida a 8 km/h na comparação: 8,62 METs pela equação da ACSM, sem fonte na tabela; o Compêndio 2024 dá 8,5 (12030). Proposta: citar a ACSM ao lado ou usar 8,5.
+- Musculação, modo "quanto tempo": sem teto (30 kg e 3.000 kcal dão 27 h 13 min). Proposta: mesmo limite de 300 min do outro modo, com aviso.
 
 ### 04/12/2026: calculadora de calorias da natação e calculadora de passos
 

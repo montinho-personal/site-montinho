@@ -80,6 +80,9 @@ const chip = (ativo: boolean) =>
   }`;
 const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: d });
 
+/** kcal arredondada com ponto de milhar (auditoria de 05/12/2026: saía "7615"). */
+const kcalBR = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
+
 export default function CalculadoraCorrida({ placement }: { placement: string }) {
   const [modo, setModo] = useState<Modo>("pace");
   const [pesoTexto, setPesoTexto] = useState("");
@@ -95,7 +98,7 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
 
   const peso = parseNumero(pesoTexto);
   const pesoOk = pesoValido(peso);
-  const km = parseNumero(kmTexto);
+  const km = parseNumero(kmTexto, false);
   const kmOk = kmValidos(km);
   const pace = parsePace(paceTexto);
   const paceOk = paceValido(pace);
@@ -103,13 +106,17 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
   const minutosOk = minutosValidos(minutos);
   const incl = mostrarInclinacao && inclinacaoValida(inclinacao) ? inclinacao : 0;
 
-  const resultado = !pesoOk
+  const resultadoBruto = !pesoOk
     ? null
     : modo === "pace"
       ? kmOk && paceOk ? deDistanciaEPace(km, pace, peso, incl) : null
       : modo === "tempo"
         ? kmOk && minutosOk ? deDistanciaETempo(km, minutos, peso, incl) : null
         : minutosOk && paceOk ? deTempoEPace(minutos, pace, peso, incl) : null;
+  /* O pace calculado (distância e tempo) e a distância calculada (tempo e pace) passam pelos mesmos
+     limites da entrada: 5 km em 1,3 min dava 230 km/h e 350 kcal sem aviso. */
+  const resultadoForaDoLimite = !!resultadoBruto && (!paceValido(resultadoBruto.pace) || !kmValidos(resultadoBruto.km));
+  const resultado = resultadoForaDoLimite ? null : resultadoBruto;
 
   const provas = resultado && pesoOk ? tabelaProvas(resultado.pace, peso, incl) : null;
   const cmp = resultado && pesoOk ? comparaComCaminhada(resultado, peso) : null;
@@ -145,10 +152,10 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
   }
 
   const resumoWhats = resultado
-    ? `${fmt(resultado.km, 2)} km em ${formataRelogio(resultado.minutos * 60)} (pace ${formataPace(resultado.pace)}) ≈ ${arredondaKcal(resultado.kcal)} kcal`
+    ? `${fmt(resultado.km, 2)} km em ${formataRelogio(resultado.minutos * 60)} (pace ${formataPace(resultado.pace)}/km) ≈ ${kcalBR(resultado.kcal)} kcal`
     : null;
   const linhasShare = resultado
-    ? [`${fmt(resultado.km, 2)} km`, `${formataRelogio(resultado.minutos * 60)} · pace ${formataPace(resultado.pace)}`, `≈ ${arredondaKcal(resultado.kcal)} kcal`]
+    ? [`${fmt(resultado.km, 2)} km`, `${formataRelogio(resultado.minutos * 60)} · pace ${formataPace(resultado.pace)}/km`, `≈ ${kcalBR(resultado.kcal)} kcal`]
     : [];
   const idc = (s: string) => `${s}-cor-${placement}`;
 
@@ -157,8 +164,8 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
       <label htmlFor={idc("km")} className="block text-gray-300 text-sm font-medium mb-2">Qual distância?</label>
       <div className="flex flex-wrap items-center gap-2 mb-3">
         {PROVAS.map((p) => (
-          <button key={p.id} type="button" aria-pressed={kmTexto === String(p.km)} className={chip(kmTexto === String(p.km))}
-            onClick={() => { setKmTexto(String(p.km)); trackEvent("running_race_preset", { placement, race: p.id }); }}>
+          <button key={p.id} type="button" aria-pressed={parseNumero(kmTexto, false) === p.km} className={chip(parseNumero(kmTexto, false) === p.km)}
+            onClick={() => { setKmTexto(String(p.km).replace(".", ",")); trackEvent("running_race_preset", { placement, race: p.id }); }}>
             {p.nome}
           </button>
         ))}
@@ -178,7 +185,7 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
     <div>
       <label htmlFor={idc("pace")} className="block text-gray-300 text-sm font-medium mb-2">Em que pace?</label>
       <div className="flex items-center gap-3">
-        <input id={idc("pace")} type="text" inputMode="numeric" autoComplete="off" placeholder="6:00" value={paceTexto}
+        <input id={idc("pace")} type="text" inputMode="decimal" autoComplete="off" placeholder="6:00" value={paceTexto}
           onChange={(e) => setPaceTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("pace-ajuda")} />
         <span className="text-gray-300 text-lg">min/km</span>
       </div>
@@ -272,6 +279,11 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
       </div>
 
       <div aria-live="polite">
+        {resultadoForaDoLimite && (
+          <p className="text-gray-400 text-sm mt-4" data-testid="corrida-fora-do-limite">
+            Essa combinação dá um pace fora do possível (entre 2:24 e 15:00 por km) ou mais de 200 km. Confira se o tempo está em minutos: 1 h 30 é 90.
+          </p>
+        )}
         {resultado && pesoOk && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
@@ -280,10 +292,10 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado</p>
                 <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
-                  {arredondaKcal(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
+                  {kcalBR(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-1">
-                  ≈ {Math.round(kcalPorKm(resultado))} kcal por km · {arredondaKcal(kcalLiquida(resultado, peso))} acima do repouso
+                  ≈ {Math.round(kcalPorKm(resultado))} kcal por km · {kcalBR(kcalLiquida(resultado, peso))} acima do repouso
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -329,7 +341,7 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
                       <tr key={l.prova.id} className="border-b border-white/10">
                         <td className="text-gray-300 py-2.5 pr-4">{l.prova.nome}</td>
                         <td className="text-white py-2.5 pr-4 font-medium tabular-nums">{formataRelogio(l.segundos)}</td>
-                        <td className="text-gray-300 py-2.5 tabular-nums">≈ {arredondaKcal(l.kcal)} kcal</td>
+                        <td className="text-gray-300 py-2.5 tabular-nums">≈ {kcalBR(l.kcal)} kcal</td>
                       </tr>
                     ))}
                   </tbody>
@@ -347,14 +359,13 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
                 <p className="text-gray-300 leading-relaxed mb-2">
                   <strong className="text-white">Correr ou caminhar {fmt(resultado.km, 2)} km?</strong> Caminhando a{" "}
                   {fmt(cmp.velocidadeCaminhada)} km/h você gastaria cerca de{" "}
-                  <strong className="text-white">{arredondaKcal(cmp.caminhadaMesmaDistancia.kcal)} kcal</strong> — contra{" "}
-                  {arredondaKcal(cmp.corrida.kcal)} correndo. A mesma distância custa quase o mesmo, porque o gasto é quase
-                  todo do deslocamento; só que a caminhada levaria {formataRelogio(cmp.caminhadaMesmaDistancia.minutos * 60)}.
+                  <strong className="text-white">{kcalBR(cmp.caminhadaMesmaDistancia.kcal)} kcal</strong> — contra{" "}
+                  {kcalBR(cmp.corrida.kcal)} correndo. Correr custa mais na mesma distância, mas bem menos do que a diferença de tempo faz pensar: a caminhada levaria {formataRelogio(cmp.caminhadaMesmaDistancia.minutos * 60)}.
                 </p>
                 <p className="text-gray-300 leading-relaxed">
                   No <strong className="text-white">mesmo tempo</strong>, a conta vira: em{" "}
                   {formataRelogio(resultado.minutos * 60)} de caminhada você faria {fmt(cmp.caminhadaMesmoTempo.km)} km e
-                  gastaria cerca de {arredondaKcal(cmp.caminhadaMesmoTempo.kcal)} kcal. É por tempo que a corrida ganha, não
+                  gastaria cerca de {kcalBR(cmp.caminhadaMesmoTempo.kcal)} kcal. É por tempo que a corrida ganha, não
                   por quilômetro.
                 </p>
               </div>
@@ -393,10 +404,8 @@ export default function CalculadoraCorrida({ placement }: { placement: string })
                   </p>
                   <p>
                     Descontando o que você gastaria parado nesse tempo, a corrida acrescenta{" "}
-                    <span className="text-white">{arredondaKcal(kcalLiquida(resultado, peso))} kcal</span> ao seu dia — cerca
-                    de {fmt(kcalLiquidaPorKm(resultado, peso) / peso, 2)} kcal por quilo a cada quilômetro. Esse número
-                    líquido é exatamente 1 kcal por quilo por quilômetro em qualquer pace, e é de onde vem a regra
-                    clássica; o bruto acima dele fica em torno de {fmt(kcalPorKm(resultado) / peso, 2)} porque soma o
+                    <span className="text-white">{kcalBR(kcalLiquida(resultado, peso))} kcal</span> ao seu dia — cerca
+                    de {fmt(kcalLiquidaPorKm(resultado, peso) / peso, 2)} kcal por quilo a cada quilômetro. {Math.abs(kcalLiquidaPorKm(resultado, peso) / peso - 1) < 0.02 ? <>Na corrida no plano, esse número líquido é 1 kcal por quilo por quilômetro em qualquer pace, e é de onde vem a regra clássica;</> : <>A regra clássica de 1 kcal por quilo por quilômetro vale para a corrida no plano; aqui o número muda por causa {incl > 0 ? "da inclinação" : "do ritmo de caminhada"};</>} o bruto acima dele fica em torno de {fmt(kcalPorKm(resultado) / peso, 2)} porque soma o
                     repouso do tempo em que você esteve correndo.
                   </p>
                 </div>

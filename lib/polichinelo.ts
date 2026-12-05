@@ -222,11 +222,13 @@ export const MINUTOS_ALERTA = 30;
 /* ───────────────────────── Parsing ───────────────────────── */
 
 /** Aceita vírgula decimal, que é como se escreve peso em português. */
-export function parseNumero(texto: string): number | null {
+export function parseNumero(texto: string, aceitaMilhar = true): number | null {
   const bruto = texto.trim().replace(/^R\$\s*/i, "");
   // Ponto de milhar à brasileira ("1.000", "1.299,90"): sem isso, "1.000"
   // virava 1 e a conta saía de 1 polichinelo, em silêncio.
-  const limpo = /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(bruto)
+  // Em campo de distância (km), "42.195" é a maratona, não 42 mil: quem
+  // chama passa aceitaMilhar = false.
+  const limpo = aceitaMilhar && /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(bruto)
     ? bruto.replace(/\./g, "").replace(",", ".")
     : bruto.replace(",", ".");
   if (limpo === "") return null;

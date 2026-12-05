@@ -71,6 +71,9 @@ const chip = (ativo: boolean) =>
   }`;
 const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: d });
 
+/** kcal arredondada com ponto de milhar (auditoria de 05/12/2026: saía "7615"). */
+const kcalBR = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
+
 export default function CalculadoraMusculacao({ placement }: { placement: string }) {
   const [modo, setModo] = useState<Modo>("tempo");
   const [pesoTexto, setPesoTexto] = useState("");
@@ -129,10 +132,10 @@ export default function CalculadoraMusculacao({ placement }: { placement: string
   }
 
   const resumoWhats = resultado
-    ? `${formataTempo(resultado.minutos)} de musculação ≈ ${arredondaKcal(resultado.kcal)} kcal`
+    ? `${formataTempo(resultado.minutos)} de musculação ≈ ${kcalBR(resultado.kcal)} kcal`
     : null;
   const linhasShare = resultado
-    ? [`${formataTempo(resultado.minutos)} de musculação`, `treino ${esf.nome.toLowerCase()}`, `≈ ${arredondaKcal(resultado.kcal)} kcal`]
+    ? [`${formataTempo(resultado.minutos)} de musculação`, `treino ${esf.nome.toLowerCase()}`, `≈ ${kcalBR(resultado.kcal)} kcal`]
     : [];
   const idc = (s: string) => `${s}-musc-${placement}`;
 
@@ -247,7 +250,7 @@ export default function CalculadoraMusculacao({ placement }: { placement: string
               <div className={modo === "meta" ? "border border-white/15 p-5" : "border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5"}>
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado</p>
                 <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
-                  {arredondaKcal(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
+                  {kcalBR(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
               </div>
               <div className={modo === "meta" ? "border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5" : "border border-white/15 p-5"}>
@@ -269,7 +272,7 @@ export default function CalculadoraMusculacao({ placement }: { placement: string
                       <tr key={l.id} className={`border-b border-white/10 ${l.id === `musc-${tipoId}` ? "text-white" : "text-gray-300"}`}>
                         <td className="py-2.5 pr-4">{l.nome}</td>
                         <td className="py-2.5 pr-4 tabular-nums text-gray-400">{fmt(l.met)} METs</td>
-                        <td className="py-2.5 tabular-nums font-medium">≈ {arredondaKcal(l.kcal)} kcal</td>
+                        <td className="py-2.5 tabular-nums font-medium">≈ {kcalBR(l.kcal)} kcal</td>
                       </tr>
                     ))}
                   </tbody>
@@ -295,13 +298,13 @@ export default function CalculadoraMusculacao({ placement }: { placement: string
               {mostrarMetodo && (
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
-                    <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>. Para {fmt(peso)} kg num treino {esf.nome.toLowerCase()} ({fmt(esf.met)} METs, {esf.origem}), isso dá cerca de {fmt(resultado.kcal / Math.max(resultado.minutos, 0.0001))} kcal por minuto.
+                    <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>. Para {fmt(peso)} kg num treino {esf.nome.toLowerCase()}, de {fmt(esf.met)} METs ({esf.origem}), isso dá cerca de {fmt(resultado.kcal / Math.max(resultado.minutos, 0.0001))} kcal por minuto.
                   </p>
                   <p>
                     O Compêndio mediu a sessão inteira, com as pausas dentro. Por isso o tipo de treino pesa mais que a carga isolada: descanso curto e exercícios grandes são o que sobem o gasto.
                   </p>
                   <p>
-                    Descontando o que você gastaria parado nesse tempo, o treino acrescenta cerca de <span className="text-white">{arredondaKcal(kcalLiquida(resultado, peso))} kcal</span> ao seu dia.
+                    Descontando o que você gastaria parado nesse tempo, o treino acrescenta cerca de <span className="text-white">{kcalBR(kcalLiquida(resultado, peso))} kcal</span> ao seu dia.
                   </p>
                 </div>
               )}

@@ -1,3 +1,4 @@
+import { parseNumero as PN_AUD } from "../lib/polichinelo";
 import { readFileSync } from "fs";
 import { marked } from "marked";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
@@ -176,6 +177,23 @@ ok("a página diz que a regra de 1 kcal/kg/km é acima do repouso", /acima do re
 ok("mostra a conferência contra o Compêndio", /metCorrida\(8\)/.test(tool) && /Compêndio/.test(tool));
 ok("simulação de 1 kg com aviso", /NÃO significa/.test(tool));
 ok("quatro fontes com URL", FONTES_CORRIDA.length === 4 && FONTES_CORRIDA.every((f) => /^https?:\/\//.test(f.url)));
+
+/* Auditoria de 05/12/2026 */
+{
+  const compC = readFileSync("components/corrida/CalculadoraCorrida.tsx", "utf8");
+  const pagC = readFileSync("app/ferramentas/calculadora-corrida/page.tsx", "utf8");
+  const libC = readFileSync("lib/corrida.ts", "utf8");
+  const pn = PN_AUD;
+  ok("auditoria: maratona '42,195' e '42.195' no campo de km são 42,195", pn("42,195", false) === 42.195 && pn("42.195", false) === 42.195 && /parseNumero\(kmTexto, false\)/.test(compC));
+  ok("auditoria: o botão grava a distância com vírgula", /setKmTexto\(String\(p\.km\)\.replace\("\.", ","\)\)/.test(compC));
+  ok("auditoria: pace e km calculados passam pelos limites", /resultadoForaDoLimite = !!resultadoBruto && \(!paceValido/.test(compC));
+  ok("auditoria: campo de pace com teclado que tem vírgula", /idc\("pace"\)\} type="text" inputMode="decimal"/.test(compC));
+  ok("auditoria: sem 'sobe pouco mais de -4%'", !/gasto sobe pouco mais de/.test(pagC));
+  ok("auditoria: METs do Compêndio 2024 (8,5 / 9,3 / 11,8), não os de 2011", /8,5 \(código 12030\), 9,3 \(12050\) e 11,8 \(12080\)/.test(pagC) && !/6,5 METs a 8 km\/h/.test(libC));
+  ok("auditoria: '1 kcal por quilo por km' só quando vale (plano, corrida)", /Math\.abs\(kcalLiquidaPorKm\(resultado, peso\) \/ peso - 1\) < 0\.02/.test(compC));
+  ok("auditoria: kcal com ponto de milhar e '/km' no texto compartilhado", /const kcalBR = /.test(compC) && /formataPace\(resultado\.pace\)\}\/km/.test(compC));
+  ok("auditoria: sem 'a mesma distância custa quase o mesmo'", !/custa quase o mesmo/.test(compC) && !/custa quase o mesmo/.test(pagC));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

@@ -195,7 +195,7 @@ export function fraseContexto(pesoKg: number, r: Resultado, nomeTipo: string): s
   const peso = pesoKg.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
   return (
     `Para uma pessoa de ${peso} kg, ${formataTempo(r.minutos)} de musculação no estilo ` +
-    `${nomeTipo.toLowerCase()} representam um gasto estimado de aproximadamente ${arredondaKcal(r.kcal)} kcal.`
+    `${nomeTipo.toLowerCase()} ${/^1 (h|minuto)/.test(formataTempo(r.minutos)) ? "representa" : "representam"} um gasto estimado de aproximadamente ${arredondaKcal(r.kcal).toLocaleString("pt-BR")} kcal.`
   );
 }
 
