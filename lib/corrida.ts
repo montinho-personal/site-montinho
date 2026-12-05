@@ -92,7 +92,7 @@ export const FONTE_COMPENDIO_CORRIDA: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2024)",
   url: "https://pacompendium.com/running/",
   resumo:
-    "lista a corrida por faixa de velocidade, de cerca de 6,5 METs a 8 km/h até mais de 12 METs acima de 12 km/h. Serve aqui como conferência da equação da ACSM, que é contínua.",
+    "lista a corrida por faixa de velocidade, de 8,5 METs a 8 km/h (código 12030) até 11,8 a 12 km/h (12080). Serve aqui como conferência da equação da ACSM, que é contínua.",
 };
 
 export const FONTES_CORRIDA: Fonte[] = [FONTE_ACSM_CORRIDA, FONTE_COMPENDIO_CORRIDA, FONTE_ACSM, FONTE_HALL];

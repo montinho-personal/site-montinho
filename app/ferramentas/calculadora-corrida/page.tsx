@@ -102,7 +102,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Correr 5 km gasta mais que caminhar 5 km?",
-    answer: `Gasta, mas menos do que parece: cerca de ${arredondaKcal(CMP.corrida.kcal)} kcal correndo contra ${arredondaKcal(CMP.caminhadaMesmaDistancia.kcal)} kcal caminhando, para ${PESO_PADRAO} kg. A mesma distância custa quase o mesmo — a diferença é o tempo: ${formataRelogio(CMP.corrida.minutos * 60)} contra ${formataRelogio(CMP.caminhadaMesmaDistancia.minutos * 60)}. No mesmo tempo, aí sim a corrida gasta muito mais.`,
+    answer: `Gasta, mas menos do que parece: cerca de ${arredondaKcal(CMP.corrida.kcal)} kcal correndo contra ${arredondaKcal(CMP.caminhadaMesmaDistancia.kcal)} kcal caminhando, para ${PESO_PADRAO} kg. A diferença é menor do que a do tempo: ${formataRelogio(CMP.corrida.minutos * 60)} contra ${formataRelogio(CMP.caminhadaMesmaDistancia.minutos * 60)}. No mesmo tempo, aí sim a corrida gasta muito mais.`,
   },
   {
     question: "Qual o tempo de uma maratona no meu pace?",
@@ -263,8 +263,8 @@ export default function CalculadoraCorridaPage() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Do pace mais lento ao mais rápido da tabela, o tempo cai quase um terço e o gasto sobe pouco mais de
-              {" "}{Math.round(((TAB_PACE[TAB_PACE.length - 1].kcal5k - TAB_PACE[0].kcal5k) / TAB_PACE[0].kcal5k) * 100)}%.
+              Do pace mais lento ao mais rápido da tabela, o tempo cai mais de um terço e o gasto praticamente não muda (varia
+              {" "}{Math.abs(Math.round(((TAB_PACE[TAB_PACE.length - 1].kcal5k - TAB_PACE[0].kcal5k) / TAB_PACE[0].kcal5k) * 100))}%).
               Correr mais rápido serve para terminar antes e melhorar o condicionamento — se o objetivo é gasto,
               o que manda é a distância.
             </p>
@@ -371,9 +371,9 @@ export default function CalculadoraCorridaPage() {
               abaixo disso a calculadora troca para a conta da caminhada e avisa na tela.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
-              A conferência contra o {FONTE_COMPENDIO_CORRIDA.rotuloCurto} fecha: a equação dá{" "}
+              A conferência contra o {FONTE_COMPENDIO_CORRIDA.rotuloCurto} fica próxima: a equação dá{" "}
               {fmt(metCorrida(8))} METs a 8 km/h, {fmt(metCorrida(10))} a 10 km/h e {fmt(metCorrida(12))} a 12 km/h,
-              contra as faixas de 8,3, de 9,8 a 10,5 e de 11,8 a 12,3 do Compêndio.
+              contra 8,5 (código 12030), 9,3 (12050) e 11,8 (12080) do Compêndio. A 8 km/h bate; a 10 e a 12 km/h a equação fica de 5% a 13% acima.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
               Os números em destaque são <strong className="text-white">brutos</strong>, como em qualquer tabela de

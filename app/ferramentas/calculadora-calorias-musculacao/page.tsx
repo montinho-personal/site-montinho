@@ -93,7 +93,7 @@ const faixa = (min: number) => `${arredondaKcal(EX(min).kcal)} a ${arredondaKcal
 const faq: ItemFAQ[] = [
   {
     question: "1 hora de musculação queima quantas calorias?",
-    answer: `Para ${PESO_PADRAO} kg, de ${faixa(60)}, do treino tradicional ao circuito com superséries. Com 90 kg, o tradicional passa de ${arredondaKcal(deTempo(60, 90, TRAD.met).kcal)} kcal. Bate com a faixa de 200 a 400 kcal que aparece nas buscas, mas o seu peso e o seu tipo de treino mudam o número: a calculadora faz a sua conta.`,
+    answer: `Para ${PESO_PADRAO} kg, de ${faixa(60)}, do treino tradicional ao circuito com superséries. Com 90 kg, o tradicional passa de ${arredondaKcal(deTempo(60, 90, TRAD.met).kcal)} kcal. Fica perto da faixa de 200 a 400 kcal que aparece nas buscas, mas o seu peso e o seu tipo de treino mudam o número: a calculadora faz a sua conta.`,
   },
   {
     question: "30 minutos de musculação queimam quantas calorias?",
@@ -200,7 +200,7 @@ export default function CalculadoraMusculacaoPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               Para uma pessoa de {PESO_PADRAO} kg, uma hora de musculação gasta de{" "}
               <strong className="text-white">{faixa(60)}</strong>: o menor número é o treino tradicional, com séries de 8 a 15
-              repetições e descanso entre elas; o maior é o circuito com superséries, quase sem pausa.
+              repetições e descanso entre elas; entre os três tipos desta calculadora, o maior é o circuito com superséries, quase sem pausa.
             </p>
             <p className="text-gray-300 leading-relaxed mb-5">
               O que mais muda o número é o <strong className="text-white">peso corporal</strong>, seguido do{" "}
@@ -288,7 +288,7 @@ export default function CalculadoraMusculacaoPage() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Por minuto, o cardio contínuo ganha, e não precisa ser diferente: o papel da musculação é outro. Em déficit, é ela
+              Por minuto, a corrida ganha de qualquer musculação; a caminhada moderada fica acima só do treino tradicional. E não precisa ser diferente: o papel da musculação é outro. Em déficit, é ela
               que avisa o corpo para manter o músculo, e é por isso que quem treina força emagrece com mais gordura e menos
               músculo no peso perdido. Para escolher a ordem, veja{" "}
               <Link href="/blog/cardio-antes-ou-depois-da-musculacao" className={ln}>cardio antes ou depois da musculação</Link>; para
@@ -330,13 +330,12 @@ export default function CalculadoraMusculacaoPage() {
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
               Os METs vêm do {FONTE_COMPENDIO_MUSCULACAO.rotuloCurto}, que {FONTE_COMPENDIO_MUSCULACAO.resumo} A calculadora usa as
-              três entradas como estão: {TIPOS.map((t) => `${t.nome.toLowerCase()} ${fmt(t.met)} METs`).join(", ")}. O Compêndio
-              mediu a sessão inteira, com as pausas dentro, então o tempo que você informa é o do treino todo.
+              três entradas como estão: {TIPOS.map((t) => `${t.nome.toLowerCase()} ${fmt(t.met)} METs`).join(", ")}. O tempo que você informa é o do treino todo, com as pausas dentro.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
               Os números são <strong className="text-white">brutos</strong>. Descontando o que se gastaria parado, 1 hora de treino
               tradicional para {PESO_PADRAO} kg acrescenta cerca de {arredondaKcal(kcalLiquida(EX(60), PESO_PADRAO))} kcal ao dia.
-              O treino pesado ({fmt(PES.met)} METs) fica entre os dois.
+              No circuito ({fmt(CIRC.met)} METs), o líquido da mesma hora é de cerca de {arredondaKcal(kcalLiquida(EX(60, CIRC.met), PESO_PADRAO))} kcal; o treino pesado ({fmt(PES.met)} METs) fica entre os dois.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
               Revisado em 5 de outubro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
