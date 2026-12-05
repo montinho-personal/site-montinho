@@ -14,7 +14,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     readTime: "4 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Arábia Saudita", "Israel Adesanya", "Roman Kopylov", "Mairon Santos"],
@@ -64,7 +64,8 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <p>Ele chega com seis vitórias seguidas, pelo perfil oficial. Para entender como os lutadores se preparam, veja <a href="/blog/treino-de-lutador-mma">treino de lutador de MMA</a> e <a href="/blog/corte-de-peso-ufc">corte de peso no UFC</a>.</p>
 
 <h2>Quem ganhou?</h2>
-<p>O resultado entra no dia do evento em <a href="/blog/resultado-ufc-arabia-saudita-2026">resultado do UFC Arábia Saudita</a>.</p>
+<p><strong>Roman Kopylov venceu Israel Adesanya por decisão unânime</strong> (49-46, 48-47 e 48-47), depois de cinco rounds, no sábado, 5 de dezembro, em Riade. Kopylov entrou na luta poucos dias antes, no lugar de Shara Magomedov, e balançou Adesanya no terceiro round; foi a quinta derrota seguida do ex-campeão.</p>
+<p>Brasileiros: Mairon Santos e Elves Brener venceram por nocaute, Jafel Filho finalizou Bruno Silva, e Gabriel Santos, Marco Tulio e Modestino Rodrigues perderam por decisão. Tudo em <a href="/blog/resultado-ufc-arabia-saudita-2026">resultado do UFC Arábia Saudita</a>.</p>
 
 <h2>Quanto se gasta numa aula de boxe</h2>
 <p>Adesanya é um dos maiores trocadores da história do UFC, e boa parte do treino de quem luta de pé é com luvas. Se você treina boxe ou muay thai e quer saber quanto gasta numa aula, faça a conta com o seu peso na calculadora abaixo.</p>
@@ -74,6 +75,11 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
+<li><a href="https://www.mmamania.com/ufc-results/490169/ufc-saudi-arabia-results-short-notice-roman-kopylov-rocks-israel-adesanya-multiple-times-in-one-sided-win" target="_blank" rel="noopener noreferrer">MMA Mania — UFC Saudi Arabia results: Kopylov rocks Adesanya in one-sided win (5/12/2026)</a></li>
+<li><a href="https://bloodyelbow.com/2026/12/05/israel-adesanya-vs-roman-kopylov-result-legends-losing-streak-continues-at-ufc-saudi-arabia/" target="_blank" rel="noopener noreferrer">Bloody Elbow — Israel Adesanya vs. Roman Kopylov result (5/12/2026)</a></li>
+<li><a href="https://sports.yahoo.com/mma/articles/ufc-saudi-arabia-live-results-123500310.html" target="_blank" rel="noopener noreferrer">Yahoo Sports — UFC Saudi Arabia live results (card completo)</a></li>
+<li><a href="https://www.superlutas.com.br/noticias/385907/jafel-filho-finaliza-compatriota-primeiro-round-ufc-arabia-saudita/" target="_blank" rel="noopener noreferrer">Super Lutas — Jafel Filho finaliza compatriota no primeiro round (5/12/2026)</a></li>
+<li><a href="https://agfight.com/ufc/gabriel-santos-e-superado-nos-pontos-por-promessa-inglesa-no-ufc-arabia-saudita" target="_blank" rel="noopener noreferrer">Ag. Fight — Gabriel Santos é superado nos pontos (5/12/2026)</a></li>
 <li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (troca da luta principal)</a></li>
 <li><a href="https://www.espn.com/mma/story/_/id/50666818/adesanya-face-kopylov-magomedov-pulls-illness" target="_blank" rel="noopener noreferrer">ESPN — Adesanya to face Kopylov after UFC pulls Magomedov from bout with illness</a></li>
 <li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Kopylov (página oficial, card, categorias, horários e transmissão, conferida em 03/12/2026)</a></li>
@@ -99,7 +105,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     readTime: "3 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Arábia Saudita", "brasileiros no UFC", "Mairon Santos", "Jafel Filho"],
@@ -124,7 +130,15 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <p>O card preliminar começa às <strong>12h</strong> e o card principal às <strong>15h</strong>, no horário de Brasília. A transmissão é no Paramount+. A ordem exata das lutas pode mudar até o dia do evento.</p>
 
 <h2>Quem ganhou? Os resultados dos brasileiros</h2>
-<p>Os resultados entram no dia em <a href="/blog/resultado-ufc-arabia-saudita-2026">resultado do UFC Arábia Saudita</a>.</p>
+<table><thead><tr><th>Luta</th><th>Resultado</th></tr></thead><tbody>
+<tr><td><strong>Mairon Santos</strong> x Akbar Abdullaev</td><td><strong>Mairon venceu</strong> por nocaute (chute na cabeça) aos 44 segundos do 2º round</td></tr>
+<tr><td><strong>Gabriel Santos</strong> x Luke Riley</td><td>Riley venceu por decisão unânime</td></tr>
+<tr><td><strong>Bruno Silva</strong> x <strong>Jafel Filho</strong></td><td><strong>Jafel Filho venceu</strong> por finalização no 1º round</td></tr>
+<tr><td><strong>Marco Tulio</strong> x Jun Yong Park</td><td>Park venceu por decisão dividida</td></tr>
+<tr><td><strong>Modestino Rodrigues</strong> x Matthieu Lethô-Duclos</td><td>Lethô-Duclos venceu por decisão unânime</td></tr>
+<tr><td><strong>Elves Brener</strong> x Mateusz Rębecki</td><td><strong>Elves Brener venceu</strong> por nocaute técnico (socos) no 2º round</td></tr>
+</tbody></table>
+<p>Na luta principal, Roman Kopylov venceu Israel Adesanya por decisão unânime. Detalhes e fontes em <a href="/blog/resultado-ufc-arabia-saudita-2026">resultado do UFC Arábia Saudita</a>.</p>
 
 <h2>Como os lutadores chegam à balança</h2>
 <p>Todos passam pela pesagem na véspera, e muitos fazem corte de peso. Entenda o processo em <a href="/blog/corte-de-peso-ufc">corte de peso no UFC</a>, e como eles treinam em <a href="/blog/treino-de-lutador-mma">treino de lutador de MMA</a>.</p>
@@ -134,6 +148,11 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
+<li><a href="https://www.mmamania.com/ufc-results/490169/ufc-saudi-arabia-results-short-notice-roman-kopylov-rocks-israel-adesanya-multiple-times-in-one-sided-win" target="_blank" rel="noopener noreferrer">MMA Mania — UFC Saudi Arabia results: Kopylov rocks Adesanya in one-sided win (5/12/2026)</a></li>
+<li><a href="https://bloodyelbow.com/2026/12/05/israel-adesanya-vs-roman-kopylov-result-legends-losing-streak-continues-at-ufc-saudi-arabia/" target="_blank" rel="noopener noreferrer">Bloody Elbow — Israel Adesanya vs. Roman Kopylov result (5/12/2026)</a></li>
+<li><a href="https://sports.yahoo.com/mma/articles/ufc-saudi-arabia-live-results-123500310.html" target="_blank" rel="noopener noreferrer">Yahoo Sports — UFC Saudi Arabia live results (card completo)</a></li>
+<li><a href="https://www.superlutas.com.br/noticias/385907/jafel-filho-finaliza-compatriota-primeiro-round-ufc-arabia-saudita/" target="_blank" rel="noopener noreferrer">Super Lutas — Jafel Filho finaliza compatriota no primeiro round (5/12/2026)</a></li>
+<li><a href="https://agfight.com/ufc/gabriel-santos-e-superado-nos-pontos-por-promessa-inglesa-no-ufc-arabia-saudita" target="_blank" rel="noopener noreferrer">Ag. Fight — Gabriel Santos é superado nos pontos (5/12/2026)</a></li>
 <li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (troca da luta principal)</a></li>
 <li><a href="https://www.espn.com/mma/story/_/id/50666818/adesanya-face-kopylov-magomedov-pulls-illness" target="_blank" rel="noopener noreferrer">ESPN — Adesanya to face Kopylov after UFC pulls Magomedov from bout with illness</a></li>
 <li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Kopylov (página oficial, card, categorias e horários, conferida em 25/11/2026)</a></li>
@@ -157,23 +176,26 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-25",
+    updatedAt: "2026-12-05",
     readTime: "3 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Arábia Saudita", "resultado UFC", "Israel Adesanya", "Mairon Santos"],
     content: `<img src="/blog-images/resultado-ufc-arabia-saudita-2026-capa.webp" alt="Capa: resultado do UFC Arábia Saudita, quem venceu em 5/12" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<blockquote><p><strong>O resultado entra aqui no dia do evento.</strong> O UFC Arábia Saudita é no sábado, 5 de dezembro de 2026, em Riade, com card principal às 15h (Brasília). Cada resultado é publicado quando houver fonte oficial ou dois veículos.</p></blockquote>
+<blockquote><p><strong>O UFC Arábia Saudita terminou.</strong> Resultados de 5 de dezembro de 2026, em Riade, conferidos em pelo menos dois veículos (o site oficial do UFC não abriu neste ambiente).</p></blockquote>
 
 <h2>Quem ganhou Adesanya x Kopylov?</h2>
-<p>Aguardando o evento (5/12).</p>
+<p><strong>Roman Kopylov venceu Israel Adesanya por decisão unânime</strong> (49-46, 48-47 e 48-47), depois de cinco rounds, no sábado, 5 de dezembro, em Riade. Kopylov entrou na luta poucos dias antes, no lugar de Shara Magomedov, e balançou Adesanya no terceiro round; foi a quinta derrota seguida do ex-campeão.</p>
+<p>Na luta co-principal, Ian Machado Garry venceu Yaroslav Amosov por nocaute técnico no 4º round.</p>
 
 <h2>Resultados dos brasileiros no UFC Arábia Saudita</h2>
+<p>Três vitórias e três derrotas: Mairon Santos e Elves Brener nocautearam, e Jafel Filho finalizou Bruno Silva no duelo brasileiro.</p>
 <table><thead><tr><th>Luta</th><th>Resultado</th></tr></thead><tbody>
-<tr><td><strong>Mairon Santos</strong> x Akbar Abdullaev</td><td>Aguardando o evento (5/12)</td></tr>
-<tr><td><strong>Gabriel Santos</strong> x Luke Riley</td><td>Aguardando o evento (5/12)</td></tr>
-<tr><td><strong>Bruno Silva</strong> x <strong>Jafel Filho</strong></td><td>Aguardando o evento (5/12)</td></tr>
-<tr><td><strong>Marco Tulio</strong> x Jun Yong Park</td><td>Aguardando o evento (5/12)</td></tr>
-<tr><td><strong>Modestino Rodrigues</strong> x Matthieu Duclos</td><td>Aguardando o evento (5/12)</td></tr>
-<tr><td><strong>Elves Brener</strong> x Mateusz Rębecki</td><td>Aguardando o evento (5/12)</td></tr>
+<tr><td><strong>Mairon Santos</strong> x Akbar Abdullaev</td><td><strong>Mairon venceu</strong> por nocaute (chute na cabeça) aos 44 segundos do 2º round</td></tr>
+<tr><td><strong>Gabriel Santos</strong> x Luke Riley</td><td>Riley venceu por decisão unânime</td></tr>
+<tr><td><strong>Bruno Silva</strong> x <strong>Jafel Filho</strong></td><td><strong>Jafel Filho venceu</strong> por finalização no 1º round</td></tr>
+<tr><td><strong>Marco Tulio</strong> x Jun Yong Park</td><td>Park venceu por decisão dividida</td></tr>
+<tr><td><strong>Modestino Rodrigues</strong> x Matthieu Lethô-Duclos</td><td>Lethô-Duclos venceu por decisão unânime</td></tr>
+<tr><td><strong>Elves Brener</strong> x Mateusz Rębecki</td><td><strong>Elves Brener venceu</strong> por nocaute técnico (socos) no 2º round</td></tr>
 </tbody></table>
 <p>O card completo, os horários e onde assistir estão em <a href="/blog/ufc-arabia-saudita-adesanya-magomedov">UFC Arábia Saudita: horário, card e onde assistir</a>, e quem é cada brasileiro em <a href="/blog/brasileiros-ufc-arabia-saudita">brasileiros no UFC Arábia Saudita</a>.</p>
 
@@ -182,13 +204,19 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
+<li><a href="https://www.mmamania.com/ufc-results/490169/ufc-saudi-arabia-results-short-notice-roman-kopylov-rocks-israel-adesanya-multiple-times-in-one-sided-win" target="_blank" rel="noopener noreferrer">MMA Mania — UFC Saudi Arabia results: Kopylov rocks Adesanya in one-sided win (5/12/2026)</a></li>
+<li><a href="https://bloodyelbow.com/2026/12/05/israel-adesanya-vs-roman-kopylov-result-legends-losing-streak-continues-at-ufc-saudi-arabia/" target="_blank" rel="noopener noreferrer">Bloody Elbow — Israel Adesanya vs. Roman Kopylov result (5/12/2026)</a></li>
+<li><a href="https://sports.yahoo.com/mma/articles/ufc-saudi-arabia-live-results-123500310.html" target="_blank" rel="noopener noreferrer">Yahoo Sports — UFC Saudi Arabia live results (card completo)</a></li>
+<li><a href="https://www.superlutas.com.br/noticias/385907/jafel-filho-finaliza-compatriota-primeiro-round-ufc-arabia-saudita/" target="_blank" rel="noopener noreferrer">Super Lutas — Jafel Filho finaliza compatriota no primeiro round (5/12/2026)</a></li>
+<li><a href="https://agfight.com/ufc/gabriel-santos-e-superado-nos-pontos-por-promessa-inglesa-no-ufc-arabia-saudita" target="_blank" rel="noopener noreferrer">Ag. Fight — Gabriel Santos é superado nos pontos (5/12/2026)</a></li>
 <li><a href="https://www.ufc.com/news/updates-ufc-saudi-arabia" target="_blank" rel="noopener noreferrer">UFC — Updates to UFC Saudi Arabia (troca da luta principal)</a></li>
 <li><a href="https://www.espn.com/mma/story/_/id/50666818/adesanya-face-kopylov-magomedov-pulls-illness" target="_blank" rel="noopener noreferrer">ESPN — Adesanya to face Kopylov after UFC pulls Magomedov from bout with illness</a></li>
 <li><a href="https://www.ufc.com.br/event/ufc-fight-night-december-05-2026" target="_blank" rel="noopener noreferrer">UFC — UFC Arábia Saudita: Adesanya x Kopylov (página oficial, conferida em 25/11/2026)</a></li>
 </ul>`,
     faq: [
-      { question: "Quem ganhou Adesanya x Kopylov?", answer: "A luta é no sábado, 5 de dezembro de 2026. O resultado entra nesta página no dia, com fonte oficial ou de dois veículos." },
-      { question: "Quando é o UFC Arábia Saudita?", answer: "Sábado, 5 de dezembro de 2026, em Riade. Card preliminar às 12h e principal às 15h, horário de Brasília." },
+      { question: "Quem ganhou Adesanya x Kopylov?", answer: "Roman Kopylov, por decisão unânime (49-46, 48-47 e 48-47), em 5 de dezembro de 2026, em Riade. Foi a quinta derrota seguida de Adesanya." },
+      { question: "Como foram os brasileiros no UFC Arábia Saudita?", answer: "Mairon Santos e Elves Brener venceram por nocaute, Jafel Filho finalizou Bruno Silva, e Gabriel Santos, Marco Tulio e Modestino Rodrigues perderam por decisão." },
+      { question: "Quando foi o UFC Arábia Saudita?", answer: "Sábado, 5 de dezembro de 2026, em Riade. O card preliminar começou às 12h e o principal às 15h, horário de Brasília." },
     ],
   },
   {
