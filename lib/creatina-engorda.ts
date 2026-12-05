@@ -41,10 +41,21 @@ export const CREATINA_ENGORDA_POSTS: BlogPost[] = [
       "Creatina engorda ou não? A diferença entre ganhar peso e ganhar gordura, por que a balança sobe no começo e como tomar a dose certa para o seu peso.",
     category: "Suplementação",
     date: "2026-11-04",
+    updatedAt: "2026-12-05",
     readTime: "6 min",
     author: "Montinho",
     tags: ["creatina", "creatina engorda", "suplementação", "retenção de líquido", "emagrecimento"],
     faq: [
+      {
+        question: "Creatina engorda se não treinar?",
+        answer:
+          "Não engorda: sem treino ela continua sem calorias que virem gordura, mas a balança pode subir pela água no músculo. Uma revisão de 2025 viu algum benefício muscular mesmo sem exercício, sobretudo em quem tem estoque baixo; o ganho de músculo de verdade vem com o treino.",
+      },
+      {
+        question: "Creatina incha a barriga ou o rosto?",
+        answer:
+          "A água que a creatina leva fica dentro do músculo, não embaixo da pele, então não deveria arredondar o rosto. Se a barriga estufar, não é essa água; observe se acontece depois da dose e converse com o seu nutricionista.",
+      },
       {
         question: "Creatina engorda?",
         answer:
@@ -110,6 +121,12 @@ export const CREATINA_ENGORDA_POSTS: BlogPost[] = [
 <p>Pode, e costuma ser uma boa ideia. Em déficit calórico, a força tende a cair, e a creatina ajuda a segurar o desempenho no treino. Treinar pesado durante a dieta é o que avisa o corpo para manter o músculo.</p>
 <p>O único cuidado é com a leitura da balança. Se você começar a creatina e a dieta na mesma semana, o peso pode não descer como esperava nos primeiros dias, por causa da água no músculo. Dê duas ou três semanas antes de concluir que a dieta não está funcionando.</p>
 
+<h2>Creatina engorda se não treinar?</h2>
+<p>Também não engorda: sem treino, ela continua sem caloria que vire gordura, e a balança pode subir do mesmo jeito, pela água que entra no músculo junto com a creatina. A segunda revisão do mesmo grupo de pesquisadores, de 2025, conclui que a creatina traz algum benefício para o músculo mesmo sem exercício, principalmente em quem tem estoque baixo (vegetarianos e idosos) e nos estudos com fase de saturação. Mas o ganho de músculo que aparece no espelho vem do treino: a creatina ajuda você a render mais na série, e é a série que constrói o músculo.</p>
+
+<h2>Creatina incha o rosto ou a barriga?</h2>
+<p>A água que a creatina leva fica dentro da fibra muscular, não embaixo da pele, então ela não deveria deixar o rosto redondo. Se a barriga estufar, não é a água da creatina; vale observar se acontece logo depois da dose e conversar com o seu nutricionista. A diferença entre água no músculo e inchaço está em <a href="/blog/creatina-retencao-de-liquido-mito">creatina causa retenção de líquido?</a>.</p>
+
 <h2>Creatina engorda a mulher?</h2>
 <p>Não. Os estudos valem para homens e mulheres: a creatina não aumenta a gordura. O receio costuma vir da oscilação de peso do começo, que algumas mulheres percebem mais por causa da variação do ciclo menstrual. Mais detalhes em <a href="/blog/creatina-para-mulheres">creatina para mulheres</a>.</p>
 
@@ -127,6 +144,7 @@ export const CREATINA_ENGORDA_POSTS: BlogPost[] = [
 <h2>Fontes</h2>
 <ul>
 <li><a href="https://link.springer.com/article/10.1186/s12970-021-00412-w" target="_blank" rel="noopener noreferrer">Antonio J. et al. Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show? Journal of the International Society of Sports Nutrition, 2021</a> (PMID 33557850)</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11703406/" target="_blank" rel="noopener noreferrer">Antonio J. et al. Part II. Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show? Journal of the International Society of Sports Nutrition, 2025</a> (PMID 39720835)</li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/28615996/" target="_blank" rel="noopener noreferrer">Kreider R. B. et al. International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine. Journal of the International Society of Sports Nutrition, 2017</a></li>
 </ul>
 
