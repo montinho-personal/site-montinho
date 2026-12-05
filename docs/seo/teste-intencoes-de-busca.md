@@ -2356,3 +2356,22 @@ Evidência: `docs/seo/serp/gta-6-novas-pautas-2026-12-04.json` (SerpApi: 6 autoc
 - Ficou de fora: nada que valha artigo.
 - Itens de "viram seção": os 2 do dia foram as seções de cardio e foco do GTA 6 (aplicadas hoje, a pedido do Montinho). Os 3 antigos seguem sem fonte.
 - Título: sem proposta; o atual já tem "quanto custa personal trainer em Alphaville".
+
+## 2026-12-05 (rotina diária) — Revisão de `creatina-engorda` (escolhido pelo Search Console)
+
+A fila de "Revisões pendentes" acabou em 04/12. Escolha pelo Search Console (07/11 a 04/12): 2.926 impressões, 0 clique, posição 9,2, a página com mais impressões entre as de posição 5 a 20 sem clique.
+
+Evidência: `docs/seo/serp/creatina-engorda-2026-12-05.json` (SerpApi, celular, São Paulo; 2 da cota; visão de IA veio na primeira chamada).
+
+- Autocompletar: ✅ "engorda ou emagrece", "engorda ou não", "mulher" (já havia H2); ✅ "se tomar sem treinar", "se não treinar", "se não fizer exercício" (H2 e FAQ novos, com a revisão Part II de Antonio et al. 2025, PMID 39720835: algum benefício muscular sem exercício, mais em quem tem estoque baixo e com saturação); ✅ "incha", "o rosto", "incha a barriga", "barriga" (H2 e FAQ novos: a água fica dentro do músculo; barriga estufada não é essa água, sem causa afirmada por falta de fonte); ✅ "como tomar" (já havia); ❌ "quantos quilos", "em quanto tempo" (sem número confirmado na fonte primária, decisão de 04/11 mantida; o texto já diz que é efeito dos primeiros dias); ❌ "na menopausa" (sem fonte específica aberta; possível pauta).
+- PAA: ✅ "A creatina emagrece ou define?" (já: "engorda ou emagrece"); ✅ "O que acontece se eu tomar creatina e não malhar?" (H2 novo); ❌ "Qual é a marca de creatina mais indicada?" (marca, não cabe); ❌ "O que a creatina faz no cabelo?" (fora do tema da página; vira candidata a pauta).
+- Outras pesquisas: não vieram.
+- Visão de IA: "não engorda, não tem calorias relevantes"; água dentro do músculo "1 a 2 kg nas primeiras semanas" (número sem fonte primária confirmada, não entrou); ganho de massa magra; desconforto digestivo com doses altas; cita Integralmedica (rede social) e outros. O lead do artigo já responde do mesmo jeito direto.
+- Quem ranqueia: Instagram (1, 7, 8), blog de farmácia (2), Facebook (3, 5), blog Wise Health (4), Correio Braziliense (6). Concorrência fraca: prioridade boa.
+- updatedAt 05/12.
+
+**Ficou de fora:** "creatina faz cair cabelo" (já coberto: seção e FAQ "Creatina causa queda de cabelo?" em `creatina-para-hipertrofia`; não vale artigo novo); "creatina na menopausa" (cabe em `creatina-para-mulheres` se houver fonte); "marca" (não cabe).
+
+**Itens de "viram seção":** nenhum disponível com fonte (os 3 antigos seguem sem fonte).
+
+**Título:** sem proposta. O atual ("Creatina Engorda? O Que Sobe na Balança e Por Quê") já responde à busca; com 0 clique na posição 9, a medição vem depois desta revisão.
