@@ -2375,3 +2375,29 @@ Evidência: `docs/seo/serp/creatina-engorda-2026-12-05.json` (SerpApi, celular, 
 **Itens de "viram seção":** nenhum disponível com fonte (os 3 antigos seguem sem fonte).
 
 **Título:** sem proposta. O atual ("Creatina Engorda? O Que Sobe na Balança e Por Quê") já responde à busca; com 0 clique na posição 9, a medição vem depois desta revisão.
+
+## 2026-12-06 (rotina diária) — Revisão de `como-fazer-puxada-fechada` (escolhido pelo Search Console)
+
+Escolha pelo Search Console (07/11 a 04/12): 12.050 impressões, 6 cliques, posição 16,4, a página de blog com mais impressões entre as de posição 5 a 20. Consultas da página (últimos 28 dias): "puxada fechada" 4.837 impressões (posição 7,7, 1 clique), "puxada aberta" 550 (30,3), "puxada fechada barra reta" 332 (7,5), "puxada fechada neutra" 241 (10,7), "puxada alta fechada" 209, "puxada frontal fechada" 164, "puxada fechada pronada" 68, "puxada fechada triangulo" 63, "puxada fechada barra reta trabalha qual musculo" 36.
+
+Evidência: `docs/seo/serp/como-fazer-puxada-fechada-2026-12-06.json` (SerpApi, celular, São Paulo, busca "puxada fechada"; 2 da cota; visão de IA veio na primeira chamada).
+
+- Autocompletar: ✅ "supinada", "triangulo", "barra reta", "neutra", "pronada", "pegada supinada", "pegada neutra" (H2 novo com tabela das três pegadas); ✅ "barra reta trabalha qual musculo" (H3 novo); ✅ "na polia", "maquina", "pulley", "articulada" (definição e FAQ nova); ✅ "costas" (músculos); ❌ "anatômica" e "na barra" (sem fonte para a barra anatômica; "na barra" é a barra fixa, já coberta em `barra-fixa-vs-puxada`).
+- PAA: ✅ "Qual a diferença entre puxada alta aberta e fechada?" (tabela refeita com os estudos e FAQ); ✅ "Qual exercício pode substituir puxada pronada?" (FAQ em `como-fazer-pulldown-puxada-frontal`); ❌ "Quais são 6 exercícios para fortalecer as costas?" (já coberto: `treino-de-costas-hipertrofia`); ❌ "Quantas vezes é ideal fazer musculação por semana?" (já coberto: `frequencia-de-treino`).
+- Outras pesquisas: não vieram.
+- Visão de IA: definição em uma frase (polia alta, mãos próximas, latíssimo do dorso), lista de músculos e passo a passo em 5 itens; **já cita o site** (fonte 7 de 12), ao lado de TikTok, Instagram, YouTube, RepCount, Hipertrofia.org e Treino Mestre. O lead foi reescrito no mesmo formato direto (o que é, músculos, pegadas).
+- Quem ranqueia: Instagram (1), TikTok (2), Hercules (3), YouTube Shorts (4), mais 4 vídeos e 10 vídeos curtos. Formato: busca dominada por vídeo; texto sozinho dificilmente passa dos vídeos, mas a concorrência em texto é fraca e a visão de IA já usa a página.
+- O que mudou no texto: saiu a divisão "aberta dá largura, fechada dá espessura" (sem fonte) e entraram os estudos: Lusk et al. 2010 (PMID 20543740: pronada ativa mais o dorsal que a supinada, sem efeito da largura; bíceps e trapézio médio iguais), Andersen et al. 2014 (PMID 24662157: ativação parecida entre larguras; 6RM de 80,3 kg na fechada contra 77,3 kg na aberta) e Signorile et al. 2002 (PMID 12423182: aberta pela frente ativou mais o dorsal que a fechada). Resumos conferidos no Europe PMC. Corrigida a FAQ que dizia que barra reta "muda o exercício para puxada aberta". Saíram frases sem fonte ou com promessa ("perde metade do estímulo hipertrófico", "pode irritar impingement", "sinta a diferença em poucas semanas"). Entraram "Não se compare", seção de fontes e 3 FAQs (supinada e bíceps, barra reta, pulley/máquina/articulada).
+- Canibalização: `como-fazer-pulldown-puxada-frontal` fica com a puxada aberta e a técnica geral; este fica com a pegada fechada e as três pegadas. Os dois se linkam.
+- updatedAt 06/12.
+
+**Ficou de fora:** nada que valha artigo novo. "6 exercícios para costas" e "quantas vezes por semana" já têm artigo; "barra anatômica" não tem fonte.
+
+**Itens de "viram seção" aplicados (os 3 antigos seguem sem fonte; estes dois vieram da pesquisa de hoje):**
+1. "Puxada aberta ou fechada: qual a diferença?" (Search Console: "puxada aberta" 550 impressões na posição 30, caindo no artigo errado): H2 novo em `como-fazer-pulldown-puxada-frontal`, com Andersen 2014 e Lusk 2010, e a FAQ "largura ou espessura" corrigida pelos mesmos estudos.
+2. "Qual exercício pode substituir a puxada pronada?" (PAA): FAQ nova em `como-fazer-pulldown-puxada-frontal`. updatedAt 06/12.
+
+**Título e descrição (proposta, não aplicada):** linha de base 12.050 impressões, 6 cliques, CTR 0,05%, posição 16,4 (07/11 a 04/12).
+- ATUAL: "Como Fazer Puxada Fechada: Técnica Correta" / "Técnica da puxada fechada (pegada neutra): músculos trabalhados, diferença para puxada aberta, posição do tronco e como usar para espessura de costas."
+- PROPOSTA: "Puxada Fechada: Supinada, Neutra ou Barra Reta? Como Fazer" / "Puxada fechada é a puxada na polia alta com as mãos próximas e trabalha o grande dorsal. Veja o que muda com triângulo, barra reta ou supinada e qual ativa mais."
+- MOTIVO: as palavras digitadas são "supinada", "triângulo", "barra reta", "neutra" e "pronada"; "técnica correta" não aparece. A descrição atual promete "espessura", que o texto não sustenta mais.
