@@ -89,3 +89,31 @@ E um detalhe importante: em pessoas de setenta a setenta e nove anos, o que mais
 
 Então faz assim: treino de força pelo menos duas vezes por semana, para o corpo todo, junto com caminhada ou outro aeróbico. E não se compare com ninguém. Seu ponto de partida é só seu. Quantas vezes você treinou força essa semana? Comenta aí.
 ```
+
+## 5. Segunda versão (06/12/2026, refeita a pedido do Montinho)
+
+Roteiro mais enxuto (84 s), visual no padrão das capas do site (papel creme, vermelho, preto e mostarda), barra de progresso por cena, legenda com a palavra falada em destaque e cenas sincronizadas frase a frase pelas pausas da narração. Narração na voz clonada do Montinho no Kairogen (eleven-v4, 12 créditos, geração 6b15bdfa724639784dee6d19), acelerada 10%. Mudança de conteúdo: "30 a 60 minutos foi a faixa com o melhor resultado" no lugar de "já aparecem ligados".
+
+```
+Se você ficar muito doente amanhã, o que vai te ajudar a aguentar? Pensa na resposta.
+
+Não é a barriga chapada. É o seu músculo. E, principalmente, a sua força.
+
+Funciona assim: o músculo é a despensa de proteína do corpo. Na doença grave, o corpo abre essa despensa para manter os órgãos, a defesa e a cicatrização.
+
+E ela esvazia rápido. Em pacientes graves de UTI, um músculo da coxa perdeu quase dezoito por cento do tamanho em dez dias.
+
+Outro estudo: mais de três mil mulheres com câncer de mama. As que tinham pouco músculo tiveram um risco de morrer quarenta e um por cento maior.
+
+Atenção: isso mostra que as duas coisas andam juntas. Não prova que uma causa a outra.
+
+E músculo em movimento conversa com o corpo. Num experimento, parado, a inflamação subiu. Pedalando por três horas, não subiu.
+
+O problema: a gente perde músculo sem perceber. Nos estudos, a queda aparece no fim dos quarenta anos, principalmente nas pernas. Quantos anos você tem? Comenta aí.
+
+A boa notícia: precisa de pouco. Nos estudos, trinta a sessenta minutos de treino de força por semana foi a faixa com o melhor resultado: de dez a vinte por cento menos risco de morrer.
+
+E em idosos, de setenta a setenta e nove anos, a força pesou mais do que o tamanho do músculo.
+
+Resumindo: treino de força duas vezes por semana, corpo todo, mais um aeróbico. E não se compare com ninguém: seu ponto de partida é só seu. Quantas vezes você treinou essa semana?
+```
