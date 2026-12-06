@@ -146,6 +146,14 @@ export const LINKS: Record<string, LinkControlado> = {
   "ig-musculo-vida": { destino: "/blog/quanto-treinar-por-semana-para-viver-mais", utm_source: "instagram", utm_medium: "organic_social", utm_campaign: "reels", utm_content: "musculo_forte_protege", tipo: "social" },
   "yt-musculo-vida": { destino: "/blog/quanto-treinar-por-semana-para-viver-mais", utm_source: "youtube", utm_medium: "video", utm_campaign: "musculo_forte_protege", utm_content: "descricao", tipo: "social" },
   "wa-musculo-vida": { destino: "/blog/quanto-treinar-por-semana-para-viver-mais", utm_source: "whatsapp", utm_medium: "status", utm_campaign: "status", utm_content: "musculo_forte_protege", tipo: "social" },
+  /*
+   * Vídeo "30 minutos de bicicleta gastam quantas calorias?" (06/12/2026): a
+   * escada de gasto por velocidade para 70 kg. Leva à calculadora, que é a
+   * chamada do fim do vídeo. Um código por rede.
+   */
+  "yt-bike": { destino: "/ferramentas/calculadora-calorias-bicicleta", utm_source: "youtube", utm_medium: "video", utm_campaign: "calorias_bicicleta", utm_content: "descricao", tipo: "social" },
+  "ig-bike": { destino: "/ferramentas/calculadora-calorias-bicicleta", utm_source: "instagram", utm_medium: "organic_social", utm_campaign: "reels", utm_content: "calorias_bicicleta", tipo: "social" },
+  "wa-bike": { destino: "/ferramentas/calculadora-calorias-bicicleta", utm_source: "whatsapp", utm_medium: "status", utm_campaign: "status", utm_content: "calorias_bicicleta", tipo: "social" },
 };
 
 export function urlDoLink(slug: string, extra: Record<string, string> = {}): string | null {
