@@ -61,3 +61,31 @@ mesmo vídeo: "Quantas vezes você treina força por semana? 0 / 1 / 2 / 3+".
 Links rastreados (publicados em `lib/crm/links.ts` antes do envio):
 `/l/ig-musculo-vida`, `/l/yt-musculo-vida`, `/l/wa-musculo-vida`, todos para
 `/blog/quanto-treinar-por-semana-para-viver-mais`.
+
+## 4. Versão final narrada (06/12/2026)
+
+Roteiro revisto para ficar mais simples (frases curtas, uma ideia por cena, "andar junto não é prova", sem jargão como "marcador" ou "TNF"). Narração na voz clonada do Montinho no Kairogen (eleven-v4, 15 créditos, geração 6b15bbb8724639784dee40ff), acelerada 8%. Vídeo de 100 s, 1080×1920, legenda em blocos curtos, fonte de cada estudo no pé da cena.
+
+```
+Deixa eu te fazer uma pergunta. Se um dia você ficar muito doente, o que vai te ajudar a aguentar?
+
+Não é a barriga chapada. É o seu músculo. E principalmente a sua força. Vou te mostrar com estudos.
+
+Pensa no músculo como uma despensa cheia de proteína. Quando você fica muito doente, o corpo abre essa despensa e tira proteína para cuidar dos órgãos, da defesa e da cicatrização.
+
+E essa despensa esvazia rápido. Em pacientes graves na UTI, um músculo da coxa perdeu quase dezoito por cento do tamanho em só dez dias.
+
+Agora olha isso. Num estudo com mais de três mil mulheres com câncer de mama, as que tinham pouco músculo tiveram um risco de morrer quarenta e um por cento maior.
+
+Mas atenção: isso mostra que as duas coisas andam juntas. Não prova que uma causa a outra.
+
+E tem mais. Músculo em movimento manda recados para o corpo todo. Num experimento, quando os voluntários ficaram parados, a inflamação subiu. Quando pedalaram por três horas, ela não subiu.
+
+O problema é que a gente perde músculo sem perceber. Comparando pessoas de idades diferentes, a queda fica clara a partir do fim dos quarenta, principalmente nas pernas. Quantos anos você tem? Me conta nos comentários.
+
+E quanto precisa treinar? Bem menos do que parece. Nos estudos, quem fazia de trinta a sessenta minutos de treino de força por semana tinha de dez a vinte por cento menos risco de morrer.
+
+E um detalhe importante: em pessoas de setenta a setenta e nove anos, o que mais fez diferença foi a força das pernas e das mãos. Mais do que o tamanho do músculo.
+
+Então faz assim: treino de força pelo menos duas vezes por semana, para o corpo todo, junto com caminhada ou outro aeróbico. E não se compare com ninguém. Seu ponto de partida é só seu. Quantas vezes você treinou força essa semana? Comenta aí.
+```
