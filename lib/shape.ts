@@ -355,3 +355,9 @@ export const ARTIGOS_COM_SHAPE: string[] = ["resultado-212-mr-olympia-2026", "re
   "resultado-bikini-olympia-2026",
   "resultado-fit-model-olympia-2026",
 ];
+
+/** Faixa de ganho total da jornada. "+0 a +0 kg" não diz nada: quando o teto arredonda para zero, a tela fala em menos de 1 kg. */
+export function fmtGanhoTotal(lo: number, hi: number): string {
+  const a = Math.round(Math.max(0, lo)), b = Math.round(Math.max(0, hi));
+  return b < 1 ? "menos de 1 kg de massa magra no total" : `+${a} a +${b} kg de massa magra no total`;
+}

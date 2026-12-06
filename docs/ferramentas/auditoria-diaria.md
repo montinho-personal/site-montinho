@@ -21,8 +21,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 10 | `/ferramentas/calculadora-passos` | 6311 | 13 | 04/12/2026 | Contas certas pela fórmula da página (6 casos e a tabela de 50 células; METs 3,0/3,8/4,8 do Compêndio 2024; Paluch, Ding e Tudor-Locke conferidos). 8 correções ("faltam 0 passos", milhar nas kcal, "1 dias", "0 km", erro que não sumia, passos decimais, ressalva do Ding) e teste novo `scripts/passos-test.ts`; gasto líquido no "1 kg" e passada padrão de 70 cm aplicados em 04/12 (aprovados pelo Montinho) |
 | 11 | `/ferramentas/calculadora-calorias-musculacao` | 5744 | 7 | 05/12/2026 | Contas certas (6 casos, 39 células das tabelas e o FAQ; METs 3,5/5,0/5,8 do Compêndio 2024 conferidos no PDF). 8 correções de texto e formato (milhar nas kcal, "representa" no singular, "cardio contínuo ganha", "o maior é o circuito", "os dois" sem referência, "Compêndio mediu a sessão inteira" sem fonte, parênteses duplos) e teste novo `scripts/musculacao-test.ts`; pendente: corrida a 8 km/h usa 8,62 (ACSM) e não 8,5 (Compêndio), meta de kcal sem teto de tempo |
 | 12 | `/ferramentas/calculadora-corrida` | 4925 | 8 | 05/12/2026 | Contas certas pela equação da ACSM (6 casos, tabelas e 44 tempos de prova). 9 correções: botão "Maratona" quebrado desde 03/12 (42.195 lido como milhar), pace e km calculados sem limite (600 km/h), teclado do pace, "sobe -4%", METs de 2011 rotulados como 2024, "exatamente 1 kcal/kg/km" onde não vale, "custa quase o mesmo", milhar nas kcal, "/km" no compartilhar; pendente: equação abaixo de 8 km/h e tempo em h:mm |
-| 13 | `/ferramentas/calculadora-calorias-danca` | 4730 | 41 |  |  |
-| 14 | `/ferramentas/quanto-tempo-para-ter-shape` | 4685 | 40 |  |  |
+| 13 | `/ferramentas/calculadora-calorias-danca` | 4730 | 41 | 06/12/2026 | Contas certas (7 casos refeitos à mão, todos iguais à tela). Corrigido: origem de cada MET (6,3 é do Compêndio 2024 e estava como 2011; 5,5 é "dança de salão rápida"; 7,8 é "dança geral" de 2011), salsa fora dos exemplos de forró, FAQs de zumba, dança do ventre, samba e forró, "0,0 kg/mês" virou "< 0,1", "0.100" lido como 100 kg. Espera decisão: 7,8 ou 9,8 para academia e samba, MET de salsa e valsa, minutos decimais. |
+| 14 | `/ferramentas/quanto-tempo-para-ter-shape` | 4685 | 40 | 06/12/2026 | Massa magra, FFMI e Deurenberg conferem (6 casos). Corrigido: prazos com casa decimal de anos ("0,5 ano" virou "6 meses"), plural ("1 anos"), "menos por ano do que antes" fixo, idade escondida que travava o formulário, "+0 a +0 kg", citação Fields trocada por Harty et al. 2019, McDonald como "adaptado". Espera decisão: estágio de quem nunca treinou, ritmo das mulheres, referência 26, e outros 5 pontos de modelo. |
 | 15 | `/ferramentas/simulador-ganho-massa-muscular` | 4305 | 47 |  |  |
 | 16 | `/ferramentas/calculadora-calorias-spinning` | 4232 | 52 |  |  |
 | 17 | `/ferramentas/simulador-emagrecimento` | 4204 | 45 |  |  |
@@ -75,6 +75,60 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 06/12/2026: calculadora de calorias da dança e simulador "Quanto tempo para ter shape?"
+
+Especialistas: fisiologista do exercício (dança) e avaliador físico (shape), os dois sem ver o código; engenheiro de QA em cada ferramenta (computador e iPhone 13); revisor de código nos dois motores.
+
+**Dança.** Fonte: Compêndio de Atividades Físicas (guia oficial de códigos 1993/2000/2011/2024) e a equação MET × 3,5 × kg ÷ 200. Líquido com MET − 1; kg/mês = líquido × vezes × 52/12 ÷ 7.700.
+
+| Caso | Esperado (bruto / líquido / kg por mês) | Mostrado |
+|---|---|---|
+| Forró, 70 kg, 60 min, 3× | 404,25 → 405 / 330 / 0,6 | igual |
+| Salão lento, 30 kg, 10 min, 1× | 15,75 → 16 / 11 / 0,006 | 16 / 11 / "0,0" (agora "< 0,1") |
+| Academia, 250 kg, 300 min, 4× | 10.237,5 → 10.240 / 8.925 / 20,1 | igual |
+| Ballet ou jazz, 70 kg, 60 min, 1× | 367,5 → 370 / 295 / 0,2 | igual |
+| Ballet fitness, 50 kg, 15 min, 2× | 82,69 → 83 / 70 / 0,1 | igual |
+| Samba no pé, 82,5 kg, 45 min, 2× | 506,76 → 505 / 440 / 0,5 | igual |
+| Academia, 150 kg, 180 min, 4× | 3.685,5 → 3.685 / 3.215 / 7,2 | igual |
+
+Corrigido (com teste que trava):
+- a página citava só o Compêndio 2011, mas o 6,3 do ballet fitness só existe na edição 2024: cada MET agora diz de qual edição vem, e a edição 2024 entrou nas referências (junto com Wishnofsky, da regra dos 7.700);
+- rótulos que não existem no Compêndio: "dança social" virou "dança de salão rápida" (código 03030) e "dança vigorosa" virou "dança geral (discoteca, folclórica)", que é o nome do 7,8 de 2011;
+- salsa saiu dos exemplos de "Forró e sertanejo": o Compêndio mede salsa (4,5 em 2011; 4,8 em 2024), e a página dizia o contrário;
+- FAQs de zumba (o Compêndio 2011 não lista zumba; os valores eram da aeróbica), dança do ventre (4,5, mais perto do ballet em aula que do salão), samba e forró;
+- "0,0 kg/mês no máximo" virou "< 0,1";
+- peso "0.100" era lido como milhar e virava 100 kg (leitura de número compartilhada por 35 ferramentas): agora o milhar exige primeiro dígito diferente de zero.
+
+**Shape.** Fontes: Kouri et al. 1995 (FFMI e normalização para 1,80 m), Deurenberg et al. 1991 (gordura pelo IMC) e Harty et al. 2019 (FFMI de atletas mulheres). O avaliador recalculou o que a página declara; fatores de consistência, frequência e fronteiras dos estágios são classificação interna, conferidos pelo revisor de código.
+
+| Caso | Esperado (massa magra / FFMI normalizado / ganho no 1º ano, consistente) | Mostrado |
+|---|---|---|
+| Homem, 175 cm, 75 kg, 15%, do zero | 63,75 kg / 21,1 / 8,3 a 9,1 kg | 64 kg / 21,1 / "cerca de 8 kg" |
+| Mulher, 165 cm, 60 kg, 25%, do zero | 45,0 kg / 17,4 / 3,3 kg | motor: 45,0 kg / 17,5 (usa 6,3 na normalização; o avaliador usou 6,1) |
+| Homem, 180 cm, 90 kg, 12%, 7 anos ou mais | 79,2 kg / 24,4 / cerca de 0,4 kg | 79 kg / 24,4 / "+0 a +1 kg" |
+| Homem, 178 cm, 79 kg, sem %G, 30 anos | gordura 20,6% / 62,7 kg / 19,9 | motor: 20,6% / 62,7 kg / 19,9 |
+| Mulher, 150 cm, 40 kg, 15%, do zero | 34,0 kg / 16,9 / 2,5 kg | motor: 34,0 kg / 17,0 (mesma diferença de 6,3 contra 6,1) |
+| Homem, 200 cm, 130 kg, 10%, 7 anos ou mais | 117 kg / 28,0 / zero | motor: 117 kg / 28,0, "já chegou", sem prazo |
+
+Corrigido (com teste que trava):
+- prazo com casa decimal de anos ("cerca de 0,5 ano", "0,5 a 2,5 anos", "1,5 anos" no slider): agora "6 meses", "1 ano e meio", "2 anos e meio"; some também o plural errado ("1 anos", "0,5 anos");
+- "menos por ano do que antes" aparecia em todo marco depois do primeiro, mesmo quando o ganho por ano não tinha caído (aderência baixa): frase fixa removida;
+- idade inválida digitada com "Não sei" marcado continuava valendo depois de o campo sumir, e a pessoa ficava presa em "Idade entre 16 e 80 anos" sem campo de idade na tela: a idade só conta quando o campo está visível;
+- quem já está no teto via "+0 a +0 kg de massa magra no total": agora "menos de 1 kg";
+- citação "Fields et al., J Sports Sci, 2019" não existe: o artigo é Harty et al., J Sports Sci, 2019 (PMID 31238804);
+- o modelo de McDonald é dado em quilos por ano, e a página apresentava os percentuais como se fossem dele: agora "adaptado do modelo prático de Lyle McDonald".
+
+**Pendente de decisão do Montinho (não mudei):**
+1. Dança de academia e samba no pé usam 7,8 (dança geral, 2011); na edição 2024 o mesmo código virou "dança vigorosa" com 9,8 (70 kg em 1 h: 720 kcal em vez de 575). Manter 7,8 é defensável e agora está rotulado; trocar é mudança de referência.
+2. Salsa, valsa e gafieira: a edição 2024 tem salsa com par (4,8) e valsa recreativa (6,0); hoje a valsa está em 3,0 e a salsa não tem botão.
+3. Minutos da dança aceitam decimal ("45,5" calcula com 45,5 e mostra "46 minutos"): aceitar só inteiro?
+4. Shape, estágio só pelo FFMI: quem nunca treinou sai "Treinado" ou até "Musculoso", e o exemplo da página chega a "Avançado em 1 ano a 2 anos e meio" partindo do zero, o que contradiz a FAQ ("leva alguns anos").
+5. Shape, mulheres: ritmo pela metade do percentual (dá cerca de 1/3 do ganho do homem em kg), normalização de Kouri (feita só com homens) soma mais de 1 ponto em quem tem 1,62 m, e a mulher média que nunca treinou sai "Atlético".
+6. Shape, referência 26 do cenário "muito bem executado" não tem fonte (Kouri sustenta só o 25).
+7. Shape, conta mensal composta: a página diz 14% no 1º ano e o motor dá 14,9% (o exemplo "9 kg" depende disso).
+8. Shape: o mesmo nível aparece com dois prazos na mesma tela (bloco da referência e bloco do próximo estágio usam cenários diferentes); "Ser mais consistente" recalcula também o passado e pode reduzir a projeção; idade em branco vira 30 sem a tela dizer.
+9. `FECHAMENTO_COMPARACAO` ("É impossível dar errado") é a única frase com tom de promessa na tela; é o texto da casa, fica o registro.
 
 ### 05/12/2026: calculadora de calorias da musculação e calculadora de corrida
 

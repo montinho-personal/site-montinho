@@ -7,7 +7,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
 import {
   ANOS, CENARIOS, CHAVE_PREENCHIDO, URL_SHAPE, CONSISTENCIA, ESTAGIOS, REFERENCIAS,
-  calcula, fmt1, fmtTempo, fmtFaixaAnos, maiorGargalo, naRegua, referencia, validaEntrada,
+  calcula, fmt1, fmtGanhoTotal, fmtTempo, fmtFaixaAnos, maiorGargalo, naRegua, referencia, validaEntrada,
   type Anos, type CenarioId, type Consistencia, type Entrada, type Gargalos, type ReferenciaId, type Sexo,
 } from "@/lib/shape";
 
@@ -72,7 +72,7 @@ export default function SimuladorShape({ referenciaInicial }: { referenciaInicia
   }, []);
 
   const entrada: Entrada | null = useMemo(() => {
-    const a = num(altura), w = num(peso), g = naoSei ? null : num(gordura), i = num(idade);
+    const a = num(altura), w = num(peso), g = naoSei ? null : num(gordura), i = naoSei ? num(idade) : null;
     if (a === null || w === null || !anos || !cons || !dias || !ref) return null;
     const e: Entrada = { sexo, alturaCm: a, pesoKg: w, gorduraPct: g, idade: i, anos, consistencia: cons, dias, referencia: ref };
     return validaEntrada(e) ? null : e;
@@ -84,7 +84,7 @@ export default function SimuladorShape({ referenciaInicial }: { referenciaInicia
   const avançar1 = () => {
     const a = num(altura), w = num(peso), g = num(gordura), i = num(idade);
     if (a !== null && a > 1 && a < 3) return setErro("Parece que você digitou em metros. A altura vai em centímetros: 178 em vez de 1,78.");
-    const msg = validaEntrada({ sexo, alturaCm: a ?? 0, pesoKg: w ?? 0, gorduraPct: naoSei ? null : g, idade: idade.trim() ? i : null });
+    const msg = validaEntrada({ sexo, alturaCm: a ?? 0, pesoKg: w ?? 0, gorduraPct: naoSei ? null : g, idade: naoSei && idade.trim() ? i : null });
     if (msg) return setErro(msg);
     if (!naoSei && g === null) return setErro("Informe seu percentual de gordura ou marque \"Não sei meu percentual\".");
     ir(2);
@@ -238,7 +238,7 @@ function Resultado({ e, setEntrada, refazer, trocarRef }: { e: Entrada; setEntra
               <li key={a} className="pl-5 relative">
                 <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full border-2 border-[#BA9E50] bg-black" />
                 <p className="text-white font-semibold">{a} {a === 1 ? "ano" : "anos"}</p>
-                <p className="text-sm text-gray-300">+{kg0(Math.max(0, lo))} a +{kg0(Math.max(0, hi))} kg de massa magra no total · estágio provável: {ESTAGIOS.find((s) => s.id === calcEst(ponto("consistente", a).ffmiN, e.sexo))?.nome}</p>
+                <p className="text-sm text-gray-300">{fmtGanhoTotal(lo, hi)} · estágio provável: {ESTAGIOS.find((s) => s.id === calcEst(ponto("consistente", a).ffmiN, e.sexo))?.nome}</p>
                 <p className="text-xs text-gray-500">{noPeriodo < 0.5 ? "Ganhos já muito pequenos neste trecho." : `Neste trecho, cerca de ${kg0(noPeriodo)} kg no cenário consistente.`}</p>
               </li>
             );

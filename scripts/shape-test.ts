@@ -2,7 +2,7 @@
  * Simulador "Quanto tempo para ter shape?" (lib/shape.ts).
  * Rodar: npx tsx scripts/shape-test.ts
  */
-import { ANOS, CONSISTENCIA, REFERENCIAS, calcula, faixaAnos, fmtFaixaAnos, fmtTempo, maiorGargalo, validaEntrada, type Entrada, type Anos, type Consistencia } from "../lib/shape";
+import { ANOS, CONSISTENCIA, REFERENCIAS, calcula, faixaAnos, fmtFaixaAnos, fmtGanhoTotal, fmtTempo, maiorGargalo, validaEntrada, type Entrada, type Anos, type Consistencia } from "../lib/shape";
 
 let falhas = 0;
 const ok = (c: boolean, m: string) => { if (!c) { falhas++; console.log("FALHOU:", m); } else console.log("ok:", m); };
@@ -85,6 +85,11 @@ ok(validaEntrada({ ...base, gorduraPct: 70 }) !== null, "gordura 70% é recusada
 // Gargalo: consistência baixa vence
 ok(maiorGargalo({ estruturado: "nao", progressao: "nao", proteina: "nao-acompanho", sono: "lt6", constancia: "baixa" }).titulo === "Consistência", "consistência baixa é o maior gargalo");
 ok(maiorGargalo({ estruturado: "sim", progressao: "nao-acompanho", proteina: "acompanho", sono: "7a9", constancia: "alta" }).titulo === "Progressão", "sem acompanhar progressão → progressão");
+
+// Jornada de quem já está no teto: nada de "+0 a +0 kg" (QA de 06/12/2026)
+ok(fmtGanhoTotal(0, 0.3) === "menos de 1 kg de massa magra no total", "ganho total que arredonda para zero vira 'menos de 1 kg'");
+ok(fmtGanhoTotal(-0.4, 0) === "menos de 1 kg de massa magra no total", "ganho negativo não aparece como +0 a +0");
+ok(fmtGanhoTotal(3.6, 9.5) === "+4 a +10 kg de massa magra no total", "faixa normal continua +4 a +10 kg");
 
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTODOS OS TESTES PASSARAM");
 process.exit(falhas ? 1 : 0);
