@@ -2401,3 +2401,4 @@ Evidência: `docs/seo/serp/como-fazer-puxada-fechada-2026-12-06.json` (SerpApi, 
 - ATUAL: "Como Fazer Puxada Fechada: Técnica Correta" / "Técnica da puxada fechada (pegada neutra): músculos trabalhados, diferença para puxada aberta, posição do tronco e como usar para espessura de costas."
 - PROPOSTA: "Puxada Fechada: Supinada, Neutra ou Barra Reta? Como Fazer" / "Puxada fechada é a puxada na polia alta com as mãos próximas e trabalha o grande dorsal. Veja o que muda com triângulo, barra reta ou supinada e qual ativa mais."
 - MOTIVO: as palavras digitadas são "supinada", "triângulo", "barra reta", "neutra" e "pronada"; "técnica correta" não aparece. A descrição atual promete "espessura", que o texto não sustenta mais.
+- **Aprovado pelo Montinho e aplicado em 06/12/2026.** Medir em 28 dias (≈03/01/2027) contra a linha de base acima; se o clique não subir, voltar.
