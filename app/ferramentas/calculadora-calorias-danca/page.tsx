@@ -116,7 +116,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "A zumba ajuda a emagrecer?",
-    answer: `Ajuda como qualquer atividade que você repete: a zumba fica entre ${metF(ZUMBA_BAIXO)} e ${metF(ZUMBA_ALTO)} METs no Compêndio, dependendo de quantas músicas têm salto. A calculadora de calorias da zumba, aqui no site, faz a conta pela sua aula.`,
+    answer: `Ajuda como qualquer atividade que você repete: a calculadora de zumba do site usa de ${metF(ZUMBA_BAIXO)} a ${metF(ZUMBA_ALTO)} METs, as entradas de aeróbica de baixo e de alto impacto do Compêndio 2011, dependendo de quantas músicas têm salto. A calculadora de calorias da zumba, aqui no site, faz a conta pela sua aula.`,
   },
   {
     question: "Dançar 1 hora por dia ajuda a emagrecer? Quantos quilos?",
@@ -124,7 +124,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Dança do ventre, K-pop e dança em casa gastam quantas calorias?",
-    answer: "Dependem da intensidade, não do nome do estilo. Coreografias animadas de K-pop, TikTok ou dança em casa se aproximam de uma aula de ritmos; dança do ventre em ritmo moderado fica mais perto de dança de salão. Escolha na calculadora o estilo de intensidade parecida.",
+    answer: "Dependem da intensidade, não do nome do estilo. Coreografias animadas de K-pop, TikTok ou dança em casa se aproximam de uma aula de ritmos; dança do ventre em ritmo moderado fica entre o salão lento e o forró (o Compêndio 2011 dá 4,5 METs para dança étnica, que inclui a do ventre). Escolha na calculadora o estilo de intensidade parecida.",
   },
   {
     question: "Quem tem hérnia de disco pode fazer dança do ventre?",
@@ -132,11 +132,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Forró emagrece?",
-    answer: `Ajuda. Uma hora de forró gasta cerca de ${kc(FORRO.kcal)} kcal para ${PESO_PADRAO} kg. Três noites por semana somam, só da dança, no máximo ${kg(FORRO_3X)} kg de gordura por mês — o resto vem da alimentação. O Compêndio não mede forró; ele entra como dança social.`,
+    answer: `Ajuda. Uma hora de forró gasta cerca de ${kc(FORRO.kcal)} kcal para ${PESO_PADRAO} kg. Três noites por semana somam, só da dança, no máximo ${kg(FORRO_3X)} kg de gordura por mês — o resto vem da alimentação. O Compêndio não mede forró; ele entra como dança de salão rápida.`,
   },
   {
     question: "Samba no pé queima quantas calorias?",
-    answer: `Cerca de ${mil(L("samba").kcal70)} kcal por hora para ${PESO_PADRAO} kg, como dança vigorosa. É o valor mais próximo, não uma medida própria: o samba que o Compêndio mede é o de salão, junto com valsa e tango, a ${metF(estilo("salao").met)} METs.`,
+    answer: `Cerca de ${mil(L("samba").kcal70)} kcal por hora para ${PESO_PADRAO} kg, pela entrada de dança geral. É o valor mais próximo, não uma medida própria: o samba que o Compêndio mede é o de salão, junto com valsa e tango, a ${metF(estilo("salao").met)} METs.`,
   },
   {
     question: "Dança de salão emagrece?",
@@ -225,7 +225,7 @@ export default function CalculadoraDancaPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>O que é medida e o que é encaixe</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
-              O Compêndio de Atividades Físicas mede dança de salão, ballet, dança social e dança vigorosa. Não mede forró,
+              O Compêndio de Atividades Físicas mede dança de salão lenta e rápida, ballet e dança geral (discoteca, folclórica). Não mede forró,
               funk nem samba no pé. Em vez de inventar um número para cada um, a calculadora usa a entrada mais próxima e diz
               isso ao lado do estilo:
             </p>

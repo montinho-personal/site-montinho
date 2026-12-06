@@ -7,7 +7,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
 import {
   ANOS, CENARIOS, CHAVE_PREENCHIDO, URL_SHAPE, CONSISTENCIA, ESTAGIOS, REFERENCIAS,
-  calcula, fmt1, fmtAno, fmtFaixaAnos, maiorGargalo, naRegua, referencia, validaEntrada,
+  calcula, fmt1, fmtTempo, fmtFaixaAnos, maiorGargalo, naRegua, referencia, validaEntrada,
   type Anos, type CenarioId, type Consistencia, type Entrada, type Gargalos, type ReferenciaId, type Sexo,
 } from "@/lib/shape";
 
@@ -202,7 +202,7 @@ function Resultado({ e, setEntrada, refazer, trocarRef }: { e: Entrada; setEntra
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
           {[
             ["Altura", `${r.alturaM.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`],
-            ["Peso", `${kg0(e.pesoKg)} kg`],
+            ["Peso", `${e.pesoKg.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} kg`],
             ["Massa magra estimada", `${kg0(r.ffm)} kg`],
             ["FFMI estimado", r.gorduraEstimada ? `${fmt1(r.ffmiFaixa[0])}–${fmt1(r.ffmiFaixa[1])}` : fmt1(r.ffmiN)],
           ].map(([k, v]) => <div key={k} className="border border-white/10 bg-black p-3"><dt className="text-xs text-gray-500">{k}</dt><dd className="text-xl font-bold text-white tabular-nums">{v}</dd></div>)}
@@ -239,7 +239,7 @@ function Resultado({ e, setEntrada, refazer, trocarRef }: { e: Entrada; setEntra
                 <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full border-2 border-[#BA9E50] bg-black" />
                 <p className="text-white font-semibold">{a} {a === 1 ? "ano" : "anos"}</p>
                 <p className="text-sm text-gray-300">+{kg0(Math.max(0, lo))} a +{kg0(Math.max(0, hi))} kg de massa magra no total · estágio provável: {ESTAGIOS.find((s) => s.id === calcEst(ponto("consistente", a).ffmiN, e.sexo))?.nome}</p>
-                <p className="text-xs text-gray-500">{noPeriodo < 0.5 ? "Ganhos já muito pequenos neste trecho." : `Neste trecho, cerca de ${kg0(noPeriodo)} kg no cenário consistente${i > 0 ? " — menos por ano do que antes" : ""}.`}</p>
+                <p className="text-xs text-gray-500">{noPeriodo < 0.5 ? "Ganhos já muito pequenos neste trecho." : `Neste trecho, cerca de ${kg0(noPeriodo)} kg no cenário consistente.`}</p>
               </li>
             );
           })}
@@ -250,11 +250,11 @@ function Resultado({ e, setEntrada, refazer, trocarRef }: { e: Entrada; setEntra
       <section className="border border-white/10 bg-black p-4">
         <div className="flex items-center justify-between gap-3">
           <label htmlFor="shape-slider" className="text-white font-semibold">Arraste o tempo</label>
-          <span className="text-white tabular-nums font-bold">{anosSlider === 10 ? "10+ anos" : `${fmtAno(anosSlider)} ${anosSlider === 1 ? "ano" : "anos"}`}</span>
+          <span className="text-white tabular-nums font-bold">{anosSlider === 10 ? "10 anos" : anosSlider === 0 ? "hoje" : fmtTempo(anosSlider)}</span>
         </div>
         <div className="flex items-center gap-3 mt-3">
           <button type="button" aria-label="Menos meio ano" className={`${btnSec} px-3 py-2`} onClick={() => moveSlider(anosSlider - 0.5)}>−</button>
-          <input id="shape-slider" type="range" min={0} max={10} step={0.5} value={anosSlider} onChange={(ev) => moveSlider(Number(ev.target.value))} className="w-full h-8 accent-[#BA9E50]" aria-valuetext={`${fmtAno(anosSlider)} anos`} />
+          <input id="shape-slider" type="range" min={0} max={10} step={0.5} value={anosSlider} onChange={(ev) => moveSlider(Number(ev.target.value))} className="w-full h-8 accent-[#BA9E50]" aria-valuetext={anosSlider === 0 ? "hoje" : fmtTempo(anosSlider)} />
           <button type="button" aria-label="Mais meio ano" className={`${btnSec} px-3 py-2`} onClick={() => moveSlider(anosSlider + 0.5)}>+</button>
         </div>
         <div className="flex flex-wrap gap-2 mt-3" role="group" aria-label="Cenário">
@@ -290,7 +290,7 @@ function Resultado({ e, setEntrada, refazer, trocarRef }: { e: Entrada; setEntra
         )}
         {r.alvo.tipo === "ja-chegou" && <p className="mt-3 text-gray-200">Pela estimativa, você já está no nível dessa referência ou acima dele. <button type="button" onClick={trocarRef} className="underline underline-offset-4 text-white">Escolher uma referência maior</button></p>}
         {r.alvo.tipo === "faixa" && (
-          <p className="mt-3 text-gray-200">Faixa estimada para um nível semelhante ao de <strong className="text-white">{ref.nome}</strong>: <strong className="text-white">{fmtFaixaAnos(r.alvo.anos)}</strong>, entre o cenário muito bem executado e o consistente. {r.alvo.conservador === null ? "No cenário conservador, pode não acontecer dentro de 15 anos." : `No conservador, perto de ${fmtAno(r.alvo.conservador)} anos.`}</p>
+          <p className="mt-3 text-gray-200">Faixa estimada para um nível semelhante ao de <strong className="text-white">{ref.nome}</strong>: <strong className="text-white">{fmtFaixaAnos(r.alvo.anos)}</strong>, entre o cenário muito bem executado e o consistente. {r.alvo.conservador === null ? "No cenário conservador, pode não acontecer dentro de 15 anos." : `No conservador, perto de ${fmtTempo(r.alvo.conservador)}.`}</p>
         )}
         {r.alvo.tipo === "alem-do-modelo" && <p className="mt-3 text-gray-200">Com seus dados atuais, essa referência fica além do que o modelo projeta com razoabilidade nos próximos 15 anos. Não significa impossível: significa que um número aqui seria inventado.</p>}
       </section>

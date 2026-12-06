@@ -143,14 +143,14 @@ export default function QuantoTempoShapePage() {
           <div className="border border-white/15 p-5">
             <h2 className="text-xl font-bold text-white mb-3" style={h}>Como o simulador calcula</h2>
             <ul className="space-y-2 text-sm">
-              <li><strong className="text-white">Ritmo por ano de treino efetivo</strong> (em % da massa magra): 14% no 1º ano, 7% no 2º, 3,5% no 3º e 1,5% depois — o modelo prático de Lyle McDonald. A literatura sustenta a forma da curva, não os números exatos; mulheres, metade, com base mais fraca.</li>
+              <li><strong className="text-white">Ritmo por ano de treino efetivo</strong> (em % da massa magra): 14% no 1º ano, 7% no 2º, 3,5% no 3º e 1,5% depois — adaptado do modelo prático de Lyle McDonald, que é dado em quilos por ano. A literatura sustenta a forma da curva, não os números exatos; mulheres, metade, com base mais fraca.</li>
               <li><strong className="text-white">Três cenários:</strong> conservador (50% da curva), consistente (100%) e muito bem executado (130%, próximo ao modelo de Aragon usado na Calculadora de Potencial Natural). &ldquo;Muito bem executado&rdquo; quer dizer treino, alimentação, sono e aderência — nada além disso.</li>
               <li><strong className="text-white">Freio perto da referência:</strong> nas últimas 1,5 unidade de FFMI normalizado antes de 24, 25 ou 26 (homens; 21, 22 ou 23 para mulheres, conforme o cenário), o ritmo cai até zero. A referência varia porque as pessoas variam.</li>
               <li><strong className="text-white">Consistência e frequência</strong> reduzem o ritmo e o quanto do tempo conta como treino. Os fatores são classificação interna.</li>
               <li><strong className="text-white">Estágios</strong> (iniciante a referência de elite) são classificação interna do simulador, por FFMI normalizado.</li>
               <li>Nada é enviado a servidor: o cálculo roda no seu navegador, e o analytics registra só cliques.</li>
             </ul>
-            <p className="text-xs text-gray-500 mt-3">Fontes: Kouri et al., Clin J Sport Med, 1995; Deurenberg et al., Br J Nutr, 1991; Schoenfeld et al., Sports Med, 2016, e J Sports Sci, 2019; Fields et al., J Sports Sci, 2019 (FFMI em mulheres atletas); modelo de McDonald (prático, não revisado por pares).</p>
+            <p className="text-xs text-gray-500 mt-3">Fontes: Kouri et al., Clin J Sport Med, 1995; Deurenberg et al., Br J Nutr, 1991; Schoenfeld et al., Sports Med, 2016, e J Sports Sci, 2019; Harty et al., J Sports Sci, 2019 (FFMI em mulheres atletas); modelo de McDonald (prático, não revisado por pares).</p>
           </div>
 
           <div>
