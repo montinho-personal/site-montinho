@@ -138,7 +138,14 @@ export const LINKS: Record<string, LinkControlado> = {
   /* Short "HYROX em 1 minuto" (18/11/2026): a tela final fala em treino para HYROX em Alphaville e Barueri. */
   "yt-hyrox-8-vezes": { destino: "/preparacao-para-hyrox", utm_source: "youtube", utm_medium: "video", utm_campaign: "hyrox", utm_content: "descricao", tipo: "social" },
   /* Tutorial da Troca Certa, a calculadora de substituição de alimentos (18/11/2026). */
-  "yt-troca": { destino: "/ferramentas/substituicao-de-alimentos", utm_source: "youtube", utm_medium: "video", utm_campaign: "troca_certa", utm_content: "descricao", tipo: "social" },
+  "yt-troca": { destino: "/ferramentas/substituicao-de-alimentos", utm_source: "youtube", utm_medium: "video", utm_campaign: "troca_certa", utm_content: "descricao", tipo: "social" },  /*
+   * Vídeo "Músculo forte te protege?" (06/12/2026): o que os estudos dizem sobre
+   * músculo, força e sobrevida. Leva ao artigo de quanto treinar por semana para
+   * viver mais, que é a pergunta que o vídeo deixa. Um código por rede.
+   */
+  "ig-musculo-vida": { destino: "/blog/quanto-treinar-por-semana-para-viver-mais", utm_source: "instagram", utm_medium: "organic_social", utm_campaign: "reels", utm_content: "musculo_forte_protege", tipo: "social" },
+  "yt-musculo-vida": { destino: "/blog/quanto-treinar-por-semana-para-viver-mais", utm_source: "youtube", utm_medium: "video", utm_campaign: "musculo_forte_protege", utm_content: "descricao", tipo: "social" },
+  "wa-musculo-vida": { destino: "/blog/quanto-treinar-por-semana-para-viver-mais", utm_source: "whatsapp", utm_medium: "status", utm_campaign: "status", utm_content: "musculo_forte_protege", tipo: "social" },
 };
 
 export function urlDoLink(slug: string, extra: Record<string, string> = {}): string | null {
