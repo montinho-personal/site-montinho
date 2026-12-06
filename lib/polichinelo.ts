@@ -228,7 +228,7 @@ export function parseNumero(texto: string, aceitaMilhar = true): number | null {
   // virava 1 e a conta saía de 1 polichinelo, em silêncio.
   // Em campo de distância (km), "42.195" é a maratona, não 42 mil: quem
   // chama passa aceitaMilhar = false.
-  const limpo = aceitaMilhar && /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(bruto)
+  const limpo = aceitaMilhar && /^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(bruto)
     ? bruto.replace(/\./g, "").replace(",", ".")
     : bruto.replace(",", ".");
   if (limpo === "") return null;

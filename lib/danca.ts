@@ -27,7 +27,7 @@
  *
  * Compêndio de 2011: salão lento 3,0; ballet ou jazz em aula 5,0; ballet
  * em exercícios de barra 6,3; e os dois valores que a calculadora
- * coletiva já usava, dança social 5,5 e dança vigorosa 7,8.
+ * coletiva já usava, dança de salão rápida 5,5 e dança geral 7,8 (valor de 2011; em 2024 a entrada passou a "dança de balada ou folclórica, esforço forte", 9,8).
  */
 
 import {
@@ -38,6 +38,7 @@ import {
   formataTempo,
   kcalPorMinuto,
   parseNumero,
+  FONTE_WISHNOFSKY,
   type Fonte,
 } from "./polichinelo";
 
@@ -51,10 +52,19 @@ export const FONTE_COMPENDIO_DANCA: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2011)",
   url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
   resumo:
-    "mede a dança de salão lenta — onde põe valsa, tango e samba de salão — em 3,0 METs, a aula de ballet ou jazz em 5,0, os exercícios de ballet em 6,3, a dança social em 5,5 e a dança vigorosa em 7,8.",
+    "mede a dança de salão lenta — onde põe valsa, tango e samba de salão — em 3,0 METs, a aula de ballet ou jazz em 5,0, a dança de salão rápida em 5,5 e a dança geral (discoteca, folclórica, em linha) em 7,8.",
 };
 
-export const FONTES_DANCA: Fonte[] = [FONTE_COMPENDIO_DANCA, FONTE_ACSM, FONTE_HALL];
+/** Só os exercícios de ballet (código 03011, 6,3 METs) vêm da edição de 2024: o código não existe na de 2011. */
+export const FONTE_COMPENDIO_DANCA_2024: Fonte = {
+  rotulo:
+    "Herrmann SD, Willis EA, Ainsworth BE, et al. 2024 Adult Compendium of Physical Activities. Journal of Sport and Health Science, 2024",
+  rotuloCurto: "Compêndio de Atividades Físicas (2024)",
+  url: "https://pacompendium.com/dancing/",
+  resumo: "acrescentou os exercícios de ballet (barra, pliés), a 6,3 METs, usados aqui no ballet fitness.",
+};
+
+export const FONTES_DANCA: Fonte[] = [FONTE_COMPENDIO_DANCA, FONTE_COMPENDIO_DANCA_2024, FONTE_ACSM, FONTE_WISHNOFSKY, FONTE_HALL];
 
 /* ───────────────────────── Os estilos ───────────────────────── */
 
@@ -83,7 +93,7 @@ export const ESTILOS: Estilo[] = [
     nome: "Salão lento",
     exemplos: "valsa, bolero, tango, samba de gafieira",
     met: 3.0,
-    origem: "dança de salão, lenta",
+    origem: "dança de salão lenta, Compêndio 2011",
     encaixe: null,
   },
   {
@@ -91,23 +101,23 @@ export const ESTILOS: Estilo[] = [
     nome: "Ballet ou jazz",
     exemplos: "aula de técnica, com explicação",
     met: 5.0,
-    origem: "ballet, moderno ou jazz, aula",
+    origem: "aula de ballet, moderno ou jazz, Compêndio 2011",
     encaixe: null,
   },
   {
     id: "forro",
     nome: "Forró e sertanejo",
-    exemplos: "forró, sertanejo, salsa, zouk",
+    exemplos: "forró, sertanejo, xote, zouk",
     met: 5.5,
-    origem: "dança social, esforço moderado",
-    encaixe: "O Compêndio não mede forró. Ele entra como dança social: movimento constante, par, sem exaustão.",
+    origem: "dança de salão rápida, Compêndio 2011",
+    encaixe: "O Compêndio não mede forró. Ele entra como dança de salão rápida: movimento constante, par, sem exaustão.",
   },
   {
     id: "ballet-fitness",
     nome: "Ballet fitness",
     exemplos: "barra, pliés, aula de condicionamento",
     met: 6.3,
-    origem: "ballet, exercícios",
+    origem: "exercícios de ballet, Compêndio 2024",
     encaixe: null,
   },
   {
@@ -115,17 +125,17 @@ export const ESTILOS: Estilo[] = [
     nome: "Dança de academia",
     exemplos: "funk, hip hop, fitdance, street",
     met: 7.8,
-    origem: "dança geral, esforço vigoroso",
-    encaixe: "O Compêndio não mede funk nem hip hop. Eles entram como dança vigorosa: ritmo rápido e contínuo, do tipo que deixa suado.",
+    origem: "dança geral (discoteca, folclórica), Compêndio 2011",
+    encaixe: "O Compêndio não mede funk nem hip hop. Eles entram como dança geral, a entrada de discoteca e dança folclórica: ritmo rápido e contínuo, do tipo que deixa suado.",
   },
   {
     id: "samba",
     nome: "Samba no pé",
     exemplos: "samba de roda, escola de samba, carnaval",
     met: 7.8,
-    origem: "dança geral, esforço vigoroso",
+    origem: "dança geral (discoteca, folclórica), Compêndio 2011",
     encaixe:
-      "O samba que o Compêndio mede é o de salão, a 3,0 METs, junto com valsa e tango. O samba no pé é outra dança, bem mais intensa, e entra como dança vigorosa — o valor mais próximo, não uma medida própria.",
+      "O samba que o Compêndio mede é o de salão, a 3,0 METs, junto com valsa e tango. O samba no pé é outra dança, bem mais intensa, e entra como dança geral — o valor mais próximo, não uma medida própria.",
   },
 ];
 

@@ -94,5 +94,17 @@ const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
 
+/* Auditoria de 06/12/2026: origem de cada MET */
+{
+  const fsA = require("fs");
+  const libD = fsA.readFileSync("lib/danca.ts", "utf8"), pagD = fsA.readFileSync("app/ferramentas/calculadora-calorias-danca/page.tsx", "utf8"), compD = fsA.readFileSync("components/danca/CalculadoraDanca.tsx", "utf8");
+  ok("auditoria: 6,3 (exercícios de ballet) atribuído ao Compêndio 2024", /exercícios de ballet, Compêndio 2024/.test(libD) && /FONTE_COMPENDIO_DANCA_2024/.test(libD));
+  ok("auditoria: sem 'dança social' nem 'dança vigorosa' (rótulos que o Compêndio não tem)", !/dança social|dança vigorosa|esforço vigoroso/.test(libD) && !/dança social e dança vigorosa|como dança vigorosa/.test(pagD));
+  ok("auditoria: salsa fora do forró (o Compêndio mede salsa à parte)", !/forró, sertanejo, salsa/.test(libD));
+  ok("auditoria: 'Como calculamos' não diz 'de 2011' para todos", !/Compêndio de Atividades Físicas de 2011 \(/.test(compD));
+  ok("auditoria: zumba não é 'medida' pelo Compêndio", !/METs no Compêndio, dependendo/.test(pagD));
+  ok("auditoria: kg/mês pequeno aparece como '< 0,1'", /kgMes < 0\.05 \? "< 0,1"/.test(compD));
+}
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

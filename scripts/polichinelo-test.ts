@@ -342,6 +342,7 @@ bloco("12. O CONVITE DO TOPO FICA ONDE A PESSOA QUER A CONTA");
   const pag = readFileSync("app/ferramentas/calculadora-polichinelos/page.tsx", "utf8");
   ok("auditoria: '1.000' é mil, não 1", P.parseNumero("1.000") === 1000 && P.parseNumero("10.000") === 10000);
   ok("auditoria: 'R$ 1.299,90' e '1.800' com ponto de milhar", P.parseNumero("R$ 1.299,90") === 1299.9 && P.parseNumero("1.800") === 1800);
+  ok("auditoria: '0.100' não é milhar (é 0,1)", P.parseNumero("0.100") === 0.1 && P.parseNumero("1.000") === 1000);
   ok("auditoria: ponto decimal continua decimal", P.parseNumero("72.5") === 72.5 && P.parseNumero("2.5") === 2.5);
   ok("auditoria: quantidade digitada aparece como foi digitada", P.formataQuantidade(125, true) === "125" && P.formataQuantidade(1234, true) === "1.234");
   ok("auditoria: quantidade calculada arredonda com ponto de milhar", P.formataQuantidade(1234) === "1.250" && P.formataQuantidade(125) === "130");

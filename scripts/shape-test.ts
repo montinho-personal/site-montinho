@@ -2,7 +2,7 @@
  * Simulador "Quanto tempo para ter shape?" (lib/shape.ts).
  * Rodar: npx tsx scripts/shape-test.ts
  */
-import { ANOS, CONSISTENCIA, REFERENCIAS, calcula, faixaAnos, fmtFaixaAnos, maiorGargalo, validaEntrada, type Entrada, type Anos, type Consistencia } from "../lib/shape";
+import { ANOS, CONSISTENCIA, REFERENCIAS, calcula, faixaAnos, fmtFaixaAnos, fmtGanhoTotal, fmtTempo, maiorGargalo, validaEntrada, type Entrada, type Anos, type Consistencia } from "../lib/shape";
 
 let falhas = 0;
 const ok = (c: boolean, m: string) => { if (!c) { falhas++; console.log("FALHOU:", m); } else console.log("ok:", m); };
@@ -52,6 +52,15 @@ ok(calcula({ ...base, pesoKg: 95, gorduraPct: 10, referencia: "atletico" }).alvo
 const fa = faixaAnos(17, 41);
 ok(fa[0] === 1 && fa[1] === 4, `faixa 17–41 meses → 1 a 4 anos (${fa})`);
 ok(fmtFaixaAnos([2, 4]) === "2 a 4 anos", "formato 2 a 4 anos");
+/* Auditoria de 06/12/2026: sem casa decimal de anos e sem "1 anos". */
+ok(fmtTempo(0.5) === "6 meses" && fmtTempo(1) === "1 ano" && fmtTempo(1.5) === "1 ano e meio" && fmtTempo(2.5) === "2 anos e meio" && fmtTempo(4) === "4 anos", "tempo por extenso");
+ok(fmtFaixaAnos([0.5, 1]) === "6 meses a 1 ano" && fmtFaixaAnos([1, 2.5]) === "1 ano a 2 anos e meio" && fmtFaixaAnos([1, 1]) === "cerca de 1 ano" && fmtFaixaAnos([0.5, 0.5]) === "cerca de 6 meses", "faixas sem decimal");
+{
+  const compS = require("fs").readFileSync("components/shape/SimuladorShape.tsx", "utf8");
+  ok(!/perto de \$\{fmtAno/.test(compS) && /perto de \$\{fmtTempo\(r\.alvo\.conservador\)\}/.test(compS), "conservador sem 'perto de 1 anos'");
+  ok(!/menos por ano do que antes/.test(compS), "sem 'menos por ano do que antes' fixo (nem sempre é verdade)");
+  ok(/e\.pesoKg\.toLocaleString/.test(compS), "peso 72,5 não vira 73 no cartão");
+}
 
 // Varredura de casos-limite: nada de NaN/Infinity/negativo
 const casos: Partial<Entrada>[] = [
@@ -76,6 +85,11 @@ ok(validaEntrada({ ...base, gorduraPct: 70 }) !== null, "gordura 70% é recusada
 // Gargalo: consistência baixa vence
 ok(maiorGargalo({ estruturado: "nao", progressao: "nao", proteina: "nao-acompanho", sono: "lt6", constancia: "baixa" }).titulo === "Consistência", "consistência baixa é o maior gargalo");
 ok(maiorGargalo({ estruturado: "sim", progressao: "nao-acompanho", proteina: "acompanho", sono: "7a9", constancia: "alta" }).titulo === "Progressão", "sem acompanhar progressão → progressão");
+
+// Jornada de quem já está no teto: nada de "+0 a +0 kg" (QA de 06/12/2026)
+ok(fmtGanhoTotal(0, 0.3) === "menos de 1 kg de massa magra no total", "ganho total que arredonda para zero vira 'menos de 1 kg'");
+ok(fmtGanhoTotal(-0.4, 0) === "menos de 1 kg de massa magra no total", "ganho negativo não aparece como +0 a +0");
+ok(fmtGanhoTotal(3.6, 9.5) === "+4 a +10 kg de massa magra no total", "faixa normal continua +4 a +10 kg");
 
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTODOS OS TESTES PASSARAM");
 process.exit(falhas ? 1 : 0);

@@ -196,7 +196,7 @@ export default function CalculadoraDanca({ placement }: { placement: string }) {
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Só da dança, {vezes}× por semana</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
+                  {kgMes < 0.05 ? "< 0,1" : kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">no máximo, pela conta linear</p>
               </div>
@@ -241,7 +241,7 @@ export default function CalculadoraDanca({ placement }: { placement: string }) {
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. {es.nome} vale {metF(es.met)} METs no
-                    Compêndio de Atividades Físicas de 2011 ({es.origem}).
+                    Compêndio de Atividades Físicas ({es.origem}).
                   </p>
                   {es.encaixe && <p>{es.encaixe}</p>}
                   <p>Os quilos saem do gasto líquido da semana, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa parte do gasto.</p>

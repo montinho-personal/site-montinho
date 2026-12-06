@@ -320,9 +320,23 @@ export function maiorGargalo(g: Gargalos): { titulo: string; texto: string } {
 
 export const fmt1 = (v: number) => v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 export const fmtAno = (a: number) => (Number.isInteger(a) ? String(a) : a.toLocaleString("pt-BR", { maximumFractionDigits: 1 }));
+/**
+ * Tempo por extenso, sem casa decimal de anos (regra do cabeçalho: "0,5 a 1
+ * anos" e "perto de 1 anos" saíam na tela até a auditoria de 06/12/2026).
+ * 0,5 → "6 meses"; 1 → "1 ano"; 1,5 → "1 ano e meio"; 2,5 → "2 anos e meio".
+ */
+export function fmtTempo(a: number): string {
+  const inteiro = Math.floor(a);
+  const meio = a - inteiro >= 0.25 && a - inteiro < 0.75;
+  if (inteiro === 0) return meio ? "6 meses" : "0 anos";
+  const base = `${inteiro} ${inteiro === 1 ? "ano" : "anos"}`;
+  return meio ? `${base} e meio` : base;
+}
 export function fmtFaixaAnos([a, b]: [number, number]): string {
-  if (a === b) return `cerca de ${fmtAno(a)} ${a <= 1 ? "ano" : "anos"}`;
-  return `${fmtAno(a)} a ${fmtAno(b)} anos`;
+  if (a === b) return `cerca de ${fmtTempo(a)}`;
+  // Dois inteiros de anos cabem na forma curta ("2 a 4 anos").
+  if (Number.isInteger(a) && Number.isInteger(b) && a >= 1) return `${a} a ${b} anos`;
+  return `${fmtTempo(a)} a ${fmtTempo(b)}`;
 }
 
 /**
@@ -341,3 +355,9 @@ export const ARTIGOS_COM_SHAPE: string[] = ["resultado-212-mr-olympia-2026", "re
   "resultado-bikini-olympia-2026",
   "resultado-fit-model-olympia-2026",
 ];
+
+/** Faixa de ganho total da jornada. "+0 a +0 kg" não diz nada: quando o teto arredonda para zero, a tela fala em menos de 1 kg. */
+export function fmtGanhoTotal(lo: number, hi: number): string {
+  const a = Math.round(Math.max(0, lo)), b = Math.round(Math.max(0, hi));
+  return b < 1 ? "menos de 1 kg de massa magra no total" : `+${a} a +${b} kg de massa magra no total`;
+}
