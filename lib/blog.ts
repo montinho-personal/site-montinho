@@ -64420,8 +64420,8 @@ Se você treina em Alphaville ou quer um acompanhamento online com programa pers
   {
     slug: "como-fazer-puxada-fechada",
     title: "Como Fazer Puxada Fechada: Técnica e Diferença para a Puxada Aberta",
-    metaTitle: "Como Fazer Puxada Fechada: Técnica Correta",
-    metaDescription: "Técnica da puxada fechada (pegada neutra): músculos trabalhados, diferença para puxada aberta, posição do tronco e como usar para espessura de costas.",
+    metaTitle: "Puxada Fechada: Supinada, Neutra ou Barra Reta? Como Fazer",
+    metaDescription: "Puxada fechada é a puxada na polia alta com as mãos próximas e trabalha o grande dorsal. Veja o que muda com triângulo, barra reta ou supinada e qual ativa mais.",
     excerpt: "A puxada fechada é a puxada na polia alta com as mãos próximas: com triângulo (neutra), barra reta (pronada) ou supinada. Veja o que muda em cada pegada, os músculos trabalhados e o passo a passo.",
     content: `<p>A puxada fechada é a puxada na polia alta feita com as mãos próximas uma da outra, mais ou menos na largura dos ombros ou menos. Trabalha principalmente o grande dorsal, com ajuda do redondo maior, do trapézio médio, do deltoide posterior e do bíceps. Dá para fazer com três pegadas: neutra (no triângulo), pronada (na barra reta, palmas para a frente) e supinada (palmas para você).</p>
 
