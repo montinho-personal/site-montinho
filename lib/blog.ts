@@ -47870,10 +47870,11 @@ Corpo completamente horizontal. 5×5s já é considerado avançado.</p>
     readTime: "10 min",
     author: "Montinho",
     date: "2026-06-28",
-    updatedAt: "2026-08-24",
+    updatedAt: "2026-12-06",
     faq: [
       { question: "Qual é a diferença entre pulldown e barra fixa?", answer: "O pulldown usa a máquina de polia alta com peso ajustável — você puxa a barra para baixo. A barra fixa você puxa o próprio corpo para cima. A barra fixa é considerada superior para recrutamento de estabilizadores, mas o pulldown permite progressão mais gradual de carga, sendo melhor para iniciantes." },
-      { question: "Pulldown para largura ou espessura das costas?", answer: "O pulldown com barra larga e pegada pronada (palmas para frente) foca mais na largura (dorsal). Variações com triângulo ou pegada neutra focam mais na espessura (romboides, infraespinhoso). Para desenvolver as costas completas, alterne variações." },
+      { question: "Pulldown para largura ou espessura das costas?", answer: "Os estudos com eletromiografia não mostram essa divisão. A ativação do grande dorsal foi parecida entre pegada fechada, média e aberta (Andersen et al., 2014), e o que pesou mais foi a palma virada para a frente, que ativou mais o dorsal do que a supinada (Lusk et al., 2010). Alternar as pegadas é uma boa forma de variar o treino, mas nenhuma delas constrói só largura ou só espessura." },
+      { question: "Qual exercício pode substituir a puxada pronada?", answer: "Qualquer puxada vertical trabalha os mesmos músculos: a barra fixa (com elástico ou no graviton, se ainda não fizer com o peso do corpo), a puxada com triângulo em pegada neutra, a puxada supinada e a puxada unilateral no cabo. Se o motivo da troca for desconforto no ombro ou no punho, comece pela pegada neutra, que muita gente acha mais confortável." },
       { question: "Quantas séries de pulldown por semana?", answer: "Para intermediários, 12 a 16 séries de trabalho de puxada vertical por semana são adequadas. Isso pode ser distribuído entre pulldown e barra fixa em 1–2 sessões de costas." },
       { question: "Devo fazer pulldown na frente ou atrás do pescoço?", answer: "Sempre na frente. O pulldown atrás do pescoço coloca a coluna cervical em hiperflexão e o ombro em rotação extrema, aumentando significativamente o risco de lesão sem benefício adicional de recrutamento muscular." },
       { question: "Por que sinto mais bíceps que costas no pulldown?", answer: "As causas mais comuns são: não deprimir as escápulas antes de puxar, aperto excessivo na barra, carga alta demais e puxada com flexão de cotovelo antes de iniciar o movimento escapular. Reduza a carga e foque em empurrar os ombros para baixo antes de qualquer puxada." }
@@ -47939,6 +47940,12 @@ Corpo completamente horizontal. 5×5s já é considerado avançado.</p>
 <tr><td>Barra fixa (peso corporal)</td><td>Dorsal + estabilização total</td><td>Quando dominar o pulldown com carga equivalente</td></tr>
 </tbody>
 </table>
+
+<h2>Puxada aberta ou fechada: qual a diferença?</h2>
+<p>A diferença é a largura das mãos na barra, e ela pesa menos do que parece. Em um estudo com 15 homens treinados (Andersen et al., 2014), a ativação do grande dorsal, do trapézio e do infraespinal foi parecida com a pegada fechada, média e aberta (1, 1,5 e 2 vezes a largura dos ombros). A carga para 6 repetições máximas foi um pouco menor na aberta: 77,3 kg, contra 80,3 kg na fechada e 80 kg na média.</p>
+<p>Outro estudo (Lusk et al., 2010) separou a largura da pegada do giro do antebraço: a pegada pronada (palmas para a frente) ativou mais o dorsal do que a supinada, tanto aberta quanto fechada. Ou seja, se a ideia é priorizar o dorsal, vale mais manter as palmas para a frente do que abrir muito as mãos.</p>
+<p>Na prática, uma pegada um pouco mais larga que os ombros serve para a maioria das pessoas. O passo a passo da variação com as mãos próximas está em <a href="/blog/como-fazer-puxada-fechada">como fazer puxada fechada</a>.</p>
+<p style="font-size:0.9em">Fontes: <a href="https://pubmed.ncbi.nlm.nih.gov/24662157/" target="_blank" rel="noopener noreferrer">Andersen et al., J Strength Cond Res, 2014</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/20543740/" target="_blank" rel="noopener noreferrer">Lusk et al., J Strength Cond Res, 2010</a>.</p>
 
 <h2>Erros mais comuns</h2>
 
@@ -64415,10 +64422,10 @@ Se você treina em Alphaville ou quer um acompanhamento online com programa pers
     title: "Como Fazer Puxada Fechada: Técnica e Diferença para a Puxada Aberta",
     metaTitle: "Como Fazer Puxada Fechada: Técnica Correta",
     metaDescription: "Técnica da puxada fechada (pegada neutra): músculos trabalhados, diferença para puxada aberta, posição do tronco e como usar para espessura de costas.",
-    excerpt: "A puxada fechada com pegada neutra é frequentemente subestimada nos programas de costas. Mas quando o objetivo é espessura e força — especialmente nos romboides e dorsais — ela entrega resultados que a puxada aberta não consegue.",
-    content: `<p>Quer costas mais espessas, não só mais largas? Então a puxada fechada precisa entrar no seu treino agora. Enquanto a puxada aberta desenvolve a largura das costas (ênfase nos dorsais), a puxada fechada com pegada neutra foca na espessura — romboides, trapézio médio e a porção baixa do dorsal. São dois exercícios diferentes para objetivos complementares.</p>
+    excerpt: "A puxada fechada é a puxada na polia alta com as mãos próximas: com triângulo (neutra), barra reta (pronada) ou supinada. Veja o que muda em cada pegada, os músculos trabalhados e o passo a passo.",
+    content: `<p>A puxada fechada é a puxada na polia alta feita com as mãos próximas uma da outra, mais ou menos na largura dos ombros ou menos. Trabalha principalmente o grande dorsal, com ajuda do redondo maior, do trapézio médio, do deltoide posterior e do bíceps. Dá para fazer com três pegadas: neutra (no triângulo), pronada (na barra reta, palmas para a frente) e supinada (palmas para você).</p>
 
-
+<p>O que os estudos com eletromiografia mostram é menos dramático do que se ouve na academia: fechar ou abrir a pegada muda pouco a ativação do dorsal, e a carga que você levanta com a pegada fechada costuma ser um pouco maior. Abaixo estão o que muda em cada pegada, o passo a passo e os erros que mais corrijo.</p>
 
 <figure style="margin:2rem 0">
   <img src="/blog-images/como-fazer-puxada-fechada.webp" alt="Como fazer puxada fechada: técnica correta e diferença para a puxada aberta no treino de costas" title="Puxada fechada: como fazer — Montinho Personal Trainer Alphaville" width="1672" height="941" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;" />
@@ -64426,32 +64433,49 @@ Se você treina em Alphaville ou quer um acompanhamento online com programa pers
 
 ## O Que é a Puxada Fechada
 
-A puxada fechada (close-grip lat pulldown) é uma variação da puxada na polia alta executada com um triângulo ou barra curta, que posiciona as mãos em pegada neutra (palmas voltadas uma para a outra) e próximas entre si. A pegada neutra é biomecânicamente vantajosa: ela coloca o cotovelo em uma trajetória mais natural, reduz o estresse no punho e no ombro, e permite maior envolvimento do bíceps como sinergista — o que frequentemente possibilita o uso de cargas maiores do que na puxada pronada aberta.
+A puxada fechada (close-grip lat pulldown) é uma variação da puxada na polia alta, no pulley ou na máquina articulada, em que as mãos ficam próximas entre si. O acessório mais comum é o triângulo, que deixa as palmas voltadas uma para a outra (pegada neutra). Também é puxada fechada quando você segura a barra reta com as mãos na largura dos ombros, com as palmas para a frente (pronada) ou para você (supinada).
+
+## Puxada fechada supinada, neutra, pronada ou na barra reta: o que muda
+
+| Pegada | Acessório | Como ficam as mãos | O que os estudos dizem |
+|--------|-----------|--------------------|------------------------|
+| Neutra | Triângulo ou puxador de pegada paralela | Palmas uma para a outra | Os estudos citados aqui não a comparam de forma direta com as outras; é a que muitos alunos acham mais confortável para punho e ombro |
+| Pronada fechada | Barra reta, mãos na largura dos ombros | Palmas para a frente | Ativou mais o grande dorsal do que a supinada, com pegada aberta ou fechada (Lusk et al., 2010) |
+| Supinada fechada | Barra reta, mãos na largura dos ombros | Palmas para você | Ativou menos o dorsal do que a pronada; no bíceps e no trapézio médio não houve diferença entre as pegadas (Lusk et al., 2010) |
+
+Dois detalhes desse estudo contrariam o que se repete por aí. O primeiro: a pegada supinada não ativou mais o bíceps do que a pronada. O segundo: a largura da pegada não mudou a ativação do dorsal; o que pesou foi a palma virada para a frente.
+
+Na prática, as três funcionam. Se o seu punho ou o seu ombro reclama em uma delas, troque por outra antes de abandonar o exercício.
+
+### Puxada fechada com barra reta trabalha qual músculo?
+
+Os mesmos da puxada com triângulo: grande dorsal como principal, com redondo maior, trapézio médio, deltoide posterior e bíceps ajudando. Com as palmas para a frente (pronada), é a pegada que mais ativou o dorsal no estudo de Lusk e colaboradores, mesmo com as mãos na largura dos ombros. Com as palmas para você (supinada), a ativação do dorsal foi um pouco menor.
 
 ## Músculos Trabalhados
 
-**Primários:**
-- **Grande dorsal** — músculo principal da puxada; a pegada fechada tende a enfatizar a porção inferior e medial
-- **Romboides** (maior e menor) — retratores escapulares; mais ativados quando os cotovelos se aproximam do tronco
-- **Trapézio médio e inferior** — depressores e retratores da escápula
+**Principal:**
+- **Grande dorsal**: é quem faz o trabalho de trazer o braço para baixo e para perto do tronco
 
-**Sinergistas:**
-- **Bíceps braquial e braquial** — a pegada neutra maximiza o ângulo de força do bíceps
-- **Redondo maior** — assistente na adução e extensão do úmero
-- **Peitoral maior (porção esternal)** — assistente secundário
+**Ajudam no movimento:**
+- **Redondo maior**: trabalha junto com o dorsal
+- **Trapézio médio e inferior e romboides**: seguram e aproximam as escápulas
+- **Deltoide posterior**
+- **Bíceps braquial e braquial**: dobram o cotovelo
+- **Peitoral maior**: participa pouco
 
 ## Puxada Aberta vs Puxada Fechada: Qual a Diferença?
 
-| Critério | Puxada Aberta (Pegada Pronada) | Puxada Fechada (Pegada Neutra) |
-|----------|-------------------------------|-------------------------------|
-| Ênfase no dorsal | Porção lateral/superior (largura) | Porção inferior/medial (espessura) |
-| Ativação de romboides | Moderada | Alta |
-| Conforto no ombro | Menor (pode irritar impingement) | Maior |
-| Envolvimento do bíceps | Menor | Maior |
-| Carga possível | Menor | Geralmente maior |
-| Objetivo estético | Largura das costas | Espessura / profundidade |
+| O que foi medido | Puxada aberta | Puxada fechada | Fonte |
+|------------------|---------------|----------------|-------|
+| Carga para 6 repetições máximas | 77,3 kg | 80,3 kg | Andersen et al., 2014 (15 homens, barra pronada) |
+| Ativação do grande dorsal, trapézio e infraespinal | Parecida | Parecida | Andersen et al., 2014 |
+| Ativação do dorsal na descida da carga (fase excêntrica) | Maior | Menor | Andersen et al., 2014 |
+| Ativação do dorsal com a mesma pegada pronada | Igual | Igual | Lusk et al., 2010 (12 homens) |
+| Ativação do dorsal, aberta pela frente contra fechada | Maior | Menor | Signorile et al., 2002 (10 homens) |
 
-A combinação das duas variações em um programa de costas é o padrão mais completo. Use a puxada aberta para desenvolver a "asa" e a puxada fechada para preencher a profundidade das costas.
+Os estudos não concordam em tudo: o mais antigo achou vantagem para a pegada aberta; os dois mais recentes, que separaram a largura da pegada do giro do antebraço, acharam ativação parecida. A conclusão de Andersen e colaboradores é a mais útil para o treino: com a pegada entre uma e duas vezes a largura dos ombros, dá para esperar ativação muscular parecida.
+
+A ideia de que "aberta dá largura e fechada dá espessura" é tradição de academia; esses estudos não mostram essa divisão. O que muda de verdade é a carga (um pouco maior na fechada), o conforto e a amplitude que você consegue. Usar as duas ao longo das semanas é uma boa forma de variar sem trocar de exercício.
 
 ## Técnica Passo a Passo
 
@@ -64472,7 +64496,7 @@ A combinação das duas variações em um programa de costas é o padrão mais c
 6. Segure 1 segundo, contraia as escápulas
 7. Retorne de forma controlada até extensão completa dos braços
 
-**Ângulo de reclinação do tronco:** Uma leve inclinação para trás (15–20°) é esperada e correta. Reclinações excessivas (45°+) transformam o exercício em um remada — reduzindo o foco no dorsal e aumentando demasiadamente o trabalho dos eretores.
+**Ângulo de reclinação do tronco:** Uma leve inclinação para trás (15–20°) é esperada. Quando o tronco deita muito (45° ou mais), o movimento passa a parecer uma remada e você perde o controle da carga.
 
 <h2>Erros mais comuns</h2>
 
@@ -64482,14 +64506,14 @@ A combinação das duas variações em um programa de costas é o padrão mais c
 <tr><th>Erro</th><th>Consequência</th><th>Correção</th></tr>
 </thead>
 <tbody>
-<tr><td>Inclinar demais o tronco para trás (acima de 30°)</td><td>O exercício vira remada horizontal — o dorsal perde protagonismo e os eretores e bíceps assumem</td><td>Mantenha o tronco entre 15-20° de inclinação posterior. Filme de lado para calibrar — é menos do que parece</td></tr>
-<tr><td>Cotovelos abrindo excessivamente para os lados</td><td>Reduz o percurso útil do movimento, cria tensão desnecessária no ombro e diminui o recrutamento dos romboides</td><td>Cotovelos devem se mover para baixo e levemente ao lado do tronco — pense em "trazer os cotovelos para os bolsos"</td></tr>
-<tr><td>Iniciar o movimento pelo braço (bíceps dominante)</td><td>O bíceps fatigua antes do dorsal e dos romboides — série limitada pela força do braço, não pelo músculo-alvo</td><td>Inicie sempre pela depressão escapular — empurre os ombros para baixo antes de qualquer flexão de cotovelo</td></tr>
-<tr><td>Parar a puxada cedo (amplitude parcial)</td><td>O dorsal não atinge a contração máxima — o ponto de maior ativação dos romboides é quando o triângulo toca o esterno</td><td>Puxe até o triângulo tocar o esterno ou a parte superior do abdômen, com escápulas completamente retraídas</td></tr>
-<tr><td>Soltar rapidamente na fase excêntrica</td><td>Perde metade do estímulo hipertrófico — a tensão em comprimento longo do dorsal é onde ocorre maior sinalização de crescimento</td><td>3 segundos controlados na volta. Sinta o dorsal se alongar completamente até os braços estarem quase estendidos</td></tr>
-<tr><td>Não manter o peito expandido durante a série</td><td>Ombros arredondam para frente, escápulas protraem — posição que inibe o recrutamento de romboides e trapézio médio</td><td>Imagine que tem uma medalha no peito que precisa ficar visível durante toda a série. Peito aberto, coluna neutra</td></tr>
-<tr><td>Usar carga alta demais para compensar o bíceps</td><td>Com a pegada neutra o bíceps tem ângulo favorável e "rouba" o exercício quando a carga é excessiva</td><td>Prefira cargas moderadas com amplitude completa e excêntrica controlada — mais eficiente para dorsal e romboides</td></tr>
-<tr><td>Sentar completamente ereto (90°)</td><td>A geometria vertical dificulta o arco escapular completo e reduz a eficiência do recrutamento do dorsal</td><td>Uma leve inclinação de 15-20° para trás é biomecânicamente correta e facilita o movimento escapular</td></tr>
+<tr><td>Inclinar demais o tronco para trás (acima de 30°)</td><td>O exercício passa a parecer uma remada e o balanço do tronco faz parte do trabalho que era das costas</td><td>Mantenha o tronco entre 15-20° de inclinação posterior. Filme de lado para calibrar — é menos do que parece</td></tr>
+<tr><td>Cotovelos abrindo excessivamente para os lados</td><td>Encurta o percurso do movimento e costuma deixar o ombro desconfortável</td><td>Cotovelos devem se mover para baixo e levemente ao lado do tronco — pense em "trazer os cotovelos para os bolsos"</td></tr>
+<tr><td>Iniciar o movimento pelo braço (bíceps dominante)</td><td>O braço cansa antes das costas e a série acaba pela força do bíceps</td><td>Inicie sempre pela depressão escapular — empurre os ombros para baixo antes de qualquer flexão de cotovelo</td></tr>
+<tr><td>Parar a puxada cedo (amplitude parcial)</td><td>Você treina só uma parte do movimento e termina a série sem aproximar as escápulas</td><td>Puxe até o triângulo tocar o esterno ou a parte superior do abdômen, com escápulas completamente retraídas</td></tr>
+<tr><td>Soltar rapidamente na fase excêntrica</td><td>A descida da carga também é trabalho: nos estudos, a fase de volta foi medida e controlada (2 segundos)</td><td>2 a 3 segundos controlados na volta. Sinta o dorsal se alongar completamente até os braços estarem quase estendidos</td></tr>
+<tr><td>Não manter o peito expandido durante a série</td><td>Ombros arredondam para a frente e fica difícil aproximar as escápulas no fim da puxada</td><td>Imagine que tem uma medalha no peito que precisa ficar visível durante toda a série. Peito aberto, coluna neutra</td></tr>
+<tr><td>Usar carga alta demais para compensar o bíceps</td><td>Quando a carga passa do ponto, o braço e o balanço do tronco fazem a série, e as costas ficam em segundo plano</td><td>Prefira uma carga que permita amplitude completa e volta controlada</td></tr>
+<tr><td>Sentar completamente ereto (90°)</td><td>Com o tronco totalmente reto, o triângulo esbarra no rosto e o movimento das escápulas fica travado</td><td>Uma leve inclinação de 15-20° para trás abre caminho para o triângulo e facilita o movimento das escápulas</td></tr>
 <tr><td>Não travar os joelhos sob o apoio</td><td>Corpo sobe junto com a carga — movimento ineficiente e perda do isolamento</td><td>Ajuste firmemente o apoio antes de iniciar. A estabilidade dos joelhos é o que ancora o movimento de puxada</td></tr>
 </tbody>
 </table>
@@ -64498,22 +64522,22 @@ A combinação das duas variações em um programa de costas é o padrão mais c
 <h2>Dica do Especialista</h2>
 
 <blockquote style="border-left:3px solid #BA9E50;padding:1rem 1.5rem;margin:2rem 0;background:#111">
-<p><strong>Dica do treinador:</strong> A puxada fechada com triângulo é o exercício que mais uso para ensinar alunos a sentir as costas — especialmente os romboides, que são invisíveis no espelho mas fundamentais para a postura e para a profundidade das costas. O truque: no ponto de máxima contração, tente "espremer um lápis entre as omoplatas" e segure 1-2 segundos. Esse isométrico no topo faz os romboides trabalharem de forma que a maioria nunca sentiu. Depois de duas ou três séries assim, você vai saber exatamente onde esse músculo está e vai conseguir ativá-lo em qualquer exercício de costas.</p>
+<p><strong>Dica do treinador:</strong> A puxada fechada com triângulo é o exercício que mais uso para ensinar alunos a sentir as costas — especialmente a região entre as escápulas, que ninguém vê no espelho. O truque: no ponto de máxima contração, tente "espremer um lápis entre as omoplatas" e segure 1-2 segundos. Essa pausa ajuda a perceber onde o músculo está. Depois de duas ou três séries assim, fica mais fácil repetir a sensação nos outros exercícios de costas.</p>
 </blockquote>
 
 ## Variações
 
-**Puxada Fechada Unilateral:** Execute com um cabo individual, um braço de cada vez. Permite maior amplitude, corrige assimetrias e aumenta o recrutamento do core como estabilizador. Ótima variação intermediária.
+**Puxada Fechada Unilateral:** Execute com um cabo individual, um braço de cada vez. Deixa você prestar atenção em um lado de cada vez, o que ajuda quando um lado puxa mais que o outro.
 
-**Remada no Cabo (Seated Cable Row):** Com o mesmo triângulo, mas na posição sentada com os pés no suporte, realizando uma remada horizontal. Complemento natural à puxada fechada para espessura total de costas.
+**Remada no Cabo (Seated Cable Row):** Com o mesmo triângulo, mas na posição sentada com os pés no suporte, realizando uma remada horizontal. Combina bem com a puxada fechada no mesmo treino de costas.
 
-**Pull-up com Pegada Neutra:** Versão com peso corporal (ou lastre) da puxada fechada. Altamente funcional, trabalha os mesmos músculos com maior demanda de estabilização.
+**Pull-up com Pegada Neutra:** Versão com peso corporal (ou lastre) da puxada fechada. Trabalha os mesmos músculos, com o corpo inteiro como carga.
 
 ## Como Incluir no Treino
 
 | Objetivo | Séries | Repetições | Cadência | Posição no Treino |
 |----------|--------|------------|----------|-------------------|
-| Hipertrofia (espessura) | 3–4 | 8–12 | 2-1-3 | Exercício principal ou secundário de costas |
+| Hipertrofia | 3–4 | 8–12 | 2-1-3 | Exercício principal ou secundário de costas |
 | Força | 4–5 | 5–8 | 2-1-1 | Início do treino de costas |
 | Volume acessório | 3 | 12–15 | 2-0-2 | Após exercício principal |
 
@@ -64521,9 +64545,17 @@ Leia também: [Treino de Costas para Hipertrofia](/blog/treino-de-costas-hipertr
 
 ## Conclusão
 
-A puxada fechada com pegada neutra é um exercício versátil, seguro para os ombros e altamente eficaz para o desenvolvimento de costas — especialmente espessura e detalhamento da região medial. Se você só faz puxada aberta, está construindo largura sem profundidade. Inclua a puxada fechada e sinta a diferença em poucas semanas.
+A puxada fechada é uma boa escolha para o treino de costas em qualquer das três pegadas. Pelos estudos, a diferença de ativação entre ela e a puxada aberta é pequena, então escolha pela pegada em que você consegue amplitude completa, sem dor e com a carga subindo aos poucos. Alternar as pegadas ao longo das semanas é uma forma simples de variar.
 
-Atendo presencialmente em Alphaville e online para todo o Brasil. Se quiser um programa de costas estruturado com progressão inteligente, fale comigo — vamos montar juntos.
+Não compare a sua carga com a de quem treina ao lado: braço mais curto, tempo de treino e a própria máquina mudam o número. O que conta é a sua execução melhorar e a sua carga subir em relação à sua semana passada.
+
+Atendo presencialmente em Alphaville e online para todo o Brasil. Se a carga da sua puxada parou de subir ou você não sente as costas no exercício, me chame: eu olho a sua execução e ajusto o treino com você.
+
+## Fontes
+
+- Lusk SJ, Hale BD, Russell DM. <a href="https://pubmed.ncbi.nlm.nih.gov/20543740/" target="_blank" rel="noopener noreferrer">Grip width and forearm orientation effects on muscle activity during the lat pull-down</a>. J Strength Cond Res, 2010.
+- Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH. <a href="https://pubmed.ncbi.nlm.nih.gov/24662157/" target="_blank" rel="noopener noreferrer">Effects of grip width on muscle strength and activation in the lat pull-down</a>. J Strength Cond Res, 2014.
+- Signorile JF, Zink AJ, Szwed SP. <a href="https://pubmed.ncbi.nlm.nih.gov/12423182/" target="_blank" rel="noopener noreferrer">A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down</a>. J Strength Cond Res, 2002.
 
 <div class="yt-embed">
 <p class="yt-caption">Para ver a execução em vídeo, veja a demonstração do Leandro Twin:</p>
@@ -64533,14 +64565,14 @@ Atendo presencialmente em Alphaville e online para todo o Brasil. Se quiser um p
 `,
     category: "Treinamento",
     date: "2026-06-28",
-    updatedAt: "2026-08-24",
+    updatedAt: "2026-12-06",
     readTime: "7 min",
     author: "Montinho Personal Trainer",
     tags: ["puxada fechada", "costas", "lat pulldown", "pegada neutra", "hipertrofia", "grande dorsal", "técnica"],
     faq: [
       {
-        question: "Puxada fechada ou aberta: qual é melhor para costas?",
-        answer: "São complementares, não concorrentes. A puxada aberta desenvolve a largura das costas (dorsais laterais), enquanto a puxada fechada com pegada neutra foca na espessura (romboides, dorsal medial). Um programa completo inclui ambas. Se tiver que escolher apenas uma, a puxada fechada tende a ser mais confortável para os ombros e permite cargas maiores.",
+        question: "Qual a diferença entre puxada alta aberta e fechada?",
+        answer: "A largura das mãos. Nos estudos com eletromiografia, a ativação do grande dorsal foi parecida entre pegadas de uma a duas vezes a largura dos ombros, e a carga para 6 repetições foi um pouco maior na fechada (80,3 kg contra 77,3 kg na aberta, Andersen et al., 2014). Um estudo mais antigo achou vantagem para a aberta. Na prática, as duas trabalham as costas; escolha pela que permite amplitude completa e sem dor, ou alterne.",
       },
       {
         question: "Devo puxar até o pescoço ou até o peito?",
@@ -64548,15 +64580,17 @@ Atendo presencialmente em Alphaville e online para todo o Brasil. Se quiser um p
       },
       {
         question: "Quanto devo inclinar o tronco na puxada fechada?",
-        answer: "Uma inclinação de 15 a 20° para trás é ideal e biomecânicamente correta. Isso permite que as escápulas se movam livremente durante o exercício. Inclinações maiores (acima de 30–45°) transformam o exercício em uma remada, reduzindo o foco no grande dorsal e aumentando a demanda sobre os eretores e o bíceps.",
+        answer: "Uma inclinação de 15 a 20° para trás costuma bastar: abre caminho para o triângulo e deixa as escápulas se moverem. Quando o tronco deita muito (acima de 30 a 45°), o movimento passa a parecer uma remada e o balanço faz parte do trabalho.",
       },
       {
         question: "Posso substituir a puxada fechada pelo pull-up (barra fixa)?",
-        answer: "Sim — o pull-up com pegada neutra (usando barras paralelas ou rings) é a versão com peso corporal da puxada fechada e trabalha os mesmos músculos com maior demanda de estabilização. Para iniciantes, a máquina de puxada permite ajustar a carga progressivamente; para intermediários e avançados, o pull-up é uma excelente evolução.",
+        answer: "Sim. A barra fixa com pegada neutra (em barras paralelas ou argolas) é a versão com peso corporal da puxada fechada e trabalha os mesmos músculos. Para iniciantes, a máquina de puxada permite ajustar a carga progressivamente; para intermediários e avançados, o pull-up é uma excelente evolução.",
       },
-{ question: "Qual é a diferença entre puxada fechada e remada sentada (seated row)?", answer: "São movimentos complementares feitos frequentemente com o mesmo triângulo, mas em planos diferentes. A puxada fechada é um movimento vertical — você puxa de cima para baixo. A remada sentada é um movimento horizontal — você puxa de frente para trás. A puxada fechada enfatiza o dorsal em sua função de adução do úmero; a remada sentada enfatiza mais romboides e trapézio médio na retração escapular." },
-{ question: "Puxada fechada machuca o ombro?", answer: "A pegada neutra (palmas voltadas uma para a outra) é geralmente a mais confortável para o ombro porque mantém o úmero em rotação neutra durante o movimento. Se sentir dor no ombro, verifique se os cotovelos estão abrindo demais para os lados — isso é o que mais sobrecarrega o complexo do ombro nessa variação." },
-{ question: "Posso substituir o triângulo por uma barra reta na puxada fechada?", answer: "A barra reta força uma pegada pronada, o que muda o exercício para uma puxada aberta padrão. O triângulo ou barra V são específicos para a pegada neutra da puxada fechada. Se não tiver triângulo, use alças individuais em neutro — funciona bem e mantém as características do exercício." },
+{ question: "Qual é a diferença entre puxada fechada e remada sentada (seated row)?", answer: "São movimentos complementares feitos frequentemente com o mesmo triângulo, mas em planos diferentes. A puxada fechada é um movimento vertical — você puxa de cima para baixo. A remada sentada é um movimento horizontal — você puxa de frente para trás. Os dois trabalham dorsal, trapézio médio e bíceps, e cabem no mesmo treino de costas." },
+{ question: "Puxada fechada machuca o ombro?", answer: "Bem executada e com carga adequada, não deveria. Muita gente acha a pegada neutra (palmas voltadas uma para a outra) a mais confortável. Se sentir dor, reduza a carga, confira se os cotovelos não estão abrindo demais e teste outra pegada. Dor que persiste pede avaliação de um médico ou fisioterapeuta." },
+{ question: "Posso substituir o triângulo por uma barra reta na puxada fechada?", answer: "Pode. Com as mãos na largura dos ombros, a barra reta também é puxada fechada: pronada (palmas para a frente) ou supinada (palmas para você). No estudo de Lusk e colaboradores (2010), a pronada ativou mais o grande dorsal do que a supinada, com pegada aberta ou fechada." },
+{ question: "Puxada fechada supinada trabalha mais o bíceps?", answer: "Não foi o que o estudo mediu. Em Lusk et al. (2010), a ativação do bíceps e do trapézio médio foi igual entre as pegadas pronada e supinada; a diferença apareceu no grande dorsal, mais ativado com a pegada pronada." },
+{ question: "Puxada fechada no pulley, na máquina ou na articulada: tem diferença?", answer: "O movimento e os músculos são os mesmos. No pulley você escolhe o acessório (triângulo ou barra); na máquina articulada a trajetória é guiada e cada braço pode ter a sua carga. Os estudos citados aqui foram feitos na polia; para as máquinas não há comparação direta, então vale a que você consegue fazer com amplitude completa." },
     ],
   },
   {
