@@ -310,7 +310,7 @@ export default function CalculadoraSpinning({ placement }: { placement: string }
             <div className="mb-5 max-w-2xl">
               <p className="text-gray-300 leading-relaxed">
                 {aulas === 1 ? "Uma aula por semana soma" : `${aulas} aulas por semana somam`} cerca de{" "}
-                <strong className="text-white">{kc(sem.kcalLiquida)} kcal</strong> a mais — no máximo {kgMesTexto(sem.kgMes)} kg de gordura por
+                <strong className="text-white">{kc(sem.kcalLiquida)} kcal</strong> a mais — {sem.kgMes < 0.05 ? "" : "no máximo "}{kgMesTexto(sem.kgMes)} kg de gordura por
                 mês, se nada do que você come depois mudar.
               </p>
             </div>
