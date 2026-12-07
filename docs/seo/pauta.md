@@ -121,6 +121,7 @@ Não são artigos; são PDFs ou imagens que pedem decisão de formato.
 - Treino 3x por semana (PDF)
 - Exercícios por músculo (PDF ou imagem)
 - Nomes dos aparelhos de academia com fotos (PDF ou imagem), do autocompletar "nomes e fotos" e "nomes e função pdf" (16/11)
+- Tabela de proteína dos alimentos em PDF (valores da TACO, por 100 g e por porção), do autocompletar e do Search Console de "tabela de proteínas dos alimentos pdf" (27 impressões, posição 26), 07/12; serve ao `proteina-em-alimentos-tabela-completa`
 
 ## 4. Revisões pendentes (pesquisa no SerpApi)
 

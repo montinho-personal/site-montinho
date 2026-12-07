@@ -63496,10 +63496,10 @@ No calor, a comparação engana ainda mais: o colega que corre no mesmo ritmo de
     title: "Proteína em Alimentos — Tabela Completa para Musculação",
     metaTitle: "Proteína em Alimentos — Tabela Completa 2026",
     metaDescription: "Tabela completa de proteína em alimentos: carnes, ovos, laticínios, leguminosas e suplementos. Saiba quanto come e como atingir sua meta diária.",
-    excerpt: "Atingir a meta de proteína diária é o desafio nutricional mais comum de quem treina. Veja a tabela completa com o teor proteico dos principais alimentos e as estratégias para bater sua meta.",
-    content: `<p>A proteína é o macronutriente mais importante para quem treina musculação. Sem proteína suficiente, a hipertrofia não acontece e o emagrecimento leva à perda de massa muscular. O problema: a maioria das pessoas que treina consomem menos proteína do que precisa — e nem sabe disso.</p>
+    excerpt: "Tabela de proteína dos alimentos por 100 g e por porção, com carnes, ovos, laticínios, leguminosas e suplementos, pelos valores da TACO. Mais: quantos ovos dão 30 g de proteína e como 100 g se somam num dia.",
+    content: `<p>Esta é uma tabela de proteína dos alimentos do dia a dia, em gramas por 100 g ou por porção comum. Os alimentos in natura usam a <strong>TACO</strong> (Tabela Brasileira de Composição de Alimentos, Unicamp), a mesma base da <a href="/ferramentas/calculadora-de-proteina">calculadora de proteína</a> do site. Na prática: o peito de frango grelhado tem cerca de 32 g de proteína em 100 g, o patinho grelhado cerca de 36 g, o ovo cozido cerca de 13 g (uns 6,5 g por unidade) e o feijão carioca cozido cerca de 5 g.</p>
 
-<p>Esta tabela completa vai resolver esse problema. Você vai saber exatamente quanto de proteína está em cada alimento — e como montar o cardápio para atingir sua meta.</p>
+<p>Para quem treina, a proteína importa porque ajuda a construir e a manter músculo, junto com o treino. Abaixo estão a meta diária, as tabelas por grupo de alimento e exemplos de como os números se somam num dia. O plano alimentar de cada um é com o nutricionista; aqui o objetivo é você entender os números.</p>
 
 
 
@@ -63540,7 +63540,7 @@ Dentro dessa faixa:
 
 | Alimento | Porção | Proteína | Calorias |
 |---------|--------|---------|---------|
-| Ovo inteiro | 1 unidade (50g) | 7g | 73 kcal |
+| Ovo inteiro cozido | 1 unidade (50g) | 6,5g | 73 kcal |
 | Clara de ovo | 1 unidade (33g) | 4g | 17 kcal |
 | Iogurte grego natural (0%) | 200g | 17g | 100 kcal |
 | Queijo cottage | 100g | 14g | 98 kcal |
@@ -63549,6 +63549,8 @@ Dentro dessa faixa:
 | Leite desnatado | 240ml | 8g | 90 kcal |
 | Queijo minas frescal | 100g | 17g | 264 kcal |
 | Requeijão light | 30g | 4g | 55 kcal |
+
+Por 100 g, o ovo inteiro cozido tem cerca de 13,3 g de proteína (TACO); cru, 13,0 g.
 
 ## Tabela: Leguminosas e Vegetais Proteicos
 
@@ -63573,9 +63575,20 @@ Dentro dessa faixa:
 
 Os valores de suplemento acima são faixas típicas, não números fixos: cada fabricante tem a sua formulação. **Confira sempre o rótulo do produto que você comprou** — é o único valor que vale para o seu pote.
 
-## Como Montar um Dia de 150g de Proteína
+## Como 100 g e 150 g de proteína se somam num dia
 
-**Exemplo de distribuição:**
+Estes exemplos mostram como os números da tabela se somam. Não são cardápio: o que e quanto comer no seu caso é com o nutricionista.
+
+**Cerca de 100 g no dia:**
+
+| Refeição | Alimentos | Proteína |
+|---------|---------|---------|
+| Café da manhã | 2 ovos cozidos + 200g iogurte grego | 30g |
+| Almoço | 100g frango grelhado + 100g feijão | 37g |
+| Jantar | 100g patinho grelhado | 36g |
+| **Total** | | **~103g** |
+
+**Cerca de 150 g no dia:**
 
 | Refeição | Alimentos | Proteína |
 |---------|---------|---------|
@@ -63595,9 +63608,9 @@ Os alimentos in natura acima foram conferidos um a um contra a TACO. Os demais i
 
 ## Estratégias para Atingir a Meta
 
-**Coloque proteína em todas as refeições:** distribua a ingestão ao longo do dia em 4-5 refeições com 25-35g cada. Isso é mais eficiente do que concentrar em 1-2 refeições grandes.
+**Espalhe a proteína pelo dia:** uma revisão de Schoenfeld e Aragon (2018) sugere pelo menos quatro refeições com cerca de 0,4 g de proteína por kg cada, para quem quer ganhar músculo. Para 80 kg, são uns 32 g por refeição.
 
-**Priorize fontes animais:** carnes, ovos e laticínios têm perfil de aminoácidos completo e alta biodisponibilidade. Se for vegano, combine leguminosas com cereais e use suplemento de proteína vegana.
+**Fontes animais e vegetais:** carnes, ovos e laticínios têm todos os aminoácidos essenciais em boa quantidade. Quem não come carne pode combinar leguminosas com cereais e, se precisar, usar proteína vegetal em pó.
 
 **Use o whey estrategicamente:** o whey não é obrigatório, mas é conveniente. Use quando a alimentação sólida não consegue cobrir a meta.
 
@@ -63612,13 +63625,33 @@ Sim, completamente. Suplementos são convenientes, não obrigatórios. Com boas 
 Em termos de biodisponibilidade e perfil de aminoácidos, sim — ligeiramente. Mas a diferença é superada aumentando um pouco a ingestão total e combinando fontes (ex: arroz + feijão formam proteína completa).
 
 **Comer muita proteína faz mal aos rins?**
-Em pessoas saudáveis, a literatura científica atual não mostra evidência de dano renal com ingestão de até 2.5g/kg/dia. Para quem tem doença renal preexistente, consulte o nefrologista.
+Quem tem doença renal precisa de orientação médica antes de aumentar a proteína. Para quem é saudável e quer ir bem além da faixa de 1,6 a 2,2 g por kg, a conversa é com o médico ou o nutricionista.
+
+**30 g de proteína equivalem a quantos ovos?**
+Cerca de 4 a 5 ovos. Pela TACO, o ovo cozido tem 13,3 g de proteína por 100 g, o que dá uns 6,5 g num ovo médio de 50 g. Para comparar, 30 g de proteína também estão em uns 95 g de peito de frango grelhado ou em uns 85 g de patinho grelhado.
+
+**Quais carnes são ricas em proteína?**
+Na tabela acima, o patinho grelhado lidera (36 g em 100 g), seguido do peito de frango grelhado (32 g), do atum em água (29 g) e da alcatra grelhada (27 g). Cortes mais gordos, como a carne moída com 15% de gordura, têm menos proteína e mais calorias por 100 g.
+
+**O que comer no café da manhã que tenha proteína?**
+Ovos, iogurte e queijos são os mais práticos: 2 ovos cozidos dão uns 13 g, 200 g de iogurte grego natural uns 17 g e 100 g de queijo cottage uns 14 g. Quanto você precisa em cada refeição depende da sua meta do dia.
 
 **Qual é o alimento com maior concentração de proteína por caloria?**
 Clara de ovo e peito de frango são os mais eficientes: alta proteína, baixa caloria. Atum em água é similar.
 
+**Onde vejo proteína, carboidrato e gordura de cada alimento?**
+Na <a href="/alimentos">tabela de alimentos</a> do site, com os valores da TACO por 100 g e por porção.
+
 **Proteína precisa ser consumida logo após o treino?**
 A "janela anabólica" de 30 minutos pós-treino é um mito superado. O total de proteína no dia é mais importante que o timing. Dito isso, consumir proteína dentro de 1-2h pós-treino é uma boa prática.
+
+Não se compare com quem come o dobro de proteína ou treina mais que você. A meta certa é a que cabe na sua rotina e que você consegue manter por meses, junto com o treino.
+
+## Fontes
+
+- NEPA/Unicamp. <a href="https://www.cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener noreferrer">TACO: Tabela Brasileira de Composição de Alimentos, 4ª edição</a>.
+- Morton RW et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener noreferrer">A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength</a>. Br J Sports Med, 2018.
+- Schoenfeld BJ, Aragon AA. <a href="https://pubmed.ncbi.nlm.nih.gov/29497353/" target="_blank" rel="noopener noreferrer">How much protein can the body use in a single meal for muscle-building?</a> J Int Soc Sports Nutr, 2018.
 
 <div class="yt-embed">
 <p class="yt-caption">Assista ao vídeo abaixo para aprofundar este tema.</p>
@@ -63628,13 +63661,14 @@ A "janela anabólica" de 30 minutos pós-treino é um mito superado. O total de 
 `,
     category: "Hipertrofia",
     date: "2026-06-28",
-    updatedAt: "2026-08-27",
+    updatedAt: "2026-12-07",
     readTime: "9 min",
     author: "Montinho Personal Trainer",
     tags: ["proteína em alimentos", "tabela de proteínas", "alimentos proteicos", "nutrição musculação", "meta de proteína"],
     faq: [
-      { question: "Qual alimento tem mais proteína por grama?", answer: "Peito de frango e atum em água lideram: ~29-31g de proteína por 100g. A clara de ovo tem a maior proporção proteína/caloria." },
-      { question: "Quantas refeições com proteína por dia?", answer: "4-5 refeições com 25-35g de proteína cada. Essa distribuição maximiza a síntese proteica muscular ao longo do dia." },
+      { question: "Qual alimento tem mais proteína por 100 g?", answer: "Entre os alimentos da tabela, o patinho grelhado (cerca de 36 g), o peito de frango grelhado (32 g) e o atum em água (29 g). A clara de ovo tem a maior proporção de proteína por caloria." },
+      { question: "30 g de proteína equivalem a quantos ovos?", answer: "Cerca de 4 a 5 ovos: pela TACO, o ovo cozido tem 13,3 g de proteína por 100 g, uns 6,5 g num ovo de 50 g." },
+      { question: "Quantas refeições com proteína por dia?", answer: "Para quem quer ganhar músculo, a revisão de Schoenfeld e Aragon (2018) sugere pelo menos quatro refeições com cerca de 0,4 g de proteína por kg cada. O total do dia continua sendo o mais importante." },
       { question: "Whey protein é necessário para ganhar músculo?", answer: "Não. É conveniente, não obrigatório. Com alimentação bem planejada, você atinge a meta de proteína sem suplementos." },
     ],
   },
