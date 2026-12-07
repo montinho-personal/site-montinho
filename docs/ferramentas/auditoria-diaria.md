@@ -23,8 +23,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 12 | `/ferramentas/calculadora-corrida` | 4925 | 8 | 05/12/2026 | Contas certas pela equação da ACSM (6 casos, tabelas e 44 tempos de prova). 9 correções: botão "Maratona" quebrado desde 03/12 (42.195 lido como milhar), pace e km calculados sem limite (600 km/h), teclado do pace, "sobe -4%", METs de 2011 rotulados como 2024, "exatamente 1 kcal/kg/km" onde não vale, "custa quase o mesmo", milhar nas kcal, "/km" no compartilhar; pendente: equação abaixo de 8 km/h e tempo em h:mm |
 | 13 | `/ferramentas/calculadora-calorias-danca` | 4730 | 41 | 06/12/2026 | Contas certas (7 casos refeitos à mão, todos iguais à tela). Corrigido: origem de cada MET (6,3 é do Compêndio 2024 e estava como 2011; 5,5 é "dança de salão rápida"; 7,8 é "dança geral" de 2011), salsa fora dos exemplos de forró, FAQs de zumba, dança do ventre, samba e forró, "0,0 kg/mês" virou "< 0,1", "0.100" lido como 100 kg. Espera decisão: 7,8 ou 9,8 para academia e samba, MET de salsa e valsa, minutos decimais. |
 | 14 | `/ferramentas/quanto-tempo-para-ter-shape` | 4685 | 40 | 06/12/2026 | Massa magra, FFMI e Deurenberg conferem (6 casos). Corrigido: prazos com casa decimal de anos ("0,5 ano" virou "6 meses"), plural ("1 anos"), "menos por ano do que antes" fixo, idade escondida que travava o formulário, "+0 a +0 kg", citação Fields trocada por Harty et al. 2019, McDonald como "adaptado". Espera decisão: estágio de quem nunca treinou, ritmo das mulheres, referência 26, e outros 5 pontos de modelo. |
-| 15 | `/ferramentas/simulador-ganho-massa-muscular` | 4305 | 47 |  |  |
-| 16 | `/ferramentas/calculadora-calorias-spinning` | 4232 | 52 |  |  |
+| 15 | `/ferramentas/simulador-ganho-massa-muscular` | 4305 | 47 | 07/12/2026 | Manutenção (Mifflin × rotina + treino) e os 3 superávits batem em 7 casos refeitos à mão. 14 correções: "+-0,8 kg", "perdendo peso" com 1/4 da perda real, calorias "2.500" recusadas, proteína 1,57 "abaixo de 1,6" mostrada como 1,6, meta arredondada na rota e fora de ordem, "em entre", rótulos que contradiziam o número, seção vazia, Levine e Iraki citados além da fonte. Espera decisão: fator de rotina somado ao exercício, 75% de consistência padrão, constante de passos e TEF não declarados. |
+| 16 | `/ferramentas/calculadora-calorias-spinning` | 4232 | 52 | 07/12/2026 | Contas certas pelo Compêndio 2011 (30 casos, todos iguais à tela). 8 correções: "0,0 kg/mês", visor arredondado a 5, texto do visor que culpava os watts, "kJ ≈ kcal" sem número, OMS sem fonte e conta de 135 min, ergométrica "moderada", compartilhar repetido, mensagem de watts negativos. Espera decisão: Compêndio 2024 (aula 9,0), peso vs potência (ACSM), título de 61 caracteres. |
 | 17 | `/ferramentas/simulador-emagrecimento` | 4204 | 45 |  |  |
 | 18 | `/ferramentas/calculadora-calorias-eliptico` | 4114 | 66 |  |  |
 | 19 | `/ferramentas/calculadora-calorias-futebol` | 3907 | 32 |  |  |
@@ -75,6 +75,55 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 07/12/2026: simulador de ganho de massa muscular e calculadora de calorias no spinning
+
+Especialistas: avaliador físico (ganho de massa) e fisiologista do exercício (spinning), os dois sem ver o código; engenheiro de QA em cada ferramenta (computador e iPhone 13); revisor de código nos dois motores.
+
+**Ganho de massa.** Fontes: Mifflin-St Jeor, Compêndio (MET líquido), Iraki 2019 (10 a 20% de superávit, 0,25 a 0,5%/sem, 1,6 a 2,2 g/kg), Forbes 2000, Aragon, Hall 2011.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Homem, 22 anos, 178 cm, 60 kg, 3x, sentado | manutenção 2.076,9; +156→160 / +260 / +415→420 | 2.077; +160 / +260 / +420 |
+| Mulher, 30 anos, 165 cm, 55 kg, 4x | 1.670,3; +130 / +210 / +330 | igual |
+| Mínimo: 18 anos, 130 cm, 35 kg | 1.152,5; +90 / +140 / +230 | 1.153; igual |
+| 0 treinos | 2.009,4; +150 / +250 / +400 | 2.009; igual |
+| Treinos em 12 semanas, 3x, 75% e 90% | 27 e 32,4 | 27 e 32 |
+
+Corrigido (com teste que trava):
+- "6 meses: +-0,8 kg" quando o ganho é negativo: agora "−0,8 kg";
+- quem está "perdendo peso" via o cenário de hoje com 1/4 da perda real (a mistura de consistência diluía o déficit): agora o cenário atual mantém o saldo inteiro;
+- calorias digitadas com ponto de milhar ("2.500") eram recusadas pela própria mensagem que usa "6.000";
+- proteína de 1,57 g/kg aparecia como "1,6 — abaixo da faixa de 1,6": agora classifica pelo número mostrado;
+- rota: a meta aparecia arredondada a 0,5 kg (70,6 virava 70,5) e o cartão "Meta" ficava fora de ordem;
+- "a meta não chega… perto de 60,0 kg" com meta de 60,0: agora mostra o valor exato e diz "a menos de meio quilo da meta";
+- "em entre 2 e 8 semanas"; "Num ritmo controlado" com o ritmo mais rápido; "Ritmo neste cenário: Ritmo…"; "Peso parado ou caindo" com o peso subindo;
+- "Escolha um ritmo abaixo para ver a curva subir" quando nenhum ritmo faz subir;
+- "O que esperar pelo caminho" vazio quando nenhum marco é atingido;
+- "intermediario" sem acento na metodologia e na mensagem do WhatsApp;
+- diagnóstico fixava "150 a 250 kcal" quando o ritmo escolhido era maior: agora "10% a 20% a mais";
+- Levine 1999 (conferido no resumo, PMID 9880251): o que variou dez vezes foi o ganho de gordura, não o gasto; Iraki: o conservador de 7,5% fica abaixo dos 10–20% e a página dizia que era "da faixa".
+
+**Spinning.** Fonte: Compêndio 2011 (02011 a 02019, conferido no Tracking Guide oficial) e MET × 3,5 × kg ÷ 200.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 45 min, 130 W, 3x | 485,1 → 485; líquido 430; 351 kJ; 0,7 kg/mês | igual |
+| 70 kg, 45 min, sem watts | 468,6 → 470; líquido 415 | igual |
+| 150 kg, 90 min, 270 W, 5x | 3.307,5 → 3.310; 1.458 kJ; 8,6 kg | igual |
+| 80 kg, 60 min, cada faixa | 295 / 405 / 570 / 740 / 925 / 1.175 | igual |
+| 50 kg, 25 min, 130 W (borda) | 192,5 → 195 | 195 |
+
+Corrigido (com teste que trava): "0,0 kg/mês" virou "menos de 0,1"; o visor aparece como digitado (351, não "350"); visor acima da estimativa não culpa mais os watts quando o trabalho nos pedais bate com o visor; "351 kJ ≈ kcal" ganhou o número; FAQ da OMS citada sem fonte e com conta errada (três aulas de 45 = 135 min, abaixo de 150 moderados): agora cita a OMS nas referências e usa a regra da atividade vigorosa; ergométrica de 90 a 100 W era "moderada" e o Compêndio diz "moderada a vigorosa"; texto compartilhado repetia "aula de spinning"; watts negativos recebiam "Use só números."
+
+**Pendente de decisão do Montinho (não mudei):**
+1. Spinning: a página usa o Compêndio 2011 (rotulado certo); a edição 2024 mudou as faixas e a aula passou de 8,5 para 9,0 MET (70 kg, 45 min, 130 W: 485 → 441 kcal).
+2. Spinning: pela equação de pedalar do ACSM, o gasto depende sobretudo da potência e pouco do peso; a frase "quem pesa mais gasta mais do que o trabalho nos pedais sugere" exagera (de memória do especialista).
+3. Spinning: título de 61 caracteres reprova o teste (45 a 58); falha antiga. Proposta de título vai como ATUAL/PROPOSTA/MOTIVO.
+4. Ganho de massa: o fator de rotina (1,55 e 1,70) já costuma incluir exercício e é somado à musculação, ao cardio e aos passos (300 kg, 90 anos: 8.988 kcal/dia).
+5. Ganho de massa: consistência padrão de 75% sem pergunta no formulário; o exemplo do texto usa 90%.
+6. Ganho de massa: constantes não declaradas na metodologia (kcal por passo; o balanço sugere um efeito térmico do alimento); números sem fonte (cintura 1 a 2 cm/mês, creatina 1 a 2 kg de água, whey 100 a 130 kcal, "visível entre 2 e 3 meses"); Dansinger e Hall usados além do que estudaram.
+7. Ganho de massa: sem aviso para IMC muito alto querendo ganhar peso; faixa de avançado (0,125 a 0,25%/sem) sem fonte.
 
 ### 06/12/2026: calculadora de calorias da dança e simulador "Quanto tempo para ter shape?"
 
