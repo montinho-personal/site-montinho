@@ -2425,3 +2425,4 @@ Evidência: `docs/seo/serp/proteina-em-alimentos-tabela-completa-2026-12-07.json
 - ATUAL: "Proteína em Alimentos — Tabela Completa 2026" / "Tabela completa de proteína em alimentos: carnes, ovos, laticínios, leguminosas e suplementos. Saiba quanto come e como atingir sua meta diária."
 - PROPOSTA: "Tabela de Proteína dos Alimentos por 100g (TACO)" / "Tabela de proteína dos alimentos por 100 g, pela TACO: frango, carne, ovo, peixe, laticínios e feijão. Veja quantos ovos dão 30 g de proteína."
 - MOTIVO: as buscas são "tabela de proteína dos alimentos" e "por 100g"; "proteína em alimentos" quase não aparece. A descrição atual tem erro ("quanto come") e não diz a base nem a unidade.
+- **Aprovado pelo Montinho e aplicado em 07/12/2026.** Medir em 28 dias (≈04/01/2027) contra a linha de base acima; se o clique não subir, voltar.

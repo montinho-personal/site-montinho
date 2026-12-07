@@ -63494,8 +63494,8 @@ No calor, a comparação engana ainda mais: o colega que corre no mesmo ritmo de
   {
     slug: "proteina-em-alimentos-tabela-completa",
     title: "Proteína em Alimentos — Tabela Completa para Musculação",
-    metaTitle: "Proteína em Alimentos — Tabela Completa 2026",
-    metaDescription: "Tabela completa de proteína em alimentos: carnes, ovos, laticínios, leguminosas e suplementos. Saiba quanto come e como atingir sua meta diária.",
+    metaTitle: "Tabela de Proteína dos Alimentos por 100g (TACO)",
+    metaDescription: "Tabela de proteína dos alimentos por 100 g, pela TACO: frango, carne, ovo, peixe, laticínios e feijão. Veja quantos ovos dão 30 g de proteína.",
     excerpt: "Tabela de proteína dos alimentos por 100 g e por porção, com carnes, ovos, laticínios, leguminosas e suplementos, pelos valores da TACO. Mais: quantos ovos dão 30 g de proteína e como 100 g se somam num dia.",
     content: `<p>Esta é uma tabela de proteína dos alimentos do dia a dia, em gramas por 100 g ou por porção comum. Os alimentos in natura usam a <strong>TACO</strong> (Tabela Brasileira de Composição de Alimentos, Unicamp), a mesma base da <a href="/ferramentas/calculadora-de-proteina">calculadora de proteína</a> do site. Na prática: o peito de frango grelhado tem cerca de 32 g de proteína em 100 g, o patinho grelhado cerca de 36 g, o ovo cozido cerca de 13 g (uns 6,5 g por unidade) e o feijão carioca cozido cerca de 5 g.</p>
 
