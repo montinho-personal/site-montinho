@@ -356,7 +356,9 @@ export function diagnostico(p: PerfilMassa, pr: ProjecaoMassa): Diagnostico {
 /** Faixa de Morton 2018 / Iraki 2019: 1,6 a 2,2 g/kg. */
 export function avaliaProteina(g: number, pesoKg: number): { gkg: number; estado: "abaixo" | "na-faixa" | "acima" } {
   const gkg = g / pesoKg;
-  return { gkg, estado: gkg < 1.6 ? "abaixo" : gkg <= 2.2 ? "na-faixa" : "acima" };
+  // Classifica pelo número que a tela mostra (1 casa): 1,57 aparece como "1,6" e não pode sair "abaixo de 1,6".
+  const visto = Math.round(gkg * 10) / 10;
+  return { gkg, estado: visto < 1.6 ? "abaixo" : visto <= 2.2 ? "na-faixa" : "acima" };
 }
 
 /* ───────────────────────── Marcos ───────────────────────── */

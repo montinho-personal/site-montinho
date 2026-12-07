@@ -143,5 +143,18 @@ bloco("AUDITORIA 07/12/2026");
   ok("diagnóstico não fixa '150 a 250 kcal'", !/150 a 250 kcal/.test(readFileSync("lib/simulador/massa.ts", "utf8")));
 }
 
+{
+  ok("proteína 110 g / 70 kg aparece 1,6 e não sai 'abaixo'", M.avaliaProteina(110, 70).estado === "na-faixa");
+  ok("proteína 100 g / 70 kg (1,4) continua abaixo", M.avaliaProteina(100, 70).estado === "abaixo");
+  const comp = readFileSync("components/simulador/SimuladorMassa.tsx", "utf8");
+  ok("rota mostra a meta digitada, sem arredondar a 0,5", /s === -1 \? fmtKg\(perfil\.metaKg!\)/.test(comp));
+  ok("cartão da meta entra na ordem da rota", /marcosJ\.sort/.test(comp));
+  ok("sem 'em entre' na frase da meta", /startsWith\("entre"\) \? ""/.test(comp));
+  ok("ritmo rápido não é chamado de 'controlado'", /ritmoAtivo === "rapido" \? "No ritmo mais rápido"/.test(comp));
+  ok("nível efetivo com acento na metodologia", /intermediario: "intermediário"/.test(comp));
+  ok("'O que esperar' some quando nenhum marco é atingido", /MARCOS_MASSA\.some/.test(comp));
+  ok("'ver a curva subir' só quando algum ritmo sobe", /nem os ritmos abaixo fazem o peso subir/.test(comp));
+}
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);
