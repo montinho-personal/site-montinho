@@ -2402,3 +2402,26 @@ Evidência: `docs/seo/serp/como-fazer-puxada-fechada-2026-12-06.json` (SerpApi, 
 - PROPOSTA: "Puxada Fechada: Supinada, Neutra ou Barra Reta? Como Fazer" / "Puxada fechada é a puxada na polia alta com as mãos próximas e trabalha o grande dorsal. Veja o que muda com triângulo, barra reta ou supinada e qual ativa mais."
 - MOTIVO: as palavras digitadas são "supinada", "triângulo", "barra reta", "neutra" e "pronada"; "técnica correta" não aparece. A descrição atual promete "espessura", que o texto não sustenta mais.
 - **Aprovado pelo Montinho e aplicado em 06/12/2026.** Medir em 28 dias (≈03/01/2027) contra a linha de base acima; se o clique não subir, voltar.
+
+## 2026-12-07 (rotina diária) — Revisão de `proteina-em-alimentos-tabela-completa` (escolhido pelo Search Console)
+
+Escolha pelo Search Console (07/11 a 04/12): 9.261 impressões, 50 cliques, posição 17,8, o artigo com mais impressões depois da puxada fechada (revisada ontem). Consultas da página (últimos 28 dias): "tabela proteina alimentos" 334 impressões (posição 11,5), "tabela de proteinas" 204 (16,4), "tabela de proteinas dos alimentos" 174 (7,0, 3 cliques), "tabela de proteína dos alimentos por 100g" 48 (6,0), "tabela de proteínas dos alimentos pdf" 27 (25,9).
+
+Evidência: `docs/seo/serp/proteina-em-alimentos-tabela-completa-2026-12-07.json` (SerpApi, celular, São Paulo; 2 da cota; visão de IA veio na primeira chamada).
+
+- Autocompletar: ✅ "por 100g" (lead e nota do ovo por 100 g); ✅ "quantidade de proteína", "gramas de proteína", "principais alimentos", "completa" (tabelas); ✅ "proteína e carboidrato", "carboidrato e gordura" (FAQ que leva à tabela de alimentos do site, com os três macros da TACO); ❌ "pdf" (o site não tem PDF; vira candidato a material para baixar na pauta).
+- PAA: ✅ "30g de proteína equivalem a quantos ovos?" (FAQ: 4 a 5 ovos, pela TACO, 13,3 g/100 g); ✅ "Quais carnes são ricas em proteína?" (FAQ pela tabela); ✅ "O que comer para ter 100 g de proteína por dia?" (exemplo de soma de 100 g, sem virar cardápio); ✅ "O que comer no café da manhã que tenha proteína?" (FAQ com ovo, iogurte e cottage).
+- Outras pesquisas: não vieram.
+- Visão de IA: tabela por 100 g em listas por grupo (carnes, ovos e laticínios, leguminosas), com base na TACO; cita CFN (PDF da TACO), Toda Matéria, Droga Raia, TBCA, YouTube, Instagram e um app. Não cita o site. O lead foi reescrito no mesmo formato direto (o que é, a base, quatro números de exemplo).
+- Quem ranqueia: laboratório de análises (1), Calori (2), Etsy (3 e 8), Barrazine (4), Morfyn (5), Pinterest (6), Opas (7). Concorrência fraca (loja, rede social, blog de app).
+- O que mudou no texto: lead reescrito; saíram frases sem fonte ("sem proteína a hipertrofia não acontece", "a maioria consome menos", "4 a 5 refeições maximiza", rins "até 2,5 g/kg"); distribuição por refeição agora com Schoenfeld e Aragon 2018 (PMID 29497353, 0,4 g/kg por refeição em pelo menos 4 refeições, conferido no resumo); ovo corrigido para 6,5 g por unidade e 13,3 g/100 g (TACO, base do site); "Como montar um dia" virou "como os números se somam", com aviso de que não é cardápio (regra de não passar dieta); 4 FAQs novas no texto e 1 no schema; FAQ do "mais proteína por 100 g" corrigido (dizia 29-31 g para o frango, a tabela diz 32 g); "Não se compare" e seção de fontes.
+- updatedAt 07/12.
+
+**Ficou de fora:** "tabela de proteínas dos alimentos pdf" (27 impressões): o site não tem PDF. Não cabe como artigo; entra como candidato em "Materiais para baixar". Nada vale artigo novo.
+
+**Itens de "viram seção":** nenhum disponível com fonte (os 3 antigos seguem sem fonte).
+
+**Título e descrição (proposta, não aplicada):** linha de base 9.261 impressões, 50 cliques, CTR 0,54%, posição 17,8 (07/11 a 04/12).
+- ATUAL: "Proteína em Alimentos — Tabela Completa 2026" / "Tabela completa de proteína em alimentos: carnes, ovos, laticínios, leguminosas e suplementos. Saiba quanto come e como atingir sua meta diária."
+- PROPOSTA: "Tabela de Proteína dos Alimentos por 100g (TACO)" / "Tabela de proteína dos alimentos por 100 g, pela TACO: frango, carne, ovo, peixe, laticínios e feijão. Veja quantos ovos dão 30 g de proteína."
+- MOTIVO: as buscas são "tabela de proteína dos alimentos" e "por 100g"; "proteína em alimentos" quase não aparece. A descrição atual tem erro ("quanto come") e não diz a base nem a unidade.

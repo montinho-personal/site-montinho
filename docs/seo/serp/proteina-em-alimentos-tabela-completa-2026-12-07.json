@@ -1,0 +1,135 @@
+{
+ "data": "2026-12-07",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "buscas": [
+  {
+   "busca": "tabela de proteína dos alimentos",
+   "autocompletar": [
+    "tabela de proteína dos alimentos por 100g",
+    "tabela quantidade de proteina dos alimentos",
+    "tabela nutricional de proteína dos alimentos",
+    "tabela de proteina dos principais alimentos",
+    "tabela de proteina e carboidrato dos alimentos",
+    "tabela de gramas de proteína dos alimentos",
+    "tabela de proteina carboidrato e gordura dos alimentos",
+    "tabela proteina alimentos pdf",
+    "tabela de proteínas dos alimentos completa",
+    "tabela de proteinas dos alimentos completa",
+    "tabela de proteínas dos alimentos pdf"
+   ],
+   "pessoas_tambem_perguntam": [
+    "Quais carnes são ricas em proteína?",
+    "30g de proteína equivalem a quantos ovos?",
+    "O que comer para ter 100 g de proteína por dia?",
+    "O que comer no café da manhã que tenha proteína?"
+   ],
+   "outras_pesquisas": [],
+   "visao_de_ia": {
+    "texto": [
+     "Abaixo está uma tabela de referência com a [Início do texto destacado] quantidade média de proteína por 100 g (ou unidade/porção comum) de alimentos do dia a dia [Fim do texto destacado] , com base em tabelas nutricionais brasileiras como a TACO:",
+     "Carnes, aves e peixes (por 100 g)",
+     "- Peito de frango grelhado: ~30 g",
+     "- Patinho bovino grelhado: ~32 a 36 g",
+     "- Carne bovina magra / maminha / coxão mole: ~21 a 32 g",
+     "- Salmão: ~20 a 24 g",
+     "- Sardinha: ~20 a 25 g",
+     "- Atum (cerca de 100–120 g / lata drenada): ~25 a 32 g",
+     "- Camarão: ~20 a 24 g",
+     "Ovos e laticínios",
+     "- Ovo de galinha inteiro (1 unidade média, ~50 g): ~6 a 7 g (~11–13 g por 100 g)",
+     "- Queijo mussarela (100 g): ~22 a 25 g (~7 g em 2 fatias / 30 g)",
+     "- Queijo cottage (100 g): ~15 g",
+     "- Iogurte natural (170 g): ~7 g (ou ~5–10 g por 100 g)",
+     "- Leite integral (copo/caneca de 240 ml): ~6 g",
+     "Leguminosas, grãos e opções vegetais (por 100 g)",
+     "- Tofu: ~8 a 15 g",
+     "- Aveia em flocos: ~14 g",
+     "- Feijão cozido: ~4,5 a 8 g",
+     "- Grão-de-bico cozido: ~6 a 8 g",
+     "- Lentilha cozida: ~6 a 9 g",
+     "- Quinoa cozida: ~4 a 8 g",
+     "(Nota: os valores variam conforme o corte exato, o modo de preparo, a umidade e a marca.)",
+     "Para consultar bases completas e oficiais de alimentos brasileiros, você pode acessar a TBCA - Tabela Brasileira de Composição de Alimentos ou conferir o comparativo por porção no Micron.",
+     "Se quiser, me diga seu objetivo (como ganho de massa, emagrecimento ou dieta vegetariana), peso aproximado ou alimentos que você costuma comer, e eu te ajudo a montar combinações ou estimar sua meta diária."
+    ],
+    "fontes": [
+     {
+      "fonte": "CFN - Conselho Federal de Nutrição",
+      "endereco": "https://cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf"
+     },
+     {
+      "fonte": "Toda Matéria",
+      "endereco": "https://www.todamateria.com.br/alimentos-ricos-em-proteinas/"
+     },
+     {
+      "fonte": "Droga Raia",
+      "endereco": "https://www.drogaraia.com.br/blog/alimentacao/alimentacao-saudavel/proteinas-quantidade-alimentos"
+     },
+     {
+      "fonte": "YouTube",
+      "endereco": "https://www.youtube.com/watch?v=vTlsFg14yqU"
+     },
+     {
+      "fonte": "Tabela Brasileira de Composição de Alimentos (TBCA)",
+      "endereco": "https://www.tbca.net.br/"
+     },
+     {
+      "fonte": "Instagram",
+      "endereco": "https://www.instagram.com/reel/C79DVBLup3B/"
+     },
+     {
+      "fonte": "Instagram",
+      "endereco": "https://www.instagram.com/reel/DJhxXPgy1QW/"
+     },
+     {
+      "fonte": "www.micron-app.com",
+      "endereco": "https://www.micron-app.com/pt/alimentos-ricos-em/proteinas"
+     }
+    ]
+   },
+   "organicos": [
+    {
+     "posicao": 1,
+     "titulo": "Tabela Nutricional Básica (Proteínas Totais, Carboidratos Totais)",
+     "endereco": "https://prolabnet.com.br/analise/tabela-nutricional-basica-proteinas-totais-carboidratos-totais"
+    },
+    {
+     "posicao": 2,
+     "titulo": "Como montar uma tabela com o teor de proteína dos alimentos - Calori",
+     "endereco": "https://www.calori.com/artigos/teor-de-proteina-dos-alimentos"
+    },
+    {
+     "posicao": 3,
+     "titulo": "Este artigo não está disponível",
+     "endereco": "https://www.etsy.com/pt/listing/1772672142/lista-de-alimentos-ricos-em-proteinas"
+    },
+    {
+     "posicao": 4,
+     "titulo": "20 saborosos alimentos ricos em proteínas",
+     "endereco": "https://www.barrazine.com.br/20-alimentos-ricos-em-proteinas/"
+    },
+    {
+     "posicao": 5,
+     "titulo": "Alimentos ricos em proteína: tabela por 100 g e quanto comer | Morfyn",
+     "endereco": "https://morfyn.app/pt/blog/alimentos-ricos-em-proteina"
+    },
+    {
+     "posicao": 6,
+     "titulo": "Tabela De Proteínas Por Alimento",
+     "endereco": "https://pt.pinterest.com/ideas/tabela-de-prote%C3%ADnas-por-alimento/906850099551/"
+    },
+    {
+     "posicao": 7,
+     "titulo": "ALIMENTOS RICOS EM PROTEÍNAS | Saúde – Blog OPAS",
+     "endereco": "https://opas.org.br/alimentos-ricos-em-proteinas/"
+    },
+    {
+     "posicao": 8,
+     "titulo": "Lista de Alimentos Ricos em Proteína, Tabela Alimentar para Dieta Rica em Proteína - PDF para Imprimir para Ajudar Você a Adicionar Proteína à Sua Dieta - Etsy Portugal",
+     "endereco": "https://www.etsy.com/pt/listing/1776062161/lista-de-alimentos-ricos-em-proteina"
+    }
+   ]
+  }
+ ]
+}
