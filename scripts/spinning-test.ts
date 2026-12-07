@@ -112,5 +112,14 @@ ok("FAQ cita a OMS e ela está nas referências", /OMS recomenda/.test(pag) && F
 ok("FAQ da OMS não diz que três aulas de 45 cobrem 150 min moderados", !/três ou quatro aulas de 45 minutos cobrem isso/.test(pag));
 ok("ergométrica de 90 a 100 W não é chamada só de 'moderado'", /moderado a vigoroso \(90 a 100 watts\)/.test(pag));
 
+{
+  const comp = readFileSync("components/spinning/CalculadoraSpinning.tsx", "utf8");
+  ok("visor aparece como digitado, não arredondado a 5", !/O visor \(\$\{kc\(visor/.test(comp));
+  ok("visor acima: não culpa os watts quando o trabalho nos pedais bate com o visor", /visor! <= kj \* 1\.05/.test(comp));
+  ok("card do trabalho não termina em '≈ kcal' sem número", !/kJ ≈ kcal</.test(comp));
+  ok("compartilhar sem watts não repete 'aula de spinning'", !/: "aula de spinning", `≈/.test(comp));
+  ok("watts negativos não recebem 'Use só números.'", /WATTS_MIN\} e \$\{WATTS_MAX\} W\./.test(comp));
+}
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

@@ -138,7 +138,7 @@ export default function CalculadoraSpinning({ placement }: { placement: string }
     ? `${formataTempo(resultado.minutos)} de spinning ≈ ${kc(resultado.kcal)} kcal`
     : null;
   const linhasShare = resultado
-    ? [`${formataTempo(resultado.minutos)} de spinning`, modo === "watts" && watts !== null ? `${Math.round(watts)} W de média` : "aula de spinning", `≈ ${kc(resultado.kcal)} kcal`]
+    ? [`${formataTempo(resultado.minutos)} de spinning`, ...(modo === "watts" && watts !== null ? [`${Math.round(watts)} W de média`] : []), `≈ ${kc(resultado.kcal)} kcal`]
     : [];
   const idc = (s: string) => `${s}-spin-${placement}`;
 
@@ -211,7 +211,7 @@ export default function CalculadoraSpinning({ placement }: { placement: string }
             {wattsTexto.trim() === ""
               ? "É o número com \"W\" no visor. Use a média da aula, não o pico de um tiro."
               : watts === null
-                ? "Use só números."
+                ? (/^\s*-/.test(wattsTexto) ? `Use um valor entre ${WATTS_MIN} e ${WATTS_MAX} W.` : "Use só números.")
                 : faixa === null
                   ? `O Compêndio mediu a bike entre ${WATTS_MIN} e ${WATTS_MAX} W. Fora disso a calculadora não inventa um valor — ${watts < WATTS_MIN ? "abaixo de 30 W a pedalada é quase parada" : "acima de 270 W de média por uma aula inteira é ritmo de ciclista de competição"}.`
                   : `Faixa de ${faixa.de} a ${faixa.ate} W no Compêndio: esforço ${faixa.nome}, ${metF(faixa.met)} METs.`}
@@ -277,7 +277,7 @@ export default function CalculadoraSpinning({ placement }: { placement: string }
                 <div className="border border-white/15 p-5" data-testid="cartao-kj">
                   <p className="text-gray-400 text-xs mb-1">Pelo trabalho nos pedais</p>
                   <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                    {Math.round(kj).toLocaleString("pt-BR")}<span className="text-lg font-normal text-gray-300"> kJ ≈ kcal</span>
+                    {Math.round(kj).toLocaleString("pt-BR")}<span className="text-lg font-normal text-gray-300"> kJ</span><span className="block text-sm font-normal text-gray-400">≈ {Math.round(kj).toLocaleString("pt-BR")} kcal gastas</span>
                   </p>
                   <p className="text-gray-400 text-sm mt-2">a conta que muitos visores fazem</p>
                 </div>
@@ -300,10 +300,10 @@ export default function CalculadoraSpinning({ placement }: { placement: string }
             {diffVisor !== null && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="leitura-visor">
                 {leituraVisor(diffVisor) === "parecido"
-                  ? `O visor (${kc(visor!)} kcal) está dentro de ${VISOR_TOLERANCIA_PCT}% da estimativa — os dois contam a mesma história.`
+                  ? `O visor (${Math.round(visor!).toLocaleString("pt-BR")} kcal) está dentro de ${VISOR_TOLERANCIA_PCT}% da estimativa — os dois contam a mesma história.`
                   : leituraVisor(diffVisor) === "acima"
-                    ? `O visor (${kc(visor!)} kcal) está cerca de ${Math.round(diffVisor)}% acima da estimativa. Pode ser um peso padrão maior que o seu, ou uma potência média mais alta que a que você digitou. Use o visor para comparar uma aula com a outra, não para decidir quanto comer.`
-                    : `O visor (${kc(visor!)} kcal) está cerca de ${Math.round(-diffVisor)}% abaixo da estimativa. Se ele calcula pelos quilojoules, não usa o seu peso — e quem pesa mais gasta mais do que o trabalho nos pedais sugere.`}
+                    ? `O visor (${Math.round(visor!).toLocaleString("pt-BR")} kcal) está cerca de ${Math.round(diffVisor)}% acima da estimativa. ${kj !== null && visor! <= kj * 1.05 ? "O trabalho nos pedais com os watts que você digitou dá um número parecido com o do visor: ele provavelmente calcula pelos quilojoules, sem o seu peso." : "Pode ser um peso padrão maior que o seu, ou uma potência média mais alta que a que você digitou."} Use o visor para comparar uma aula com a outra, não para decidir quanto comer.`
+                    : `O visor (${Math.round(visor!).toLocaleString("pt-BR")} kcal) está cerca de ${Math.round(-diffVisor)}% abaixo da estimativa. Se ele calcula pelos quilojoules, não usa o seu peso — e quem pesa mais gasta mais do que o trabalho nos pedais sugere.`}
               </p>
             )}
 
