@@ -65,7 +65,17 @@ export const FONTE_COMPENDIO_SPINNING: Fonte = {
     "mede a bicicleta ergométrica por faixa de potência — de 3,5 METs entre 30 e 50 watts a 14,0 METs entre 201 e 270 watts — e a aula de spinning em 8,5 METs.",
 };
 
-export const FONTES_SPINNING: Fonte[] = [FONTE_COMPENDIO_SPINNING, FONTE_ACSM, FONTE_HALL];
+export const FONTE_OMS_ATIVIDADE: Fonte = {
+  rotulo: "Organização Mundial da Saúde. WHO guidelines on physical activity and sedentary behaviour, 2020",
+  rotuloCurto: "OMS (2020)",
+  url: "https://www.who.int/publications/i/item/9789240015128",
+  resumo: "recomenda a adultos de 150 a 300 minutos por semana de atividade aeróbica moderada, ou de 75 a 150 minutos de atividade vigorosa, ou uma combinação equivalente.",
+};
+
+export const FONTES_SPINNING: Fonte[] = [FONTE_COMPENDIO_SPINNING, FONTE_ACSM, FONTE_HALL, FONTE_OMS_ATIVIDADE];
+
+/** "0,0 kg" não diz nada: abaixo de 0,05 kg a tela escreve "menos de 0,1". */
+export const kgMesTexto = (n: number): string => (n < 0.05 ? "menos de 0,1" : n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 
 /* ───────────────────────── As faixas de watts ───────────────────────── */
 

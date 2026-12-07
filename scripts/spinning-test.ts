@@ -7,7 +7,7 @@ import { marked } from "marked";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_SPINNING, FAIXAS, MET_AULA, WATTS_MAX, WATTS_MIN, calcula, faixaDe, kjDoTrabalho,
-  minutosValidos, pesoValido, semana, tabelaPorFaixa, tabelaPorPeso, wattsNoCompendio,
+  minutosValidos, pesoValido, semana, tabelaPorFaixa, tabelaPorPeso, wattsNoCompendio, kgMesTexto, FONTES_SPINNING,
 } from "../lib/spinning";
 import { ARTIGOS_COM_CALCULADORA_ATIVIDADES, ATIVIDADES } from "../lib/atividades";
 import { CANONICA } from "../lib/ferramentas/canonica";
@@ -105,6 +105,21 @@ const titulo = pag.match(/title: "([^"]+)"/)![1];
 const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
+
+// Auditoria 07/12/2026
+ok("kg/mês pequeno vira 'menos de 0,1', não '0,0'", kgMesTexto(0.004) === "menos de 0,1" && kgMesTexto(0.7) === "0,7");
+ok("FAQ cita a OMS e ela está nas referências", /OMS recomenda/.test(pag) && FONTES_SPINNING.some((f) => /Organização Mundial da Saúde/.test(f.rotulo)));
+ok("FAQ da OMS não diz que três aulas de 45 cobrem 150 min moderados", !/três ou quatro aulas de 45 minutos cobrem isso/.test(pag));
+ok("ergométrica de 90 a 100 W não é chamada só de 'moderado'", /moderado a vigoroso \(90 a 100 watts\)/.test(pag));
+
+{
+  const comp = readFileSync("components/spinning/CalculadoraSpinning.tsx", "utf8");
+  ok("visor aparece como digitado, não arredondado a 5", !/O visor \(\$\{kc\(visor/.test(comp));
+  ok("visor acima: não culpa os watts quando o trabalho nos pedais bate com o visor", /visor! <= kj \* 1\.05/.test(comp));
+  ok("card do trabalho não termina em '≈ kcal' sem número", !/kJ ≈ kcal</.test(comp));
+  ok("compartilhar sem watts não repete 'aula de spinning'", !/: "aula de spinning", `≈/.test(comp));
+  ok("watts negativos não recebem 'Use só números.'", /WATTS_MIN\} e \$\{WATTS_MAX\} W\./.test(comp));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

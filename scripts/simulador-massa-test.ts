@@ -129,5 +129,32 @@ ok("todo link interno existe", quebrados.length === 0, quebrados.join(", "));
 ok("catálogo, sitemap, blog e cobertura", /simulador-ganho-massa-muscular/.test(readFileSync("lib/ferramentas/catalogo.ts", "utf8")) && /simulador-ganho-massa-muscular/.test(readFileSync("app/sitemap.ts", "utf8")) && /ARTIGOS_COM_LINK_SIMULADOR_MASSA\.includes/.test(readFileSync("app/blog/[slug]/page.tsx", "utf8")) && /ARTIGOS_COM_LINK_SIMULADOR_MASSA/.test(readFileSync("scripts/cobertura-test.ts", "utf8")));
 ok("artigos do link existem", M.ARTIGOS_COM_LINK_SIMULADOR_MASSA.every((s) => blogPosts.some((p) => p.slug === s)));
 
+bloco("AUDITORIA 07/12/2026");
+{
+  const perd: M.PerfilMassa = { ...base, tendencia: "perdendo" };
+  const atual = M.projetaMassa(perd, M.cenarioAtualMassa(perd));
+  ok("'perdendo peso' hoje: o cenário atual perde perto de 250 kcal/dia (≈ −0,2 kg/sem), não 1/4 disso", atual.ritmo12.kg < -0.15, String(atual.ritmo12.kg));
+  ok("sinalKg nunca escreve '+-'", M.sinalKg(-0.77) === "−0,8 kg" && M.sinalKg(1.24) === "+1,2 kg" && M.sinalKg(-0.01) === "+0,0 kg");
+  ok("rótulo: abaixo da faixa com peso subindo não diz 'parado ou caindo'", M.rotuloRitmo({ estadoRitmo: "abaixo", ritmo12: { kg: 0.034, pct: 0.0005 } }) === "Ganho abaixo da faixa planejada");
+  ok("rótulo: abaixo da faixa com peso parado continua 'parado ou caindo'", M.rotuloRitmo({ estadoRitmo: "abaixo", ritmo12: { kg: 0.0, pct: 0 } }) === "Peso parado ou caindo");
+  const comp = readFileSync("components/simulador/SimuladorMassa.tsx", "utf8");
+  ok("calorias aceitam ponto de milhar ('2.500')", /parseComMilhar\(r\.kcal\)/.test(comp));
+  ok("WhatsApp leva o nome do ritmo, não o id", !/cenário \$\{ritmoAtivo/.test(comp));
+  ok("diagnóstico não fixa '150 a 250 kcal'", !/150 a 250 kcal/.test(readFileSync("lib/simulador/massa.ts", "utf8")));
+}
+
+{
+  ok("proteína 110 g / 70 kg aparece 1,6 e não sai 'abaixo'", M.avaliaProteina(110, 70).estado === "na-faixa");
+  ok("proteína 100 g / 70 kg (1,4) continua abaixo", M.avaliaProteina(100, 70).estado === "abaixo");
+  const comp = readFileSync("components/simulador/SimuladorMassa.tsx", "utf8");
+  ok("rota mostra a meta digitada, sem arredondar a 0,5", /s === -1 \? fmtKg\(perfil\.metaKg!\)/.test(comp));
+  ok("cartão da meta entra na ordem da rota", /marcosJ\.sort/.test(comp));
+  ok("sem 'em entre' na frase da meta", /startsWith\("entre"\) \? ""/.test(comp));
+  ok("ritmo rápido não é chamado de 'controlado'", /ritmoAtivo === "rapido" \? "No ritmo mais rápido"/.test(comp));
+  ok("nível efetivo com acento na metodologia", /intermediario: "intermediário"/.test(comp));
+  ok("'O que esperar' some quando nenhum marco é atingido", /MARCOS_MASSA\.some/.test(comp));
+  ok("'ver a curva subir' só quando algum ritmo sobe", /nem os ritmos abaixo fazem o peso subir/.test(comp));
+}
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

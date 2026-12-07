@@ -10,10 +10,11 @@ import ProjectionChart, { type Marco } from "./ProjectionChart";
 import { DOURADO, Dobra, InsightCard, MethodologyDrawer, MultiOptionCards, NumericInput, OptionCards, ProgressBar, QuestionStep, ScenarioSelector, h, type Opcao } from "./ui";
 import {
   ESTADO_RITMO, MARCOS_MASSA, KCAL_MAX, KCAL_MIN, SEMANAS_MAX,
-  avaliaProteina, avisos, bloqueioMassa, cenarioAtualMassa, diagnostico, fmtFaixaSemanas, fmtKg, fmtKgProj, fmtSemanas, manutencao, nivelDe, parseAltura, parseNumero, projetaMassa, ritmos, validaBasicos, validaMetaMassa,
+  avaliaProteina, avisos, rotuloRitmo, sinalKg, bloqueioMassa, cenarioAtualMassa, diagnostico, fmtFaixaSemanas, fmtKg, fmtKgProj, fmtSemanas, manutencao, nivelDe, parseAltura, parseNumero, projetaMassa, ritmos, validaBasicos, validaMetaMassa,
   type Acompanha, type Apetite, type BloqueioMassa, type Cardio, type CenarioMassa, type Continuidade, type Dificuldade, type Experiencia, type FaixaPassos, type HistoricoPeso, type Hormonio, type ObjetivoMassa, type PerfilMassa, type Progressao, type Rotina, type Sexo, type Suplemento, type Tendencia,
 } from "@/lib/simulador/massa";
 import { evidenciaMassa } from "@/lib/simulador/evidencias-massa";
+import { parseNumero as parseComMilhar } from "@/lib/polichinelo";
 
 /**
  * O Simulador de Ganho de Massa Muscular.
@@ -125,7 +126,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
   const idade = parseNumero(r.idade), altura = parseAltura(r.altura), peso = parseNumero(r.peso);
   const meta = r.semMeta ? null : parseNumero(r.meta);
   const gordura = r.sabeGordura ? parseNumero(r.gordura) : null;
-  const kcal = r.sabeKcal ? parseNumero(r.kcal) : null;
+  const kcal = r.sabeKcal ? parseComMilhar(r.kcal) : null;
   const proteina = r.sabeProteina ? parseNumero(r.proteina) : null;
 
   const perfil: PerfilMassa | null = useMemo(() => {
@@ -322,7 +323,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
   const avs = avisos(perfil);
   const ev = evidenciaMassa(diag.gargalo);
   const msgPadrao = diag.cta.mensagem;
-  const msgComDados = `${msgPadrao}\n\nMeus números (escolhi compartilhar): peso atual ${fmtKg(perfil.pesoKg)}${temMeta ? `, meta ${fmtKg(perfil.metaKg!)}` : ""}, ${cen.treinos} treinos por semana, cenário ${ritmoAtivo ?? "personalizado"}.`;
+  const msgComDados = `${msgPadrao}\n\nMeus números (escolhi compartilhar): peso atual ${fmtKg(perfil.pesoKg)}${temMeta ? `, meta ${fmtKg(perfil.metaKg!)}` : ""}, ${cen.treinos} treinos por semana, cenário ${(os3.find((x) => x.id === ritmoAtivo)?.nome ?? "personalizado").toLowerCase()}.`;
   const urlPagina = "https://www.montinhopersonal.com.br/ferramentas/simulador-ganho-massa-muscular";
   const textoShare = compartMeta && temMeta ? `Projeto hipertrofia: de ${fmtKg(perfil.pesoKg)} para ${fmtKg(perfil.metaKg!)}, com consistência. Simule o seu:` : "Projeto hipertrofia: minha missão agora é crescer com consistência. Simule o seu ganho de massa:";
   async function compartilhar() {
@@ -330,7 +331,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
     try { if (navigator.share) { await navigator.share({ title: "Simulador de Ganho de Massa", text: textoShare, url: urlPagina }); return; } await navigator.clipboard.writeText(`${textoShare} ${urlPagina}`); setCopiado(true); setTimeout(() => setCopiado(false), 2500); } catch { /* cancelado */ }
   }
   const pesoEm = (p: Proj, s: number) => (s === -1 ? perfil.metaKg! : p.pontos[s].peso);
-  const marcosJ = [0, 4, 8, 12, 26, 52].filter((s) => s <= horizonte); if (temMeta && projCen.semanaMeta !== null && projCen.semanaMeta <= horizonte) marcosJ.push(-1);
+  const marcosJ = [0, 4, 8, 12, 26, 52].filter((s) => s <= horizonte); if (temMeta && projCen.semanaMeta !== null && projCen.semanaMeta <= horizonte) { marcosJ.push(-1); marcosJ.sort((a, b) => (a === -1 ? projCen.semanaMeta! : a) - (b === -1 ? projCen.semanaMeta! : b)); }
   const semProgresso = projCen.ritmo12.kg < 0.03;
 
   return (
@@ -345,15 +346,15 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
           <div><dt className="text-gray-400 text-xs uppercase tracking-wide">Diferença</dt><dd className="text-white text-xl sm:text-2xl font-bold tabular-nums">{dif !== null ? `+${fmtKg(dif)}` : "—"}</dd></div>
         </dl>
         {semProgresso ? (
-          <p className="text-lg text-white leading-relaxed" data-testid="resposta">{projCen.ritmo12.kg < -0.03 ? <>Neste cenário, seu peso tende a <strong>cair</strong>: a ingestão fica abaixo do que seu corpo gasta.</> : <>Neste cenário, seu peso tende a ficar <strong>praticamente parado</strong>: a ingestão está perto do que seu corpo gasta.</>} Escolha um ritmo abaixo para ver a curva subir.</p>
+          <p className="text-lg text-white leading-relaxed" data-testid="resposta">{projCen.ritmo12.kg < -0.03 ? <>Neste cenário, seu peso tende a <strong>cair</strong>: a ingestão fica abaixo do que seu corpo gasta.</> : <>Neste cenário, seu peso tende a ficar <strong>praticamente parado</strong>: a ingestão está perto do que seu corpo gasta.</>}{" "}{os3.some((x) => projetaMassa(perfil, { ...cen, superavit: x.superavit }).ritmo12.kg > 0.03) ? "Escolha um ritmo abaixo para ver a curva subir." : "Com a sua consistência de hoje, nem os ritmos abaixo fazem o peso subir: suba a consistência ou o superávit em \u201cAjuste o cenário\u201d."}</p>
         ) : temMeta && projCen.semanaMeta !== null ? (
-          <p className="text-lg text-white leading-relaxed" data-testid="resposta">Num ritmo controlado, você chegaria perto de {fmtKg(perfil.metaKg!)} em <strong style={{ color: DOURADO }}>{fmtFaixaSemanas(projCen.faixaMeta!)}</strong> — por volta de {fmtSemanas(projCen.semanaMeta)}.</p>
+          <p className="text-lg text-white leading-relaxed" data-testid="resposta">{ritmoAtivo === "rapido" ? "No ritmo mais rápido" : "Num ritmo controlado"}, você chegaria perto de {fmtKg(perfil.metaKg!)} {fmtFaixaSemanas(projCen.faixaMeta!).startsWith("entre") ? "" : "em "}<strong style={{ color: DOURADO }}>{fmtFaixaSemanas(projCen.faixaMeta!)}</strong> — por volta de {fmtSemanas(projCen.semanaMeta)}.</p>
         ) : temMeta ? (
-          <p className="text-lg text-white leading-relaxed" data-testid="resposta">Neste ritmo, a meta não chega em 12 meses: a projeção termina perto de <strong style={{ color: DOURADO }}>{fmtKgProj(projCen.pontos[SEMANAS_MAX].peso)}</strong>. Um ritmo mais rápido aproxima a meta — mas com mais gordura no pacote.</p>
+          <p className="text-lg text-white leading-relaxed" data-testid="resposta">Neste ritmo, a meta não chega em 12 meses: a projeção termina perto de <strong style={{ color: DOURADO }}>{perfil.metaKg! - projCen.pontos[SEMANAS_MAX].peso < 0.5 ? fmtKg(projCen.pontos[SEMANAS_MAX].peso) : fmtKgProj(projCen.pontos[SEMANAS_MAX].peso)}</strong>{perfil.metaKg! - projCen.pontos[SEMANAS_MAX].peso < 0.5 ? ", a menos de meio quilo da meta" : ""}. Um ritmo mais rápido aproxima a meta — mas com mais gordura no pacote.</p>
         ) : (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">Neste ritmo, em 12 semanas seu peso ficaria perto de <strong style={{ color: DOURADO }}>{fmtKgProj(projCen.pontos[12].peso)}</strong>, e em 6 meses perto de {fmtKgProj(projCen.pontos[26].peso)}.</p>
         )}
-        <p className="text-gray-300 text-sm mt-3"><span className="text-gray-400">Ritmo neste cenário:</span> <strong className="text-white">{ESTADO_RITMO[projCen.estadoRitmo]}</strong> — cerca de {(projCen.ritmo12.pct * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}% do peso por semana nas primeiras 12.</p>
+        <p className="text-gray-300 text-sm mt-3"><span className="text-gray-400">Neste cenário:</span> <strong className="text-white">{rotuloRitmo(projCen)}</strong> — cerca de {(projCen.ritmo12.pct * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}% do peso por semana nas primeiras 12.</p>
         <p className="text-gray-400 text-sm mt-2">Isso é uma estimativa de <strong className="text-gray-300">peso</strong>, não de músculo. Se a balança subir 1 kg, isso não significa +1 kg de músculo: sobe também água, glicogênio, conteúdo intestinal e alguma gordura.</p>
         {avs.includes("perda-involuntaria") && <p className="text-white text-sm mt-3 border-l-2 pl-3" style={{ borderColor: DOURADO }}>Você contou que perdeu peso sem querer. Quando isso acontece, vale conversar com um profissional de saúde antes de simplesmente aumentar calorias. A simulação segue por curiosidade.</p>}
         {avs.includes("imc-baixo") && <p className="text-white text-sm mt-3 border-l-2 pl-3" style={{ borderColor: DOURADO }}>Seu peso está bem abaixo da faixa de referência para a sua altura. Ganhar peso aqui é saúde antes de estética — e merece acompanhamento.</p>}
@@ -372,7 +373,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
                 className={`text-left border p-3 min-h-[52px] transition-colors ${sel ? "border-[#BA9E50] bg-[#BA9E50]/10" : "border-white/20 hover:border-white/50"}`}>
                 <span className="block text-white font-semibold">{x.nome} <span className="text-gray-400 font-normal text-sm">+{x.superavit} kcal</span></span>
                 <span className="block text-gray-400 text-xs mt-0.5">{x.descricao}</span>
-                <span className="block text-gray-300 text-xs mt-1.5 tabular-nums">6 meses: +{fmtKg(pr.ganho26)}{temMeta ? ` · meta ${pr.semanaMeta !== null ? "em ~" + fmtSemanas(pr.semanaMeta) : "além de 12 meses"}` : ""}</span>
+                <span className="block text-gray-300 text-xs mt-1.5 tabular-nums">6 meses: {sinalKg(pr.ganho26)}{temMeta ? ` · meta ${pr.semanaMeta !== null ? "em ~" + fmtSemanas(pr.semanaMeta) : "além de 12 meses"}` : ""}</span>
               </button>
             );
           })}
@@ -410,14 +411,15 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
           {marcosJ.map((s, i) => (
             <li key={s} className={`min-w-0 border p-2.5 sm:p-3 text-center ${s === -1 ? "border-[#BA9E50]" : i === 0 ? "border-white/40" : "border-white/15"}`}>
               <p className={`text-[11px] uppercase tracking-wide mb-1 ${s === -1 ? "text-[#BA9E50]" : "text-gray-400"}`}>{s === -1 ? "Meta" : rotuloSemana(s)}</p>
-              <p className="text-white font-bold tabular-nums text-[15px] sm:text-base">{fmtKgProj(pesoEm(projCen, s))}</p>
+              <p className="text-white font-bold tabular-nums text-[15px] sm:text-base">{s === -1 ? fmtKg(perfil.metaKg!) : fmtKgProj(pesoEm(projCen, s))}</p>
               {s === -1 && projCen.semanaMeta !== null && <p className="text-gray-400 text-[11px] mt-1">~{fmtSemanas(projCen.semanaMeta)}</p>}
             </li>
           ))}
         </ol>
       </div>
 
-      {/* 3c — o que esperar */}
+      {/* 3c — o que esperar (só quando algum marco cai dentro do horizonte) */}
+      {MARCOS_MASSA.some((m) => { const i = projCen.pontos.findIndex((p) => p.peso >= perfil.pesoKg * (1 + m.fracao)); return i >= 1 && i <= horizonte; }) && (
       <div className="border border-white/15 p-5 sm:p-6" data-testid="o-que-esperar">
         <h3 className="text-xl font-bold text-white mb-1" style={h}>O que esperar pelo caminho</h3>
         <p className="text-gray-400 text-sm mb-4">Pela prática e pelos relatos — não uma garantia.</p>
@@ -438,6 +440,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
           })}
         </ol>
       </div>
+      )}
 
       {/* 4 — o gargalo */}
       <InsightCard titulo="O que mais está limitando seu ganho">
@@ -504,9 +507,9 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
       </div>
 
       <MethodologyDrawer titulo="Como calculamos esta estimativa?" aberto={metodo} onToggle={() => { if (!metodo) trackEvent("simulator_methodology_opened", { placement }); setMetodo(!metodo); }}>
-        <p>A cada dia simulado, o que você come menos o que gasta vira variação de peso; o gasto é recalculado com o peso novo. <strong className="text-white">Gasto:</strong> Mifflin-St Jeor × fator de rotina + musculação (3,5 MET) + cardio informado. <strong className="text-white">Manutenção de partida:</strong> {fmtN(projCen.manutencao)} kcal/dia{manutencao(perfil).calibrada ? ", calibrada pelo que você informou e pela tendência do peso" : ", pela equação e pela tendência do peso"}. <strong className="text-white">Nível efetivo:</strong> {nivelDe(perfil.experiencia, perfil.continuidade)}, pelo tempo de treino descontadas as pausas.</p>
+        <p>A cada dia simulado, o que você come menos o que gasta vira variação de peso; o gasto é recalculado com o peso novo. <strong className="text-white">Gasto:</strong> Mifflin-St Jeor × fator de rotina + musculação (3,5 MET) + cardio informado. <strong className="text-white">Manutenção de partida:</strong> {fmtN(projCen.manutencao)} kcal/dia{manutencao(perfil).calibrada ? ", calibrada pelo que você informou e pela tendência do peso" : ", pela equação e pela tendência do peso"}. <strong className="text-white">Nível efetivo:</strong> {({ iniciante: "iniciante", intermediario: "intermediário", avancado: "avançado" } as const)[nivelDe(perfil.experiencia, perfil.continuidade)]}, pelo tempo de treino descontadas as pausas.</p>
         <p><strong className="text-white">O que o ganho vira:</strong> a fração de massa magra parte de Forbes (quem tem menos gordura ganha mais magro) e é ajustada por treino e progressão — mas tem um teto por dia, dado pela taxa do seu nível (as mesmas taxas da Calculadora de Potencial Natural). O que passa do teto vira gordura. Por isso dobrar o superávit não dobra o músculo.</p>
-        <p><strong className="text-white">Ritmos:</strong> 7,5%, 12,5% e 20% de superávit sobre a manutenção (5%, 8% e 12% para avançados), a partir da faixa de 10–20% de Iraki (2019). <strong className="text-white">Faixa provável:</strong> gasto ±5%. <strong className="text-white">Não modela:</strong> hormônios, suplementos, água e glicogênio das primeiras semanas, apetite reagindo ao superávit. Projeções param em 12 meses.</p>
+        <p><strong className="text-white">Ritmos:</strong> 7,5%, 12,5% e 20% de superávit sobre a manutenção (5%, 8% e 12% para avançados). Iraki (2019) sugere de 10% a 20% para iniciantes e intermediários; o conservador fica de propósito um pouco abaixo, e para avançados o artigo não dá número. <strong className="text-white">Faixa provável:</strong> gasto ±5%. <strong className="text-white">Não modela:</strong> hormônios, suplementos, água e glicogênio das primeiras semanas, apetite reagindo ao superávit. Projeções param em 12 meses.</p>
         <p><a href="#metodologia" onClick={() => { const d = document.getElementById("metodologia"); if (d instanceof HTMLDetailsElement) d.open = true; }} className={ln}>Ver metodologia completa e referências</a></p>
       </MethodologyDrawer>
 

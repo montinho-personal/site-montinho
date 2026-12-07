@@ -141,11 +141,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Spinning ou bicicleta ergométrica: qual gasta mais?",
-    answer: `No ritmo típico de cada um, o spinning: 45 minutos de aula gastam cerca de ${kc(AULA.kcal)} kcal para ${PESO_PADRAO} kg, contra ${kc(ERGO_45.kcal)} kcal na ergométrica em esforço moderado. A diferença vem da intensidade — subidas, sprints e carga mais alta —, não do aparelho. Na ergométrica, no mesmo esforço, o gasto é o mesmo.`,
+    answer: `No ritmo típico de cada um, o spinning: 45 minutos de aula gastam cerca de ${kc(AULA.kcal)} kcal para ${PESO_PADRAO} kg, contra ${kc(ERGO_45.kcal)} kcal na ergométrica em esforço moderado a vigoroso (90 a 100 watts). A diferença vem da intensidade — subidas, sprints e carga mais alta —, não do aparelho. Na ergométrica, no mesmo esforço, o gasto é o mesmo.`,
   },
   {
     question: "Quantos minutos de spinning por dia?",
-    answer: "Não precisa ser todo dia. Como referência de saúde, a OMS recomenda de 150 a 300 minutos de atividade aeróbica moderada por semana — três ou quatro aulas de 45 minutos cobrem isso, e o spinning, por ser intenso, conta com folga. Para quem também faz musculação, 2 ou 3 aulas por semana costumam encaixar sem atrapalhar a recuperação das pernas.",
+    answer: "Não precisa ser todo dia. Como referência de saúde, a OMS recomenda de 150 a 300 minutos por semana de atividade aeróbica moderada, ou de 75 a 150 minutos de atividade vigorosa. Uma aula de spinning é atividade vigorosa, então duas aulas de 45 minutos (90 minutos) já cumprem a referência, e três ou quatro dão folga. Para quem também faz musculação, 2 ou 3 aulas por semana costumam encaixar sem atrapalhar a recuperação das pernas.",
   },
   {
     question: "É bom pedalar 1 hora por dia?",
