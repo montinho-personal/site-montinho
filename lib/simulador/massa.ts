@@ -58,6 +58,7 @@ import {
   BETA_ADAPTACAO, ENERGIA_GORDURA, ENERGIA_MAGRA, FATOR_ROTINA, FORBES_C, INCERTEZA, SEMANAS_MAX,
   PASSOS_FAIXA, gorduraInicialKg, imc, kcalPassosExtra, kcalPorMinutoTreino, repouso,
   type FaixaPassos, type Hormonio, type Rotina, type Sexo,
+  fmtKg as fmtKgLocal,
 } from "./emagrecimento";
 
 export { parseAltura, parseNumero, fmtKg, fmtKgProj, fmtSemanas, fmtFaixaSemanas, validaBasicos, IDADE_MIN, PESO_MIN, PESO_MAX, KCAL_MIN, KCAL_MAX, SEMANAS_MAX } from "./emagrecimento";
@@ -289,7 +290,7 @@ export function projetaMassa(p: PerfilMassa, c: CenarioMassa): ProjecaoMassa {
 /** O cenário de partida: como a pessoa está hoje (superávit 0 sobre a manutenção estimada + a tendência atual já embutida). */
 export function cenarioAtualMassa(p: PerfilMassa): CenarioMassa {
   const prog: Progressao = p.acompanha === "anota" ? "sim" : p.acompanha === "nocao" ? "pouco" : "nao";
-  return { superavit: Math.max(0, SALDO_TENDENCIA[p.tendencia]), treinos: p.treinos, consistencia: 0.75, progressao: prog };
+  return { superavit: SALDO_TENDENCIA[p.tendencia], treinos: p.treinos, consistencia: 0.75, progressao: prog };
 }
 
 /**
@@ -340,7 +341,7 @@ export function diagnostico(p: PerfilMassa, pr: ProjecaoMassa): Diagnostico {
   if (p.tendencia === "subindo-rapido" && pr.estadoRitmo === "acima")
     return { gargalo: "velocidade", titulo: "Seu peso já sobe — talvez rápido demais", texto: "Peso subindo acima da faixa que vale testar costuma significar mais gordura do que músculo, porque o músculo tem teto por semana. O objetivo não é fazer a balança subir o máximo possível; é dar ao corpo o que ele consegue transformar.", primeiro: "Eu olharia a cintura junto com a balança nas próximas quatro semanas. Se as duas sobem rápido, o ajuste é reduzir um pouco o superávit — não o treino.", cta: { texto: "Quero ganhar massa com uma estratégia controlada", mensagem: mensagemBase } };
   if (pesoParado && comeMal)
-    return { gargalo: "ingestao", titulo: "O peso parado já respondeu: na média, a comida está na manutenção", texto: "Se a balança está igual há semanas, sua ingestão média e seu gasto estão próximos do equilíbrio — não importa quanto pareça que você come. Isso não é culpa nem “comer pouco em toda refeição”: é que, na média dos sete dias, não sobra energia para o corpo construir. Com apetite baixo, o caminho é densidade calórica e regularidade, não volume de prato.", primeiro: "Pelas suas respostas, eu não começaria complicando seu treino. Seu primeiro problema parece ser conseguir manter um ganho de peso consistente — 150 a 250 kcal a mais por dia, medido pela média semanal da balança.", cta: { texto: "Quero uma estratégia para ganhar massa", mensagem: mensagemBase } };
+    return { gargalo: "ingestao", titulo: "O peso parado já respondeu: na média, a comida está na manutenção", texto: "Se a balança está igual há semanas, sua ingestão média e seu gasto estão próximos do equilíbrio — não importa quanto pareça que você come. Isso não é culpa nem “comer pouco em toda refeição”: é que, na média dos sete dias, não sobra energia para o corpo construir. Com apetite baixo, o caminho é densidade calórica e regularidade, não volume de prato.", primeiro: "Pelas suas respostas, eu não começaria complicando seu treino. Seu primeiro problema parece ser conseguir manter um ganho de peso consistente — cerca de 10% a 20% a mais do que você gasta por dia, medido pela média semanal da balança.", cta: { texto: "Quero uma estratégia para ganhar massa", mensagem: mensagemBase } };
   if (pesoParado && p.kcalDia === null)
     return { gargalo: "monitoramento", titulo: "Você não sabe quanto come, e o peso não sobe", texto: "Não é preciso pesar comida para sempre. Mas sem uma referência — quantas calorias entram num dia comum — cada semana vira chute. O simulador partiu da manutenção estimada; a vida real precisa da média semanal da balança para confirmar.", primeiro: "Eu começaria medindo: peso de manhã 3 a 4 vezes por semana, média semanal, e uma estimativa das calorias de um dia comum. Em duas semanas você sabe se está em superávit — e para de adivinhar.", cta: { texto: "Quero uma estratégia para ganhar massa", mensagem: mensagemBase } };
   if (inconstante)
@@ -385,3 +386,12 @@ export const ARTIGOS_COM_LINK_SIMULADOR_MASSA: string[] = [
   "o-que-impede-a-hipertrofia",
   "endomorfo-ectomorfo-mesomorfo",
 ];
+
+/** Ganho com sinal: "+1,2 kg", "−0,8 kg" (nunca "+-0,8"). */
+export const sinalKg = (kg: number): string => (kg < -0.05 ? "−" + fmtKgLocal(-kg) : "+" + fmtKgLocal(Math.max(0, kg)));
+
+/** Rótulo do ritmo que não contradiz a frase principal: abaixo da faixa com o peso ainda subindo não é "peso parado". */
+export function rotuloRitmo(pr: Pick<ProjecaoMassa, "estadoRitmo" | "ritmo12">): string {
+  if (pr.estadoRitmo === "abaixo" && pr.ritmo12.kg >= 0.03) return "Ganho abaixo da faixa planejada";
+  return ESTADO_RITMO[pr.estadoRitmo];
+}

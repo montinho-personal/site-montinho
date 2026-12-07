@@ -10,10 +10,11 @@ import ProjectionChart, { type Marco } from "./ProjectionChart";
 import { DOURADO, Dobra, InsightCard, MethodologyDrawer, MultiOptionCards, NumericInput, OptionCards, ProgressBar, QuestionStep, ScenarioSelector, h, type Opcao } from "./ui";
 import {
   ESTADO_RITMO, MARCOS_MASSA, KCAL_MAX, KCAL_MIN, SEMANAS_MAX,
-  avaliaProteina, avisos, bloqueioMassa, cenarioAtualMassa, diagnostico, fmtFaixaSemanas, fmtKg, fmtKgProj, fmtSemanas, manutencao, nivelDe, parseAltura, parseNumero, projetaMassa, ritmos, validaBasicos, validaMetaMassa,
+  avaliaProteina, avisos, rotuloRitmo, sinalKg, bloqueioMassa, cenarioAtualMassa, diagnostico, fmtFaixaSemanas, fmtKg, fmtKgProj, fmtSemanas, manutencao, nivelDe, parseAltura, parseNumero, projetaMassa, ritmos, validaBasicos, validaMetaMassa,
   type Acompanha, type Apetite, type BloqueioMassa, type Cardio, type CenarioMassa, type Continuidade, type Dificuldade, type Experiencia, type FaixaPassos, type HistoricoPeso, type Hormonio, type ObjetivoMassa, type PerfilMassa, type Progressao, type Rotina, type Sexo, type Suplemento, type Tendencia,
 } from "@/lib/simulador/massa";
 import { evidenciaMassa } from "@/lib/simulador/evidencias-massa";
+import { parseNumero as parseComMilhar } from "@/lib/polichinelo";
 
 /**
  * O Simulador de Ganho de Massa Muscular.
@@ -125,7 +126,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
   const idade = parseNumero(r.idade), altura = parseAltura(r.altura), peso = parseNumero(r.peso);
   const meta = r.semMeta ? null : parseNumero(r.meta);
   const gordura = r.sabeGordura ? parseNumero(r.gordura) : null;
-  const kcal = r.sabeKcal ? parseNumero(r.kcal) : null;
+  const kcal = r.sabeKcal ? parseComMilhar(r.kcal) : null;
   const proteina = r.sabeProteina ? parseNumero(r.proteina) : null;
 
   const perfil: PerfilMassa | null = useMemo(() => {
@@ -322,7 +323,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
   const avs = avisos(perfil);
   const ev = evidenciaMassa(diag.gargalo);
   const msgPadrao = diag.cta.mensagem;
-  const msgComDados = `${msgPadrao}\n\nMeus números (escolhi compartilhar): peso atual ${fmtKg(perfil.pesoKg)}${temMeta ? `, meta ${fmtKg(perfil.metaKg!)}` : ""}, ${cen.treinos} treinos por semana, cenário ${ritmoAtivo ?? "personalizado"}.`;
+  const msgComDados = `${msgPadrao}\n\nMeus números (escolhi compartilhar): peso atual ${fmtKg(perfil.pesoKg)}${temMeta ? `, meta ${fmtKg(perfil.metaKg!)}` : ""}, ${cen.treinos} treinos por semana, cenário ${(os3.find((x) => x.id === ritmoAtivo)?.nome ?? "personalizado").toLowerCase()}.`;
   const urlPagina = "https://www.montinhopersonal.com.br/ferramentas/simulador-ganho-massa-muscular";
   const textoShare = compartMeta && temMeta ? `Projeto hipertrofia: de ${fmtKg(perfil.pesoKg)} para ${fmtKg(perfil.metaKg!)}, com consistência. Simule o seu:` : "Projeto hipertrofia: minha missão agora é crescer com consistência. Simule o seu ganho de massa:";
   async function compartilhar() {
@@ -353,7 +354,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
         ) : (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">Neste ritmo, em 12 semanas seu peso ficaria perto de <strong style={{ color: DOURADO }}>{fmtKgProj(projCen.pontos[12].peso)}</strong>, e em 6 meses perto de {fmtKgProj(projCen.pontos[26].peso)}.</p>
         )}
-        <p className="text-gray-300 text-sm mt-3"><span className="text-gray-400">Ritmo neste cenário:</span> <strong className="text-white">{ESTADO_RITMO[projCen.estadoRitmo]}</strong> — cerca de {(projCen.ritmo12.pct * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}% do peso por semana nas primeiras 12.</p>
+        <p className="text-gray-300 text-sm mt-3"><span className="text-gray-400">Ritmo neste cenário:</span> <strong className="text-white">{rotuloRitmo(projCen)}</strong> — cerca de {(projCen.ritmo12.pct * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}% do peso por semana nas primeiras 12.</p>
         <p className="text-gray-400 text-sm mt-2">Isso é uma estimativa de <strong className="text-gray-300">peso</strong>, não de músculo. Se a balança subir 1 kg, isso não significa +1 kg de músculo: sobe também água, glicogênio, conteúdo intestinal e alguma gordura.</p>
         {avs.includes("perda-involuntaria") && <p className="text-white text-sm mt-3 border-l-2 pl-3" style={{ borderColor: DOURADO }}>Você contou que perdeu peso sem querer. Quando isso acontece, vale conversar com um profissional de saúde antes de simplesmente aumentar calorias. A simulação segue por curiosidade.</p>}
         {avs.includes("imc-baixo") && <p className="text-white text-sm mt-3 border-l-2 pl-3" style={{ borderColor: DOURADO }}>Seu peso está bem abaixo da faixa de referência para a sua altura. Ganhar peso aqui é saúde antes de estética — e merece acompanhamento.</p>}
@@ -372,7 +373,7 @@ export default function SimuladorMassa({ placement }: { placement: string }) {
                 className={`text-left border p-3 min-h-[52px] transition-colors ${sel ? "border-[#BA9E50] bg-[#BA9E50]/10" : "border-white/20 hover:border-white/50"}`}>
                 <span className="block text-white font-semibold">{x.nome} <span className="text-gray-400 font-normal text-sm">+{x.superavit} kcal</span></span>
                 <span className="block text-gray-400 text-xs mt-0.5">{x.descricao}</span>
-                <span className="block text-gray-300 text-xs mt-1.5 tabular-nums">6 meses: +{fmtKg(pr.ganho26)}{temMeta ? ` · meta ${pr.semanaMeta !== null ? "em ~" + fmtSemanas(pr.semanaMeta) : "além de 12 meses"}` : ""}</span>
+                <span className="block text-gray-300 text-xs mt-1.5 tabular-nums">6 meses: {sinalKg(pr.ganho26)}{temMeta ? ` · meta ${pr.semanaMeta !== null ? "em ~" + fmtSemanas(pr.semanaMeta) : "além de 12 meses"}` : ""}</span>
               </button>
             );
           })}

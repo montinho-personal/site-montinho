@@ -34,6 +34,7 @@ import {
   pesoValido,
   semana,
   visorValido,
+  kgMesTexto,
 } from "@/lib/spinning";
 
 /**
@@ -284,7 +285,7 @@ export default function CalculadoraSpinning({ placement }: { placement: string }
                 <div className="border border-white/15 p-5">
                   <p className="text-gray-400 text-xs mb-1">Só das aulas, {aulas}× por semana</p>
                   <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                    {kg(sem.kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
+                    {kgMesTexto(sem.kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
                   </p>
                   <p className="text-gray-400 text-sm mt-2">no máximo, pela conta linear</p>
                 </div>
@@ -309,7 +310,7 @@ export default function CalculadoraSpinning({ placement }: { placement: string }
             <div className="mb-5 max-w-2xl">
               <p className="text-gray-300 leading-relaxed">
                 {aulas === 1 ? "Uma aula por semana soma" : `${aulas} aulas por semana somam`} cerca de{" "}
-                <strong className="text-white">{kc(sem.kcalLiquida)} kcal</strong> a mais — no máximo {kg(sem.kgMes)} kg de gordura por
+                <strong className="text-white">{kc(sem.kcalLiquida)} kcal</strong> a mais — no máximo {kgMesTexto(sem.kgMes)} kg de gordura por
                 mês, se nada do que você come depois mudar.
               </p>
             </div>
