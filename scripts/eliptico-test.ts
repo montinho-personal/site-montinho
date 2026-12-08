@@ -5,8 +5,9 @@ import { readFileSync } from "fs";
  */
 import {
   ARTIGOS_COM_CALCULADORA_ELIPTICO, ESFORCOS, VISOR_TOLERANCIA_PCT, comparaComEsteira, comparaVisor, deKcal, deTempo,
-  esforco, fraseContexto, kcalLiquida, leituraVisor, tabelaPorPeso, tabelaPorTempo,
+  esforco, fmtKcal, fraseContexto, kcalLiquida, leituraVisor, minutosValidos, tabelaPorPeso, tabelaPorTempo,
 } from "../lib/eliptico";
+import { arredondaKcal } from "../lib/eliptico";
 import { ARTIGOS_COM_CALCULADORA_FC, ARTIGOS_COM_LINK_FC } from "../lib/fc";
 import { CANONICA } from "../lib/ferramentas/canonica";
 import { NOME, ROTA } from "../lib/ferramentas/pos-resultado";
@@ -84,6 +85,24 @@ const tool = readFileSync("app/ferramentas/calculadora-calorias-eliptico/page.ts
 ok("um H1", (tool.match(/<h1[\s>]/g) ?? []).length === 1);
 ok("três tabelas em HTML", (tool.match(/<table/g) ?? []).length >= 3);
 ok("simulação de 1 kg com aviso", /NÃO significa/.test(tool));
+
+bloco("4. AUDITORIA DE 08/12/2026");
+ok("minutos decimais são recusados (30,5 mostrava '31 minutos' com a conta de 30,5)", !minutosValidos(30.5) && !minutosValidos(1.5) && minutosValidos(30) && minutosValidos(300) && !minutosValidos(301));
+ok("kcal acima de mil com ponto de milhar", fmtKcal(deTempo(60, 120, 9).kcal) === "1.135" && fmtKcal(deTempo(300, 250, 9).kcal) === "11.815");
+ok("a frase usa o milhar", /11\.815 kcal/.test(fraseContexto(250, deTempo(300, 250, 9), "Vigoroso")));
+{
+  /* Visor 141 com estimativa 122,5 (mostrada 125): 12,8% sobre o que está na tela, dentro da tolerância. Antes dava 15,1% "acima". */
+  const est = deTempo(20, 70, 5).kcal;
+  ok("visor comparado com a estimativa que a tela mostra", arredondaKcal(est) === 125 && leituraVisor(comparaVisor(141, arredondaKcal(est))) === "parecido");
+}
+ok("o visor aparece como a pessoa digitou, não arredondado", !/O visor \(\$\{arredondaKcal\(visor/.test(comp) && /O visor \(\$\{fmt\(visor!, 0\)\} kcal\)/.test(comp));
+ok("aviso de tempo longo aparece uma vez só (o pós-resultado já diz)", !/NOTA_VOLUME_ALTO/.test(comp));
+ok("comparação não diz que elíptico e esteira 'ficam perto'", !/ficam perto/.test(comp) && !/ficam próximos/.test(tool));
+ok("FAQ de 90 kg: 472,5 kcal não 'passa de 475'", !/moderado passa de/.test(tool) && perto(deTempo(60, 90, 5).kcal, 472.5));
+ok("FAQ da bicicleta não chama 35% de 'diferença pequena'", !/A diferença é pequena/.test(tool));
+ok("intervalado: os 2 minutos são moderados, como a conta", /2 minutos moderados/.test(tool) && !/2 minutos leves/.test(tool));
+ok("7.700 kcal é por quilo perdido, não 'de gordura'", !/quilo de gordura guarda/.test(tool));
+ok("FAQ dos aparelhos diz a origem de cada MET", /equação de corrida da ACSM/.test(tool) && /edição 2011/.test(tool));
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

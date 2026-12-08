@@ -121,7 +121,8 @@ export const PRESETS_MINUTOS = [10, 20, 30, 40, 45, 60] as const;
 export const MINUTOS_ALERTA = 90;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const minutosValidos = (m: number | null): m is number => m !== null && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
+/** Minutos inteiros: com "30,5" a tela mostrava "31 minutos" e a conta usava 30,5. */
+export const minutosValidos = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
 export const kcalValida = (k: number | null): k is number => k !== null && k >= KCAL_MIN && k <= KCAL_MAX;
 export const visorValido = (v: number | null): v is number => v !== null && v >= VISOR_MIN && v <= VISOR_MAX;
 
@@ -230,11 +231,14 @@ export function simulacaoUmQuilo(pesoKg: number, met: number): Resultado {
   return deKcal(KCAL_POR_KG_GORDURA, pesoKg, met);
 }
 
+/** Kcal como a tela mostra: arredondada e com ponto de milhar ("1.135"). */
+export const fmtKcal = (k: number): string => arredondaKcal(k).toLocaleString("pt-BR");
+
 export function fraseContexto(pesoKg: number, r: Resultado, nomeEsforco: string): string {
   const peso = pesoKg.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
   return (
     `Para uma pessoa de ${peso} kg, uma sessão de ${formataTempo(r.minutos)} de elíptico em esforço ` +
-    `${nomeEsforco.toLowerCase()} representa um gasto estimado de aproximadamente ${arredondaKcal(r.kcal)} kcal.`
+    `${nomeEsforco.toLowerCase()} representa um gasto estimado de aproximadamente ${fmtKcal(r.kcal)} kcal.`
   );
 }
 

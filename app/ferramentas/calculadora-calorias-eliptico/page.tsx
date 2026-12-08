@@ -126,7 +126,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "1 hora de elíptico queima quantas calorias?",
-    answer: `Para ${PESO_PADRAO} kg, cerca de ${arredondaKcal(EX(60).kcal)} kcal em esforço moderado e ${arredondaKcal(EX(60, VIG.met).kcal)} kcal em vigoroso. Com 90 kg, o moderado passa de ${arredondaKcal(deTempo(60, 90, MOD.met).kcal)} kcal.`,
+    answer: `Para ${PESO_PADRAO} kg, cerca de ${arredondaKcal(EX(60).kcal)} kcal em esforço moderado e ${arredondaKcal(EX(60, VIG.met).kcal)} kcal em vigoroso. Com 90 kg, o moderado fica perto de ${arredondaKcal(deTempo(60, 90, MOD.met).kcal)} kcal.`,
   },
   {
     question: "20 minutos de elíptico emagrece?",
@@ -134,7 +134,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Elíptico ou bicicleta: qual queima mais calorias?",
-    answer: `Em 30 minutos, para ${PESO_PADRAO} kg: elíptico moderado ≈ ${arredondaKcal(EX(30).kcal)} kcal e bicicleta ergométrica moderada ≈ ${arredondaKcal(BIKE_ERGO.kcal)} kcal. A diferença é pequena. Os dois poupam as articulações do impacto; escolha o que você consegue manter.`,
+    answer: `Em 30 minutos, para ${PESO_PADRAO} kg: elíptico moderado ≈ ${arredondaKcal(EX(30).kcal)} kcal e bicicleta ergométrica moderada ≈ ${arredondaKcal(BIKE_ERGO.kcal)} kcal: a ergométrica moderada (6,8 METs) pede um pouco mais de esforço que o elíptico moderado (5,0), por isso gasta mais. Os dois poupam as articulações do impacto; escolha o que você consegue manter.`,
   },
   {
     question: "As calorias do visor do elíptico são confiáveis?",
@@ -169,11 +169,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Qual aparelho de cardio queima mais calorias?",
-    answer: `Depende mais do esforço do que do aparelho. Em 30 minutos, para ${PESO_PADRAO} kg: ${CARDIO_30.map((c) => `${c.nome} ≈ ${arredondaKcal(c.kcal)} kcal`).join("; ")}. No mesmo nível de esforço, os aparelhos ficam próximos; vale escolher o que você aguenta manter na semana.`,
+    answer: `Depende mais do esforço do que do aparelho. Em 30 minutos, para ${PESO_PADRAO} kg: ${CARDIO_30.map((c) => `${c.nome} ≈ ${arredondaKcal(c.kcal)} kcal`).join("; ")}. Os METs vêm do Compêndio de Atividades Físicas (escada 9,3 e elíptico na edição 2024; ergométrica forte 8,8 na edição 2011, a mesma da Calculadora de Calorias da Bicicleta) e, na corrida, da equação de corrida da ACSM. A ordem acompanha o esforço; vale escolher o que você aguenta manter na semana.`,
   },
   {
     question: "O elíptico é um bom exercício de cardio?",
-    answer: "É. Ele eleva a frequência cardíaca como a corrida, mas sem a aterrissagem da passada, e trabalha braços e pernas ao mesmo tempo. É uma das opções mais indicadas para quem tem sobrepeso ou joelho sensível e quer fazer cardio com frequência. Para força e massa muscular, não substitui a musculação.",
+    answer: "É. No esforço vigoroso ele gasta perto do que gasta uma corrida leve, mas sem a aterrissagem da passada, e trabalha braços e pernas ao mesmo tempo. Por não ter impacto, costuma ser uma boa porta de entrada para quem sente o joelho na corrida e quer fazer cardio com frequência. Para força e massa muscular, não substitui a musculação.",
   },
   {
     question: "Como usar o elíptico corretamente?",
@@ -185,7 +185,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Treino intervalado no elíptico queima mais?",
-    answer: `Queima mais que o mesmo tempo só no moderado. Um exemplo: 30 minutos alternando 1 minuto forte com 2 minutos leves somam cerca de 10 minutos vigorosos e 20 moderados — perto de ${arredondaKcal(INTERVALADO_30)} kcal para ${PESO_PADRAO} kg, contra ${arredondaKcal(EX(30).kcal)} kcal no moderado contínuo. A vantagem maior é prática: dá para fazer mais esforço em menos tempo.`,
+    answer: `Queima mais que o mesmo tempo só no moderado. Um exemplo: 30 minutos alternando 1 minuto forte com 2 minutos moderados somam cerca de 10 minutos vigorosos e 20 moderados — perto de ${arredondaKcal(INTERVALADO_30)} kcal para ${PESO_PADRAO} kg, contra ${arredondaKcal(EX(30).kcal)} kcal no moderado contínuo. A vantagem maior é prática: dá para fazer mais esforço em menos tempo.`,
   },
   {
     question: "O que acontece se eu fizer 20 minutos de elíptico todos os dias?",
@@ -359,7 +359,7 @@ export default function CalculadoraElipticoPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Quanto tempo de elíptico para perder 1 kg?</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Matematicamente, um quilo de gordura guarda cerca de {KCAL_POR_KG_GORDURA.toLocaleString("pt-BR")} kcal — para{" "}
+              Pela regra clássica, cada quilo perdido equivale a cerca de {KCAL_POR_KG_GORDURA.toLocaleString("pt-BR")} kcal — para{" "}
               {PESO_PADRAO} kg em esforço moderado, algo como <strong className="text-white">{formataTempo(UM_QUILO.minutos)}</strong> de elíptico.
             </p>
             <div className="border-l-2 pl-4 mb-4" style={{ borderColor: "#BA9E50" }}>
@@ -390,7 +390,7 @@ export default function CalculadoraElipticoPage() {
               moderados para {PESO_PADRAO} kg acrescentam cerca de {arredondaKcal(kcalLiquida(EX(30), PESO_PADRAO))} kcal ao dia.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Revisado em 22 de setembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
+              Revisado em 8 de dezembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
               trainer em Alphaville. Estimativas de gasto energético, não orientação médica.
             </p>
           </div>

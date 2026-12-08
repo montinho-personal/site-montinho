@@ -14,8 +14,7 @@ import {
   ESTUDOS, NOTA_ESTIMATIVA, NOTA_PRIMEIRAS_SEMANAS, SEMANAS_MAX, perfilTreino,
   bloqueio, cenarioAtual, fmtFaixaSemanas, fmtKg, fmtKgProj, fmtSemanas, impactos, insight, parseAltura, parseNumero, projeta,
   validaBasicos, validaMeta, KCAL_MAX, KCAL_MIN,
-  type Bloqueio, type Cenario, type FaixaPassos, type Hormonio, type Medicacao, type NivelComida, type Objetivo, type Perfil, type Rotina, type Sexo, type TipoTreino,
-} from "@/lib/simulador/emagrecimento";
+  type Bloqueio, type Cenario, type FaixaPassos, type Hormonio, type Medicacao, type NivelComida, type Objetivo, type Perfil, type Rotina, type Sexo, type TipoTreino, fraseConsistencia, sinalPerda } from "@/lib/simulador/emagrecimento";
 
 /**
  * O Simulador de Emagrecimento.
@@ -428,11 +427,11 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
         </dl>
         {projCen.ritmo12 < -0.05 ? (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">
-            Neste cenário, seu peso tende a <strong>subir</strong>: as calorias informadas ficam acima do que seu corpo gasta. Ajuste a alimentação ou a atividade abaixo para ver a curva mudar de direção.
+            Neste cenário, seu peso tende a <strong>subir</strong>: {perfil.kcalDia !== null ? "as calorias informadas ficam acima do que seu corpo gasta" : "com esse nível de movimento, o que você come passa do que seu corpo gasta"}. Ajuste a alimentação ou a atividade abaixo para ver a curva mudar de direção.
           </p>
         ) : semProgresso ? (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">
-            Neste cenário, seu peso tende a ficar <strong>praticamente estável</strong>. As calorias informadas estão perto do que seu corpo gasta — mude a alimentação ou a atividade abaixo para ver a curva descer.
+            Neste cenário, seu peso tende a ficar <strong>praticamente estável</strong>. {perfil.kcalDia !== null ? "As calorias informadas estão" : "O que você come está"} perto do que seu corpo gasta — mude a alimentação ou a atividade abaixo para ver a curva descer.
           </p>
         ) : temMeta && projCen.semanaMeta !== null ? (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">
@@ -516,7 +515,7 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
 
       {/* CAMADA 5 — explicação */}
       <div className="space-y-4 text-gray-300 leading-relaxed">
-        <p><strong className="text-white">Emagrecimento não depende de perfeição.</strong> Com {Math.round(cen.consistencia * 100)}% de consistência, {Math.round((1 - cen.consistencia) * 7 * 10) / 10} dias por semana fogem do plano — e a curva continua descendo. O que trava o processo não é um dia ruim; é um dia ruim virar semanas fora da rotina.</p>
+        <p><strong className="text-white">Emagrecimento não depende de perfeição.</strong> {fraseConsistencia(cen.consistencia)} O que trava o processo não é um dia ruim; é um dia ruim virar semanas fora da rotina.</p>
         <p><strong className="text-white">A curva desacelera, e isso é esperado.</strong> Quanto mais leve o corpo, menos ele gasta. Por isso a trajetória é curva, não reta — e por isso a conta de 7.700 kcal por quilo, repetida para sempre, erra.</p>
         <p><strong className="text-white">O peso é apenas uma das formas de acompanhar seu progresso.</strong> Cintura, medidas, fotos padronizadas e desempenho no treino contam o que a balança não conta. <Link href="/blog/balanca-nao-muda-mas-o-corpo-muda" onClick={clique} className={ln}>Por que a balança às vezes não muda</Link>.</p>
         {(r.objetivo === "composicao" || r.objetivo === "gordura" || !temMeta) && (
@@ -586,8 +585,8 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
       <MethodologyDrawer titulo="Como calculamos esta estimativa?" aberto={metodo}
         onToggle={() => { if (!metodo) trackEvent("simulator_methodology_opened", { placement }); setMetodo(!metodo); }}>
         <p>A cada dia simulado, o que você come menos o que seu corpo gasta vira variação de peso. O gasto é recalculado com o peso novo — é por isso que a curva desacelera.</p>
-        <p><strong className="text-white">Gasto de repouso:</strong> equação de Mifflin-St Jeor. <strong className="text-white">Rotina:</strong> um fator sobre o repouso ({perfil.rotina === "sentado" ? "1,25" : perfil.rotina === "em-pe" ? "1,4" : perfil.rotina === "ativo" ? "1,55" : "1,7"} no seu caso). <strong className="text-white">Treino:</strong> {perfilTreino(perfil.tiposTreino).rotulo}, {perfilTreino(perfil.tiposTreino).met.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MET por {Math.round(perfilTreino(perfil.tiposTreino).minutos)} minutos (Compêndio de Atividades Físicas 2024; com mais de um tipo, a média deles). <strong className="text-white">Passos a mais:</strong> custo da caminhada em ritmo moderado.</p>
-        <p><strong className="text-white">Gasto de partida estimado:</strong> {fmtN(projCen.manutencao)} kcal/dia. <strong className="text-white">Alimentação do cenário:</strong> {fmtN(projCen.ingestaoPlano)} kcal nos dias de plano{perfil.kcalDia === null ? " (déficit sobre o gasto estimado)" : " (a partir do que você informou)"}; nos outros dias, o que você comia antes.</p>
+        <p><strong className="text-white">Gasto de repouso:</strong> equação de Mifflin-St Jeor. <strong className="text-white">Rotina:</strong> um fator sobre o repouso ({perfil.rotina === "sentado" ? "1,25" : perfil.rotina === "em-pe" ? "1,4" : perfil.rotina === "ativo" ? "1,55" : "1,7"} no seu caso). <strong className="text-white">Treino:</strong> {perfilTreino(perfil.tiposTreino).rotulo}, {perfilTreino(perfil.tiposTreino).met.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MET por {Math.round(perfilTreino(perfil.tiposTreino).minutos)} minutos (valores das calculadoras do site: Compêndio de Atividades Físicas, edições 2011 e 2024, e, na corrida, a equação da ACSM; com mais de um tipo, a média deles). <strong className="text-white">Passos a mais:</strong> custo da caminhada em ritmo moderado.</p>
+        <p><strong className="text-white">Gasto de partida estimado:</strong> {fmtN(projCen.manutencao)} kcal/dia. <strong className="text-white">Alimentação do cenário:</strong> {fmtN(projCen.ingestaoPlano)} kcal nos dias de plano{perfil.kcalDia === null ? " (déficit sobre o gasto estimado)" : " (a partir do que você informou)"}; nos outros dias, o equivalente ao seu gasto de partida, sem déficit.</p>
         <p><strong className="text-white">O que é perdido:</strong> parte gordura, parte massa magra, pela relação de Forbes — quem tem mais gordura perde proporcionalmente mais gordura. Cada quilo de gordura vale ~9.440 kcal; de massa magra, ~1.816. <strong className="text-white">Adaptação:</strong> o gasto cai um pouco além do que o peso explica (parâmetro do modelo de Hall, 2011).</p>
         <p><strong className="text-white">Faixa provável:</strong> o mesmo cenário com gasto 5% menor e 5% maior. <strong className="text-white">O modelo não considera</strong> medicamentos, hormônios, água e glicogênio das primeiras semanas, nem compensação de apetite. Projeções param em 12 meses.</p>
         <p><a href="#metodologia" onClick={() => { const d = document.getElementById("metodologia"); if (d instanceof HTMLDetailsElement) d.open = true; }} className={ln}>Ver metodologia completa e referências</a></p>
@@ -660,7 +659,12 @@ function Jornada({ perfil, cen, pr, prAtual, igual, horizonte, marcos: marcosGra
 }) {
   const temMeta = perfil.metaKg !== null;
   const marcos = [0, 4, 8, 12, 26, 52].filter((s) => s <= horizonte);
-  if (temMeta && pr.semanaMeta !== null && pr.semanaMeta <= horizonte) marcos.push(-1);
+  if (temMeta && pr.semanaMeta !== null && pr.semanaMeta <= horizonte) {
+    marcos.push(-1);
+    /* A meta entra na ordem do tempo, não no fim (meta na semana 7 aparecia depois da semana 12). */
+    const quando = (s: number) => (s === -1 ? pr.semanaMeta! : s);
+    marcos.sort((a, b) => quando(a) - quando(b));
+  }
   const pesoEm = (p: ReturnType<typeof projeta>, s: number) => (s === -1 ? perfil.metaKg! : p.pontos[s].peso);
   const rot = (s: number) => (s === -1 ? "Meta" : rotuloSemana(s));
   const fim = horizonte >= 26 ? 26 : 12;
@@ -685,7 +689,7 @@ function Jornada({ perfil, cen, pr, prAtual, igual, horizonte, marcos: marcosGra
         {marcos.map((s, i) => (
           <li key={s} className={`min-w-0 border p-2.5 sm:p-3 text-center ${s === -1 ? "border-[#BA9E50]" : i === 0 ? "border-white/40" : "border-white/15"}`}>
             <p className={`text-[11px] uppercase tracking-wide mb-1 ${s === -1 ? "text-[#BA9E50]" : "text-gray-400"}`}>{rot(s)}</p>
-            <p className="text-white font-bold tabular-nums text-[15px] sm:text-base">{fmtKgProj(pesoEm(pr, s))}</p>
+            <p className="text-white font-bold tabular-nums text-[15px] sm:text-base">{s === -1 ? fmtKg(pesoEm(pr, s)) : fmtKgProj(pesoEm(pr, s))}</p>
             {s === -1 && pr.semanaMeta !== null && <p className="text-gray-400 text-[11px] mt-1">~{fmtSemanas(pr.semanaMeta)}</p>}
           </li>
         ))}
@@ -705,7 +709,7 @@ function Jornada({ perfil, cen, pr, prAtual, igual, horizonte, marcos: marcosGra
 function Barra({ rotulo, valor, max, cor }: { rotulo: string; valor: number; max: number; cor: string }) {
   return (
     <div>
-      <div className="flex justify-between text-sm mb-1"><span className="text-gray-300">{rotulo}</span><span className="text-white font-semibold tabular-nums">−{fmtKg(Math.max(0, valor))}</span></div>
+      <div className="flex justify-between text-sm mb-1"><span className="text-gray-300">{rotulo}</span><span className="text-white font-semibold tabular-nums">{sinalPerda(valor)}</span></div>
       <div className="h-2 bg-white/10"><div className="h-2 transition-all duration-300" style={{ width: `${Math.max(2, (Math.max(0, valor) / max) * 100)}%`, background: cor }} /></div>
     </div>
   );

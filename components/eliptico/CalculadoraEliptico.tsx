@@ -17,7 +17,6 @@ import {
   NOTA_ESTIMATIVA,
   NOTA_SEGURANCA,
   NOTA_SEM_PERDA_LOCALIZADA,
-  NOTA_VOLUME_ALTO,
   PESO_MAX,
   PESO_MIN,
   PRESETS_MINUTOS,
@@ -37,6 +36,7 @@ import {
   leituraVisor,
   minutosValidos,
   parseNumero,
+  fmtKcal,
   pesoValido,
   visorValido,
   type EsforcoId,
@@ -107,7 +107,8 @@ export default function CalculadoraEliptico({ placement }: { placement: string }
       ? alvoOk ? deKcal(alvo, peso, esf.met) : null
       : minutosOk ? deTempo(minutos, peso, esf.met) : null;
   const comparacao = modo === "comparar" && resultado && pesoOk ? comparaComEsteira(resultado.minutos, peso) : null;
-  const diffVisor = modo === "tempo" && resultado && visorOk ? comparaVisor(visor, resultado.kcal) : null;
+  // Compara com a estimativa como a tela mostra (arredondada), para o percentual bater com os dois números à vista.
+  const diffVisor = modo === "tempo" && resultado && visorOk ? comparaVisor(visor, arredondaKcal(resultado.kcal)) : null;
   const volumeAlto = resultado !== null && resultado.minutos > MINUTOS_ALERTA;
 
   useEffect(() => {
@@ -213,7 +214,7 @@ export default function CalculadoraEliptico({ placement }: { placement: string }
             <span className="text-gray-300 text-lg">minutos</span>
           </div>
           <p id={idc("min-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-            {minutosTexto.trim() !== "" && !minutosOk ? `Use um valor entre ${MINUTOS_MIN} e ${MINUTOS_MAX} minutos.` : ""}
+            {minutosTexto.trim() !== "" && !minutosOk ? `Use um número inteiro de minutos, entre ${MINUTOS_MIN} e ${MINUTOS_MAX}.` : ""}
           </p>
         </div>
       ) : (
@@ -290,7 +291,7 @@ export default function CalculadoraEliptico({ placement }: { placement: string }
               <div className={modo === "meta" ? "border border-white/15 p-5" : "border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5"}>
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado</p>
                 <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
-                  {arredondaKcal(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
+                  {fmtKcal(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
               </div>
               <div className={modo === "meta" ? "border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5" : "border border-white/15 p-5"}>
@@ -304,10 +305,10 @@ export default function CalculadoraEliptico({ placement }: { placement: string }
             {diffVisor !== null && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>
                 {leituraVisor(diffVisor) === "parecido"
-                  ? `O visor (${arredondaKcal(visor!)} kcal) está dentro de ${VISOR_TOLERANCIA_PCT}% da estimativa — os dois contam a mesma história.`
+                  ? `O visor (${fmt(visor!, 0)} kcal) está dentro de ${VISOR_TOLERANCIA_PCT}% da estimativa — os dois contam a mesma história.`
                   : leituraVisor(diffVisor) === "acima"
-                    ? `O visor (${arredondaKcal(visor!)} kcal) está cerca de ${Math.round(diffVisor)}% acima da estimativa. É comum, principalmente quando o aparelho não sabe o seu peso ou usa um peso padrão maior que o seu. Use o visor para comparar uma sessão com a outra, não para "compensar" comida.`
-                    : `O visor (${arredondaKcal(visor!)} kcal) está cerca de ${Math.round(-diffVisor)}% abaixo da estimativa. Pode ser um peso padrão menor que o seu, ou um esforço real menor que o que você marcou aqui. Nenhum dos dois números é medição — são duas estimativas.`}
+                    ? `O visor (${fmt(visor!, 0)} kcal) está cerca de ${Math.round(diffVisor)}% acima da estimativa. É comum, principalmente quando o aparelho não sabe o seu peso ou usa um peso padrão maior que o seu. Use o visor para comparar uma sessão com a outra, não para "compensar" comida.`
+                    : `O visor (${fmt(visor!, 0)} kcal) está cerca de ${Math.round(-diffVisor)}% abaixo da estimativa. Pode ser um peso padrão menor que o seu, ou um esforço real menor que o que você marcou aqui. Nenhum dos dois números é medição — são duas estimativas.`}
               </p>
             )}
 
@@ -322,20 +323,17 @@ export default function CalculadoraEliptico({ placement }: { placement: string }
                       <tr key={l.id} className={`border-b border-white/10 ${l.id === `eliptico-${esforcoId}` ? "text-white" : "text-gray-300"}`}>
                         <td className="py-2.5 pr-4">{l.nome}</td>
                         <td className="py-2.5 pr-4 tabular-nums text-gray-400">{fmt(l.met)} METs</td>
-                        <td className="py-2.5 tabular-nums font-medium">≈ {arredondaKcal(l.kcal)} kcal</td>
+                        <td className="py-2.5 tabular-nums font-medium">≈ {fmtKcal(l.kcal)} kcal</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
                 <p className="text-gray-400 text-sm mt-2 max-w-2xl">
-                  Na mesma sensação de esforço, elíptico e esteira ficam perto. O que muda o resultado é qual dos dois você consegue repetir mais vezes na semana.
+                  A diferença entre as linhas vem do esforço de cada uma, não só do aparelho. Na prática, o que muda o resultado é qual dos dois você consegue repetir mais vezes na semana.
                 </p>
               </div>
             )}
 
-            {volumeAlto && (
-              <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>{NOTA_VOLUME_ALTO}</p>
-            )}
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-2xl">{NOTA_ESTIMATIVA} {NOTA_BRUTO}</p>
 
             <div className="border-t border-white/10 pt-5 mb-6">
