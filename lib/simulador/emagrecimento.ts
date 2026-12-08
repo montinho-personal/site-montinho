@@ -227,6 +227,7 @@ export function bloqueio(idade: number, gestante: boolean, pesoKg: number, altur
 
 export function validaMeta(metaKg: number | null, pesoKg: number, alturaCm: number): ErroCampo | Bloqueio | null {
   if (metaKg === null) return { campo: "meta", mensagem: "Informe a meta em kg, ou marque que não tem uma." };
+  if (metaKg <= 0) return { campo: "meta", mensagem: "Confira a meta: informe um peso em kg." };
   if (metaKg >= pesoKg) return { campo: "meta", mensagem: "A meta precisa ser menor que o peso atual. Se o seu objetivo é mudar a composição sem perder peso, marque “Não tenho uma meta de peso”." };
   if (pesoKg - metaKg < 0.5) return { campo: "meta", mensagem: "A diferença é pequena demais para projetar. Marque “Não tenho uma meta de peso” para ver a trajetória." };
   const minimo = Math.ceil(pesoNoImc(IMC_MIN_META, alturaCm));
@@ -428,12 +429,14 @@ export function fmtFaixaSemanas(f: { min: number; max: number }): string {
  * Frase da consistência. Antes saía "1.8 dias" (ponto, sem formatar) e, com
  * 100%, "0 dias por semana fogem do plano".
  */
-export function fraseConsistencia(consistencia: number): string {
+export function fraseConsistencia(consistencia: number, desce = true): string {
   const pct = Math.round(consistencia * 100);
   const dias = Math.round((1 - consistencia) * 7 * 10) / 10;
-  if (dias === 0) return `Com ${pct}% de consistência, o cenário não tem dia fora do plano. Na vida real alguns dias fogem, e a curva continua descendo.`;
+  /* Só diz que "a curva continua descendo" quando ela desce: num cenário que sobe, a frase contradizia o gráfico. */
+  const fim = desce ? ", e a curva continua descendo." : ". Neste cenário, o que decide a direção da curva é a alimentação e o movimento, não um dia ruim.";
+  if (dias === 0) return `Com ${pct}% de consistência, o cenário não tem dia fora do plano. Na vida real alguns dias fogem${desce ? ", e a curva continua descendo." : "."}`;
   const d = dias.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-  return `Com ${pct}% de consistência, cerca de ${d} ${dias <= 1 ? "dia" : "dias"} por semana ${dias <= 1 ? "foge" : "fogem"} do plano, e a curva continua descendo.`;
+  return `Com ${pct}% de consistência, cerca de ${d} ${dias <= 1 ? "dia" : "dias"} por semana ${dias <= 1 ? "foge" : "fogem"} do plano${fim}`;
 }
 
 /* ───────────────────────── Estudos com medicamentos ───────────────────────── */

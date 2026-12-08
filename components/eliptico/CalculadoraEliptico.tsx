@@ -306,6 +306,8 @@ export default function CalculadoraEliptico({ placement }: { placement: string }
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>
                 {leituraVisor(diffVisor) === "parecido"
                   ? `O visor (${fmt(visor!, 0)} kcal) está dentro de ${VISOR_TOLERANCIA_PCT}% da estimativa — os dois contam a mesma história.`
+                  : Math.abs(diffVisor) >= 100
+                    ? `O visor (${fmt(visor!, 0)} kcal) está muito longe da estimativa (${fmtKcal(resultado.kcal)} kcal), longe demais para ser só diferença de cálculo. Confira se o número foi digitado certo e se o aparelho mostra kcal, e não kJ ou outra medida.`
                   : leituraVisor(diffVisor) === "acima"
                     ? `O visor (${fmt(visor!, 0)} kcal) está cerca de ${Math.round(diffVisor)}% acima da estimativa. É comum, principalmente quando o aparelho não sabe o seu peso ou usa um peso padrão maior que o seu. Use o visor para comparar uma sessão com a outra, não para "compensar" comida.`
                     : `O visor (${fmt(visor!, 0)} kcal) está cerca de ${Math.round(-diffVisor)}% abaixo da estimativa. Pode ser um peso padrão menor que o seu, ou um esforço real menor que o que você marcou aqui. Nenhum dos dois números é medição — são duas estimativas.`}
@@ -323,7 +325,7 @@ export default function CalculadoraEliptico({ placement }: { placement: string }
                       <tr key={l.id} className={`border-b border-white/10 ${l.id === `eliptico-${esforcoId}` ? "text-white" : "text-gray-300"}`}>
                         <td className="py-2.5 pr-4">{l.nome}</td>
                         <td className="py-2.5 pr-4 tabular-nums text-gray-400">{fmt(l.met)} METs</td>
-                        <td className="py-2.5 tabular-nums font-medium">≈ {fmtKcal(l.kcal)} kcal</td>
+                        <td className="py-2.5 tabular-nums font-medium whitespace-nowrap">≈ {fmtKcal(l.kcal)} kcal</td>
                       </tr>
                     ))}
                   </tbody>

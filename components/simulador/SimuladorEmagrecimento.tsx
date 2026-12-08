@@ -262,7 +262,7 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
             <QuestionStep titulo="Um pouco sobre você" tituloRef={tituloRef}
               ajuda="Idade, altura, peso e sexo biológico entram na equação que estima quanto seu corpo gasta por dia. Ficam só no seu navegador.">
               <div className="grid grid-cols-2 gap-3 mb-4">
-                <NumericInput rotulo="Idade" sufixo="anos" valor={r.idade} onChange={(v) => set("idade", v)} erro={erros.idade} placeholder="35" />
+                <NumericInput rotulo="Idade" sufixo="anos" inteiro valor={r.idade} onChange={(v) => set("idade", v)} erro={erros.idade} placeholder="35" />
                 <NumericInput rotulo="Altura" sufixo="cm" valor={r.altura} onChange={(v) => set("altura", v)} erro={erros.altura} placeholder="170" />
                 <div className="col-span-2">
                   <NumericInput rotulo="Peso atual" sufixo="kg" valor={r.peso} onChange={(v) => set("peso", v)} erro={erros.peso} placeholder="82,5" onEnter={avancar} />
@@ -439,7 +439,7 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
           </p>
         ) : temMeta ? (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">
-            Neste cenário, a meta não chega em 12 meses: a projeção termina perto de <strong style={{ color: DOURADO }}>{fmtKgProj(projCen.pontos[SEMANAS_MAX].peso)}</strong>. Ajuste os cenários abaixo para ver o que aproxima a meta.
+            Neste cenário, a meta não chega em 12 meses: a projeção termina perto de <strong style={{ color: DOURADO }}>{Math.round(projCen.pontos[SEMANAS_MAX].peso * 2) / 2 <= perfil.metaKg! ? fmtKg(projCen.pontos[SEMANAS_MAX].peso) : fmtKgProj(projCen.pontos[SEMANAS_MAX].peso)}</strong>. Ajuste os cenários abaixo para ver o que aproxima a meta.
           </p>
         ) : (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">
@@ -447,7 +447,7 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
           </p>
         )}
         <p className="text-gray-400 text-sm mt-3">{NOTA_ESTIMATIVA}</p>
-        {projCen.noPiso && <p className="text-gray-400 text-sm mt-2">A alimentação do cenário foi limitada a um mínimo seguro: abaixo disso, a projeção deixaria de ser um plano sustentável.</p>}
+        {projCen.noPiso && <p className="text-gray-400 text-sm mt-2">{perfil.kcalDia !== null ? `As calorias informadas ficaram abaixo de um mínimo seguro (o maior entre o seu gasto de repouso e ${perfil.sexo === "m" ? "1.500" : "1.200"} kcal); a projeção usa esse mínimo, ${fmtN(projCen.ingestaoPlano)} kcal.` : "A alimentação do cenário foi limitada a um mínimo seguro: abaixo disso, a projeção deixaria de ser um plano sustentável."}</p>}
       </div>
 
       {/* CAMADA 2 — gráfico */}
@@ -515,7 +515,7 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
 
       {/* CAMADA 5 — explicação */}
       <div className="space-y-4 text-gray-300 leading-relaxed">
-        <p><strong className="text-white">Emagrecimento não depende de perfeição.</strong> {fraseConsistencia(cen.consistencia)} O que trava o processo não é um dia ruim; é um dia ruim virar semanas fora da rotina.</p>
+        <p><strong className="text-white">Emagrecimento não depende de perfeição.</strong> {fraseConsistencia(cen.consistencia, projCen.ritmo12 > 0.05)} O que trava o processo não é um dia ruim; é um dia ruim virar semanas fora da rotina.</p>
         <p><strong className="text-white">A curva desacelera, e isso é esperado.</strong> Quanto mais leve o corpo, menos ele gasta. Por isso a trajetória é curva, não reta — e por isso a conta de 7.700 kcal por quilo, repetida para sempre, erra.</p>
         <p><strong className="text-white">O peso é apenas uma das formas de acompanhar seu progresso.</strong> Cintura, medidas, fotos padronizadas e desempenho no treino contam o que a balança não conta. <Link href="/blog/balanca-nao-muda-mas-o-corpo-muda" onClick={clique} className={ln}>Por que a balança às vezes não muda</Link>.</p>
         {(r.objetivo === "composicao" || r.objetivo === "gordura" || !temMeta) && (
@@ -586,7 +586,7 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
         onToggle={() => { if (!metodo) trackEvent("simulator_methodology_opened", { placement }); setMetodo(!metodo); }}>
         <p>A cada dia simulado, o que você come menos o que seu corpo gasta vira variação de peso. O gasto é recalculado com o peso novo — é por isso que a curva desacelera.</p>
         <p><strong className="text-white">Gasto de repouso:</strong> equação de Mifflin-St Jeor. <strong className="text-white">Rotina:</strong> um fator sobre o repouso ({perfil.rotina === "sentado" ? "1,25" : perfil.rotina === "em-pe" ? "1,4" : perfil.rotina === "ativo" ? "1,55" : "1,7"} no seu caso). <strong className="text-white">Treino:</strong> {perfilTreino(perfil.tiposTreino).rotulo}, {perfilTreino(perfil.tiposTreino).met.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MET por {Math.round(perfilTreino(perfil.tiposTreino).minutos)} minutos (valores das calculadoras do site: Compêndio de Atividades Físicas, edições 2011 e 2024, e, na corrida, a equação da ACSM; com mais de um tipo, a média deles). <strong className="text-white">Passos a mais:</strong> custo da caminhada em ritmo moderado.</p>
-        <p><strong className="text-white">Gasto de partida estimado:</strong> {fmtN(projCen.manutencao)} kcal/dia. <strong className="text-white">Alimentação do cenário:</strong> {fmtN(projCen.ingestaoPlano)} kcal nos dias de plano{perfil.kcalDia === null ? " (déficit sobre o gasto estimado)" : " (a partir do que você informou)"}; nos outros dias, o equivalente ao seu gasto de partida, sem déficit.</p>
+        <p><strong className="text-white">Gasto de partida estimado:</strong> {fmtN(projCen.manutencao)} kcal/dia. <strong className="text-white">Alimentação do cenário:</strong> {fmtN(projCen.ingestaoPlano)} kcal nos dias de plano{perfil.kcalDia === null ? " (déficit sobre o gasto estimado)" : projCen.noPiso ? " (o mínimo seguro, porque o que você informou ficou abaixo dele)" : " (a partir do que você informou)"}; nos outros dias, o equivalente ao seu gasto de partida, sem déficit.</p>
         <p><strong className="text-white">O que é perdido:</strong> parte gordura, parte massa magra, pela relação de Forbes — quem tem mais gordura perde proporcionalmente mais gordura. Cada quilo de gordura vale ~9.440 kcal; de massa magra, ~1.816. <strong className="text-white">Adaptação:</strong> o gasto cai um pouco além do que o peso explica (parâmetro do modelo de Hall, 2011).</p>
         <p><strong className="text-white">Faixa provável:</strong> o mesmo cenário com gasto 5% menor e 5% maior. <strong className="text-white">O modelo não considera</strong> medicamentos, hormônios, água e glicogênio das primeiras semanas, nem compensação de apetite. Projeções param em 12 meses.</p>
         <p><a href="#metodologia" onClick={() => { const d = document.getElementById("metodologia"); if (d instanceof HTMLDetailsElement) d.open = true; }} className={ln}>Ver metodologia completa e referências</a></p>
@@ -626,7 +626,7 @@ function PorQue({ id }: { id: "treino" | "passos" | "consistencia" }) {
   const e = evidencia(id);
   return (
     <div className="border border-white/15 p-5 sm:p-6" data-testid="por-que">
-      <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-1" style={{ color: DOURADO }}>Por que {e.titulo.toLowerCase()} pesa tanto?</p>
+      <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-1" style={{ color: DOURADO }}>Por que {e.titulo.toLowerCase()} {/ e /.test(e.titulo) ? "pesam" : "pesa"} tanto?</p>
       <p className="text-white font-semibold mb-4" style={h}>{e.resumo}</p>
       <div className="border-l-2 pl-3 mb-4 text-sm leading-relaxed" style={{ borderColor: DOURADO }}>
         <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">O que fazer amanhã</p>

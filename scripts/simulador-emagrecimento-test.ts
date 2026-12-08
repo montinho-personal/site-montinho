@@ -192,5 +192,16 @@ ok("ponto de milhar nas calorias", S.parseNumero("2.000") === 2000 && S.parseNum
   ok("manchete: prazo central primeiro, faixa entre parênteses", /por volta de \{fmtSemanas\(projCen\.semanaMeta\)\}<\/strong> \(faixa provável:/.test(comp));
 }
 
+{
+  const comp = readFileSync("components/simulador/SimuladorEmagrecimento.tsx", "utf8");
+  ok("consistência não diz 'a curva continua descendo' quando o cenário sobe", !/continua descendo/.test(S.fraseConsistencia(0.6, false)) && /continua descendo/.test(S.fraseConsistencia(0.6, true)) && /fraseConsistencia\(cen\.consistencia, projCen\.ritmo12 > 0\.05\)/.test(comp));
+  ok("calorias abaixo do piso: a tela diz que usou o mínimo, não 'a partir do que você informou'", /o mínimo seguro, porque o que você informou ficou abaixo dele/.test(comp) && /As calorias informadas ficaram abaixo de um mínimo seguro/.test(comp));
+  ok("'Passos e movimento do dia pesam', no plural", /"pesam" : "pesa"/.test(comp));
+  ok("idade com teclado numérico", /rotulo="Idade" sufixo="anos" inteiro/.test(comp) && /inputMode=\{inteiro \? "numeric" : "decimal"\}/.test(readFileSync("components/simulador/ui.tsx", "utf8")));
+  ok("'meta não chega' não mostra o próprio peso da meta pelo arredondamento", /<= perfil\.metaKg! \? fmtKg\(projCen\.pontos\[SEMANAS_MAX\]\.peso\)/.test(comp));
+}
+
+ok("meta 0 ou negativa é meta inválida, não 'abaixo da faixa'", (S.validaMeta(0, 90, 170) as { campo?: string })?.campo === "meta" && (S.validaMeta(-80, 90, 170) as { campo?: string })?.campo === "meta");
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

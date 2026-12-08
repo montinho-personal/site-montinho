@@ -56,7 +56,7 @@ export const EVIDENCIAS: Evidencia[] = [
   {
     id: "passos",
     titulo: "Passos e movimento do dia",
-    resumo: "Acontece sete dias por semana. O treino, dois ou três.",
+    resumo: "Acontece sete dias por semana. O treino, só em alguns.",
     estudos: [
       {
         texto: "Ao superalimentar 16 adultos com 1.000 kcal a mais por dia, quem ganhou menos gordura foi quem aumentou o gasto fora do treino — postura, andar, se mexer. Esse gasto explicou uma diferença de dez vezes no que virou gordura.",

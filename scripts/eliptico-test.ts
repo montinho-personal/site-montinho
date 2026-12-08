@@ -104,5 +104,8 @@ ok("intervalado: os 2 minutos são moderados, como a conta", /2 minutos moderado
 ok("7.700 kcal é por quilo perdido, não 'de gordura'", !/quilo de gordura guarda/.test(tool));
 ok("FAQ dos aparelhos diz a origem de cada MET", /equação de corrida da ACSM/.test(tool) && /edição 2011/.test(tool));
 
+ok("visor muito longe (≥ 100%) pede para conferir o número, não diz 'é comum'", /Math\.abs\(diffVisor\) >= 100/.test(comp) && /não kJ/.test(comp));
+ok("kcal da comparação não quebra linha no celular", /whitespace-nowrap">≈ \{fmtKcal\(l\.kcal\)\}/.test(comp));
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);
