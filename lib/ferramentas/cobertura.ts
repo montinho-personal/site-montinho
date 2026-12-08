@@ -41,6 +41,9 @@ export const DATA_DA_REGRA = "2026-08-29";
  * artigo cabe numa ferramenta.
  */
 export const ARTIGOS_SEM_FERRAMENTA: Record<string, string> = {
+  // Fim de ano 2026 (08/12/2026).
+  "academia-abre-no-natal-e-ano-novo-2026": "Guia de horário de academia no Natal e no Ano Novo: o leitor sai sabendo se a unidade abre e em que horário, sem conta a fazer.",
+  "presente-de-natal-para-quem-treina": "Lista de ideias de presente para quem treina: a dúvida é o que comprar, não um número; não há conta a fazer no fim do texto.",
   // Rosca 21 e tríceps coice (08/12/2026).
   "rosca-21": "Técnica de série com carga leve: o leitor sai sabendo o 7+7+7 e quanta carga usar em relação à rosca comum, sem conta a fazer.",
   "triceps-coice": "Exercício de isolamento com carga leve: o leitor sai sabendo a execução com halter e na polia e o que combina com ele, sem nenhuma conta a fazer.",
