@@ -200,7 +200,7 @@ export const ROSCA_INVERSA_OBLIQUO_POSTS: BlogPost[] = [
 <li><strong>Inclinam o tronco para o lado.</strong></li>
 <li><strong>Resistem ao giro e à inclinação</strong>, como ao carregar uma mala ou sacola de um lado só. É o que mais protege a coluna no dia a dia.</li>
 </ul>
-<p>O comparador abaixo mostra as diferenças entre dois exercícios de oblíquo: o abdominal bicicleta e a rotação de tronco na polia.</p>
+<p>O comparador abaixo mostra as diferenças entre dois exercícios de oblíquo: o <a href="/blog/abdominal-bicicleta">abdominal bicicleta</a> e a rotação de tronco na polia.</p>
 
 <h2>Como fazer abdominal oblíquo no solo</h2>
 <ol>
@@ -224,7 +224,7 @@ export const ROSCA_INVERSA_OBLIQUO_POSTS: BlogPost[] = [
 </ul>
 
 <h2>Prancha lateral: o oblíquo sem girar</h2>
-<p>A <strong>prancha lateral</strong> treina os oblíquos segurando o corpo de lado, sem movimento. É a melhor escolha para quem sente o pescoço nos abdominais ou a lombar nas rotações. Comece apoiando o joelho e evolua para os pés. Veja <a href="/blog/prancha-abdominal-como-fazer-e-beneficios">prancha abdominal</a>.</p>
+<p>A <strong><a href="/blog/prancha-lateral">prancha lateral</a></strong> treina os oblíquos segurando o corpo de lado, sem movimento. É a melhor escolha para quem sente o pescoço nos abdominais ou a lombar nas rotações. Comece apoiando o joelho e evolua para os pés. Veja <a href="/blog/prancha-abdominal-como-fazer-e-beneficios">prancha abdominal</a>.</p>
 
 <h2>Abdominal oblíquo engrossa a cintura?</h2>
 <p>Com <strong>carga alta e muito volume</strong>, os oblíquos podem crescer e deixar a lateral da cintura um pouco mais larga, principalmente em quem tem facilidade de ganhar músculo. Com peso leve ou só o peso do corpo, isso não costuma acontecer. Quem quer cintura fina pode treinar oblíquo com carga leve. Veja <a href="/blog/treino-para-cintura-fina">treino para cintura fina</a>.</p>

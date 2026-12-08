@@ -266,6 +266,7 @@ export const SUPINO_MAQUINA_ABDOMINAL_SUPRA_POSTS: BlogPost[] = [
 <li><a href="/blog/prancha-abdominal-como-fazer-e-beneficios">Prancha abdominal</a></li>
 <li><a href="/blog/treino-de-abdomen-em-casa">Treino de abdômen em casa</a></li>
 <li><a href="/blog/quantos-abdominais-por-dia">Quantos abdominais por dia</a></li>
+<li><a href="/blog/abdominal-bicicleta">Abdominal bicicleta: como fazer</a></li>
 </ul>`,
   },
 ];

@@ -144,7 +144,7 @@ export const ROSCA_SCOTT_ABACATE_POSTS: BlogPost[] = [
 <li><strong>Martelo (pegada neutra):</strong> palmas viradas uma para a outra, com halter ou corda. Trabalha mais o braquial e o antebraço.</li>
 <li><strong>Na polia ou no cross:</strong> o banco Scott de frente para a polia baixa, com barra ou corda. O cabo mantém tensão também no topo, onde a barra fica leve.</li>
 <li><strong>Máquina Scott ou articulada:</strong> a carga é guiada, com pegada supinada ou neutra. É a versão mais fácil de aprender e de levar perto da falha com segurança.</li>
-<li><strong>Rosca 21:</strong> 7 repetições na metade de baixo, 7 na metade de cima e 7 completas. É uma técnica para variar, não para toda semana.</li>
+<li><strong><a href="/blog/rosca-21">Rosca 21</a>:</strong> 7 repetições na metade de baixo, 7 na metade de cima e 7 completas. É uma técnica para variar, não para toda semana.</li>
 </ul>
 
 <h2>Rosca Scott ou rosca direta? E as outras roscas</h2>

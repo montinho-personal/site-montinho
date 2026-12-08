@@ -294,7 +294,7 @@ export const EXERCICIOS_POLIA_OMBRO_POSTS: BlogPost[] = [
 <ul>
 <li><strong>Na polia:</strong> a barra reta, V ou W.</li>
 <li><strong>Com halter:</strong> o tríceps testa ou o francês com halter.</li>
-<li><strong>Sem equipamento:</strong> o mergulho no banco, ou nas <a href="/blog/como-fazer-mergulho-paralelas">paralelas</a>, e a flexão com as mãos mais fechadas.</li>
+<li><strong>Sem equipamento:</strong> o <a href="/blog/triceps-no-banco">mergulho no banco</a>, ou nas <a href="/blog/como-fazer-mergulho-paralelas">paralelas</a>, e a flexão com as mãos mais fechadas.</li>
 <li><strong>Em casa:</strong> um elástico preso no alto de uma porta, com o mesmo movimento: cotovelo parado ao lado do corpo e braço esticando para baixo.</li>
 </ul>
 <p><strong>Tríceps corda ou banco?</strong> O mergulho no banco usa o peso do corpo e carrega mais o ombro. Para quem sente o ombro, a corda costuma ser a escolha mais confortável.</p>

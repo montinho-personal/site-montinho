@@ -22554,7 +22554,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 <h2>Modalidades do levantamento terra</h2>
 <ul>
   <li><strong>Convencional:</strong> pés na largura dos quadris, braços fora das pernas. Maior demanda de coluna e posterior de coxa</li>
-  <li><strong>Sumo:</strong> abertura ampla de pernas, braços entre as pernas. Maior demanda de adutores e quadríceps, torso mais vertical</li>
+  <li><strong><a href="/blog/levantamento-terra-sumo">Sumô</a>:</strong> abertura ampla de pernas, braços entre as pernas. Maior demanda de adutores e quadríceps, torso mais vertical</li>
   <li><strong>Romeno (RDL):</strong> pernas quase estendidas, movimento principalmente de quadril. Ênfase em isquiotibiais e glúteos</li>
   <li><strong>Terra com halteres:</strong> excelente para iniciantes — menor demanda técnica, mais fácil de corrigir</li>
 </ul>
@@ -22705,7 +22705,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 <ul>
   <li><strong>Flexão com pegada larga:</strong> 3 × máximo</li>
   <li><strong>Ponte de glúteo:</strong> 3 × 20 reps (progressão: unilateral — "single-leg glute bridge")</li>
-  <li><strong>Abdominal bicicleta:</strong> 3 × 20 reps</li>
+  <li><strong><a href="/blog/abdominal-bicicleta">Abdominal bicicleta</a>:</strong> 3 × 20 reps</li>
   <li><strong>Polichinelo:</strong> 3 × 30 seg</li>
   <li><strong>Mergulho em cadeira (tríceps):</strong> 3 × 12 reps</li>
 </ul>
@@ -22715,7 +22715,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
   <li><strong>Flexão diamante (tríceps):</strong> 3 × máximo</li>
   <li><strong>Agachamento sumô:</strong> 3 × 15</li>
   <li><strong>Elevação de panturrilha:</strong> 3 × 20 (unilateral para avançado)</li>
-  <li><strong>Prancha lateral:</strong> 3 × 20 seg cada lado</li>
+  <li><strong><a href="/blog/prancha-lateral">Prancha lateral</a>:</strong> 3 × 20 seg cada lado</li>
   <li><strong>Burpee:</strong> 3 × 8</li>
 </ul>
 
@@ -32260,7 +32260,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 <li>Desenvolvimento com barra ou halteres — 4x10-12</li>
 <li>Elevação lateral — 3x15</li>
 <li>Tríceps corda na polia — 3x12-15</li>
-<li>Mergulho no banco — 3x12</li>
+<li><a href="/blog/triceps-no-banco">Mergulho no banco</a> — 3x12</li>
 </ul>
 
 <h2>Exemplo de treino Pull</h2>
@@ -34780,7 +34780,7 @@ Verdade: Aeróbico emagrece, mas quem dá forma é o músculo. Sem treino de for
 <tr><th>Variação</th><th>Foco principal</th><th>Diferencial</th></tr>
 <tr><td>Supino reto com halteres</td><td>Peitoral (amplitude maior)</td><td>Maior ROM, estabilidade individual</td></tr>
 <tr><td>Supino inclinado</td><td>Peitoral superior + deltoide</td><td>Ângulo 30-45° no banco</td></tr>
-<tr><td>Supino declinado</td><td>Peitoral inferior</td><td>Ângulo negativo; mais estress no inferior</td></tr>
+<tr><td><a href="/blog/supino-declinado">Supino declinado</a></td><td>Peitoral inferior</td><td>Ângulo negativo; mais estress no inferior</td></tr>
 <tr><td>Supino fechado (pegada estreita)</td><td>Tríceps + peitoral interno</td><td>Mãos mais próximas, cotovelos junto ao corpo</td></tr>
 </table>
 
@@ -36218,7 +36218,7 @@ TDEE = 1708 × 1,55 = <strong>2.647 kcal/dia</strong></p>
 <h3>Manter ou adaptar:</h3>
 <ul>
 <li>Remadas (geralmente não agravam o impacto)</li>
-<li>Supino declinado ou com halteres (menor elevação do braço)</li>
+<li><a href="/blog/supino-declinado">Supino declinado</a> ou com halteres (menor elevação do braço)</li>
 <li>Exercícios de fortalecimento do manguito rotador</li>
 </ul>
 
@@ -36927,6 +36927,7 @@ Pegada neutra (palma voltada para dentro). Nessa posição o bíceps braquial te
 
 <p><strong>Rosca inversa</strong><br>
 Pegada pronada (palma para baixo). Desafia braquioradial e braquial. Mais difícil, mas ótima variação ocasional.</p>
+<p>Para mudar o estímulo sem trocar de exercício, a <a href="/blog/rosca-21">rosca 21</a> divide a rosca em três faixas de amplitude, com 7 repetições em cada uma.</p>
 
 <h2>Estrutura de treino de bíceps: exemplos práticos</h2>
 
@@ -37121,11 +37122,11 @@ De costas para a polia alta, puxe a corda para frente e abaixo com os cotovelos 
 <p><strong>Pushdown na polia com corda</strong><br>
 O exercício mais popular de tríceps — e com razão. Com a corda, a separação final das mãos adiciona contração extra. Alta ativação da cabeça lateral. 3-4 séries de 12-15.</p>
 
-<p><strong>Tríceps coice (kickback) com halter</strong><br>
+<p><strong><a href="/blog/triceps-coice">Tríceps coice</a> (kickback) com halter</strong><br>
 Com o tronco inclinado, estenda o braço completamente para trás. Ativa principalmente a cabeça lateral com boa contração final. 3 séries de 12-15 por braço.</p>
 
 <p><strong>Mergulho entre bancos ou paralelas</strong><br>
-Exercício composto com alto recrutamento de todas as cabeças. Para tríceps, mantenha o tronco mais vertical e cotovelos junto ao corpo. 3-4 séries de 8-15 (ou com peso adicional).</p>
+Exercício composto com alto recrutamento de todas as cabeças. Para tríceps, mantenha o tronco mais vertical e cotovelos junto ao corpo. 3-4 séries de 8-15 (ou com peso adicional). Sem paralelas, o <a href="/blog/triceps-no-banco">tríceps no banco</a> faz o mesmo movimento com as mãos apoiadas atrás do corpo.</p>
 
 <p><strong>Tríceps testa na máquina (Seated Triceps Press)</strong><br>
 Alta carga com menor risco articular. Boa opção para volume de fechamento. 3 séries de 10-12.</p>
@@ -37433,7 +37434,7 @@ Use com moderação — o deltoide anterior geralmente já está bem estimulado 
 
 <ul>
 <li><strong>Porção clavicular (peitoral superior)</strong>: originada na clavícula. Responsável pela flexão do ombro (levar o braço para cima e para frente) e pela abdução horizontal. Ativada com maior intensidade em ângulos inclinados. É a região que muitas pessoas sentem dificuldade em desenvolver — especialmente a "linha" superior do peito.</li>
-<li><strong>Porção esternocostal (peitoral inferior e médio)</strong>: origina no esterno e nas costelas. É a maior fração do peitoral e a mais ativada no supino reto. O supino declinado ativa com maior especificidade o peitoral inferior.</li>
+<li><strong>Porção esternocostal (peitoral inferior e médio)</strong>: origina no esterno e nas costelas. É a maior fração do peitoral e a mais ativada no supino reto. O <a href="/blog/supino-declinado">supino declinado</a> ativa com maior especificidade o peitoral inferior.</li>
 </ul>
 
 <p>Para além do peitoral maior, o <strong>serrátil anterior</strong> (nos lados das costelas) é ativado em movimentos de protração escapular — como o pushup com "plus" e o dip — e contribui para a aparência estética da caixa torácica.</p>
@@ -37966,6 +37967,8 @@ Alternativa sem máquina. Coloque uma prancha ou pesos sob os pés para amplitud
 <tr><td>Rosca simultânea com halteres</td><td>Halteres</td><td>Simetria e simetria de carga</td></tr>
 <tr><td>Rosca na polia baixa</td><td>Polia</td><td>Tensão constante em toda amplitude</td></tr>
 </table>
+
+<p>Para mudar o estímulo sem trocar de exercício, a <a href="/blog/rosca-21">rosca 21</a> é a rosca direta dividida em três faixas de amplitude.</p>
 
 <h2>Técnica passo a passo: rosca direta com barra</h2>
 
@@ -56285,7 +56288,7 @@ O gesto do saque no beach tennis combina rotação interna explosiva (serviço) 
 
 ### Core Anti-Rotacional
 
-A transferência de força do chão para a raquete passa pelo core. Um core fraco é energia desperdiçada. Priorize: prancha lateral, pallof press, dead bug e rotação com cabo (madeira-chopper).
+A transferência de força do chão para a raquete passa pelo core. Um core fraco é energia desperdiçada. Priorize: <a href="/blog/prancha-lateral">prancha lateral</a>, pallof press, dead bug e rotação com cabo (madeira-chopper).
 
 ## Como Estruturar a Semana
 
@@ -56607,7 +56610,7 @@ Fortalece cadeia posterior e core. Ciclistas que têm dor lombar pedalando geral
 
 ### Exercícios de Core
 
-Prancha frontal, prancha lateral e bird-dog estabilizam a pelve e reduzem energia desperdiçada durante a pedalada. Um core fraco faz o ciclista "bambolear" — visível e ineficiente.
+Prancha frontal, <a href="/blog/prancha-lateral">prancha lateral</a> e bird-dog estabilizam a pelve e reduzem energia desperdiçada durante a pedalada. Um core fraco faz o ciclista "bambolear" — visível e ineficiente.
 
 ## Como Organizar a Semana
 
@@ -58148,7 +58151,7 @@ O sumo, pela abertura lateral, recruta muito mais o **glúteo médio** (abdutor 
 
 **Sumo com barra (front squat sumo):** barra na frente, nos deltóides. Alta ativação de quadriceps e glúteo com excelente postura.
 
-**Sumo sumô amplo (stance muito aberto):** abertura superior a 2x os ombros, pontas dos pés a 60°+. Mais adutor e glúteo médio, menor amplitude de quadriceps. Comum no levantamento terra sumo.
+**Sumo sumô amplo (stance muito aberto):** abertura superior a 2x os ombros, pontas dos pés a 60°+. Mais adutor e glúteo médio, menor amplitude de quadriceps. Comum no <a href="/blog/levantamento-terra-sumo">levantamento terra sumô</a>.
 
 ## Mitos e Verdades
 
@@ -58462,7 +58465,7 @@ Imagine a linha alba como uma sutura. Fazer crunch é como puxar os dois lados d
 ### Fase 3: Força Progressiva (Semanas 8-16)
 
 - Prancha frontal (com respiração controlada, não Valsalva)
-- Prancha lateral (menor pressão intra-abdominal que a frontal)
+- <a href="/blog/prancha-lateral">Prancha lateral</a> (menor pressão intra-abdominal que a frontal)
 - Agachamento com peso moderado (com expiração no esforço)
 - Introdução gradual de exercícios de membros inferiores com carga
 
@@ -58744,7 +58747,7 @@ O tríceps representa **2/3 do volume** do braço. Focar nele é mais eficaz par
 |---|---|---|---|
 | Tríceps na corda | 3 | 15 | 60s |
 | Tríceps francês | 3 | 12-15 | 60s |
-| Mergulho no banco | 3 | 12-15 | 60s |
+| <a href="/blog/triceps-no-banco">Mergulho no banco</a> | 3 | 12-15 | 60s |
 | Rosca alternada | 3 | 12 cada | 60s |
 | Rosca martelo | 3 | 12-15 | 60s |
 | Rosca concentrada | 2 | 15 | 45s |
@@ -58879,7 +58882,7 @@ A cintura parece mais fina quando há curvas nas extremidades: glúteos desenvol
 | Remada curvada | 4 | 10-12 |
 | Supino inclinado | 3 | 10-12 |
 | Elevação lateral | 3 | 15 |
-| Prancha lateral | 3 | 40s cada |
+| <a href="/blog/prancha-lateral">Prancha lateral</a> | 3 | 40s cada |
 
 ## Erros que Impedem a Cintura Fina
 
@@ -62856,7 +62859,7 @@ Dá para treinar bem o glúteo médio em casa. O que muda é a forma de colocar 
 
 - **Com elástico ou mini band:** clamshell, monster walk, abdução deitada e ponte com abertura de joelhos. Coloque a faixa acima dos joelhos para começar e nos tornozelos para dificultar.
 - **Com caneleira:** abdução deitada de lado, fire hydrant e abdução em pé apoiado na parede. A caneleira permite subir de peso aos poucos, como na academia.
-- **Sem nada:** agachamento unilateral apoiado (numa cadeira), avanço lateral e prancha lateral com elevação da perna de cima.
+- **Sem nada:** agachamento unilateral apoiado (numa cadeira), avanço lateral e <a href="/blog/prancha-lateral">prancha lateral</a> com elevação da perna de cima.
 
 **Treino em casa de 15 minutos (2 a 3 vezes por semana):**
 
@@ -63863,7 +63866,7 @@ A maioria dos corredores inverte essa pirâmide: só faz especificidade (corrida
 O core estabiliza o tronco durante a corrida. Core fraco = desperdício de energia e compensações que levam a lesão.
 
 Exercícios essenciais:
-- **Prancha lateral e frontal**
+- **<a href="/blog/prancha-lateral">Prancha lateral</a> e frontal**
 - **Dead bug**
 - **Pallof press**
 - **Caminhada do agricultor (farmer's walk)**
@@ -66868,7 +66871,7 @@ Corpo livre resolve a maior parte. Se couber na mala, um **elástico de resistê
 
 **Bloco C — Core e cardio (7 min)**
 - Prancha: 3 × 40 seg
-- Abdominal bicicleta: 3 × 20
+- <a href="/blog/abdominal-bicicleta">Abdominal bicicleta</a>: 3 × 20
 - Burpee: 2 × 8 (ou polichinelo acelerado 2 × 45 seg)
 
 **Desaquecimento (2 min)**
@@ -67847,7 +67850,7 @@ O mergulho nas paralelas é um exercício de peso corporal que exige força rela
 <tr><td>Tentar adicionar carga antes de dominar o peso corporal</td><td>Com carga extra e técnica precária, todas as compensações posturais são amplificadas e o risco de lesão no ombro aumenta exponencialmente</td><td>Domine 3 séries de 12 repetições com amplitude completa e técnica perfeita antes de adicionar qualquer carga extra</td></tr>
 <tr><td>Descida excessiva além do conforto do ombro</td><td>Força o ombro em impingement anterior — compressão do tendão do supraespinal e da bursa subacromial, especialmente em pessoas com mobilidade limitada</td><td>A amplitude máxima é individual. Se sentir dor ou pinçamento no ombro antes de 90°, essa é a sua amplitude máxima por enquanto</td></tr>
 <tr><td>Usar paralelas muito largas</td><td>Paralelas muito afastadas forçam a abdução do ombro durante todo o movimento, aumentando o estresse na articulação glenoumeral e no manguito rotador</td><td>A largura ideal é ligeiramente maior que a largura dos ombros — onde os antebraços ficam verticais na posição de menor amplitude</td></tr>
-<tr><td>Começar com mergulho nas paralelas sem progressão adequada</td><td>Sem força relativa suficiente, o iniciante compensa com compensações em cascata ou simplesmente não consegue controlar a descida, criando risco de queda</td><td>Use a progressão: mergulho no banco → assistido na máquina → amplitude parcial nas paralelas → peso corporal completo → carga adicional</td></tr>
+<tr><td>Começar com mergulho nas paralelas sem progressão adequada</td><td>Sem força relativa suficiente, o iniciante compensa com compensações em cascata ou simplesmente não consegue controlar a descida, criando risco de queda</td><td>Use a progressão: <a href="/blog/triceps-no-banco">mergulho no banco</a> → assistido na máquina → amplitude parcial nas paralelas → peso corporal completo → carga adicional</td></tr>
 </tbody>
 </table>
 </div>
@@ -77138,8 +77141,8 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
     <tr><td>Elevação de quadril (glute bridge)</td><td>4</td><td>20</td><td>30s</td></tr>
     <tr><td>Agachamento sumô</td><td>3</td><td>15</td><td>45s</td></tr>
     <tr><td>Prancha frontal</td><td>3</td><td>45 segundos</td><td>30s</td></tr>
-    <tr><td>Abdominal bicicleta</td><td>3</td><td>20 alternados</td><td>30s</td></tr>
-    <tr><td>Prancha lateral</td><td>2</td><td>30s cada lado</td><td>30s</td></tr>
+    <tr><td><a href="/blog/abdominal-bicicleta">Abdominal bicicleta</a></td><td>3</td><td>20 alternados</td><td>30s</td></tr>
+    <tr><td><a href="/blog/prancha-lateral">Prancha lateral</a></td><td>2</td><td>30s cada lado</td><td>30s</td></tr>
   </tbody>
 </table>
 
@@ -77316,7 +77319,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   <li>Barra fixa (se disponível): 4x máximo</li>
   <li>Curl de bíceps com elástico ou mochila com peso: 3x15</li>
   <li>Superman (extensão de costas no chão): 3x15</li>
-  <li>Prancha lateral: 3x30s cada lado</li>
+  <li><a href="/blog/prancha-lateral">Prancha lateral</a>: 3x30s cada lado</li>
 </ul>
 
 <h3>Dia C — Legs (Pernas e Glúteos)</h3>
@@ -77620,7 +77623,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   <li>Remada invertida com pés elevados: 3x12</li>
   <li>Superman: 3x15</li>
   <li>Prancha frontal: 3x60s</li>
-  <li>Prancha lateral: 3x45s cada lado</li>
+  <li><a href="/blog/prancha-lateral">Prancha lateral</a>: 3x45s cada lado</li>
   <li>Hollow body hold: 3x30s</li>
 </ul>
 
@@ -79154,7 +79157,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <h3>Bloco 2 — Membros Superiores e Core (10 min)</h3>
 <ul>
   <li>Flexão de braço: 4 séries de 10-15 (descanso 45s)</li>
-  <li>Mergulho no banco ou cadeira: 3 séries de 12 (descanso 45s)</li>
+  <li><a href="/blog/triceps-no-banco">Mergulho no banco</a> ou cadeira: 3 séries de 12 (descanso 45s)</li>
   <li>Prancha frontal: 3 séries de 30 segundos (descanso 30s)</li>
   <li>Abdominal crunche: 3 séries de 20 (descanso 30s)</li>
 </ul>
@@ -88808,6 +88811,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <li><a href="/blog/gordura-localizada-mitos-e-fatos">Gordura localizada: mitos e fatos</a></li>
 <li><a href="/blog/exercicio-para-perder-barriga">Exercício para perder barriga: o que funciona de verdade</a></li>
 <li><a href="/blog/por-que-voce-nao-consegue-emagrecer">Por que você não consegue emagrecer</a></li>
+<li><a href="/blog/abdominal-bicicleta">Abdominal bicicleta emagrece?</a></li>
 </ul>`,
     faq: [
       { question: "Fazer abdominal todo dia perde barriga?", answer: "Não. O abdominal fortalece o músculo, mas não queima a gordura que o cobre. A barriga só diminui com queda do percentual de gordura corporal total." },
@@ -89350,7 +89354,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <li><strong>Prancha nos joelhos:</strong> mesmo alinhamento, mas com os joelhos apoiados. Ideal para construir a base.</li>
 <li><strong>Prancha inclinada:</strong> antebraços em um banco ou sofá. Quanto mais alto o apoio, mais fácil.</li>
 <li><strong>Prancha padrão:</strong> antebraços e pontas dos pés, corpo em linha reta.</li>
-<li><strong>Prancha lateral:</strong> apoio em um antebraço, corpo de lado — trabalha os oblíquos e a estabilidade lateral do tronco.</li>
+<li><strong><a href="/blog/prancha-lateral">Prancha lateral</a>:</strong> apoio em um antebraço, corpo de lado — trabalha os oblíquos e a estabilidade lateral do tronco.</li>
 <li><strong>Prancha com elevação:</strong> na posição padrão, eleve um braço ou uma perna alternadamente, sem girar o quadril.</li>
 <li><strong>Prancha dinâmica (up-down):</strong> alterne entre apoio nos antebraços e nas mãos, mantendo o tronco estável.</li>
 </ul>
@@ -93020,7 +93024,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <li>Supino em pé com a banda passando pelas costas;</li>
 <li>Crucifixo com âncora de porta;</li>
 <li>Desenvolvimento de ombros pisando na banda;</li>
-<li>Elevação lateral, rosca direta e tríceps na testa ou coice com tube.</li>
+<li>Elevação lateral, rosca direta e tríceps na testa ou <a href="/blog/triceps-coice">coice</a> com tube.</li>
 </ul>
 
 <p>Um treino full body eficiente usa 6 a 8 desses movimentos por sessão. Para quem quer combinar com exercícios de peso corporal, o artigo de <a href="/blog/treino-em-casa-sem-equipamento">treino em casa sem equipamento</a> fecha o quebra-cabeça.</p>
@@ -102501,7 +102505,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h3>Core e exercícios integrados</h3>
 
-<p>Prancha, prancha lateral, escalador e polichinelo completam o pacote. O escalador, em especial, une core e gasto cardiovascular no mesmo movimento.</p>
+<p>Prancha, <a href="/blog/prancha-lateral">prancha lateral</a>, escalador e polichinelo completam o pacote. O escalador, em especial, une core e gasto cardiovascular no mesmo movimento.</p>
 
 <h2>Rotina semanal: um exemplo realista</h2>
 
@@ -102660,8 +102664,8 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <tbody>
 <tr><td>Enrolar o tronco</td><td><a href="/blog/abdominal-supra">abdominal supra</a> (crunch), abdominal com peso, abdominal na polia, abdominal declinado</td><td>Reto abdominal, com mais ênfase na parte de cima</td></tr>
 <tr><td>Elevar as pernas</td><td><a href="/blog/abdomen-inferior-exercicios">abdominal infra</a>, elevação de pernas, canivete, elevação de pernas na barra</td><td>Reto abdominal, com mais ênfase na parte de baixo, e flexores do quadril</td></tr>
-<tr><td>Girar o tronco</td><td><a href="/blog/abdominal-obliquo">abdominal oblíquo</a>, abdominal bicicleta, giro russo, rotação de tronco na polia</td><td>Oblíquos</td></tr>
-<tr><td>Resistir ao movimento</td><td><a href="/blog/prancha-abdominal-como-fazer-e-beneficios">prancha</a>, prancha lateral, dead bug, roda abdominal, pallof</td><td>Core inteiro, segurando a coluna parada</td></tr>
+<tr><td>Girar o tronco</td><td><a href="/blog/abdominal-obliquo">abdominal oblíquo</a>, <a href="/blog/abdominal-bicicleta">abdominal bicicleta</a>, giro russo, rotação de tronco na polia</td><td>Oblíquos</td></tr>
+<tr><td>Resistir ao movimento</td><td><a href="/blog/prancha-abdominal-como-fazer-e-beneficios">prancha</a>, <a href="/blog/prancha-lateral">prancha lateral</a>, dead bug, roda abdominal, pallof</td><td>Core inteiro, segurando a coluna parada</td></tr>
 </tbody>
 </table>
 
@@ -103827,7 +103831,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h3>3. Prancha e variações</h3>
 
-<p>Core forte é a fundação de qualquer postura sustentável. Prancha frontal, prancha lateral e bird dog ensinam o tronco a manter posição sob tensão — habilidade que se transfere direto para o dia a dia.</p>
+<p>Core forte é a fundação de qualquer postura sustentável. Prancha frontal, <a href="/blog/prancha-lateral">prancha lateral</a> e bird dog ensinam o tronco a manter posição sob tensão — habilidade que se transfere direto para o dia a dia.</p>
 
 <h3>4. Extensão torácica no rolo ou no encosto da cadeira</h3>
 
@@ -105161,7 +105165,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <thead><tr><th>Exercício</th><th>Séries</th><th>Repetições</th></tr></thead>
 <tbody>
 <tr><td>Flexão diamante</td><td>3–4</td><td>8–15</td></tr>
-<tr><td>Mergulho no banco</td><td>3</td><td>10–15</td></tr>
+<tr><td><a href="/blog/triceps-no-banco">Mergulho no banco</a></td><td>3</td><td>10–15</td></tr>
 <tr><td>Rosca com mochila</td><td>3–4</td><td>10–15</td></tr>
 <tr><td>Extensão acima da cabeça com mochila</td><td>3</td><td>12–15</td></tr>
 <tr><td>Rosca excêntrica com toalha</td><td>2–3</td><td>6–8 lentas</td></tr>
@@ -108130,7 +108134,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <ul>
 <li><strong>Exercícios com o braço acima da cabeça</strong> (tríceps testa, francês, extensão unilateral com halter): alongam mais a cabeça longa do tríceps, que é justamente a porção que forma a parte de trás do braço.</li>
-<li><strong>Exercícios com o braço ao lado do corpo</strong> (tríceps na polia, coice, mergulho, supino fechado): trabalham mais as cabeças lateral e medial.</li>
+<li><strong>Exercícios com o braço ao lado do corpo</strong> (tríceps na polia, <a href="/blog/triceps-coice">coice</a>, mergulho, supino fechado): trabalham mais as cabeças lateral e medial.</li>
 </ul>
 
 <p>Uma boa programação inclui as duas famílias. Se quiser a estrutura completa de sessões, séries e execução, montei em <a href="/blog/treino-de-triceps">treino de tríceps</a>.</p>
@@ -113043,7 +113047,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <h2>Um modelo de semana realista</h2>
 <ol>
 <li><strong>Treino A (2x na semana)</strong>: ao final do treino de força — crunch 3x12-15 + prancha 3x30-45s.</li>
-<li><strong>Treino B (1x na semana)</strong>: abdominal infra 3x10-12 + rotação controlada (dead bug ou prancha lateral) 3x por lado.</li>
+<li><strong>Treino B (1x na semana)</strong>: abdominal infra 3x10-12 + rotação controlada (dead bug ou <a href="/blog/prancha-lateral">prancha lateral</a>) 3x por lado.</li>
 <li><strong>Progressão</strong>: a cada 2 a 3 semanas, aumente a dificuldade de um exercício, não só as repetições.</li>
 </ol>
 <p>Simples, curto e sustentável — abdominal não precisa de mais de 10 a 15 minutos por sessão. O restante do tempo rende mais em exercícios grandes: agachamento, remada, supino e afins, que também exigem muito do core e queimam mais calorias.</p>
@@ -113140,7 +113144,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <li><strong>Prancha com contração máxima (RKC)</strong>: aperte glúteos, abdômen e puxe os cotovelos em direção aos pés sem sair do lugar. 20 segundos disso valem 60 da comum.</li>
 <li><strong>Prancha com elevação de perna ou braço</strong>: reduzir os apoios obriga o core a resistir à rotação.</li>
 <li><strong>Prancha com toque no ombro, prancha caminhada, prancha com carga nas costas</strong> → variações avançadas.</li>
-<li><strong>Prancha lateral</strong>: não é "extra", é essencial — trabalha os oblíquos e o quadrado lombar, elos fracos de quem só faz a frontal.</li>
+<li><strong><a href="/blog/prancha-lateral">Prancha lateral</a></strong>: não é "extra", é essencial — trabalha os oblíquos e o quadrado lombar, elos fracos de quem só faz a frontal.</li>
 </ol>
 <p>Escrevi um guia completo de execução e benefícios em <a href="/blog/prancha-abdominal-como-fazer-e-beneficios">prancha abdominal: como fazer</a>, que complementa este artigo.</p>
 <h2>Técnica correta: o checklist</h2>
@@ -114673,6 +114677,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <h3>Outras variações</h3>
 
 <ul>
+<li><strong><a href="/blog/supino-declinado">Supino declinado</a>:</strong> o ângulo oposto, com o banco inclinado para baixo; o texto mostra o que muda de fato.</li>
 <li><strong>Smith inclinado:</strong> trajetória guiada, útil para quem quer levar séries mais perto da falha com segurança ou tem dificuldade de estabilizar.</li>
 <li><strong>Máquina de supino inclinado:</strong> boa para volume acessório e para iniciantes.</li>
 <li><strong>Crucifixo inclinado:</strong> exercício de isolamento complementar, na mesma lógica do <a href="/blog/como-fazer-crucifixo-halteres">crucifixo com halteres</a>.</li>
@@ -118420,6 +118425,7 @@ Ele trabalha o peitoral inteiro — só que com maior ênfase na porção estern
 <li><a href="/blog/crossover-vs-crucifixo">Crossover vs crucifixo: qual é melhor para o peito?</a></li>
 <li><a href="/blog/como-fazer-supino-reto">Como fazer supino reto corretamente</a></li>
 <li><a href="/blog/como-fazer-supino-inclinado">Como fazer supino inclinado</a></li>
+<li><a href="/blog/supino-declinado">Supino declinado: como fazer e o que muda</a></li>
 <li><a href="/blog/treino-de-peito-hipertrofia">Treino de peito para hipertrofia</a></li>
 </ul>
 
@@ -118691,6 +118697,7 @@ Não. "Stiff" quer dizer rígido, não travado. O joelho fica levemente flexiona
 <ul>
 <li><a href="/blog/como-fazer-levantamento-terra-corretamente">Como fazer levantamento terra corretamente</a></li>
 <li><a href="/blog/como-fazer-stiff">Como fazer stiff</a></li>
+<li><a href="/blog/levantamento-terra-sumo">Levantamento terra sumô</a></li>
 <li><a href="/blog/treino-de-posterior-de-coxa">Treino de posterior de coxa</a></li>
 <li><a href="/blog/agachamento-vs-leg-press">Agachamento vs leg press: qual é melhor?</a></li>
 </ul>
@@ -120120,7 +120127,7 @@ Se o objetivo é quadríceps, pode. O que o hack não entrega é o trabalho de e
 <li><strong>Prancha:</strong> antebraços no chão, corpo em linha, glúteo contraído. O quadril não sobe nem cai.</li>
 <li><strong>Abdominal supra:</strong> deitado, joelhos dobrados. Suba só até as escápulas saírem do chão, sem puxar o pescoço com as mãos.</li>
 <li><strong>Elevação de pernas:</strong> deitado, mãos ao lado do quadril. Desça as pernas só até onde a lombar continua encostada no chão.</li>
-<li><strong>Prancha lateral:</strong> 20 segundos de cada lado, quadril alto.</li>
+<li><strong><a href="/blog/prancha-lateral">Prancha lateral</a>:</strong> 20 segundos de cada lado, quadril alto.</li>
 <li><strong>Dead bug:</strong> deitado, braços e joelhos para cima. Estique braço e perna opostos devagar, sem a lombar sair do chão.</li>
 </ol>
 

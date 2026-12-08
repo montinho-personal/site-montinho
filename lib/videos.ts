@@ -179,6 +179,8 @@ export const VIDEOS_CANAL: VideoCanal[] = [
     ],
     artigos: [
       { href: "/revisao-de-execucao", nome: "Revisão gratuita de execução: grave e me mande" },
+      { href: "/blog/prancha-lateral", nome: "Prancha lateral: como fazer" },
+      { href: "/blog/triceps-no-banco", nome: "Tríceps no banco: como fazer" },
     ],
     publicadoEm: "2026-11-04",
     capa: {
@@ -310,6 +312,7 @@ export const VIDEOS_CANAL: VideoCanal[] = [
       { href: "/blog/deficit-calorico-como-calcular", nome: "Déficit calórico: como calcular" },
       { href: "/blog/como-calcular-tmb-tdee-calorias", nome: "Como calcular TMB e TDEE" },
       { href: "/blog/quanto-tempo-para-emagrecer", nome: "Quanto tempo para emagrecer" },
+      { href: "/blog/abdominal-bicicleta", nome: "Abdominal bicicleta emagrece?" },
     ],
     ferramenta: { href: "/ferramentas/calculadora-deficit-calorico", nome: "Calculadora de déficit calórico" },
     publicadoEm: "2026-10-17",
@@ -352,6 +355,8 @@ export const VIDEOS_CANAL: VideoCanal[] = [
       { href: "/blog/como-fazer-hip-thrust", nome: "Como fazer hip thrust" },
       { href: "/blog/treino-de-gluteos-em-casa", nome: "Treino de glúteos em casa" },
       { href: "/blog/quando-trocar-o-treino", nome: "Quando trocar o treino" },
+      { href: "/blog/supino-declinado", nome: "Supino declinado: como fazer" },
+      { href: "/blog/triceps-coice", nome: "Tríceps coice com halter e na polia" },
     ],
     ferramenta: { href: "/ferramentas/substituidor-de-exercicios", nome: "Substituidor de Exercícios" },
     publicadoEm: "2026-10-14",
@@ -537,7 +542,7 @@ export const VIDEOS_CANAL: VideoCanal[] = [
       "Pump não é sinônimo de hipertrofia. Sentir queimar não significa crescer mais. Conexão mente-músculo pode ajudar, mas não é a única medida de um bom treino.",
       "Execução, esforço, proximidade da falha e progressão ao longo do tempo importam muito mais. Músculo não cresce porque você sentiu. Músculo cresce porque você deu estímulo.",
     ],
-    artigos: [{ href: "/blog/conexao-mente-musculo", nome: "Conexão mente-músculo" }],
+    artigos: [{ href: "/blog/conexao-mente-musculo", nome: "Conexão mente-músculo" }, { href: "/blog/rosca-21", nome: "Rosca 21: como fazer" }],
     ferramenta: { href: "/ferramentas/calculadora-volume-treino", nome: "Calculadora de volume de treino" },
   },
   {
@@ -657,6 +662,7 @@ export const VIDEOS_CANAL: VideoCanal[] = [
       { href: "/blog/mobilidade-de-quadril", nome: "Mobilidade de quadril: como testar e o que melhora" },
       { href: "/blog/mobilidade-de-tornozelo", nome: "Mobilidade de tornozelo" },
       { href: "/blog/alongamento-antes-ou-depois-do-treino", nome: "Alongamento antes ou depois do treino?" },
+      { href: "/blog/levantamento-terra-sumo", nome: "Levantamento terra sumô" },
     ],
     ferramenta: { href: "/ferramentas/teste-mobilidade", nome: "Teste de Mobilidade: descubra qual região pede trabalho" },
   },

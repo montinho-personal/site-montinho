@@ -45,7 +45,7 @@ export const EDITORIAL: Record<GrupoSlug, EditorialGrupo> = {
       { h2: "Exercícios para definir o peito", p: "Definição depende de dois fatores: ter músculo e ter pouca gordura por cima dele. Os exercícios desta página constroem o músculo; a gordura diminui com a perda de gordura do corpo todo, que vem da alimentação e do gasto do dia. Nenhum exercício tira gordura só do peito." },
       { h2: "Supino inclinado trabalha a parte de cima do peito?", p: "Inclinar o banco pode aumentar a ênfase relativa na parte superior (clavicular) do peitoral, mas o músculo inteiro trabalha em todos os supinos. Ter um supino reto e um inclinado no treino é uma forma simples de variar o ângulo." },
     ],
-    artigos: [{ slug: "treino-de-peito-hipertrofia", texto: "treino de peito para hipertrofia" }, { slug: "treino-de-peito-em-casa", texto: "treino de peito em casa" }, { slug: "como-fazer-supino-reto", texto: "como fazer supino reto" }, { slug: "supino-reto-vs-supino-inclinado", texto: "supino reto vs inclinado" }],
+    artigos: [{ slug: "treino-de-peito-hipertrofia", texto: "treino de peito para hipertrofia" }, { slug: "treino-de-peito-em-casa", texto: "treino de peito em casa" }, { slug: "como-fazer-supino-reto", texto: "como fazer supino reto" }, { slug: "supino-reto-vs-supino-inclinado", texto: "supino reto vs inclinado" }, { slug: "supino-declinado", texto: "como fazer supino declinado" }],
     searchDemand: "alta", isIndexable: true,
   }),
   ombros: base({
@@ -221,7 +221,7 @@ export const EDITORIAL: Record<GrupoSlug, EditorialGrupo> = {
       { h2: "Treino de bíceps e tríceps no mesmo dia", p: "É uma combinação comum e funciona: são músculos opostos, um descansa enquanto o outro trabalha. Dá para alternar em pares (uma série de cada). Para o tríceps, veja os exercícios para tríceps." },
       { h2: "Bíceps braquial e bíceps femoral", p: "O bíceps do braço se chama bíceps braquial. Bíceps femoral é outro músculo, na parte de trás da coxa: os exercícios dele estão em exercícios para posterior de coxa." },
     ],
-    artigos: [{ slug: "treino-de-biceps", texto: "treino de bíceps" }, { slug: "como-fazer-rosca-direta", texto: "como fazer rosca direta" }, { slug: "treino-de-braco-em-casa", texto: "treino de braço em casa" }],
+    artigos: [{ slug: "treino-de-biceps", texto: "treino de bíceps" }, { slug: "como-fazer-rosca-direta", texto: "como fazer rosca direta" }, { slug: "treino-de-braco-em-casa", texto: "treino de braço em casa" }, { slug: "rosca-21", texto: "como fazer rosca 21" }],
     searchDemand: "alta", isIndexable: true,
   }),
   triceps: base({
@@ -238,7 +238,7 @@ export const EDITORIAL: Record<GrupoSlug, EditorialGrupo> = {
       { h2: "Exercícios para tríceps na polia", p: "Pulley com corda, com barra reta ou V, tríceps unilateral no cabo e francês na polia, de costas para o aparelho. A polia mantém tensão o movimento todo." },
       { h2: "Treino de tríceps feminino é diferente?", p: "Não. Os exercícios são os mesmos para mulheres e homens, inclusive em casa: tríceps no banco ou cadeira, flexão com mãos próximas e francês com halter ou garrafa. O que muda é carga e volume de cada pessoa." },
     ],
-    artigos: [{ slug: "treino-de-triceps", texto: "treino de tríceps" }, { slug: "como-fazer-skull-crusher-triceps-testa", texto: "como fazer tríceps testa" }],
+    artigos: [{ slug: "treino-de-triceps", texto: "treino de tríceps" }, { slug: "como-fazer-skull-crusher-triceps-testa", texto: "como fazer tríceps testa" }, { slug: "triceps-no-banco", texto: "como fazer tríceps no banco" }, { slug: "triceps-coice", texto: "como fazer tríceps coice" }],
     searchDemand: "alta", isIndexable: true,
   }),
   antebraco: base({
@@ -274,7 +274,7 @@ export const EDITORIAL: Record<GrupoSlug, EditorialGrupo> = {
       { h2: "O agachamento trabalha o abdômen?", p: "Trabalha como estabilizador: o abdômen segura o tronco firme durante agachamento, terra e outros exercícios pesados. Ajuda, mas não substitui exercícios específicos para quem quer fortalecer o abdômen." },
       { h2: "Abdômen feminino e masculino é diferente?", p: "Não. Os exercícios são os mesmos; o que muda é o ponto de partida e a progressão de cada pessoa." },
     ],
-    artigos: [{ slug: "treino-de-abdomen-em-casa", texto: "treino de abdômen em casa" }, { slug: "abdominal-todo-dia-perde-barriga", texto: "abdominal todo dia perde barriga?" }],
+    artigos: [{ slug: "treino-de-abdomen-em-casa", texto: "treino de abdômen em casa" }, { slug: "abdominal-todo-dia-perde-barriga", texto: "abdominal todo dia perde barriga?" }, { slug: "prancha-lateral", texto: "como fazer prancha lateral" }, { slug: "abdominal-bicicleta", texto: "como fazer abdominal bicicleta" }],
     searchDemand: "alta", isIndexable: true,
   }),
   gluteos: base({
@@ -290,7 +290,7 @@ export const EDITORIAL: Record<GrupoSlug, EditorialGrupo> = {
       { h2: "Como fazer o glúteo crescer?", p: "Como qualquer músculo: séries perto da falha, volume suficiente na semana (algo como 10 a 20 séries para quem treina há algum tempo), carga ou repetições subindo ao longo das semanas e comida e sono que deem conta. Exercício certo sem progressão não faz crescer." },
       { h2: "Dá para ganhar glúteo em 1 mês?", p: "Em um mês dá para ganhar força e começar a ver diferença, principalmente quem está começando. Mudança visível de tamanho costuma levar alguns meses de treino consistente. Desconfie de promessas de glúteo empinado rápido: a forma depende de músculo, gordura e genética." },
     ],
-    artigos: [{ slug: "treino-de-gluteos-feminino", texto: "treino de glúteos" }, { slug: "treino-de-gluteos-em-casa", texto: "treino de glúteos em casa" }, { slug: "exercicios-para-gluteo-medio", texto: "exercícios para glúteo médio" }, { slug: "como-fazer-hip-thrust", texto: "como fazer hip thrust" }],
+    artigos: [{ slug: "treino-de-gluteos-feminino", texto: "treino de glúteos" }, { slug: "treino-de-gluteos-em-casa", texto: "treino de glúteos em casa" }, { slug: "exercicios-para-gluteo-medio", texto: "exercícios para glúteo médio" }, { slug: "como-fazer-hip-thrust", texto: "como fazer hip thrust" }, { slug: "levantamento-terra-sumo", texto: "como fazer levantamento terra sumô" }],
     searchDemand: "alta", isIndexable: true,
   }),
   quadriceps: base({

@@ -155,6 +155,11 @@ export const PRANCHA_SUPINO_POSTS: BlogPost[] = [
 <p>Ela fortalece a lateral do tronco, mas não queima a gordura daquela região. Num estudo com 24 adultos sedentários, 6 semanas de abdominais, 5 vezes por semana, melhoraram a resistência abdominal, mas não mudaram a gordura abdominal nem a circunferência da cintura (Vispute et al., 2011). A cintura diminui quando a gordura do corpo inteiro diminui, e isso depende da alimentação e do treino como um todo.</p>
 <p>O que a prancha lateral faz bem é dar estabilidade: um tronco que não tomba ajuda no agachamento, no levantamento terra, na corrida e em carregar sacolas de um lado só. Para o treino de abdômen completo, veja <a href="/blog/abdominal-obliquo">abdominal oblíquo</a>.</p>
 
+<div class="yt-embed">
+<p class="yt-caption">Quadril caindo ou ombro afundando você não vê de dentro do exercício. Veja como filmar a sua prancha lateral do ângulo certo para corrigir.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/L5w4DBU2la8?rel=0" title="Como filmar o seu exercício para eu corrigir a execução — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
 <h2>Não se compare</h2>
 <p>Tem gente que segura um minuto na primeira tentativa e quem treme aos 15 segundos. Cada um tem a própria genética, rotina e história, com altos e baixos. O que conta é você segurar um pouco melhor do que na semana passada e manter o exercício no treino por meses.</p>
 <p>Se você sente a lombar ou o ombro em vez da lateral do tronco, é sinal de que algo na posição precisa de ajuste. Um personal olhando a execução resolve isso em poucos minutos.</p>
@@ -262,7 +267,12 @@ export const PRANCHA_SUPINO_POSTS: BlogPost[] = [
 <li><strong>Crossover de cima para baixo:</strong> mesmo ângulo, carga leve e controlada.</li>
 <li><strong>Máquina declinada:</strong> a troca mais direta, sem precisar de ajudante.</li>
 </ul>
-<p>Para comparar com a variação de cima, veja <a href="/blog/como-fazer-supino-inclinado">supino inclinado</a> e <a href="/blog/supino-reto-vs-supino-inclinado">supino reto ou inclinado</a>. Para saber quanto carregar, a <a href="/ferramentas/calculadora-1rm">calculadora de 1RM</a> estima a sua carga máxima a partir de uma série que você já faz.</p>
+<p>Para comparar com a variação de cima, veja <a href="/blog/como-fazer-supino-inclinado">supino inclinado</a> e <a href="/blog/supino-reto-vs-supino-inclinado">supino reto ou inclinado</a>. Para saber quanto carregar, a <a href="/ferramentas/calculadora-1rm">calculadora de 1RM</a> estima a sua carga máxima a partir de uma série que você já faz. Se nenhum desses serve para a sua academia, o <a href="/ferramentas/substituidor-de-exercicios?exercicio=supino-declinado">substituidor de exercícios</a> sugere trocas para o supino declinado pelo equipamento que você tem.</p>
+
+<div class="yt-embed">
+<p class="yt-caption">Banco declinado ocupado ou inexistente na sua academia? Veja como achar o substituto em 3 passos.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/Mck7dwGz0as?rel=0" title="O aparelho está ocupado? Descubra o que fazer no lugar em 3 passos — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
 
 <h2>Não se compare</h2>
 <p>A carga do vizinho de banco não diz nada sobre a sua. Braço mais longo ou mais curto, tempo de treino e o próprio aparelho mudam o número. Cada um tem a própria genética, rotina e história, com altos e baixos. O que conta é a sua carga subir em relação à sua semana passada, com a mesma técnica.</p>
