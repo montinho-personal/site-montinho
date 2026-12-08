@@ -154,7 +154,12 @@ export const TRICEPS_SUMO_BICICLETA_POSTS: BlogPost[] = [
 <li><strong>Tríceps francês:</strong> halter atrás da cabeça, sentado ou em pé.</li>
 <li><strong>Supino fechado:</strong> trabalha tríceps e peito com carga maior.</li>
 </ul>
-<p>Para montar o treino completo do braço, veja <a href="/blog/treino-de-triceps">treino de tríceps</a>.</p>
+<p>Para montar o treino completo do braço, veja <a href="/blog/treino-de-triceps">treino de tríceps</a>. Se nenhum desses serve para a sua academia, o <a href="/ferramentas/substituidor-de-exercicios?exercicio=triceps-banco">substituidor de exercícios</a> sugere trocas para o tríceps no banco pelo equipamento que você tem.</p>
+
+<div class="yt-embed">
+<p class="yt-caption">Ombro rolando para a frente e descida funda demais aparecem no vídeo, não no espelho. Veja como filmar o seu tríceps no banco para corrigir.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/L5w4DBU2la8?rel=0" title="Como filmar o seu exercício para eu corrigir a execução — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
 
 ${NAO_SE_COMPARE("Tem gente que faz 20 repetições com as pernas esticadas e quem começa com os joelhos dobrados.")}
 
@@ -259,6 +264,11 @@ ${NAO_SE_COMPARE("Tem gente que faz 20 repetições com as pernas esticadas e qu
 <li><strong>Barra longe do corpo:</strong> mantenha a barra encostada nas pernas o caminho todo.</li>
 </ul>
 
+<div class="yt-embed">
+<p class="yt-caption">Quadril travado deixa o terra sumô desconfortável e faz a lombar compensar. Uma sequência de mobilidade de quadril, lombar e joelho para fazer em casa. Para saber onde está a trava, faça o <a href="/ferramentas/teste-mobilidade">teste de mobilidade</a>.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/ILCXLmG2ucQ?rel=0" title="Mobilidade de inferiores: quadril, lombar e joelho soltos em casa — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
 <h2>Terra sumô, stiff e agachamento sumô: não confunda</h2>
 <ul>
 <li><strong>Stiff:</strong> joelhos quase retos e o movimento vem do quadril, com mais trabalho nos posteriores. Veja <a href="/blog/stiff-vs-levantamento-terra">stiff ou levantamento terra</a>.</li>
@@ -359,8 +369,13 @@ ${NAO_SE_COMPARE("A carga do terra muda muito de uma pessoa para outra: tamanho 
 </ul>
 
 <h2>Abdominal bicicleta emagrece ou perde barriga?</h2>
-<p>Não sozinho. Num estudo com 24 adultos sedentários, 6 semanas de abdominais, 5 vezes por semana, melhoraram a resistência do abdômen, mas não mudaram a gordura abdominal nem a medida da cintura (Vispute et al., 2011). A barriga diminui quando a gordura do corpo todo diminui, o que depende da alimentação e do treino como um todo. Veja <a href="/blog/como-perder-gordura-abdominal">como perder gordura abdominal</a>.</p>
+<p>Não sozinho. Num estudo com 24 adultos sedentários, 6 semanas de abdominais, 5 vezes por semana, melhoraram a resistência do abdômen, mas não mudaram a gordura abdominal nem a medida da cintura (Vispute et al., 2011). A barriga diminui quando a gordura do corpo todo diminui, o que depende da alimentação e do treino como um todo. Veja <a href="/blog/como-perder-gordura-abdominal">como perder gordura abdominal</a> e, para fazer a conta, a <a href="/ferramentas/calculadora-deficit-calorico">calculadora de déficit calórico</a>.</p>
 <p>Se a sua dúvida era a bicicleta de pedalar, a conta está em <a href="/blog/bicicleta-emagrece">bicicleta emagrece</a>.</p>
+
+<div class="yt-embed">
+<p class="yt-caption">A barriga diminui com a gordura do corpo todo. Veja como calcular quanto comer para emagrecer em menos de um minuto.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/KtmKJkZqkyw?rel=0" title="Quanto comer pra emagrecer? Calcule suas calorias — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
 
 <h2>Como encaixar no treino</h2>
 <p>De 2 a 3 séries de 10 a 20 repetições de cada lado, devagar, junto com um exercício para a frente do abdômen e outro de estabilidade. Combina com o <a href="/blog/abdominal-supra">abdominal supra</a>, o <a href="/blog/abdominal-obliquo">abdominal oblíquo</a> e a <a href="/blog/prancha-lateral">prancha lateral</a>.</p>

@@ -128,6 +128,11 @@ export const ROSCA21_COICE_POSTS: BlogPost[] = [
 <h2>Como encaixar no treino</h2>
 <p>De 2 a 3 séries no fim do treino de bíceps, depois de um exercício principal como a <a href="/blog/como-fazer-rosca-direta">rosca direta</a> ou a <a href="/blog/rosca-scott">rosca Scott</a>. Para o treino completo, veja <a href="/blog/treino-de-biceps">treino de bíceps</a>.</p>
 
+<div class="yt-embed">
+<p class="yt-caption">A rosca 21 dá um pump enorme, mas queimação não é sinônimo de crescer. Em menos de um minuto, o que realmente mostra que o treino funciona.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/xb1sP6z01-s?rel=0" title="Não sentiu o músculo? Pump não é sinônimo de hipertrofia — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
 <h2>Não se compare</h2>
 <p>Tem gente que faz a rosca 21 com a barra cheia e quem começa com a barra vazia. Cada um tem a própria genética, rotina e história, com altos e baixos. O que conta é você completar as 21 com controle e, aos poucos, aumentar a carga.</p>
 
@@ -210,7 +215,12 @@ export const ROSCA21_COICE_POSTS: BlogPost[] = [
 <li><strong>Tríceps francês:</strong> com o braço acima da cabeça. Num estudo de 12 semanas, a extensão do cotovelo nessa posição fez o tríceps crescer mais do que com o braço ao lado do corpo (cabeça longa: +28,5% contra +19,6%) (Maeo et al., 2023). Por isso combina bem com o coice no mesmo treino.</li>
 <li><strong><a href="/blog/triceps-no-banco">Tríceps no banco</a>:</strong> com o peso do corpo, para treinar em casa.</li>
 </ul>
-<p>Para montar o treino do braço inteiro, veja <a href="/blog/treino-de-triceps">treino de tríceps</a>.</p>
+<p>Para montar o treino do braço inteiro, veja <a href="/blog/treino-de-triceps">treino de tríceps</a>. Se nenhum desses serve para a sua academia, o <a href="/ferramentas/substituidor-de-exercicios?exercicio=triceps-coice">substituidor de exercícios</a> sugere trocas para o tríceps coice pelo equipamento que você tem.</p>
+
+<div class="yt-embed">
+<p class="yt-caption">Polia ocupada no horário de pico? Veja como achar o que fazer no lugar em 3 passos.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/Mck7dwGz0as?rel=0" title="O aparelho está ocupado? Descubra o que fazer no lugar em 3 passos — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
 
 <h2>Não se compare</h2>
 <p>No coice, quem usa o halter mais leve da academia com o cotovelo parado costuma treinar melhor do que quem balança o mais pesado. Cada um tem a própria genética, rotina e história, com altos e baixos. O que conta é a sua execução ficar firme e a sua carga subir aos poucos.</p>

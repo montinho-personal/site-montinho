@@ -145,7 +145,7 @@ export const TABATA_POSTS: BlogPost[] = [
 <ul>
 <li><strong>Corpo todo:</strong> <a href="/blog/burpee-como-fazer">burpee</a>, polichinelo, corrida parada com joelho alto, escalador (mountain climber).</li>
 <li><strong>Pernas:</strong> agachamento com salto, afundo alternado, subida no banco ou no degrau.</li>
-<li><strong>Abdômen:</strong> escalador, prancha com toque no ombro, abdominal bicicleta. Rende menos intensidade, porque o abdômen não sobe tanto a frequência cardíaca, então funciona mais como resistência do que como tabata de verdade.</li>
+<li><strong>Abdômen:</strong> escalador, prancha com toque no ombro, <a href="/blog/abdominal-bicicleta">abdominal bicicleta</a>. Rende menos intensidade, porque o abdômen não sobe tanto a frequência cardíaca, então funciona mais como resistência do que como tabata de verdade.</li>
 <li><strong>Com equipamento:</strong> bicicleta, remo, air bike, kettlebell swing, corda naval.</li>
 </ul>
 <p>Escolha exercícios que você domina. No fim da rodada, cansado, a técnica cai, e exercício complexo com pressa é onde a lesão aparece.</p>

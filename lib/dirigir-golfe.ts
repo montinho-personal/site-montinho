@@ -105,7 +105,7 @@ export const DIRIGIR_GOLFE_POSTS: BlogPost[] = [
 <ul>
 <li><strong>Glúteos e posteriores de coxa:</strong> ponte de glúteo, levantamento terra romeno e <a href="/blog/agachamento-bulgaro-como-fazer">agachamento búlgaro</a>.</li>
 <li><strong>Costas:</strong> remadas e puxadas, que puxam os ombros para trás.</li>
-<li><strong>Abdômen:</strong> <a href="/blog/prancha-abdominal-como-fazer-e-beneficios">prancha</a> e prancha lateral, que estabilizam a lombar.</li>
+<li><strong>Abdômen:</strong> <a href="/blog/prancha-abdominal-como-fazer-e-beneficios">prancha</a> e <a href="/blog/prancha-lateral">prancha lateral</a>, que estabilizam a lombar.</li>
 <li><strong>Mobilidade:</strong> quadril e coluna torácica, de 5 a 10 minutos no começo do treino. Veja <a href="/blog/mobilidade-de-quadril">mobilidade de quadril</a>.</li>
 </ul>
 <p>Com aluno que passa o dia no carro, a primeira semana costuma mostrar o mesmo padrão: glúteo que demora a "acordar" na ponte e lombar que tenta fazer o trabalho dele. É ali que o treino começa, antes de colocar carga.</p>
@@ -188,7 +188,7 @@ export const DIRIGIR_GOLFE_POSTS: BlogPost[] = [
 <h2>Core: segurar a rotação, não só girar</h2>
 <p>O papel do abdômen no golfe é mais segurar do que girar. Os exercícios que mais ajudam são os que resistem à rotação:</p>
 <ul>
-<li><strong>Prancha lateral:</strong> 20 a 40 segundos de cada lado.</li>
+<li><strong><a href="/blog/prancha-lateral">Prancha lateral</a>:</strong> 20 a 40 segundos de cada lado.</li>
 <li><strong>Pallof press:</strong> em pé, de lado para o cabo ou elástico, empurre as mãos para a frente sem deixar o tronco girar.</li>
 <li><strong>Bird-dog:</strong> estabilidade de lombar com braço e perna em movimento.</li>
 </ul>
