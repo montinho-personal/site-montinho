@@ -41,6 +41,9 @@ export const DATA_DA_REGRA = "2026-08-29";
  * artigo cabe numa ferramenta.
  */
 export const ARTIGOS_SEM_FERRAMENTA: Record<string, string> = {
+  // Rosca 21 e tríceps coice (08/12/2026).
+  "rosca-21": "Técnica de série com carga leve: o leitor sai sabendo o 7+7+7 e quanta carga usar em relação à rosca comum, sem conta a fazer.",
+  "triceps-coice": "Exercício de isolamento com carga leve: o leitor sai sabendo a execução com halter e na polia e o que combina com ele, sem nenhuma conta a fazer.",
   // Tríceps no banco e abdominal bicicleta (08/12/2026).
   "triceps-no-banco": "Exercício com o peso do corpo: o leitor sai sabendo a execução, como facilitar ou dificultar e o que substitui, sem conta de carga.",
   "abdominal-bicicleta": "Exercício com o peso do corpo: o leitor sai sabendo a execução e as versões; a dúvida de emagrecer é respondida no texto, sem número a calcular.",

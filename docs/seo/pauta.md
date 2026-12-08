@@ -24,8 +24,8 @@ Prioridade do Montinho (16/11/2026): **musculação primeiro**. Tema novo de tre
 | ~~M5~~ | ~~Tríceps no banco~~ publicado em 08/12 como `triceps-no-banco` | 18.100 | idem | Sem artigo; faz em casa também. |
 | ~~M6~~ | ~~Levantamento terra sumô~~ publicado em 08/12 como `levantamento-terra-sumo` | 18.100 | idem | Variação sem página (o terra convencional e o agachamento sumô já têm). |
 | ~~M7~~ | ~~Abdominal bicicleta~~ publicado em 08/12 como `abdominal-bicicleta` | 18.100 | idem | Sem artigo. |
-| M8 | Rosca 21 | 14.800 | idem | Sem artigo. |
-| M9 | Tríceps coice | 14.800 | idem | Sem artigo. |
+| ~~M8~~ | ~~Rosca 21~~ publicado em 08/12 como `rosca-21` | 14.800 | idem | Sem artigo. |
+| ~~M9~~ | ~~Tríceps coice~~ publicado em 08/12 como `triceps-coice` | 14.800 | idem | Sem artigo. |
 | M10 | Ponte de glúteo | 12.100 | idem | Sem artigo; diferente da elevação pélvica (no chão, sem banco). Linkar `elevacao-pelvica` e `como-fazer-hip-thrust`. |
 | M11 | Farmer walk (caminhada do fazendeiro) | 9.900 | idem | Sem artigo. |
 | M12 | Supino fechado | 5.400 | idem | Sem artigo. |

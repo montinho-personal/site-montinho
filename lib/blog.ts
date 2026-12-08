@@ -140,6 +140,7 @@ import { GTA_6_POSTS } from "./gta-6";
 import { DIRIGIR_GOLFE_POSTS } from "./dirigir-golfe";
 import { PRANCHA_SUPINO_POSTS } from "./prancha-lateral-supino-declinado";
 import { TRICEPS_SUMO_BICICLETA_POSTS } from "./triceps-banco-terra-sumo-abdominal-bicicleta";
+import { ROSCA21_COICE_POSTS } from "./rosca-21-triceps-coice";
 import { DOR_NO_TREINO_POSTS } from "./dor-no-treino";
 import { CONDOMINIOS_ALDEIA_POSTS } from "./condominios-aldeia-da-serra";
 import { DOCES_FIT_POSTS } from "./doces-fit";
@@ -196,6 +197,7 @@ export const blogPosts = ([
   ...DIRIGIR_GOLFE_POSTS,
   ...PRANCHA_SUPINO_POSTS,
   ...TRICEPS_SUMO_BICICLETA_POSTS,
+  ...ROSCA21_COICE_POSTS,
   ...DOR_NO_TREINO_POSTS,
   ...CONDOMINIOS_ALDEIA_POSTS,
   ...DOCES_FIT_POSTS,
