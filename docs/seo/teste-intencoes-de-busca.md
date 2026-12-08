@@ -2479,3 +2479,25 @@ Pedido do Montinho ("cria os 3 próximos artigos"). Evidência: `docs/seo/serp/t
 **Ficou de fora:** nada que valha artigo novo ou seção; as perguntas de bicicleta de pedalar já estão em `bicicleta-emagrece`.
 
 **Ferramenta:** terra sumô em ARTIGOS_COM_LINK_1RM; tríceps no banco e abdominal bicicleta em ARTIGOS_SEM_FERRAMENTA.
+
+## 2026-12-08 — Artigos novos `rosca-21` e `triceps-coice` (M8 e M9 da pauta)
+
+Pedido do Montinho ("cria os próximos 2 artigos"). Evidência: `docs/seo/serp/rosca-21-triceps-coice-2026-12-08.json` (SerpApi, celular, São Paulo; 4 da cota; visão de IA veio na primeira chamada nas duas).
+
+**Rosca 21**
+- Autocompletar: ✅ barra, halteres, barra W, polia, cross, barra reta, como fazer, é bom, academia, polia baixa, "barra W para que serve".
+- PAA: ✅ qual é, diferença para a rosca direta, é boa para hipertrofia (Havers 2025, sem afirmar que é melhor), como fazer.
+- Outras pesquisas: ✅ halter, barra, como fazer, 7 7 7, barra W, polia, é bom, cross, bíceps, quantas séries; ❌ "gif" (formato).
+- Visão de IA: 21 repetições em três blocos de 7, carga menor, tronco firme. Cita Treino Mestre, ge, TotalPass, V4 e vídeos. Não há estudo sobre o método 21 em si; o texto diz isso.
+- Quem ranqueia: TotalPass, ge, YouTube (Smart Fit), Facebook.
+
+**Tríceps coice**
+- Autocompletar: ✅ polia, halteres, unilateral, cross, corda, polia baixa e alta, no cabo, sentado, no banco.
+- PAA: ✅ "o que substitui" (com Maeo 2023); ✅ "bíceps ou tríceps mais forte" (FAQ sem afirmação sem fonte); ✅ "exercícios de tríceps" e "o que trabalha o tríceps corda" (links para `treino-de-triceps` e `triceps-corda`, que já cobrem).
+- Outras pesquisas: não vieram.
+- Visão de IA: isolamento, cabeças lateral e medial, tronco inclinado, cotovelo fixo, versão na polia. O texto não repete a ênfase nas cabeças lateral e medial, que não tem fonte conferida.
+- Quem ranqueia: YouTube, Hercules, Instagram, Fisiotube. Busca dominada por vídeo.
+
+**Ficou de fora:** nada que valha artigo ou seção nova.
+
+**Ferramenta:** os dois em ARTIGOS_SEM_FERRAMENTA.
