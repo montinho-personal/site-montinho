@@ -154,6 +154,13 @@ export const LINKS: Record<string, LinkControlado> = {
   "yt-bike": { destino: "/ferramentas/calculadora-calorias-bicicleta", utm_source: "youtube", utm_medium: "video", utm_campaign: "calorias_bicicleta", utm_content: "descricao", tipo: "social" },
   "ig-bike": { destino: "/ferramentas/calculadora-calorias-bicicleta", utm_source: "instagram", utm_medium: "organic_social", utm_campaign: "reels", utm_content: "calorias_bicicleta", tipo: "social" },
   "wa-bike": { destino: "/ferramentas/calculadora-calorias-bicicleta", utm_source: "whatsapp", utm_medium: "status", utm_campaign: "status", utm_content: "calorias_bicicleta", tipo: "social" },
+  /**
+   * Vídeo da campanha "A próxima história pode ser a sua" (08/12/2026): as
+   * cinco transformações da página de resultados. Um código por rede.
+   */
+  "yt-historia": { destino: "/resultados", utm_source: "youtube", utm_medium: "video", utm_campaign: "proxima_historia", utm_content: "descricao", tipo: "social" },
+  "ig-historia": { destino: "/resultados", utm_source: "instagram", utm_medium: "organic_social", utm_campaign: "reels", utm_content: "proxima_historia", tipo: "social" },
+  "wa-historia": { destino: "/resultados", utm_source: "whatsapp", utm_medium: "status", utm_campaign: "status", utm_content: "proxima_historia", tipo: "social" },
 };
 
 export function urlDoLink(slug: string, extra: Record<string, string> = {}): string | null {
