@@ -41,6 +41,9 @@ export const DATA_DA_REGRA = "2026-08-29";
  * artigo cabe numa ferramenta.
  */
 export const ARTIGOS_SEM_FERRAMENTA: Record<string, string> = {
+  // Tríceps no banco e abdominal bicicleta (08/12/2026).
+  "triceps-no-banco": "Exercício com o peso do corpo: o leitor sai sabendo a execução, como facilitar ou dificultar e o que substitui, sem conta de carga.",
+  "abdominal-bicicleta": "Exercício com o peso do corpo: o leitor sai sabendo a execução e as versões; a dúvida de emagrecer é respondida no texto, sem número a calcular.",
   // Prancha lateral (08/12/2026).
   "prancha-lateral": "Isometria com o peso do corpo: o leitor sai sabendo a posição, a variação e quanto tempo segurar, sem conta de carga nem de calorias.",
   // Guia de nomes de aparelhos (16/11/2026).

@@ -2450,3 +2450,32 @@ Pedido do Montinho ("cria os 2 próximos artigos"). Evidência: `docs/seo/serp/p
 **Ferramenta:** supino declinado em ARTIGOS_COM_LINK_1RM; prancha lateral em ARTIGOS_SEM_FERRAMENTA.
 
 **Capas:** no padrão (creme, título em duas linhas, três etiquetas, desenho chapado à direita, logo no canto).
+
+## 2026-12-08 — Artigos novos `triceps-no-banco`, `levantamento-terra-sumo` e `abdominal-bicicleta` (M5, M6 e M7 da pauta)
+
+Pedido do Montinho ("cria os 3 próximos artigos"). Evidência: `docs/seo/serp/triceps-banco-terra-sumo-abdominal-bicicleta-2026-12-08.json` (SerpApi, celular, São Paulo; 6 da cota; visão de IA veio na primeira chamada nas três).
+
+**Tríceps no banco**
+- Autocompletar: ✅ com halter, quais músculos, ou cadeira, mergulho, como fazer, com peso, em casa, para que serve, é bom; ❌ "no banco inclinado com halteres", "banco reto", "banco scott" (são outros exercícios de tríceps feitos num banco, intenção diferente; o artigo linka o treino de tríceps).
+- PAA: ✅ para que serve, como fazer, o que substitui; ✅ "3 melhores exercícios para tríceps" (link para `treino-de-triceps`, que já cobre).
+- Outras pesquisas: ✅ com halter, para que serve, substituir, qual músculo, como fazer, mergulho, nome do exercício, é bom; ❌ "máquina", "deitado", "francês" (outros exercícios; francês entra só como substituto).
+- Visão de IA: peso do corpo, parte de trás do braço, erros de quadril longe e cotovelo aberto, dor no ombro. Fonte do texto: McKenzie 2022 (PMID 36293792).
+- Quem ranqueia: TotalPass, Veja Saúde, UOL (2019), Facebook.
+
+**Levantamento terra sumô**
+- Autocompletar: ✅ para que serve, halter, barra, máquina (não existe máquina própria; entra o Smith), quais músculos, barra longa, glúteos, e agachamento sumô, Smith, como fazer, kettlebell, step, barra livre, substituir.
+- PAA: ✅ diferença para o agachamento sumô, qual parte trabalha, diferença para o stiff; ✅ "diferença entre levantamento terra e agachamento terra" (explicado na seção "não confunda").
+- Outras pesquisas: ❌ "Tata sumo terra", "Sumo terra car" (não têm a ver com exercício).
+- Visão de IA: base larga, pontas para fora, mãos por dentro, tronco mais vertical. Fonte do texto: Escamilla 2000 e 2002 (PMIDs 10912892 e 11932579).
+- Quem ranqueia: Instagram, Reddit, app, fórum. Concorrência fraca.
+
+**Abdominal bicicleta**
+- Autocompletar: ✅ como fazer, benefícios, em pé, para que serve, qual parte, quais músculos, controlado, no ar, com peso, lento, em casa; ❌ "gif" (formato, não cabe em texto) e "solo" (sem intenção clara).
+- PAA: ✅ para que serve, como fazer; ❌ "quantos minutos de bike para perder barriga" e "bicicleta ou esteira" (são da bicicleta de pedalar, já cobertas em `bicicleta-emagrece`, que o artigo linka).
+- Outras pesquisas: ✅ outro nome, emagrece, em pé, músculos, iniciante, é bom, com peso; ✅ "abdominal infra" e "remador" (link para a série de abdominais); ❌ "máquina" (não existe máquina própria).
+- Visão de IA: flexão mais rotação, reto abdominal e oblíquos, fazer devagar, não puxar o pescoço. Sem eletromiografia revisada por pares acessível; o texto não diz que é "o melhor". Fonte do emagrecimento: Vispute 2011.
+- Quem ranqueia: Instagram, TotalPass, wikiHow, YouTube.
+
+**Ficou de fora:** nada que valha artigo novo ou seção; as perguntas de bicicleta de pedalar já estão em `bicicleta-emagrece`.
+
+**Ferramenta:** terra sumô em ARTIGOS_COM_LINK_1RM; tríceps no banco e abdominal bicicleta em ARTIGOS_SEM_FERRAMENTA.

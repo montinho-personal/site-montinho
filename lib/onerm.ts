@@ -386,4 +386,6 @@ export const ARTIGOS_COM_LINK_1RM: string[] = [
   "como-saber-se-o-treino-esta-funcionando",
   /* Supino declinado (08/12/2026): artigo de técnica; quem termina quer saber a carga. */
   "supino-declinado",
+  /* Levantamento terra sumô (08/12/2026): técnica; quem termina quer a carga. */
+  "levantamento-terra-sumo",
 ];

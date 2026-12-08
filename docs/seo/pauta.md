@@ -21,9 +21,9 @@ Prioridade do Montinho (16/11/2026): **musculação primeiro**. Tema novo de tre
 | ~~M3a~~ | ~~Abdominal oblíquo~~ publicado em 17/11 como `abdominal-obliquo` | 27.100 | — | — |
 | ~~M3b~~ | ~~Prancha lateral~~ publicado em 08/12 como `prancha-lateral` | 27.100 | seção 2 da pauta (18/11) | Sem artigo; completa a série supra, infra, oblíquo e prancha. Pede pesquisa própria no SerpApi. |
 | ~~M4~~ | ~~Supino declinado~~ publicado em 08/12 como `supino-declinado` | 18.100 | idem | Sem artigo. |
-| M5 | Tríceps no banco | 18.100 | idem | Sem artigo; faz em casa também. |
-| M6 | Levantamento terra sumô | 18.100 | idem | Variação sem página (o terra convencional e o agachamento sumô já têm). |
-| M7 | Abdominal bicicleta | 18.100 | idem | Sem artigo. |
+| ~~M5~~ | ~~Tríceps no banco~~ publicado em 08/12 como `triceps-no-banco` | 18.100 | idem | Sem artigo; faz em casa também. |
+| ~~M6~~ | ~~Levantamento terra sumô~~ publicado em 08/12 como `levantamento-terra-sumo` | 18.100 | idem | Variação sem página (o terra convencional e o agachamento sumô já têm). |
+| ~~M7~~ | ~~Abdominal bicicleta~~ publicado em 08/12 como `abdominal-bicicleta` | 18.100 | idem | Sem artigo. |
 | M8 | Rosca 21 | 14.800 | idem | Sem artigo. |
 | M9 | Tríceps coice | 14.800 | idem | Sem artigo. |
 | M10 | Ponte de glúteo | 12.100 | idem | Sem artigo; diferente da elevação pélvica (no chão, sem banco). Linkar `elevacao-pelvica` e `como-fazer-hip-thrust`. |
