@@ -120658,7 +120658,8 @@ Se o objetivo é quadríceps, pode. O que o hack não entrega é o trabalho de e
       { question: "Moro no Centro de Barueri. Vale ir até Alphaville para treinar Hyrox?", answer: "Para a base (corrida e força), a academia perto de casa resolve e mantém a frequência. O box entra para o que ela não tem: trenó, SkiErg e simulado de prova, algumas vezes antes da prova." },
       { question: "Dá para se preparar para o Hyrox só na academia comum?", answer: "Dá para construir quase tudo: corrida, força de pernas e costas, wall ball, avanço com peso, farmers carry e remo. O que costuma faltar é o trenó e o SkiErg, que valem algumas sessões num box antes da prova." },
     ],
-    content: `<p>Quem procura Hyrox em Barueri quer saber duas coisas: se tem aula de Hyrox na cidade e se dá para se preparar sem atravessar a cidade todo dia. Tem, e dá. A aula com o nome Hyrox está em <strong>Alphaville Industrial</strong>; o resto da preparação cabe na academia de perto de casa.</p>
+    content: `<img src="/blog-images/hyrox-barueri-onde-treinar-capa.webp" alt="Capa: Hyrox em Barueri, onde treinar" title="Hyrox em Barueri: Onde Treinar na Cidade — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;margin:0 0 2rem" />
+<p>Quem procura Hyrox em Barueri quer saber duas coisas: se tem aula de Hyrox na cidade e se dá para se preparar sem atravessar a cidade todo dia. Tem, e dá. A aula com o nome Hyrox está em <strong>Alphaville Industrial</strong>; o resto da preparação cabe na academia de perto de casa.</p>
 
 <h2>Resposta direta: onde treinar Hyrox em Barueri</h2>
 <ul>
