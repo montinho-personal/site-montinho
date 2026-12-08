@@ -435,7 +435,7 @@ export default function SimuladorEmagrecimento({ placement }: { placement: strin
           </p>
         ) : temMeta && projCen.semanaMeta !== null ? (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">
-            Se esse padrão fosse mantido, você chegaria perto de {fmtKg(perfil.metaKg!)} em <strong style={{ color: DOURADO }}>{fmtFaixaSemanas(projCen.faixaMeta!)}</strong> — por volta de {fmtSemanas(projCen.semanaMeta)}.
+            Se esse padrão fosse mantido, você chegaria perto de {fmtKg(perfil.metaKg!)} <strong style={{ color: DOURADO }}>por volta de {fmtSemanas(projCen.semanaMeta)}</strong> (faixa provável: {fmtFaixaSemanas(projCen.faixaMeta!)}).
           </p>
         ) : temMeta ? (
           <p className="text-lg text-white leading-relaxed" data-testid="resposta">
@@ -762,7 +762,7 @@ function Estudos() {
         {ESTUDOS.map((e) => (
           <div key={e.id} className="border-l-2 border-white/20 pl-3">
             <p className="text-white font-semibold">{e.substancia} <span className="text-gray-400 font-normal">({e.marcas}) — {e.estudo}</span></p>
-            <p>Em {e.duracao}, com {e.populacao}, usando {e.dose}, participantes tiveram em média {e.resultado}, contra {e.comparacao}.</p>
+            <p>Em {e.duracao}, com {e.populacao}, usando {e.dose}, participantes tiveram {e.resultado}, contra {e.comparacao}.</p>
             <p className="text-gray-500 text-xs mt-1"><a href={e.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{e.referencia}</a></p>
           </div>
         ))}

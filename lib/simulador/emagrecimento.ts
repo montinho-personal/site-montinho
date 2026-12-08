@@ -492,7 +492,7 @@ export const ESTUDOS: Estudo[] = [
     populacao: "338 adultos com IMC ≥ 30, ou ≥ 27 com comorbidade, sem diabetes",
     duracao: "48 semanas",
     dose: "1 a 12 mg por semana, com orientação de estilo de vida",
-    resultado: "perda média de 24,2% do peso na dose de 12 mg (17,3% com 4 mg)",
+    resultado: "perda média de 24,2% do peso na dose de 12 mg (17,1% com 4 mg)",
     comparacao: "2,1% no grupo placebo",
     url: "https://www.nejm.org/doi/full/10.1056/NEJMoa2301972",
     referencia: "Jastreboff AM et al. Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial. N Engl J Med, 2023;389:514-526",

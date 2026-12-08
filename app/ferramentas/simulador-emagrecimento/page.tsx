@@ -320,7 +320,7 @@ export default function SimuladorEmagrecimentoPage() {
             </p>
             <ul className="text-gray-300 leading-relaxed space-y-2 list-disc pl-5 mb-3">
               {ESTUDOS.map((e) => (
-                <li key={e.id}><strong className="text-white">{e.substancia}</strong> ({e.marcas}), estudo {e.estudo}: em {e.duracao}, média de {e.resultado}, contra {e.comparacao}.</li>
+                <li key={e.id}><strong className="text-white">{e.substancia}</strong> ({e.marcas}), estudo {e.estudo}: em {e.duracao}, {e.resultado}, contra {e.comparacao}.</li>
               ))}
             </ul>
             <p className="text-gray-300 leading-relaxed">

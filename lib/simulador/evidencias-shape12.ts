@@ -33,7 +33,7 @@ const RECUPERACAO: Ev = {
 const FIM_DE_SEMANA: Ev = {
   titulo: "Fim de semana",
   resumo: "Três dias de sete podem anular quatro.",
-  estudos: [{ texto: "Pesando adultos todos os dias por um ano, o peso subia de sexta a domingo e caía de segunda a quinta. Quem não perdia o fim de semana emagrecia; quem perdia, oscilava.", ref: { rotulo: "Racette SB et al. Obesity, 2008;16:1826-1830", url: "https://onlinelibrary.wiley.com/doi/10.1038/oby.2008.320" } }],
+  estudos: [{ texto: "Num estudo que pesou adultos de 50 a 60 anos em semanas seguidas ao longo de um ano, o peso subia nos fins de semana. Durante o programa, quem fazia dieta parava de perder no fim de semana, e quem fazia só exercício chegava a ganhar.", ref: { rotulo: "Racette SB et al. Obesity, 2008;16:1826-1830", url: "https://onlinelibrary.wiley.com/doi/10.1038/oby.2008.320" } }],
   pratica: "O aluno que “faz tudo certo” de segunda a quinta e solta de sexta a domingo relata que não sai do lugar. Não é o corpo dele: é a média da semana.",
   relatos: "“Fui perfeito a semana toda e o fim de semana estragou tudo” é o relato mais repetido de quem tenta emagrecer sozinho.",
   acao: "Não corte o fim de semana — torne ele “meio certo”: uma refeição livre em vez de duas, uma caminhada em vez de zero.",

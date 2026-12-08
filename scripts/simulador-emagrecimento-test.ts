@@ -180,5 +180,17 @@ ok("ponto de milhar nas calorias", S.parseNumero("2.000") === 2000 && S.parseNum
   ok("METs de treino com a origem certa (não só 'Compêndio 2024')", /edições 2011 e 2024/.test(comp) && /equação da ACSM/.test(comp));
 }
 
+{
+  const ev = readFileSync("lib/simulador/evidencias.ts", "utf8") + readFileSync("lib/simulador/marcos.ts", "utf8");
+  const comp = readFileSync("components/simulador/SimuladorEmagrecimento.tsx", "utf8");
+  const pg = readFileSync("app/ferramentas/simulador-emagrecimento/page.tsx", "utf8");
+  ok("retatrutida 4 mg em 48 semanas = 17,1% (PMID 37366315; 17,3% era o 8 mg em 24 semanas)", /17,1% com 4 mg/.test(readFileSync("lib/simulador/emagrecimento.ts", "utf8")));
+  ok("sem 'média de perda média'", !/em média \{e\.resultado\}/.test(comp) && !/média de \{e\.resultado\}/.test(pg));
+  ok("Racette descrito como o resumo (fim de semana trava a perda), sem 'pesando todos os dias'", !/Pesando adultos todos os dias/.test(ev) && /quem fazia dieta parava de perder no fim de semana/.test(ev));
+  ok("Peppard é associação em coorte, não intervenção em quem tem apneia", /esteve associado a uma queda de cerca de 26%/.test(ev) && !/Em adultos com apneia do sono, perder 10%/.test(ev));
+  ok("sem orientação alimentar prescrita (proteína em toda refeição, 300 a 500 kcal)", !/proteína em toda refeição/.test(ev) && !/300 a 500 kcal/.test(ev) && /nutricionista/.test(ev));
+  ok("manchete: prazo central primeiro, faixa entre parênteses", /por volta de \{fmtSemanas\(projCen\.semanaMeta\)\}<\/strong> \(faixa provável:/.test(comp));
+}
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);
