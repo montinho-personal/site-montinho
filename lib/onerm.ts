@@ -384,4 +384,6 @@ export const ARTIGOS_COM_LINK_1RM: string[] = [
      o 1RM estimado deixa comparar cargas e repetições diferentes ao longo
      dos meses. Link, não embed: o artigo é sobre sinais, não sobre carga. */
   "como-saber-se-o-treino-esta-funcionando",
+  /* Supino declinado (08/12/2026): artigo de técnica; quem termina quer saber a carga. */
+  "supino-declinado",
 ];

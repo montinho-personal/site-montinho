@@ -2426,3 +2426,27 @@ Evidência: `docs/seo/serp/proteina-em-alimentos-tabela-completa-2026-12-07.json
 - PROPOSTA: "Tabela de Proteína dos Alimentos por 100g (TACO)" / "Tabela de proteína dos alimentos por 100 g, pela TACO: frango, carne, ovo, peixe, laticínios e feijão. Veja quantos ovos dão 30 g de proteína."
 - MOTIVO: as buscas são "tabela de proteína dos alimentos" e "por 100g"; "proteína em alimentos" quase não aparece. A descrição atual tem erro ("quanto come") e não diz a base nem a unidade.
 - **Aprovado pelo Montinho e aplicado em 07/12/2026.** Medir em 28 dias (≈04/01/2027) contra a linha de base acima; se o clique não subir, voltar.
+
+## 2026-12-08 — Artigos novos `prancha-lateral` e `supino-declinado` (M3b e M4 da pauta)
+
+Pedido do Montinho ("cria os 2 próximos artigos"). Evidência: `docs/seo/serp/prancha-lateral-supino-declinado-2026-12-08.json` (SerpApi, celular, São Paulo; 4 da cota; visão de IA veio na primeira chamada nas duas).
+
+**Prancha lateral**
+- Autocompletar: ✅ "com elevação de quadril", "com joelho apoiado", "dos dois lados", "isométrica", "para que serve", "dinâmica", "com rotação", "afina a cintura", "com abdução de quadril", "com elevação de perna", "modificada", "adaptada" (seções de variações, iniciante e FAQ).
+- PAA: ✅ "Para que serve?", "Afina a cintura?" (Vispute 2011, sem promessa), "Como fazer?", "Quanto tempo devo ficar?" (prática, sem número inventado).
+- Outras pesquisas: ✅ músculos trabalhados, iniciante, abdominal, com halter, dos dois lados, isométrica, quanto tempo; ✅ "prancha frontal" (link para os dois artigos de prancha que já existem).
+- Visão de IA: definição em uma frase (isométrico, oblíquos, transverso, quadrado lombar, ombros e glúteos), passo a passo, variação com joelho, erros comuns. Cita TotalPass, Cia Athletica, Instagram, YouTube e TikTok. O lead foi escrito no mesmo formato, com fonte (Ekstrom 2007).
+- Quem ranqueia: TotalPass (1), YouTube (2), UOL de 2019 (3), Nike (4); busca com muito vídeo.
+
+**Supino declinado**
+- Autocompletar: ✅ máquina, articulado, halteres, barra, polia, "trabalha qual músculo", "pega qual parte", hammer, "é um bom exercício", crossover.
+- PAA: ✅ "Para que serve?", "É ruim?", "Diferença entre inclinado e declinado?", "O que substitui?".
+- Outras pesquisas: ✅ todas cabem (máquina, halteres, articulado, polia, barra, substituir, qual parte, cross, hammer).
+- Visão de IA: banco de 15 a 30 graus para baixo, ênfase na parte de baixo do peitoral, tontura pela cabeça baixa. Cita TotalPass, ge, Treino Mestre, Hipertrofia.org e YouTube. O texto corrige a ênfase com Lauver 2016 e Rodríguez-Ridao 2020 (a parte de baixo ativa igual no reto).
+- Quem ranqueia: TotalPass (1), Evox (2), Boa Forma (3), Treino Mestre (4).
+
+**Ficou de fora:** nada. Todas as buscas couberam nos dois artigos.
+
+**Ferramenta:** supino declinado em ARTIGOS_COM_LINK_1RM; prancha lateral em ARTIGOS_SEM_FERRAMENTA.
+
+**Capas:** no padrão (creme, título em duas linhas, três etiquetas, desenho chapado à direita, logo no canto).

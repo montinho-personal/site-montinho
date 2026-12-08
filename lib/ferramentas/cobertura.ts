@@ -41,6 +41,8 @@ export const DATA_DA_REGRA = "2026-08-29";
  * artigo cabe numa ferramenta.
  */
 export const ARTIGOS_SEM_FERRAMENTA: Record<string, string> = {
+  // Prancha lateral (08/12/2026).
+  "prancha-lateral": "Isometria com o peso do corpo: o leitor sai sabendo a posição, a variação e quanto tempo segurar, sem conta de carga nem de calorias.",
   // Guia de nomes de aparelhos (16/11/2026).
   "aparelhos-de-academia-nomes": "Guia de nomes: o leitor sai sabendo como se chama cada aparelho e o músculo que ele trabalha, sem conta na cabeça; cada aparelho aponta para o artigo de execução do site.",
   // Dúvidas de formato de acompanhamento e de quem treina sozinho (15/11/2026).
