@@ -2520,3 +2520,25 @@ Critério: Search Console, 28 dias até 07/12: 10.517 impressões, 8 cliques, CT
 
 - `panetone-engorda`: H2 e FAQ **"Chocotone engorda?"** (fatia de 80 g, 310 a 390 kcal, com as fontes de rótulo que o artigo já usa; 67 a 84 min de caminhada a 3,8 METs, 70 kg). Origem: levantamento de fim de ano de 08/12.
 - `como-manter-dieta-festas-fim-de-ano`: H2 **"Happy hour e confraternização da empresa"** com tabela da TACO (cerveja pilsen 40,7 kcal/100 ml; batata frita 267; mandioca frita 300; coxinha 283; pastel de carne frito 388; amendoim torrado 606 kcal/100 g) e hábitos gerais, sem prescrição. Origem: Google Trends de 08/12 (`confraternização` 5x em dezembro).
+
+## 2026-12-08 — Artigos novos de fim de ano: `academia-abre-no-natal-e-ano-novo-2026` (F1) e `presente-de-natal-para-quem-treina` (F4)
+
+Pedido do Montinho ("Pode fazer"). Evidência: `docs/seo/serp/fim-de-ano-2026-12-08.json` (SerpApi, celular, São Paulo; 4 da cota; a visão de IA de F1 veio só com page_token e não foi pedida a segunda etapa).
+
+**Academia abre no Natal**
+- Autocompletar: ✅ Smart Fit abre no Natal, alguma academia abre, academias abrem, academia aberta no Natal; ❌ Gaviões (o site da rede não abre neste ambiente e não publica horário: sem fonte, fica de fora até ter); ❌ "academia aberta no domingo em Natal" (cidade de Natal, RN).
+- PAA: ✅ "A Smart Fit fecha no Natal?" (FAQ, com o que a rede publicou até 08/12); ❌ "Tem academia 24 horas no Brasil?" (sem fonte de horário de feriado das 24 horas da região); ❌ "Pode fazer academia na hora do almoço?" e "Quanto custa 1 mês de personal?" (fora do tema).
+- Outras pesquisas: ❌ todas sobre a cidade de Natal (RN) ou "academia perto de mim".
+- Quem ranqueia: posts de Instagram de academias e notícias de Natal (RN). Sem página que responda por unidade. Há mapa (busca local).
+- Fonte: páginas oficiais das 5 unidades da Smart Fit em Barueri (horário de feriado). Bluefit, Bodytech e Bio Ritmo não mostraram horário no site neste ambiente. Natal e Ano Novo 2026 sem horário especial publicado: a página diz "aguardando a rede divulgar" e tarefas agendadas conferem de novo em 19/12 e 23/12.
+
+**Presente para quem treina**
+- Autocompletar: ✅ musculação, academia, jiu-jitsu, muay thai, crossfit, "gosta de treinar", ideias, cesta, treinador de academia, treinador de corrida (como "presente para quem corre"); ❌ treinador de futebol, futsal, natação, vôlei (outro público); ✅ "masculino" (os itens servem; o texto não separa por gênero).
+- PAA: ✅ o que pessoas fitness gostam de ganhar, rato de academia, presente para personal; ❌ "presente para um físico" (não é fitness).
+- Outras pesquisas: ✅ presente fitness para homem e feminino, presentes criativos; ❌ "presente fitness comida" (o site não passa dieta; suplemento só o que a pessoa já usa).
+- Visão de IA: lista por faixa de preço com produto e marca (coqueteleira, garrafa, mini band, corda, meias; roupa, cinto, rolo; tênis), cita Netshoes, Estadão, G1, Droga Raia. O texto segue a mesma organização prática, sem preço, marca nem afiliado.
+- Quem ranqueia: lojas (On, Netshoes, adidas, Imaginarium), Pinterest, Reddit, G1 de 2022.
+
+**Ficou de fora e vale pauta:** nada novo (o "Tem academia 24 horas" já tem `academia-24-horas-alphaville` e `-barueri`).
+
+**Ferramenta:** os dois em ARTIGOS_SEM_FERRAMENTA. **Capa:** padrão vetorial do site.

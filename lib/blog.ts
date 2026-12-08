@@ -141,6 +141,7 @@ import { DIRIGIR_GOLFE_POSTS } from "./dirigir-golfe";
 import { PRANCHA_SUPINO_POSTS } from "./prancha-lateral-supino-declinado";
 import { TRICEPS_SUMO_BICICLETA_POSTS } from "./triceps-banco-terra-sumo-abdominal-bicicleta";
 import { ROSCA21_COICE_POSTS } from "./rosca-21-triceps-coice";
+import { FIM_DE_ANO_POSTS } from "./fim-de-ano-2026";
 import { DOR_NO_TREINO_POSTS } from "./dor-no-treino";
 import { CONDOMINIOS_ALDEIA_POSTS } from "./condominios-aldeia-da-serra";
 import { DOCES_FIT_POSTS } from "./doces-fit";
@@ -198,6 +199,7 @@ export const blogPosts = ([
   ...PRANCHA_SUPINO_POSTS,
   ...TRICEPS_SUMO_BICICLETA_POSTS,
   ...ROSCA21_COICE_POSTS,
+  ...FIM_DE_ANO_POSTS,
   ...DOR_NO_TREINO_POSTS,
   ...CONDOMINIOS_ALDEIA_POSTS,
   ...DOCES_FIT_POSTS,
@@ -84212,6 +84214,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h2>Leia também</h2>
 <ul>
+<li><a href="/blog/academia-abre-no-natal-e-ano-novo-2026">Smart Fit no Natal e no Ano Novo 2026: horário de feriado das unidades</a></li>
 <li><a href="/blog/academias-em-barueri">Academias em Barueri: guia completo</a></li>
 <li><a href="/blog/como-escolher-uma-academia">Como escolher uma academia sem errar</a></li>
 <li><a href="/blog/academia-ou-personal-trainer">Academia ou personal trainer: o que gera mais resultado?</a></li>
@@ -87837,6 +87840,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h2>Leia também</h2>
 <ul>
+<li><a href="/blog/academia-abre-no-natal-e-ano-novo-2026">Academia abre no Natal e no Ano Novo 2026? Horários em Barueri</a></li>
 <li><a href="/blog/academia-ou-personal-trainer">Academia ou personal trainer: o que gera mais resultado?</a></li>
 <li><a href="/blog/10-melhores-academias-de-alphaville">Academias em Alphaville: o guia completo</a></li>
 <li><a href="/blog/como-escolher-uma-academia">Como escolher uma academia sem errar</a></li>
