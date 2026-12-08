@@ -2501,3 +2501,22 @@ Pedido do Montinho ("cria os próximos 2 artigos"). Evidência: `docs/seo/serp/r
 **Ficou de fora:** nada que valha artigo ou seção nova.
 
 **Ferramenta:** os dois em ARTIGOS_SEM_FERRAMENTA.
+
+## 2026-12-08 — Revisão `arroz-engorda` (rotina diária; fila de revisões vazia, escolhido pelo Search Console)
+
+Critério: Search Console, 28 dias até 07/12: 10.517 impressões, 8 cliques, CTR 0,08%, posição 9,4 (maior volume entre os artigos de posição 5 a 20 ainda sem pesquisa no SerpApi). Evidência: `docs/seo/serp/arroz-engorda-2026-12-08.json` (SerpApi, celular, São Paulo; 2 da cota).
+
+- Autocompletar: ✅ barriga, à noite, ou emagrece, mais que macarrão, mais que batata, mais que feijão, sim ou não, ou é mito, na dieta, mesmo, a pessoa (já cobertos); ✅ **mais que pão** (novo: linha na tabela, item e FAQ, TACO) e **mais que cuscuz** (item novo; o cuscuz já estava na tabela); ❌ cachorro, galinha (animais).
+- PAA: ✅ **"Cortar o arroz ajuda a diminuir a barriga?"** (novo: parágrafo na seção da barriga e FAQ); ✅ "Comer arroz no jantar engorda?" (já coberto em "Arroz à noite"); ✅ "O feijão engorda muito?" (link para `feijao-engorda`); ❌ "Quem tem cálculo renal pode comer arroz?" (orientação médica).
+- Outras pesquisas: não vieram.
+- Visão de IA: "o arroz por si só não engorda", escumadeira de arroz branco ≈ 109 kcal, integral e parboilizado 123–124 kcal em 100 g, problema no restante do prato. Cita Tua Saúde, Raphael Nutri, Terra, redes sociais e **este artigo** (fonte 5). O lead já responde do mesmo jeito (109 kcal, total do dia); parboilizado ficou de fora por não estar na TACO.
+- Quem ranqueia (celular, SP): Facebook, Diário GM, Projeto Mestre Cuca, Instagram (2), Reddit, Mundo Ecologia, Setyou. Concorrência fraca (rede social e fórum).
+
+**Ficou de fora:** cálculo renal (não cabe: orientação médica); cachorro e galinha (não cabe).
+
+**Título (proposta, não aplicada):** ATUAL "Arroz Engorda? Calorias por Colher e Arroz à Noite" / PROPOSTA "Arroz Engorda? Barriga, à Noite e Calorias por Colher" / MOTIVO "barriga" é a primeira sugestão do autocompletar e não está no título; CTR de 0,08% em 10,5 mil impressões. Linha de base: 10.517 impressões, 8 cliques, posição 9,4.
+
+## 2026-12-08 — Seções aplicadas (pauta, seção 2)
+
+- `panetone-engorda`: H2 e FAQ **"Chocotone engorda?"** (fatia de 80 g, 310 a 390 kcal, com as fontes de rótulo que o artigo já usa; 67 a 84 min de caminhada a 3,8 METs, 70 kg). Origem: levantamento de fim de ano de 08/12.
+- `como-manter-dieta-festas-fim-de-ano`: H2 **"Happy hour e confraternização da empresa"** com tabela da TACO (cerveja pilsen 40,7 kcal/100 ml; batata frita 267; mandioca frita 300; coxinha 283; pastel de carne frito 388; amendoim torrado 606 kcal/100 g) e hábitos gerais, sem prescrição. Origem: Google Trends de 08/12 (`confraternização` 5x em dezembro).

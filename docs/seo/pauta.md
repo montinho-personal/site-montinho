@@ -91,8 +91,8 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 
 | Assunto | Onde entra | Veio de |
 |---|---|---|
-| Happy hour e confraternização da empresa: o que comer e beber sem estragar a semana (prazo: 15/12) | `como-manter-dieta-festas-fim-de-ano` | Trends 08/12: `confraternização` 5x maior em dezembro (média 52 contra 10 no ano); a busca é quase toda de ideia de festa, então só cabe como seção |
-| Chocotone engorda? (prazo: 20/12) | `panetone-engorda` | levantamento de fim de ano 08/12; só 1 menção no acervo |
+| ~~Happy hour e confraternização da empresa~~ aplicado em 08/12 (H2 com tabela da TACO). Original: o que comer e beber sem estragar a semana (prazo: 15/12) | `como-manter-dieta-festas-fim-de-ano` | Trends 08/12: `confraternização` 5x maior em dezembro (média 52 contra 10 no ano); a busca é quase toda de ideia de festa, então só cabe como seção |
+| ~~Chocotone engorda?~~ aplicado em 08/12 (H2 e FAQ). Original: prazo 20/12 | `panetone-engorda` | levantamento de fim de ano 08/12; só 1 menção no acervo |
 | ~~Como fazer cardio no GTA 6 e a barra de stamina~~ aplicado em 04/12 (H2 e FAQ). Original: Como fazer cardio no GTA 6 (corrida, bike, esteira, natação, saco de pancada) e a barra de stamina. Search Console 19/11 a 02/12: "como treinar cardio no gta 6" 30 impressões (posição 6), "como fazer cardio no gta 6" 17, "cardio gta 6" 9; autocompletar "gta 6 stamina bar" (04/12). Fonte: guias Dexerto e gta.guide | `como-treinar-no-gta-6` (H2 novo) | Search Console e SerpApi, 04/12 |
 | ~~Como treinar o foco no GTA 6~~ aplicado em 04/12 (H2 e FAQ; basquete e meditação ficaram de fora por terem só um guia). Original: Como treinar o foco no GTA 6 (sinuca, basquete, pesca, meditação, estande de tiro) e o que é atenção fora do jogo. Search Console: "como treinar foco gta 6" 9 impressões (posição 9) e variações | `como-treinar-no-gta-6` (H2 ou FAQ) | Search Console, 04/12 |
 | ~~Puxada aberta ou fechada: qual a diferença?~~ aplicado em 06/12 (H2 com Andersen 2014 e Lusk 2010, e FAQ "largura ou espessura" corrigida). Original: Search Console, "puxada aberta" 550 impressões na posição 30, caindo em `como-fazer-puxada-fechada` | `como-fazer-pulldown-puxada-frontal` | Search Console e SerpApi, 06/12 |
@@ -156,6 +156,7 @@ que ficou de fora.
 | 15/11 | 8 de consultoria online e dúvidas de treino (~~`consultoria-online-ou-personal-presencial`, `avaliacao-fisica-consultoria-online`~~ revisados em 21/11, ~~`personal-online-smart-fit`, `treinar-sozinho-na-academia-da-resultado`~~ revisados em 22/11, ~~`como-saber-se-a-ficha-de-treino-e-boa`, `treino-abc-ou-upper-lower`~~ revisados em 24/11, ~~`musculacao-para-emagrecer-quantas-vezes-por-semana`, `como-saber-se-o-treino-esta-funcionando`~~ revisados em 24/11): os 8 revisados |
 | 16/11 | ~~`academias-de-jiu-jitsu-em-osasco`, `-carapicuiba`~~ revisados em 25/11; ~~`-cotia`~~ revisado em 28/11; ~~`-santana-de-parnaiba`~~ revisado em 03/12 |
 | ~~05/11~~ | ~~`crucifixo-inverso`, `treino-tabata`~~ revisados em 16/11 |
+- ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`quanto-custa-personal-trainer-alphaville` (18/11)~~ revisado em 04/12 (faixas da calculadora, sem número sem fonte; registro em teste-intencoes-de-busca.md). Original: as faixas do artigo (R$ 120 a mais de R$ 600 por sessão) não têm fonte e não batem com a referência usada na calculadora de preço. Alinhar na revisão; a busca principal já foi feita em 18/11 (`docs/seo/serp/calculadora-preco-personal-alphaville-2026-11-18.json`).
 
 ## 5. Capas pendentes

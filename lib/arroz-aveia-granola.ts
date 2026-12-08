@@ -49,6 +49,7 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
       "Quantas calorias tem o arroz por colher, escumadeira e concha, branco ou integral, se engorda à noite, se dá barriga e como ele se compara a feijão, batata e macarrão.",
     category: "Nutrição",
     date: "2026-11-11",
+    updatedAt: "2026-12-08",
     readTime: "7 min",
     author: "Montinho",
     tags: ["arroz", "calorias", "carboidrato", "dieta", "emagrecimento"],
@@ -104,6 +105,16 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
           "Crus, quase empatam: 358 kcal em 100 g de arroz e 371 kcal em 100 g de macarrão. A TACO não traz o macarrão cozido, então a comparação no prato depende do rótulo e de quanto você serve.",
       },
       {
+        question: "Arroz engorda mais que pão?",
+        answer:
+          "No mesmo peso, não: 100 g de pão francês têm perto de 300 kcal, e 100 g de arroz branco cozido, 128 (TACO). Um pão francês (50 g) tem perto de 150 kcal; uma escumadeira de arroz (85 g), perto de 109.",
+      },
+      {
+        question: "Cortar o arroz ajuda a diminuir a barriga?",
+        answer:
+          "Só se o corte deixar o dia com menos calorias do que você gasta. Tirar o arroz e repor com outra coisa não muda nada, e nenhum alimento tira gordura só da barriga.",
+      },
+      {
         question: "Arroz engorda mais que batata?",
         answer:
           "No mesmo peso, sim: 100 g de batata inglesa cozida têm perto de 52 kcal, e 100 g de arroz branco, 128. A batata-doce cozida fica no meio, com 77 kcal.",
@@ -139,6 +150,7 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
 
 <h2>Arroz engorda barriga?</h2>
 <p>Nenhum alimento escolhe onde a gordura vai. A barriga cresce quando a gordura do corpo todo aumenta, e isso acontece pelo total do dia, não por um alimento. Também não existe comida que derreta gordura só da barriga.</p>
+<p><strong>Cortar o arroz ajuda a diminuir a barriga?</strong> Só se o corte deixar o dia com menos calorias do que você gasta, semana após semana. Tirar o arroz e repor com mais carne, pão ou sobremesa não muda nada. Diminuir a porção é uma forma de reduzir calorias, não a única.</p>
 <p>A sensação de <strong>barriga estufada</strong> depois do almoço costuma ser do volume do prato inteiro, não do arroz. Se acontece sempre, observe o que vem junto e, se continuar, procure médico ou nutricionista. Veja <a href="/blog/barriga-inchada-ou-gordura">barriga inchada ou gordura</a>.</p>
 
 <h2>Arroz à noite engorda?</h2>
@@ -147,10 +159,11 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
 <h2>Qual arroz engorda mais: branco ou integral?</h2>
 <p>Quase empatam: <strong>128 kcal</strong> em 100 g de branco cozido e <strong>124 kcal</strong> no integral. A diferença está na fibra (2,7 g contra 1,6 g em 100 g), que faz o integral sustentar um pouco mais. Se você gosta dos dois, o integral é a troca fácil; se só come o branco, ele cabe na dieta do mesmo jeito.</p>
 
-<h2>Arroz engorda mais que feijão, batata ou macarrão?</h2>
+<h2>Arroz engorda mais que feijão, batata, macarrão ou pão?</h2>
 <table>
 <thead><tr><th>Alimento (100 g)</th><th>Calorias</th></tr></thead>
 <tbody>
+<tr><td>Pão francês</td><td>300 kcal</td></tr>
 <tr><td>Arroz branco cozido</td><td>128 kcal</td></tr>
 <tr><td>Arroz integral cozido</td><td>124 kcal</td></tr>
 <tr><td>Cuscuz de milho cozido</td><td>114 kcal</td></tr>
@@ -160,9 +173,11 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
 </tbody>
 </table>
 <ul>
-<li><strong>Feijão:</strong> engorda menos que o arroz no mesmo peso e tem mais proteína e fibra. Arroz com feijão não é o problema da dieta de ninguém; a porção é.</li>
+<li><strong>Feijão:</strong> engorda menos que o arroz no mesmo peso e tem mais proteína e fibra. Arroz com feijão não é o problema da dieta de ninguém; a porção é. Veja <a href="/blog/feijao-engorda">feijão engorda?</a>.</li>
 <li><strong>Batata:</strong> no mesmo peso, a batata inglesa tem menos da metade das calorias do arroz. Uma batata média cozida (140 g) tem perto de 72 kcal.</li>
 <li><strong>Macarrão:</strong> crus, quase empatam (358 kcal em 100 g de arroz e 371 no macarrão). A TACO não traz o macarrão cozido, então no prato a comparação depende do rótulo e de quanto você serve. Macarrão de arroz segue a mesma lógica: confira o rótulo.</li>
+<li><strong>Pão:</strong> no mesmo peso, o pão francês tem mais que o dobro das calorias do arroz cozido (300 contra 128 kcal em 100 g), porque tem pouca água. Um pão francês (50 g) tem perto de 150 kcal; uma escumadeira de arroz (85 g), perto de 109.</li>
+<li><strong>Cuscuz:</strong> o cuscuz de milho cozido fica um pouco abaixo do arroz no mesmo peso (114 contra 128 kcal), mas a fatia costuma ser maior que a escumadeira.</li>
 </ul>
 <p>Veja também <a href="/blog/cuscuz-engorda">cuscuz engorda?</a> e <a href="/blog/tapioca-engorda">tapioca engorda?</a>.</p>
 
@@ -174,7 +189,7 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener noreferrer">TACO — Tabela Brasileira de Composição de Alimentos, 4ª edição (NEPA/Unicamp)</a>: arroz tipo 1 cozido e cru, arroz integral cozido, feijão carioca cozido, batata inglesa e batata-doce cozidas, cuscuz de milho, macarrão cru</li>
+<li><a href="https://www.cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener noreferrer">TACO — Tabela Brasileira de Composição de Alimentos, 4ª edição (NEPA/Unicamp)</a>: arroz tipo 1 cozido e cru, arroz integral cozido, feijão carioca cozido, batata inglesa e batata-doce cozidas, cuscuz de milho, macarrão cru, pão francês</li>
 <li><a href="https://biblioteca.ibge.gov.br/" target="_blank" rel="noopener noreferrer">IBGE — POF 2008-2009, Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil</a> (colher de sopa, colher de servir, escumadeira e concha de arroz; concha de feijão; unidade de batata)</li>
 </ul>
 

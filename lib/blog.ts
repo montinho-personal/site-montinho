@@ -75931,7 +75931,7 @@ Sexta: treino e rotina de volta. Um dia de retomada resolve tudo.</p>
     excerpt: "Manter a dieta nas festas é difícil, mas não impossível. Com as estratégias certas, você atravessa dezembro sem culpa e sem perder resultados.",
     category: "Nutrição",
     date: "2025-12-08",
-    updatedAt: "2026-10-06",
+    updatedAt: "2026-12-08",
     readTime: "7 min",
     author: "Montinho",
     tags: ["dieta festas fim de ano", "alimentação saudável dezembro", "manter dieta natal", "nutrição festas", "emagrecimento dezembro"],
@@ -75992,6 +75992,33 @@ Sexta: treino e rotina de volta. Um dia de retomada resolve tudo.</p>
 <p><strong>Álcool com contrato:</strong> defina o limite antes de começar. Alterne com água. Fuja dos drinks açucarados. O álcool cobra duas vezes: nas próprias calorias e no apetite que ele destrava.</p>
 
 <p><strong>Converse mais, coma menos:</strong> festa é sobre pessoas. Quem está engajado na conversa come mais devagar e consome menos. Use a festividade a seu favor.</p>
+
+<h2>Happy Hour e Confraternização da Empresa: o Que Pesa de Verdade</h2>
+
+<p>Na confraternização e no happy hour, o que soma não é um prato: são copos e petiscos ao longo de horas, beliscados em pé, sem ninguém contar. Pela Tabela Brasileira de Composição de Alimentos (TACO):</p>
+
+<table>
+<thead><tr><th>O que aparece na mesa</th><th>Porção</th><th>Calorias</th></tr></thead>
+<tbody>
+<tr><td>Cerveja pilsen</td><td>1 lata (350 ml)</td><td>cerca de 140 kcal</td></tr>
+<tr><td>Batata frita</td><td>100 g</td><td>cerca de 270 kcal</td></tr>
+<tr><td>Mandioca frita</td><td>100 g</td><td>cerca de 300 kcal</td></tr>
+<tr><td>Coxinha de frango frita</td><td>100 g</td><td>cerca de 285 kcal</td></tr>
+<tr><td>Pastel de carne frito</td><td>100 g</td><td>cerca de 390 kcal</td></tr>
+<tr><td>Amendoim torrado salgado</td><td>30 g (um punhado)</td><td>cerca de 180 kcal</td></tr>
+</tbody>
+</table>
+
+<p class="text-sm">Valores da <a href="https://www.cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener noreferrer">TACO, 4ª edição (NEPA/Unicamp)</a>, arredondados.</p>
+
+<p>Quatro latas de cerveja e 200 g de batata frita já passam de 1.100 kcal, sem jantar. Não é motivo para não ir: é motivo para decidir antes. O que costuma funcionar:</p>
+<ul>
+<li><strong>Decida quantas bebidas antes de chegar</strong> e intercale com água.</li>
+<li><strong>Coma uma refeição de verdade antes</strong>, em vez de chegar com fome e jantar petisco.</li>
+<li><strong>Sirva num prato</strong> o petisco que você mais gosta, em vez de beliscar da travessa a noite inteira.</li>
+<li><strong>No dia seguinte, volte para a rotina</strong>, com treino e refeições normais. Compensar com jejum costuma virar outro exagero.</li>
+</ul>
+<p>Para entender o álcool, veja <a href="/blog/cerveja-engorda">cerveja engorda?</a> e <a href="/blog/alcool-e-emagrecimento">álcool e emagrecimento</a>.</p>
 
 <h2>"Mas Eu Fiz Especialmente Para Você!"</h2>
 <p>A pressão social é o petisco mais difícil de recusar. "Você não vai comer?", "um pouquinho não faz mal!", "está de dieta na festa?" — comentários comuns, desgastantes e inevitáveis.</p>
