@@ -2514,7 +2514,7 @@ Critério: Search Console, 28 dias até 07/12: 10.517 impressões, 8 cliques, CT
 
 **Ficou de fora:** cálculo renal (não cabe: orientação médica); cachorro e galinha (não cabe).
 
-**Título (proposta, não aplicada):** ATUAL "Arroz Engorda? Calorias por Colher e Arroz à Noite" / PROPOSTA "Arroz Engorda? Barriga, à Noite e Calorias por Colher" / MOTIVO "barriga" é a primeira sugestão do autocompletar e não está no título; CTR de 0,08% em 10,5 mil impressões. Linha de base: 10.517 impressões, 8 cliques, posição 9,4.
+**Título (aprovado pelo Montinho e aplicado em 08/12; medir em 05/01/2027):** ATUAL "Arroz Engorda? Calorias por Colher e Arroz à Noite" / PROPOSTA "Arroz Engorda? Barriga, à Noite e Calorias por Colher" / MOTIVO "barriga" é a primeira sugestão do autocompletar e não está no título; CTR de 0,08% em 10,5 mil impressões. Linha de base: 10.517 impressões, 8 cliques, posição 9,4.
 
 ## 2026-12-08 — Seções aplicadas (pauta, seção 2)
 
