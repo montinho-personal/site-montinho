@@ -138,6 +138,7 @@ import { ROSCA_INVERSA_OBLIQUO_POSTS } from "./rosca-inversa-obliquo";
 import { VIDEOGAME_CALORIAS_POSTS } from "./videogame-calorias";
 import { GTA_6_POSTS } from "./gta-6";
 import { DIRIGIR_GOLFE_POSTS } from "./dirigir-golfe";
+import { PRANCHA_SUPINO_POSTS } from "./prancha-lateral-supino-declinado";
 import { DOR_NO_TREINO_POSTS } from "./dor-no-treino";
 import { CONDOMINIOS_ALDEIA_POSTS } from "./condominios-aldeia-da-serra";
 import { DOCES_FIT_POSTS } from "./doces-fit";
@@ -192,6 +193,7 @@ export const blogPosts = ([
   ...VIDEOGAME_CALORIAS_POSTS,
   ...GTA_6_POSTS,
   ...DIRIGIR_GOLFE_POSTS,
+  ...PRANCHA_SUPINO_POSTS,
   ...DOR_NO_TREINO_POSTS,
   ...CONDOMINIOS_ALDEIA_POSTS,
   ...DOCES_FIT_POSTS,
