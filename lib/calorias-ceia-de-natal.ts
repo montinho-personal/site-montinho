@@ -227,6 +227,7 @@ export const CALORIAS_CEIA_NATAL_POSTS: BlogPost[] = [
 
 <h2>Leia também</h2>
 <ul>
+<li><a href="/blog/calorias-do-espumante">Calorias do espumante e das bebidas de fim de ano</a></li>
 <li><a href="/blog/como-aproveitar-ceia-sem-exagerar">Como aproveitar a ceia de Natal sem exagerar</a></li>
 <li><a href="/blog/rabanada-engorda">Rabanada engorda?</a></li>
 <li><a href="/blog/panetone-engorda">Panetone engorda?</a></li>
