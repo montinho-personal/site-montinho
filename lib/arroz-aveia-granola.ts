@@ -41,8 +41,8 @@ import type { BlogPost } from "./blog";
 export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
   {
     slug: "arroz-engorda",
-    title: "Arroz Engorda? Calorias por Colher e Arroz à Noite",
-    metaTitle: "Arroz Engorda? Calorias por Colher e Arroz à Noite",
+    title: "Arroz Engorda? Barriga, à Noite e Calorias por Colher",
+    metaTitle: "Arroz Engorda? Barriga, à Noite e Calorias por Colher",
     metaDescription:
       "Uma escumadeira de arroz branco tem perto de 109 kcal. Veja quando o arroz engorda, se dá barriga, à noite, branco ou integral e se engorda mais que macarrão ou feijão.",
     excerpt:
