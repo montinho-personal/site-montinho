@@ -533,7 +533,8 @@ ${FONTES_SS}`,
     readTime: "4 min",
     author: AUTOR,
     tags: ["São Silvestre", "São Silvestre 2026", "kit", "retirada do kit", "corrida de rua"],
-    content: `<blockquote><p><strong>Datas, horários e local confirmados no regulamento oficial da 101ª edição.</strong> Última verificação: 22 de outubro de 2026.</p></blockquote>
+    content: `<img src="/blog-images/retirada-kit-sao-silvestre-2026-capa.webp" alt="Capa: retirada do kit da São Silvestre 2026" title="Retirada do kit da São Silvestre 2026 — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;margin:0 0 2rem" />
+<blockquote><p><strong>Datas, horários e local confirmados no regulamento oficial da 101ª edição.</strong> Última verificação: 22 de outubro de 2026.</p></blockquote>
 <p>Quem se inscreveu na <strong>101ª São Silvestre</strong> precisa retirar o kit antes da prova: é nele que vem o número de peito com o chip, sem o qual não dá para correr. A prova é na quinta-feira, <strong>31 de dezembro de 2026</strong>.</p>
 
 <h2>Datas e horários da retirada do kit</h2>
