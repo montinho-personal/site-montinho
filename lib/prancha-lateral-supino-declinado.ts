@@ -228,6 +228,7 @@ export const PRANCHA_SUPINO_POSTS: BlogPost[] = [
 
 <h2>Supino declinado trabalha a parte de baixo do peito?</h2>
 <p>Menos do que se diz. Em um estudo com 14 homens treinados, a parte de baixo do peitoral ativou praticamente igual no supino declinado a −15° e no supino reto (cerca de 100% da contração máxima nos dois). A diferença apareceu no banco inclinado a 45°, que ativou menos essa parte (Lauver et al., 2016). Em outro estudo, com 30 pessoas treinadas, as partes média e inferior do peitoral ativaram mais no banco reto do que nos bancos inclinados para cima (Rodríguez-Ridao et al., 2020).</p>
+<p>A fama do declinado vem de estudos dos anos 1990. O mais citado (Glass e Armstrong, 1997) achou mais atividade na parte de baixo do peitoral no declinado, mas comparando com o supino inclinado, não com o reto; outro estudo da época (Barnett e colegas, 1995) já tinha visto a parte esternal mais ativa no banco reto do que no declinado.</p>
 <p>Ou seja: o supino reto já trabalha bem a parte de baixo do peitoral. O declinado é uma variação que muda o ângulo e o conforto, e funciona bem para quem gosta dele ou sente o ombro no reto.</p>
 
 <h2>Como fazer o supino declinado com barra</h2>
@@ -281,6 +282,8 @@ export const PRANCHA_SUPINO_POSTS: BlogPost[] = [
 <ul>
 <li>Lauver JD, Cayot TE, Scheuermann BW. ${a(pm("25799093"), "Influence of bench angle on upper extremity muscular activation during bench press exercise")}. Eur J Sport Sci, 2016.</li>
 <li>Rodríguez-Ridao D et al. ${a(pm("33049982"), "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise")}. Int J Environ Res Public Health, 2020.</li>
+<li>Glass SC, Armstrong T. Electromyographical activity of the pectoralis muscle during incline and decline bench presses. J Strength Cond Res, 1997.</li>
+<li>Barnett C, Kippers V, Turner P. Effects of variations of the bench press exercise on the EMG activity of five shoulder muscles. J Strength Cond Res, 1995;9(4):222-227.</li>
 </ul>
 `,
   },
