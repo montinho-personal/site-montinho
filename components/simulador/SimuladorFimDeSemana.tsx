@@ -240,7 +240,7 @@ export default function SimuladorFimDeSemana({ placement }: { placement: string 
           {etapa === "voce" && (
             <QuestionStep titulo="Sobre você" tituloRef={tituloRef} ajuda="Para estimar quanto seu corpo gasta por dia. Fica só no seu navegador.">
               <div className="grid grid-cols-2 gap-3 mb-4">
-                <NumericInput rotulo="Idade" sufixo="anos" valor={r.idade} onChange={(v) => set("idade", v)} erro={erros.idade} placeholder="35" />
+                <NumericInput rotulo="Idade" sufixo="anos" inteiro valor={r.idade} onChange={(v) => set("idade", v)} erro={erros.idade} placeholder="35" />
                 <NumericInput rotulo="Altura" sufixo="cm" valor={r.altura} onChange={(v) => set("altura", v)} erro={erros.altura} placeholder="168" />
                 <div className="col-span-2"><NumericInput rotulo="Peso atual" sufixo="kg" valor={r.peso} onChange={(v) => set("peso", v)} erro={erros.peso} placeholder="75" /></div>
               </div>

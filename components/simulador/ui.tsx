@@ -86,7 +86,9 @@ export function MultiOptionCards<T extends string>({ nome, opcoes, valores, onCh
   );
 }
 
-export function NumericInput({ rotulo, valor, onChange, sufixo, erro, placeholder, ajuda, onEnter, autoFocus }: {
+export function NumericInput({ rotulo, valor, onChange, sufixo, erro, placeholder, ajuda, onEnter, autoFocus, inteiro }: {
+  /** Campo de número inteiro (idade): teclado numérico sem vírgula. */
+  inteiro?: boolean;
   rotulo: string; valor: string; onChange: (v: string) => void; sufixo?: string; erro?: string | null; placeholder?: string; ajuda?: string; onEnter?: () => void; autoFocus?: boolean;
 }) {
   const id = useId();
@@ -94,7 +96,7 @@ export function NumericInput({ rotulo, valor, onChange, sufixo, erro, placeholde
     <div>
       <label htmlFor={id} className="block text-white text-sm font-semibold mb-1.5">{rotulo}</label>
       <div className="flex items-stretch">
-        <input id={id} type="text" inputMode="decimal" autoComplete="off" value={valor} placeholder={placeholder} autoFocus={autoFocus}
+        <input id={id} type="text" inputMode={inteiro ? "numeric" : "decimal"} autoComplete="off" value={valor} placeholder={placeholder} autoFocus={autoFocus}
           aria-invalid={!!erro} aria-describedby={erro ? `${id}-e` : ajuda ? `${id}-a` : undefined}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && onEnter) { e.preventDefault(); onEnter(); } }}

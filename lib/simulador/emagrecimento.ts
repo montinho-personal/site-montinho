@@ -21,7 +21,7 @@
  * AS PEÇAS, E DE ONDE VÊM
  *
  * 1. Gasto de repouso: Mifflin-St Jeor (1990), recalculado com o peso do dia.
- * 2. Rotina: um fator de atividade sobre o repouso (1,25 a 1,65), que já
+ * 2. Rotina: um fator de atividade sobre o repouso (1,25 a 1,7), que já
  *    inclui os passos de HOJE. Só a DIFERENÇA de passos do cenário entra à
  *    parte — somar os passos atuais de novo seria contar duas vezes.
  * 3. Treino: MET × 3,5 × peso ÷ 200 × minutos, líquido (MET − 1), com os
@@ -177,7 +177,10 @@ export const INCERTEZA = 0.05;
 
 /** Aceita "82,5", "82.5", " 82 kg ". Devolve null para o resto — nunca NaN. */
 export function parseNumero(t: string): number | null {
-  const limpo = t.replace(/[^\d.,-]/g, "").replace(",", ".");
+  const bruto = t.replace(/[^\d.,-]/g, "");
+  // Ponto de milhar ("2.000", "2.500" kcal): antes virava 2 ou 2,5. A própria
+  // mensagem de erro escreve "6.000". Mesmo critério de lib/polichinelo.ts.
+  const limpo = /^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(bruto) ? bruto.replace(/\./g, "").replace(",", ".") : bruto.replace(",", ".");
   if (!limpo || limpo === "." || limpo === "-") return null;
   const n = Number(limpo);
   return Number.isFinite(n) ? n : null;
@@ -224,6 +227,7 @@ export function bloqueio(idade: number, gestante: boolean, pesoKg: number, altur
 
 export function validaMeta(metaKg: number | null, pesoKg: number, alturaCm: number): ErroCampo | Bloqueio | null {
   if (metaKg === null) return { campo: "meta", mensagem: "Informe a meta em kg, ou marque que não tem uma." };
+  if (metaKg <= 0) return { campo: "meta", mensagem: "Confira a meta: informe um peso em kg." };
   if (metaKg >= pesoKg) return { campo: "meta", mensagem: "A meta precisa ser menor que o peso atual. Se o seu objetivo é mudar a composição sem perder peso, marque “Não tenho uma meta de peso”." };
   if (pesoKg - metaKg < 0.5) return { campo: "meta", mensagem: "A diferença é pequena demais para projetar. Marque “Não tenho uma meta de peso” para ver a trajetória." };
   const minimo = Math.ceil(pesoNoImc(IMC_MIN_META, alturaCm));
@@ -401,6 +405,9 @@ export const fmtKg = (n: number) => `${n.toLocaleString("pt-BR", { minimumFracti
 /** Peso da trajetória: arredonda para 0,5 kg — a projeção não tem precisão de 100 g. */
 export const fmtKgProj = (n: number) => fmtKg(Math.round(n * 2) / 2);
 
+/** Perda na barra: "−3,0 kg"; se o peso sobe, "+1,2 kg" (antes saía "−0,0 kg"). */
+export const sinalPerda = (perda: number) => (perda < -0.05 ? `+${fmtKg(-perda)}` : `−${fmtKg(Math.max(0, perda))}`);
+
 export function fmtSemanas(s: number): string {
   const n = Math.max(1, Math.round(s));
   if (n < 9) return `${n} ${n === 1 ? "semana" : "semanas"}`;
@@ -408,10 +415,28 @@ export function fmtSemanas(s: number): string {
   return `${meses.toLocaleString("pt-BR")} ${meses === 1 ? "mês" : "meses"}`;
 }
 
+const plSemana = (n: number) => `${n} ${n === 1 ? "semana" : "semanas"}`;
+
+/** Faixa de prazo. Nunca "0 semanas" nem "1 semanas": o mínimo é 1 semana. */
 export function fmtFaixaSemanas(f: { min: number; max: number }): string {
-  if (!Number.isFinite(f.max) || f.max > SEMANAS_MAX) return `${Math.round(f.min)} semanas ou mais`;
-  const a = Math.round(f.min), b = Math.round(f.max);
-  return a === b ? `cerca de ${a} semanas` : `entre ${a} e ${b} semanas`;
+  const a = Math.max(1, Math.round(f.min));
+  if (!Number.isFinite(f.max) || f.max > SEMANAS_MAX) return `${plSemana(a)} ou mais`;
+  const b = Math.max(a, Math.round(f.max));
+  return a === b ? `cerca de ${plSemana(a)}` : `entre ${a} e ${b} semanas`;
+}
+
+/**
+ * Frase da consistência. Antes saía "1.8 dias" (ponto, sem formatar) e, com
+ * 100%, "0 dias por semana fogem do plano".
+ */
+export function fraseConsistencia(consistencia: number, desce = true): string {
+  const pct = Math.round(consistencia * 100);
+  const dias = Math.round((1 - consistencia) * 7 * 10) / 10;
+  /* Só diz que "a curva continua descendo" quando ela desce: num cenário que sobe, a frase contradizia o gráfico. */
+  const fim = desce ? ", e a curva continua descendo." : ". Neste cenário, o que decide a direção da curva é a alimentação e o movimento, não um dia ruim.";
+  if (dias === 0) return `Com ${pct}% de consistência, o cenário não tem dia fora do plano. Na vida real alguns dias fogem${desce ? ", e a curva continua descendo." : "."}`;
+  const d = dias.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+  return `Com ${pct}% de consistência, cerca de ${d} ${dias <= 1 ? "dia" : "dias"} por semana ${dias <= 1 ? "foge" : "fogem"} do plano${fim}`;
 }
 
 /* ───────────────────────── Estudos com medicamentos ───────────────────────── */
@@ -470,7 +495,7 @@ export const ESTUDOS: Estudo[] = [
     populacao: "338 adultos com IMC ≥ 30, ou ≥ 27 com comorbidade, sem diabetes",
     duracao: "48 semanas",
     dose: "1 a 12 mg por semana, com orientação de estilo de vida",
-    resultado: "perda média de 24,2% do peso na dose de 12 mg (17,3% com 4 mg)",
+    resultado: "perda média de 24,2% do peso na dose de 12 mg (17,1% com 4 mg)",
     comparacao: "2,1% no grupo placebo",
     url: "https://www.nejm.org/doi/full/10.1056/NEJMoa2301972",
     referencia: "Jastreboff AM et al. Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial. N Engl J Med, 2023;389:514-526",

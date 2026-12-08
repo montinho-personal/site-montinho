@@ -25,8 +25,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 14 | `/ferramentas/quanto-tempo-para-ter-shape` | 4685 | 40 | 06/12/2026 | Massa magra, FFMI e Deurenberg conferem (6 casos). Corrigido: prazos com casa decimal de anos ("0,5 ano" virou "6 meses"), plural ("1 anos"), "menos por ano do que antes" fixo, idade escondida que travava o formulário, "+0 a +0 kg", citação Fields trocada por Harty et al. 2019, McDonald como "adaptado". Espera decisão: estágio de quem nunca treinou, ritmo das mulheres, referência 26, e outros 5 pontos de modelo. |
 | 15 | `/ferramentas/simulador-ganho-massa-muscular` | 4305 | 47 | 07/12/2026 | Manutenção (Mifflin × rotina + treino) e os 3 superávits batem em 7 casos refeitos à mão. 14 correções: "+-0,8 kg", "perdendo peso" com 1/4 da perda real, calorias "2.500" recusadas, proteína 1,57 "abaixo de 1,6" mostrada como 1,6, meta arredondada na rota e fora de ordem, "em entre", rótulos que contradiziam o número, seção vazia, Levine e Iraki citados além da fonte. Espera decisão: fator de rotina somado ao exercício, 75% de consistência padrão, constante de passos e TEF não declarados. |
 | 16 | `/ferramentas/calculadora-calorias-spinning` | 4232 | 52 | 07/12/2026 | Contas certas pelo Compêndio 2011 (30 casos, todos iguais à tela). 8 correções: "0,0 kg/mês", visor arredondado a 5, texto do visor que culpava os watts, "kJ ≈ kcal" sem número, OMS sem fonte e conta de 135 min, ergométrica "moderada", compartilhar repetido, mensagem de watts negativos. Espera decisão: Compêndio 2024 (aula 9,0), peso vs potência (ACSM), título de 61 caracteres. |
-| 17 | `/ferramentas/simulador-emagrecimento` | 4204 | 45 |  |  |
-| 18 | `/ferramentas/calculadora-calorias-eliptico` | 4114 | 66 |  |  |
+| 17 | `/ferramentas/simulador-emagrecimento` | 4204 | 45 | 08/12/2026 | Contas certas (11 casos refeitos à mão pela nutricionista, todos iguais à tela; Mifflin, Deurenberg e Hall 2011 conferidos). 27 correções de texto, exibição e citação ("1.8 dias", "1 semanas", "−0,0 kg" no ganho, "calorias informadas" sem informar, meta fora de ordem, "2.000" kcal recusado, retatrutida 17,3→17,1%, Racette e Peppard). Pendente: dias fora do plano usam a manutenção estimada e não as calorias informadas; marcos de saúde e curva abaixo de IMC 18,5 |
+| 18 | `/ferramentas/calculadora-calorias-eliptico` | 4114 | 66 | 08/12/2026 | Contas certas (19 casos e as 2 tabelas, METs 5,0 e 9,0 conferidos no Compêndio 2024). 13 correções (milhar "1135", minutos decimais, visor arredondado e percentual com outra base, aviso duplicado, FAQ de 90 kg, bicicleta "diferença pequena", intervalado "leves", origem dos METs). Pendente: esteira inclinada com conta híbrida (8,1 contra 7,7 da ACSM) |
 | 19 | `/ferramentas/calculadora-calorias-futebol` | 3907 | 32 |  |  |
 | 20 | `/ferramentas/conversor-mg-ml-u100` | 2560 | 12 |  |  |
 | 21 | `/ferramentas/calculadora-calorias-jiu-jitsu` | 2476 | 36 |  |  |
@@ -75,6 +75,68 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 08/12/2026: simulador de emagrecimento e calculadora de calorias no elíptico
+
+Especialistas: nutricionista esportivo (simulador) e fisiologista do exercício (elíptico), os dois sem ver o código; engenheiro de QA no computador e no iPhone 13; revisor de código nos motores.
+
+**Simulador de emagrecimento.** Fontes: Mifflin-St Jeor 1990 (PMID 2305711), Deurenberg 1991 (PMID 2043597), Hall 2011 (PMID 21872751: 39,5 MJ/kg de gordura = 9.440 kcal; 7,6 MJ/kg de massa magra = 1.816 kcal), Forbes (C = 10,4), Compêndio 2024 (musculação 02054 = 3,5; caminhada 17190 = 3,8). A tela não mostra TMB nem kcal; a nutricionista conferiu pela curva, que só bate se elas estiverem certas.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| M 35a, 165 cm, 80→70 kg, sentada, 0x | TMB 1.495; gasto 1.869; plano 1.495; sem 4/8/12/26/52: 79,0 / 78,5 / 77,5 / 75,0 / 71,0; −5,1 kg em 6 meses | igual |
+| M 18a, 150 cm, 50→45 kg (piso de 1.200) | 49,0 / 48,5 / 47,5 / 45,25; meta ≈ 6,5 meses | 49,0 / 48,5 / 47,5 / 45,5 (arredondamento); 6,5 meses |
+| H 70a, 200 cm, 200→120 kg, trabalho físico, 6+ | 198 / 196 / 194 / 188 / 180; −11,83 kg em 6 meses | 198 / 196 / 194 / 188 / 180; −11,9 |
+| H 30a, 180 cm, 85→84 kg, ativo, 3x | meta no dia 19 (~3 semanas), faixa 2 a 4 | "entre 2 e 4 semanas, por volta de 3" |
+| H 45a, 185 cm, 150→110 kg, trabalho físico, 4x | 148,0 / 146,5 / 145,0 / 140,0 / 133,0 | igual |
+| Caso 1 com 2.200 kcal informadas | 81,0 / 81,5 / 82,0 / 84,5 / 87,5 | igual (mas a barra dizia "−0,0 kg") |
+
+Corrigido (com teste que trava):
+- "1.8 dias por semana fogem do plano" virou "cerca de 1,8 dias"; com 100%, não diz mais "0 dias"; quando a curva sobe, não diz "a curva continua descendo";
+- prazos com "1 semanas" e "0 semanas";
+- barra "−0,0 kg" quando o peso sobe: mostra "+x kg";
+- "as calorias informadas" para quem não informou;
+- calorias abaixo do mínimo: a tela dizia "a partir do que você informou" com outro número; agora diz que usou o mínimo e quanto;
+- cartão da meta aparecia depois da semana 12 mesmo chegando na 7, e com o peso arredondado diferente do topo;
+- "a meta não chega… termina perto de 80,0 kg" com meta de 80,0 kg (arredondamento);
+- manchete destacava a ponta otimista ("29 semanas ou mais — por volta de 10 meses") e saía "em entre 22 e 45"; agora o prazo central vem primeiro e a faixa entre parênteses;
+- "2.000" e "2.500" kcal eram recusados (a mensagem escrevia "6.000"); meta 0 ou negativa recebia a mensagem de IMC;
+- idade com teclado numérico (também no simulador de massa, no de fim de semana e no shape 12 semanas);
+- "Por que passos e movimento do dia pesa tanto" e "O treino, dois ou três" fixo para quem marcou 0x ou 5x;
+- FAQ: 77 mil kcal em 10 kg de gordura contra os 9.440 kcal/kg do próprio modelo; caminhada de 30 min "130 kcal" com 3,5 MET contra os 3,8 do modelo; mês de 4 semanas contra 4,345;
+- metodologia: dias fora do plano descritos como "o que você comia antes", e o código usa a manutenção estimada (texto alinhado ao código; a mudança de modelo é proposta); piso descrito só para quem não informa calorias; todos os METs atribuídos ao Compêndio 2024 (corrida é ACSM, dança é 2011);
+- retatrutida "17,3% com 4 mg" (é 17,1% em 48 semanas, PMID 37366315); "média de perda média" nas 4 linhas de medicamentos;
+- Racette 2008 descrito como "pesando todos os dias… quem não perdia o fim de semana emagrecia" (o resumo fala de semanas amostradas e de a perda parar no fim de semana); corrigido também no "Meu shape em 12 semanas";
+- Peppard 2000 era coorte (perda "previu" queda de 26%), não intervenção em quem tem apneia;
+- "proteína em toda refeição; tire bebida calórica, o segundo prato" e "300 a 500 kcal com proteína alta" saíram (regra de não passar dieta); "um aluno que perde 6 kg parece ter perdido 10" saiu (soava promessa).
+
+**Elíptico.** Fonte: Compêndio 2024 (02048 = 5,0; 02049 = 9,0), conta MET × 3,5 × kg ÷ 200 (ACSM). 19 casos e as 2 tabelas da página, todos iguais à tela.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 30 min, moderado | 183,75 → 185; líquido 147 → 145; 6,1/min | 185; 145; 6,1 |
+| 30 kg, 1 min, moderado | 2,6 → 3 | 3 |
+| 250 kg, 300 min, vigoroso | 11.812,5 → 11.815 | "11815" (sem milhar; corrigido) |
+| 72,5 kg, 45 min, vigoroso | 513,8 → 515; líquido 455 | 515; 455 |
+| 70 kg, 500 kcal | 81,6 min (moderado) / 45,4 (vigoroso) | 1 h 22 min / 45 min |
+
+Corrigido (com teste que trava):
+- kcal acima de mil sem ponto ("1135", "11815");
+- "30,5" minutos mostrava "31 minutos" com a conta de 30,5: agora pede minutos inteiros;
+- visor arredondado para 5 e percentual calculado sobre a estimativa sem arredondar (visor 141 contra 125 na tela saía "15% acima"); visor 10 a 27 vezes maior ainda dizia "é comum": agora pede para conferir o número;
+- aviso de tempo longo aparecia duas vezes;
+- "Na mesma sensação de esforço, elíptico e esteira ficam perto" ao lado de uma tabela com 62% de diferença;
+- FAQ: "90 kg passa de 475 kcal" (dá 472,5); "a diferença é pequena" para 35% contra a bicicleta; intervalado com "2 minutos leves" calculados como moderados; "um quilo de gordura guarda 7.700 kcal" (é a regra por quilo perdido); "uma das opções mais indicadas para sobrepeso" sem fonte; METs da comparação de aparelhos sem origem (agora: Compêndio 2011 e 2024 e equação da ACSM);
+- tabela do celular quebrava "≈ 330 / kcal"; data de revisão de 22/09 apesar da troca de MET em 28/11.
+
+**Pendente de decisão do Montinho (não mudei):**
+1. Simulador, dias fora do plano: o motor usa a manutenção estimada, não as calorias que a pessoa informou. Para quem informa 3.200 kcal com manutenção de 2.449, o "como estou" projeta 100,1 kg em 12 semanas, contra 101,7 kg se fossem as 3.200 todos os dias. Proposta: usar as calorias informadas nos dias fora do plano.
+2. Simulador: "Firme" não muda nada para quem é sentado e treina pouco (o moderado já cai no repouso e o piso iguala os dois). Há aviso, mas o botão parece quebrado.
+3. Simulador: meta perto de IMC 18,5 é aceita e a curva segue abaixo dela (caso de 170 cm e meta 54 kg chega a 52,0 kg na semana 12); os marcos de saúde (Magkos, Look AHEAD) aparecem para qualquer IMC, mas foram medidos em quem tem obesidade ou diabetes com sobrepeso. Proposta: parar a curva na meta quando ela está perto do piso e mostrar os marcos de saúde só a partir de IMC 25.
+4. Simulador: fatores de rotina 1,25 / 1,4 / 1,55 / 1,7 sem fonte (o 1,25 fica abaixo da faixa sedentária da FAO/OMS, 1,40 a 1,69); β = 0,14 de Hall não foi conferido no apêndice (não abriu); Forbes 2000 citado é qualitativo, a fórmula é de Forbes 1987 / Hall 2007; SCALE "8,0% contra 2,6%" não confere com o resumo (8,4 contra 2,8 kg); "0,5% a 1% por semana" sem fonte.
+5. Elíptico: esteira a 5 km/h com 10% usa Compêndio no plano + componente de inclinação da ACSM (8,1 MET, 295 kcal); a equação completa da ACSM dá 7,7 (280 kcal). Ergométrica forte em 8,8 vem do Compêndio 2011 (mesma pendência da bicicleta de 26/11).
+6. Elíptico: o link da fonte "ACSM" (usado em 47 lugares) aponta para pacompendium.com; o site da ACSM não abriu neste ambiente para conferir um endereço novo.
+7. Celular: o botão flutuante do WhatsApp do site cobre o cartão da meta e a linha da tabela do elíptico; no elíptico, o resultado fica abaixo da dobra depois de digitar. São mudanças de layout do site todo.
 
 ### 07/12/2026: simulador de ganho de massa muscular e calculadora de calorias no spinning
 

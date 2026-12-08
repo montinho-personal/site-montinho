@@ -206,7 +206,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
           {passo === 2 && (
             <QuestionStep titulo="Seu ponto de partida" tituloRef={tituloRef} ajuda="Idade, altura, peso e sexo biológico entram na equação de gasto. Ficam só no seu navegador.">
               <div className="grid grid-cols-2 gap-3 mb-4">
-                <NumericInput rotulo="Idade" sufixo="anos" valor={r.idade} onChange={(v) => set("idade", v)} erro={erros.idade} placeholder="30" />
+                <NumericInput rotulo="Idade" sufixo="anos" inteiro valor={r.idade} onChange={(v) => set("idade", v)} erro={erros.idade} placeholder="30" />
                 <NumericInput rotulo="Altura" sufixo="cm" valor={r.altura} onChange={(v) => set("altura", v)} erro={erros.altura} placeholder="170" />
                 <div className="col-span-2"><NumericInput rotulo="Peso atual" sufixo="kg" valor={r.peso} onChange={(v) => set("peso", v)} erro={erros.peso} placeholder="75" /></div>
               </div>

@@ -96,7 +96,7 @@ export const MARCOS: Marco[] = [
     titulo: "10% do peso: a virada",
     estudos: [
       {
-        texto: "Em adultos com apneia do sono, perder 10% do peso reduziu em cerca de 26% o índice de apneias por hora.",
+        texto: "Num estudo que acompanhou adultos por 4 anos, perder 10% do peso esteve associado a uma queda de cerca de 26% no índice de apneias por hora de sono.",
         ref: { rotulo: "Peppard PE et al. JAMA, 2000;284:3015-3021", url: "https://pubmed.ncbi.nlm.nih.gov/11122588/" },
       },
       {

@@ -303,7 +303,7 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     },
     volume_alto: {
       interpretacao:
-        "Para chegar nesse gasto só no elíptico seria muito tempo por dia. Distribuir entre cardio, musculação e o movimento do dia costuma render mais e durar mais semanas.",
+        "Uma sessão tão longa de elíptico é difícil de repetir na semana. Distribuir o gasto entre cardio, musculação e o movimento do dia costuma render mais e durar mais semanas.",
       pergunta: "Quer que eu monte uma distribuição que caiba na sua semana?",
       pedido: "O tempo que saiu foi alto e queria ajuda para distribuir isso na semana.",
     },

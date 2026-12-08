@@ -156,11 +156,52 @@ ok("tabela de 5/10/15/20 kg calculada pelo motor", /TABELA\.map/.test(page) && /
 ok("seção de metodologia com âncora", /id="metodologia"/.test(page));
 ok("noscript explica", /<noscript>/.test(page));
 const links = [...page.matchAll(/href="(\/[^"#]+)"/g), ...comp.matchAll(/href="(\/[^"#]+)"/g)].map((m) => m[1]);
-const quebrados = [...new Set(links)].filter((h) => h.startsWith("/blog/") ? !blogPosts.some((p) => `/blog/${p.slug}` === h) : !(h === "/" || existsSync(`app${h}/page.tsx`)));
+const quebrados = [...new Set(links)].filter((h) => h.startsWith("/blog/") ? !blogPosts.some((p) => `/blog/${p.slug}` === h) : !(h === "/" || existsSync(`app${h}/page.tsx`) || (h.startsWith("/videos/") && readFileSync("lib/videos.ts", "utf8").includes(`slug: "${h.slice(8)}"`))));
 ok("todo link interno existe", quebrados.length === 0, quebrados.join(", "));
 ok("catálogo e sitemap", /simulador-emagrecimento/.test(readFileSync("lib/ferramentas/catalogo.ts", "utf8")) && /simulador-emagrecimento/.test(readFileSync("app/sitemap.ts", "utf8")));
 ok("artigos do link existem e o blog renderiza o convite", S.ARTIGOS_COM_LINK_SIMULADOR.every((s) => blogPosts.some((p) => p.slug === s)) && /ARTIGOS_COM_LINK_SIMULADOR\.includes/.test(readFileSync("app/blog/[slug]/page.tsx", "utf8")));
 ok("nenhuma URL por meta de quilos (sem doorway)", !existsSync("app/ferramentas/simulador-emagrecimento/[kg]") && !existsSync("app/perder-10kg"));
+
+console.log("\n=== AUDITORIA DE 08/12/2026 ===");
+ok("consistência com vírgula e sem '0 dias'", S.fraseConsistencia(0.75).includes("cerca de 1,8 dias") && !/\d\.\d/.test(S.fraseConsistencia(0.6)) && S.fraseConsistencia(0.9).includes("0,7 dia por semana foge") && !/0 dias/.test(S.fraseConsistencia(1)));
+ok("faixa sem '1 semanas' nem '0 semanas'", S.fmtFaixaSemanas({ min: 0.55, max: 0.89 }) === "cerca de 1 semana" && S.fmtFaixaSemanas({ min: 0.2, max: 1.4 }) === "cerca de 1 semana" && S.fmtFaixaSemanas({ min: 1, max: Infinity }) === "1 semana ou mais" && S.fmtFaixaSemanas({ min: 20, max: 26 }) === "entre 20 e 26 semanas");
+ok("barra mostra ganho com '+', não '−0,0 kg'", S.sinalPerda(-9.97) === "+10,0 kg" && S.sinalPerda(3) === "−3,0 kg" && S.sinalPerda(-0.01) === "−0,0 kg");
+ok("ponto de milhar nas calorias", S.parseNumero("2.000") === 2000 && S.parseNumero("2.500") === 2500 && S.parseNumero("1.299,5") === 1299.5 && S.parseNumero("82,5") === 82.5 && S.parseNumero("82.5") === 82.5 && S.parseAltura("1,75") === 175);
+{
+  const comp = readFileSync("components/simulador/SimuladorEmagrecimento.tsx", "utf8");
+  const pg = readFileSync("app/ferramentas/simulador-emagrecimento/page.tsx", "utf8");
+  ok("'calorias informadas' só quando a pessoa informou", /perfil\.kcalDia !== null \? "as calorias informadas ficam acima/.test(comp) && /perfil\.kcalDia !== null \? "As calorias informadas estão"/.test(comp));
+  ok("cartão da meta na ordem do tempo e com o peso exato", /marcos\.sort\(/.test(comp) && /s === -1 \? fmtKg\(pesoEm\(pr, s\)\)/.test(comp));
+  ok("dias fora do plano descritos como o código faz (gasto de partida, não 'o que comia antes')", !/o que você comia antes/.test(comp) && !/voltam ao que eram/.test(pg) && /gasto estimado de partida, sem déficit/.test(pg));
+  ok("piso vale com e sem calorias informadas, como no código", /Nos dois casos, os dias de plano nunca ficam abaixo do repouso/.test(pg));
+  ok("FAQ usa a energia do modelo (9.440 kcal/kg), não 77 mil", !/77 mil kcal/.test(pg) && /94 mil kcal/.test(pg) && S.ENERGIA_GORDURA === 9440);
+  ok("FAQ da caminhada usa 3,8 MET (≈140 kcal em 30 min, 70 kg)", /por volta de 140 kcal/.test(pg) && Math.abs(3.8 * 3.5 * 70 / 200 * 30 - 139.65) < 0.01);
+  ok("mês de 4,345 semanas no FAQ (1,7 a 3,5 kg)", /1,7 a 3,5 kg num mês/.test(pg));
+  ok("METs de treino com a origem certa (não só 'Compêndio 2024')", /edições 2011 e 2024/.test(comp) && /equação da ACSM/.test(comp));
+}
+
+{
+  const ev = readFileSync("lib/simulador/evidencias.ts", "utf8") + readFileSync("lib/simulador/marcos.ts", "utf8");
+  const comp = readFileSync("components/simulador/SimuladorEmagrecimento.tsx", "utf8");
+  const pg = readFileSync("app/ferramentas/simulador-emagrecimento/page.tsx", "utf8");
+  ok("retatrutida 4 mg em 48 semanas = 17,1% (PMID 37366315; 17,3% era o 8 mg em 24 semanas)", /17,1% com 4 mg/.test(readFileSync("lib/simulador/emagrecimento.ts", "utf8")));
+  ok("sem 'média de perda média'", !/em média \{e\.resultado\}/.test(comp) && !/média de \{e\.resultado\}/.test(pg));
+  ok("Racette descrito como o resumo (fim de semana trava a perda), sem 'pesando todos os dias'", !/Pesando adultos todos os dias/.test(ev) && /quem fazia dieta parava de perder no fim de semana/.test(ev));
+  ok("Peppard é associação em coorte, não intervenção em quem tem apneia", /esteve associado a uma queda de cerca de 26%/.test(ev) && !/Em adultos com apneia do sono, perder 10%/.test(ev));
+  ok("sem orientação alimentar prescrita (proteína em toda refeição, 300 a 500 kcal)", !/proteína em toda refeição/.test(ev) && !/300 a 500 kcal/.test(ev) && /nutricionista/.test(ev));
+  ok("manchete: prazo central primeiro, faixa entre parênteses", /por volta de \{fmtSemanas\(projCen\.semanaMeta\)\}<\/strong> \(faixa provável:/.test(comp));
+}
+
+{
+  const comp = readFileSync("components/simulador/SimuladorEmagrecimento.tsx", "utf8");
+  ok("consistência não diz 'a curva continua descendo' quando o cenário sobe", !/continua descendo/.test(S.fraseConsistencia(0.6, false)) && /continua descendo/.test(S.fraseConsistencia(0.6, true)) && /fraseConsistencia\(cen\.consistencia, projCen\.ritmo12 > 0\.05\)/.test(comp));
+  ok("calorias abaixo do piso: a tela diz que usou o mínimo, não 'a partir do que você informou'", /o mínimo seguro, porque o que você informou ficou abaixo dele/.test(comp) && /As calorias informadas ficaram abaixo de um mínimo seguro/.test(comp));
+  ok("'Passos e movimento do dia pesam', no plural", /"pesam" : "pesa"/.test(comp));
+  ok("idade com teclado numérico", /rotulo="Idade" sufixo="anos" inteiro/.test(comp) && /inputMode=\{inteiro \? "numeric" : "decimal"\}/.test(readFileSync("components/simulador/ui.tsx", "utf8")));
+  ok("'meta não chega' não mostra o próprio peso da meta pelo arredondamento", /<= perfil\.metaKg! \? fmtKg\(projCen\.pontos\[SEMANAS_MAX\]\.peso\)/.test(comp));
+}
+
+ok("meta 0 ou negativa é meta inválida, não 'abaixo da faixa'", (S.validaMeta(0, 90, 170) as { campo?: string })?.campo === "meta" && (S.validaMeta(-80, 90, 170) as { campo?: string })?.campo === "meta");
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

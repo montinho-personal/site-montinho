@@ -41,7 +41,7 @@ export const EVIDENCIAS: Evidencia[] = [
         ref: { rotulo: "Dansinger ML et al. JAMA, 2005;293:43-53", url: "https://pubmed.ncbi.nlm.nih.gov/15632335/" },
       },
       {
-        texto: "Pesando adultos todos os dias por um ano, o peso subia de sexta a domingo e caía de segunda a quinta. Quem não perdia o fim de semana emagrecia; quem perdia, apenas oscilava.",
+        texto: "Num estudo que pesou adultos de 50 a 60 anos em semanas seguidas ao longo de um ano, o peso subia nos fins de semana. Durante o programa, quem fazia dieta parava de perder no fim de semana, e quem fazia só exercício chegava a ganhar: isso explicou parte da perda mais lenta que a esperada.",
         ref: { rotulo: "Racette SB et al. Obesity, 2008;16:1826-1830", url: "https://onlinelibrary.wiley.com/doi/10.1038/oby.2008.320" },
       },
       {
@@ -56,7 +56,7 @@ export const EVIDENCIAS: Evidencia[] = [
   {
     id: "passos",
     titulo: "Passos e movimento do dia",
-    resumo: "Acontece sete dias por semana. O treino, dois ou três.",
+    resumo: "Acontece sete dias por semana. O treino, só em alguns.",
     estudos: [
       {
         texto: "Ao superalimentar 16 adultos com 1.000 kcal a mais por dia, quem ganhou menos gordura foi quem aumentou o gasto fora do treino — postura, andar, se mexer. Esse gasto explicou uma diferença de dez vezes no que virou gordura.",
@@ -85,7 +85,7 @@ export const EVIDENCIAS: Evidencia[] = [
         ref: { rotulo: "Look M et al. Diabetes, Obesity and Metabolism, 2025 (SURMOUNT-1, composição corporal)", url: "https://pubmed.ncbi.nlm.nih.gov/39831339/" },
       },
     ],
-    pratica: "Treinadores experientes não vendem musculação como queimador de calorias — seria vender o efeito menor. O que ela faz é garantir que os quilos perdidos sejam gordura, que a força continue subindo no déficit e que o corpo mude de formato. Um aluno que perde 6 kg treinando força costuma parecer ter perdido 10; um que perde 10 sem treinar costuma parecer ter perdido 6.",
+    pratica: "Treinadores experientes não vendem musculação como queimador de calorias — seria vender o efeito menor. O que ela faz é garantir que os quilos perdidos sejam gordura, que a força continue subindo no déficit e que o corpo mude de formato.",
     relatos: "Relato frequente: “o peso quase não mudou, mas a roupa caiu”. É o que acontece quando gordura sai e músculo entra ou fica. Também é comum o inverso, em quem só faz dieta: “emagreci, mas fiquei flácido”.",
     acao: "Se você já treina 3 vezes, o quarto treino ajuda menos que os passos e a consistência — mantenha os três com carga progressiva e proteína adequada. Se treina 0 ou 1, subir para 2 é a mudança de maior retorno que existe, mesmo que a balança demore a mostrar.",
   },
@@ -99,9 +99,9 @@ export const EVIDENCIAS: Evidencia[] = [
         ref: { rotulo: "Hall KD, Kahan S. Medical Clinics of North America, 2018;102:183-197", url: "https://pubmed.ncbi.nlm.nih.gov/29156185/" },
       },
     ],
-    pratica: "O erro clássico não é comer demais; é cortar demais na segunda-feira e não chegar ao sábado. O déficit que funciona é o que a pessoa nem sente muito — 300 a 500 kcal — com proteína alta para segurar fome e músculo. Por isso o simulador tem um piso e não deixa o cenário descer abaixo dele.",
+    pratica: "O erro clássico não é comer demais; é cortar demais na segunda-feira e não chegar ao sábado. O déficit que costuma durar é o que a pessoa nem sente muito. Por isso o simulador tem um piso e não deixa o cenário descer abaixo dele.",
     relatos: "“Comi 1.200 kcal por três semanas, perdi 5 kg e recuperei tudo em um mês” é um dos relatos mais comuns de quem tenta sozinho. O oposto também aparece: quem sobe a proteína e corta pouco relata que “nem parece dieta”.",
-    acao: "Mexa em uma coisa: proteína em toda refeição. Depois, tire o que é mais fácil de tirar (bebida calórica, o segundo prato) antes de mexer no que você gosta.",
+    acao: "Leve o número do simulador para o seu nutricionista: é ele quem ajusta a alimentação ao seu dia. Do lado do treino, mantenha a musculação para segurar o músculo enquanto o peso cai.",
   },
   {
     id: "primeiras-semanas",
