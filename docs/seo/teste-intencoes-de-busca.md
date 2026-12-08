@@ -2542,3 +2542,28 @@ Pedido do Montinho ("Pode fazer"). Evidência: `docs/seo/serp/fim-de-ano-2026-12
 **Ficou de fora e vale pauta:** nada novo (o "Tem academia 24 horas" já tem `academia-24-horas-alphaville` e `-barueri`).
 
 **Ferramenta:** os dois em ARTIGOS_SEM_FERRAMENTA. **Capa:** padrão vetorial do site.
+
+## 2026-12-08 — Artigos novos de fim de ano: `treinar-de-ressaca` (F3), `calorias-do-espumante` (F2) e `metas-de-treino-para-2027` (F5)
+
+Pedido do Montinho ("pode seguir com os outros da lista"). Evidência: `docs/seo/serp/fim-de-ano-b-2026-12-08.json` (SerpApi, celular, São Paulo; 8 da cota, contando a busca "como não desistir da academia", que mostrou sobreposição com `como-criar-habito-de-treinar` e fez o F5 virar "metas de treino para 2027").
+
+**Treinar de ressaca**
+- Autocompletar: ✅ faz mal, ou descansar, hipertrofia, pode, musculação, devo, compensa, jiu-jitsu, é bom.
+- PAA: ✅ quanto tempo a ressaca fica no corpo (só o que Verster 2020 sustenta: começa quando o álcool no sangue chega perto de zero); ✅ cerveja depois do treino (Barnes 2014: 0,5 g/kg); ❌ quantas vezes fazer academia por semana e treinar resfriado (outros artigos).
+- Visão de IA: não treinar pesado, desidratação, sobrecarga do coração, "suar o álcool" é mito, treino leve se a ressaca for leve; cita Drauzio Varella, CNN, ge, Droga Raia. O texto responde na mesma linha, mas só afirma o que tem estudo conferido (caminhada de 15,8 km, síntese proteica); "sobrecarga do coração e do fígado" ficou de fora por falta de fonte primária aberta.
+- Quem ranqueia: Webrun, Sport Life, Olhar Digital, Reddit. Concorrência média, sem estudo citado.
+
+**Calorias do espumante**
+- Autocompletar: ✅ brut, moscatel, demi-sec, extra-brut, nature, rosé, prosecco, sem álcool, zero; ❌ marcas (Salton, Garibaldi, Casa Perini: sem rótulo conferido).
+- PAA: ✅ 100 ml de brut, espumante ou cerveja, 750 ml, bebida que menos engorda.
+- Visão de IA: 70 a 120 kcal por taça de 125 a 150 ml, por classe; cita Instagram, FatSecret, lojas. O texto dá a faixa por classe com a conta mostrada (lei + fatores da Anvisa) e diz que é cálculo.
+- Quem ranqueia: Instagram, tabelas genéricas, lojas. Concorrência fraca.
+- Formato: os primeiros resultados são tabelas; o artigo tem tabela por tipo e por dose. A calculadora (somar o que bebeu) fica na pauta como F2b.
+
+**Metas de treino para 2027**
+- "metas de treino para 2027": só Instagram na primeira página, sem PAA útil. ✅ meta, frequência, hábito, desistência (Sperandei 2016; Kaushal e Rhodes 2015). ❌ PAA aleatórias ("o que acontecerá em 2027", "3/7 na musculação").
+- De "como não desistir da academia": ✅ dias fixos, começar pequeno, anotar evolução (como critério prático); ❌ "método 12-3-3-30" (vale artigo: entra na pauta).
+
+**Ficou de fora e vale pauta:** "método 12-3-3-30" (esteira inclinada; conferir com `caminhada-na-esteira-inclinada` antes: pode ser seção); calculadora de calorias das bebidas (F2b).
+
+**Ferramenta:** os três em ARTIGOS_SEM_FERRAMENTA (o de bebidas com a pendência da F2b). **Capas:** padrão vetorial do site.

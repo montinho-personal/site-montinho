@@ -141,7 +141,7 @@ import { DIRIGIR_GOLFE_POSTS } from "./dirigir-golfe";
 import { PRANCHA_SUPINO_POSTS } from "./prancha-lateral-supino-declinado";
 import { TRICEPS_SUMO_BICICLETA_POSTS } from "./triceps-banco-terra-sumo-abdominal-bicicleta";
 import { ROSCA21_COICE_POSTS } from "./rosca-21-triceps-coice";
-import { FIM_DE_ANO_POSTS } from "./fim-de-ano-2026";
+import { FIM_DE_ANO_POSTS, FIM_DE_ANO_B_POSTS } from "./fim-de-ano-2026";
 import { DOR_NO_TREINO_POSTS } from "./dor-no-treino";
 import { CONDOMINIOS_ALDEIA_POSTS } from "./condominios-aldeia-da-serra";
 import { DOCES_FIT_POSTS } from "./doces-fit";
@@ -200,6 +200,7 @@ export const blogPosts = ([
   ...TRICEPS_SUMO_BICICLETA_POSTS,
   ...ROSCA21_COICE_POSTS,
   ...FIM_DE_ANO_POSTS,
+  ...FIM_DE_ANO_B_POSTS,
   ...DOR_NO_TREINO_POSTS,
   ...CONDOMINIOS_ALDEIA_POSTS,
   ...DOCES_FIT_POSTS,
@@ -22279,6 +22280,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 
 <h3>Leia Também</h3>
 <ul>
+<li><a href="/blog/treinar-de-ressaca">Treinar de ressaca: pode ou é melhor descansar?</a></li>
 <li><a href="/blog/otimizar-sono-para-recuperacao-muscular">A Relação Entre Sono e Emagrecimento</a></li>
 <li><a href="/blog/cortisol-e-treino">Estresse, Cortisol e Ganho de Peso</a></li>
 <li><a href="/blog/habitos-que-sabotam-seu-emagrecimento">Hábitos Saudáveis: Como Criar Consistência</a></li>
@@ -34656,6 +34658,7 @@ Verdade: Aeróbico emagrece, mas quem dá forma é o músculo. Sem treino de for
 
 <h3>Leia Também</h3>
 <ul>
+<li><a href="/blog/metas-de-treino-para-2027">Metas de treino para 2027: como definir e não largar</a></li>
 <li><a href="/blog/como-ganhar-massa-muscular">Como Ganhar Massa Muscular</a></li>
 <li><a href="/blog/progressao-de-carga">Sobrecarga Progressiva: Guia Completo</a></li>
 <li><a href="/blog/frequencia-de-treino">Frequência de Treino Ideal para Hipertrofia</a></li>
@@ -76048,7 +76051,7 @@ Sexta: treino e rotina de volta. Um dia de retomada resolve tudo.</p>
 <div class="yt-wrapper"><iframe src="https://www.youtube.com/embed/mHZKGBlPHg4?rel=0" title="Como montar uma dieta — Leandro Twin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 <h2>Leia também</h2>
-<ul><li><a href="/blog/quanta-proteina-por-dia-para-ganhar-massa-muscular">Quanta proteína por dia para ganhar massa muscular</a></li><li><a href="/blog/habitos-que-sabotam-seu-emagrecimento">5 hábitos do dia a dia que sabotam seu emagrecimento</a></li><li><a href="/blog/como-manter-dieta-festas-juninas">Como Manter a Dieta Durante as Festas Juninas</a></li></ul>
+<ul><li><a href="/blog/calorias-do-espumante">Calorias do espumante e das bebidas de fim de ano</a></li><li><a href="/blog/quanta-proteina-por-dia-para-ganhar-massa-muscular">Quanta proteína por dia para ganhar massa muscular</a></li><li><a href="/blog/habitos-que-sabotam-seu-emagrecimento">5 hábitos do dia a dia que sabotam seu emagrecimento</a></li><li><a href="/blog/como-manter-dieta-festas-juninas">Como Manter a Dieta Durante as Festas Juninas</a></li></ul>
 `,
     faq: [
       { question: "Vale a pena tentar emagrecer em dezembro?", answer: "O foco mais inteligente em dezembro é manutenção. Preservar os resultados conquistados ao longo do ano já é uma vitória enorme nesse período de muita oferta alimentar." },
@@ -76145,7 +76148,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <div class="yt-wrapper"><iframe src="https://www.youtube.com/embed/dq84cT-fNtw?rel=0" title="O guia da musculação — Leandro Twin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 <h2>Leia também</h2>
-<ul><li><a href="/blog/como-ganhar-massa-muscular">Como ganhar massa muscular de verdade: guia completo</a></li><li><a href="/blog/erros-comuns-no-treino-de-musculacao">7 erros comuns na musculação que sabotam seus resultados</a></li><li><a href="/blog/plano-para-chegar-em-forma-no-verao">Como Montar um Plano para Chegar em Forma no Verão</a></li></ul>
+<ul><li><a href="/blog/metas-de-treino-para-2027">Metas de treino para 2027: como definir e não largar</a></li><li><a href="/blog/como-ganhar-massa-muscular">Como ganhar massa muscular de verdade: guia completo</a></li><li><a href="/blog/erros-comuns-no-treino-de-musculacao">7 erros comuns na musculação que sabotam seus resultados</a></li><li><a href="/blog/plano-para-chegar-em-forma-no-verao">Como Montar um Plano para Chegar em Forma no Verão</a></li></ul>
 `,
     faq: [
       { question: "As academias ficam abertas entre Natal e Ano Novo?", answer: "A maioria funciona, mas com horários reduzidos. Consulte sua academia com antecedência e, se necessário, adapte os treinos para casa ou espaços ao ar livre." },
@@ -100832,6 +100835,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <h3>Leia Também</h3>
 
 <ul>
+<li><a href="/blog/calorias-do-espumante">Calorias do espumante e das bebidas de fim de ano</a></li>
 <li><a href="/blog/alcool-e-emagrecimento">Álcool e Emagrecimento: Como Beber Sem Sabotar a Dieta</a></li>
 <li><a href="/blog/como-perder-gordura-abdominal">Como Perder Gordura Abdominal de Verdade</a></li>
 <li><a href="/blog/deficit-calorico-como-calcular">Déficit Calórico: Como Calcular o Seu</a></li>
