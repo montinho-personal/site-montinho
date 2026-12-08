@@ -51,7 +51,9 @@ const BLOQUEIO = [
 ];
 // "Failed to load resource" não diz qual arquivo: quem cuida disso são os
 // eventos de pedido abaixo, que separam o que é do site do que é de fora.
-const RUIDO_CONSOLE = [/Failed to load resource/i, /ERR_BLOCKED_BY_CLIENT/];
+// "compute-pressure" vem do player do YouTube embutido (o iframe pede uma
+// permissão que a página não concede); não é erro do site.
+const RUIDO_CONSOLE = [/Failed to load resource/i, /ERR_BLOCKED_BY_CLIENT/, /Permissions policy violation: compute-pressure/];
 
 const VERSOES = [
   { nome: "computador", ctx: { viewport: { width: 1366, height: 900 } } },
@@ -168,7 +170,7 @@ for (const url of alvos) {
       noindex: /noindex/i.test(document.querySelector('meta[name="robots"]')?.content || ""),
       vaza: document.documentElement.scrollWidth - window.innerWidth,
       imgsQuebradas: [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.src).map((i) => i.src),
-      internos: [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href)
+      internos: [...new Set([...document.querySelectorAll("a[href]")].map((a) => (typeof a.href === "string" ? a.href : new URL(a.href.baseVal, location.href).href))
         .filter((h) => h.startsWith(location.origin) && !h.includes("#") && !h.includes("/l/")))],
       whats: [...document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"], a[href*="/l/"]')].map((a) => a.href),
     }));
