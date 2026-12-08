@@ -13,6 +13,20 @@ veio e por que vale.
 
 Prioridade do Montinho (16/11/2026): **musculação primeiro**. Tema novo de treino e musculação que entrar na pauta vai para o topo, à frente da série de alimentos.
 
+### Fim de ano 2026 (com prazo: passam na frente enquanto der tempo)
+
+Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends Brasil 5 anos (`ressaca`, `confraternização`, `academia aberta`, `presente para quem treina`, `calorias espumante`) + autocompletar. Natal, festas, ceia, panetone, rabanada, vinho, cerveja, férias, verão e São Silvestre já têm artigo.
+
+| # | Artigo sugerido | Publicar até | Veio de | Por que vale |
+|---|---|---|---|---|
+| F1 | Academia abre no Natal e no Ano Novo 2026? Horários (Alphaville e Barueri) | 15/12 | autocompletar "academia funciona hoje / no feriado / amanhã" | Pico nos dias 24, 25, 31 e 1º. `academias-abertas-nos-feriados` é genérico, sem data nem horário. Só com horário publicado pela própria academia; atualizar no dia. |
+| F2 | Calorias das bebidas de fim de ano (espumante, vinho, cerveja, drinks) + calculadora | 18/12 | autocompletar "calorias do espumante brut / moscatel / demi-sec / sem álcool", "drink com menos calorias" | Cauda longa grande e sem página; vira ferramenta (somar o que bebeu na festa). Fonte: TACO e rótulo. Linkar `vinho-engorda`, `cerveja-engorda`, `alcool-e-emagrecimento`. |
+| F3 | Treinar de ressaca: pode ou é melhor descansar? | 20/12 | Trends: `ressaca` tem pico em dezembro (média 43 contra 29 no ano); autocompletar "treinar de ressaca faz mal / ou descansar / hipertrofia / musculação" | Sem artigo. Desidratação, sono e desempenho com fonte; sem incentivar beber. |
+| F4 | Presente de Natal para quem treina (musculação, corrida, academia) | 15/12 | autocompletar "presente para quem treina musculação / academia / crossfit", "presente para treinador de academia" | Modelo `presente-fitness-dia-das-maes`. Sem marca paga nem link de afiliado; pode incluir o acompanhamento como opção. |
+| F5 | Meta de ano novo: como não desistir da academia em 2027 | 27/12 | autocompletar "metas para 2027 / lista de metas / como fazer metas" | É o discurso do Montinho (aderência, protocolo para a vida toda). Publicar entre Natal e Ano Novo. |
+
+### Musculação e alimentos
+
 | # | Artigo sugerido | Volume/mês | Veio de | Por que vale |
 |---|---|---|---|---|
 | ~~M1~~ | ~~Supino na máquina~~ publicado em 17/11 como `supino-na-maquina` | 90.500 | — | — |
@@ -77,6 +91,8 @@ Prioridade do Montinho (16/11/2026): **musculação primeiro**. Tema novo de tre
 
 | Assunto | Onde entra | Veio de |
 |---|---|---|
+| Happy hour e confraternização da empresa: o que comer e beber sem estragar a semana (prazo: 15/12) | `como-manter-dieta-festas-fim-de-ano` | Trends 08/12: `confraternização` 5x maior em dezembro (média 52 contra 10 no ano); a busca é quase toda de ideia de festa, então só cabe como seção |
+| Chocotone engorda? (prazo: 20/12) | `panetone-engorda` | levantamento de fim de ano 08/12; só 1 menção no acervo |
 | ~~Como fazer cardio no GTA 6 e a barra de stamina~~ aplicado em 04/12 (H2 e FAQ). Original: Como fazer cardio no GTA 6 (corrida, bike, esteira, natação, saco de pancada) e a barra de stamina. Search Console 19/11 a 02/12: "como treinar cardio no gta 6" 30 impressões (posição 6), "como fazer cardio no gta 6" 17, "cardio gta 6" 9; autocompletar "gta 6 stamina bar" (04/12). Fonte: guias Dexerto e gta.guide | `como-treinar-no-gta-6` (H2 novo) | Search Console e SerpApi, 04/12 |
 | ~~Como treinar o foco no GTA 6~~ aplicado em 04/12 (H2 e FAQ; basquete e meditação ficaram de fora por terem só um guia). Original: Como treinar o foco no GTA 6 (sinuca, basquete, pesca, meditação, estande de tiro) e o que é atenção fora do jogo. Search Console: "como treinar foco gta 6" 9 impressões (posição 9) e variações | `como-treinar-no-gta-6` (H2 ou FAQ) | Search Console, 04/12 |
 | ~~Puxada aberta ou fechada: qual a diferença?~~ aplicado em 06/12 (H2 com Andersen 2014 e Lusk 2010, e FAQ "largura ou espessura" corrigida). Original: Search Console, "puxada aberta" 550 impressões na posição 30, caindo em `como-fazer-puxada-fechada` | `como-fazer-pulldown-puxada-frontal` | Search Console e SerpApi, 06/12 |
