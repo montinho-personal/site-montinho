@@ -32,6 +32,7 @@ export const PANETONE_POSTS: BlogPost[] = [
       "Panetone engorda sim ou não, quantas calorias tem a fatia e o panetone inteiro, frutas x chocolate, e como comer no fim de ano sem sair da dieta.",
     category: "Nutrição",
     date: "2026-11-01",
+    updatedAt: "2026-12-08",
     readTime: "6 min",
     author: "Montinho",
     tags: ["panetone", "chocotone", "natal", "calorias", "dieta"],
@@ -67,6 +68,11 @@ export const PANETONE_POSTS: BlogPost[] = [
           "Tem mais calorias por fatia: perto de 310 a 390 kcal em 80 g, contra 254 a 290 kcal do de frutas. Os recheados e com cobertura costumam ficar no alto dessa faixa. Na prática, o que pesa é a quantidade, não o sabor.",
       },
       {
+        question: "Chocotone engorda?",
+        answer:
+          "Como o panetone, mas um pouco mais por fatia: perto de 310 a 390 kcal em 80 g, contra 254 a 290 kcal do panetone de frutas. Uma fatia não engorda ninguém; o que pesa é a caixa aberta na cozinha a semana inteira.",
+      },
+      {
         question: "Panetone Bauducco engorda?",
         answer:
           "É como qualquer panetone: a fatia de 80 g do de frutas das marcas grandes fica perto de 254 a 290 kcal, e o rótulo da embalagem mostra o valor exato. Engorda se a quantidade passar do que você gasta, como qualquer outro.",
@@ -100,6 +106,10 @@ export const PANETONE_POSTS: BlogPost[] = [
 <h2>Panetone de frutas, de chocolate ou recheado: qual engorda mais?</h2>
 <p>Por fatia, o de <strong>chocolate</strong> tem mais calorias que o de frutas, e os <strong>recheados e com cobertura</strong> ficam no alto da faixa, porque somam recheio de chocolate, doce de leite ou creme. O de frutas é o mais leve dos três, mas ainda é doce.</p>
 <p>Na prática, a diferença entre eles é menor do que a diferença entre uma fatia e duas. Escolha o que você gosta de verdade e controle o tamanho, em vez de comer o "mais leve" sem vontade e depois atacar o outro.</p>
+
+<h2>Chocotone engorda?</h2>
+<p>Do mesmo jeito que o panetone, só que um pouco mais por fatia. A fatia de 80 g do chocotone fica perto de <strong>310 a 390 kcal</strong>, contra 254 a 290 kcal do panetone de frutas (rótulos nas fontes abaixo). A diferença vem das gotas de chocolate e, nos recheados, do recheio. Para gastar uma fatia caminhando em ritmo moderado, são de 67 a 84 minutos para uma pessoa de 70 kg.</p>
+<p>Uma fatia no café da tarde não muda o seu mês. O que pesa é a caixa aberta na cozinha a semana inteira, uma fatia por vez sem perceber. Se você gosta, coma a fatia com vontade, sentado, e guarde a caixa.</p>
 
 <h2>Panetone Bauducco engorda?</h2>
 <p>Como qualquer panetone. A fatia de 80 g do de frutas das marcas grandes fica na faixa de 254 a 290 kcal, e cada versão (frutas, gotas de chocolate, recheado) tem um valor diferente no rótulo. Não existe marca que engorde ou emagreça: o que muda o resultado é quanto e com que frequência.</p>

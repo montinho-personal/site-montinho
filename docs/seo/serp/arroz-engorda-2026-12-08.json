@@ -1,0 +1,131 @@
+{
+  "busca": "arroz engorda",
+  "data": "2026-12-08",
+  "aparelho": "mobile",
+  "local": "Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "arroz engorda barriga",
+    "arroz engorda à noite",
+    "arroz engorda ou emagrece",
+    "arroz engorda mais que macarrão",
+    "arroz engorda cachorro",
+    "arroz engorda a pessoa",
+    "arroz engorda mais que batata",
+    "arroz engorda sim ou não",
+    "arroz engorda mais que feijão",
+    "arroz engorda galinha",
+    "arroz engorda ou é mito",
+    "arroz engorda na dieta",
+    "arroz engorda mais que pão",
+    "arroz engorda mais que cuscuz",
+    "arroz engorda mesmo"
+  ],
+  "pessoas_tambem_perguntam": [
+    "Cortar o arroz ajuda a diminuir a barriga?",
+    "O feijão engorda muito?",
+    "Comer arroz no jantar engorda?",
+    "Quem tem cálculo renal pode comer arroz?"
+  ],
+  "outras_pesquisas": [],
+  "visao_ia": {
+    "texto": [
+      "[Início do texto destacado] Não, o arroz por si só não engorda [Fim do texto destacado] — o que leva ao ganho de peso é comer mais calorias do que você gasta ao longo dos dias. Ele é uma fonte importante de carboidratos e energia para o corpo e pode fazer parte tanto de dietas para emagrecer quanto para ganhar massa muscular.",
+      "O que realmente faz diferença no peso",
+      "Quantidade: Porções moderadas cabem bem na rotina. Uma escumadeira de arroz branco cozido tem em torno de 109 kcal, enquanto 100 g de arroz integral ou parboilizado giram perto de 123–124 kcal. O excesso diário é que soma calorias extras.",
+      "Acompanhamentos e preparo: O problema costuma estar no restante do prato e no excesso de óleo ou molhos calóricos, não no arroz em si.",
+      "Combinação no prato: Comer arroz junto com proteínas, feijão e vegetais ajuda na saciedade e deixa a digestão e a liberação de energia mais equilibradas.",
+      "Tipo de arroz: O arroz integral tem mais fibras e ajuda mais na saciedade; o parboilizado e o branco também podem entrar na dieta ajustando as porções.",
+      "Se quiser ver mais detalhes sobre tipos, calorias e benefícios, você pode conferir o guia do Tua Saúde ou o artigo do nutricionista esportivo Raphael Nutri.",
+      "Se você quiser adaptar isso à sua rotina, me diga qual é o seu objetivo principal (emagrecer, ganhar massa muscular ou manter o peso) e qual tipo de arroz você costuma comer no dia a dia."
+    ],
+    "fontes": [
+      {
+        "fonte": "Tua Saúde",
+        "titulo": "Arroz engorda? Benefícios (e outras dúvidas comuns) - Tua Saúde",
+        "link": "https://www.tuasaude.com/arroz-engorda/"
+      },
+      {
+        "fonte": "Instagram",
+        "titulo": "O ARROZ ENGORDA⁉️ Arroz no emagrecimento: SIM, pode entrar. O ...",
+        "link": "https://www.instagram.com/reel/DVJmmSbFDu8/"
+      },
+      {
+        "fonte": "Facebook",
+        "titulo": "O ARROZ ENGORDA⁉️ Arroz no emagrecimento: SIM, pode entrar. O ...",
+        "link": "https://www.facebook.com/cigala.pt/videos/arroz-no-emagrecimento-sim-ou-n%C3%A3o/3802996146676552/"
+      },
+      {
+        "fonte": "Instagram",
+        "titulo": "🍚😱 VOCÊ SABE O QUE ACONTECE NO SEU CORPO QUANDO COME ...",
+        "link": "https://www.instagram.com/reel/Dfaf8O_vzMp/"
+      },
+      {
+        "fonte": "Nutricionista esportivo Raphael Souza",
+        "titulo": "Comer arroz engorda? O que diz o nutricionista - nutricionista, nutricionista esportivo perto de mim, nutricionista esportivo, nutricionista são paulo, nutricionista sao paulo, melhores nutricionista",
+        "link": "https://www.raphaelnutri.com/post/comer-arroz-engorda-o-que-diz-o-nutricionista-nutricionista-esportivo"
+      },
+      {
+        "fonte": "www.montinhopersonal.com.br",
+        "titulo": "Arroz Engorda? Calorias por Colher e Arroz à Noite",
+        "link": "https://www.montinhopersonal.com.br/blog/arroz-engorda"
+      },
+      {
+        "fonte": "Facebook",
+        "titulo": "Você já ouviu dizer que arroz engorda? 🍚 A verdade é que nenhum ...",
+        "link": "https://www.facebook.com/arrozcoripil/videos/voc%C3%AA-j%C3%A1-ouviu-dizer-que-arroz-engorda-a-verdade-%C3%A9-que-nenhum-alimento-isoladamen/2426028094551058/"
+      },
+      {
+        "fonte": "Instagram",
+        "titulo": "Eai, arroz engorda ou não? 🍚 Conversamos com a nutricionista ...",
+        "link": "https://www.instagram.com/reel/DfQJ3x7gSb6/"
+      },
+      {
+        "fonte": "Terra",
+        "titulo": "Arroz branco engorda? Nutróloga desmistifica o alimento",
+        "link": "https://www.terra.com.br/vida-e-estilo/degusta/alimentacao-com-saude/arroz-branco-engorda-nutrologa-desmistifica-o-alimento,1f9ed1741a63da56fd28091e6723ba05be5eidef.html"
+      }
+    ]
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "Plot twist: o arroz não acordou um dia e decidiu te engordar. Por muito tempo, o carboidrato levou a fama de vilão da dieta. Mas a verdade é bem menos dramática: Não é o car | Nutri Leticia Sampaio",
+      "link": "https://www.facebook.com/nutricionistaleticiasampaio/videos/plot-twist-o-arroz-n%C3%A3o-acordou-um-dia-e-decidiu-te-engordar-por-muito-tempo-o-ca/2180123732854201/"
+    },
+    {
+      "posicao": 2,
+      "titulo": "Preciso parar de comer arroz para emagrecer? A Nutricionista, Kelma Coutinho, comenta se o arroz engorda ou não.",
+      "link": "https://www.diariogm.com.br/cotidiano/preciso-parar-de-comer-arroz-para-emagrecera-nutricionista-kelma-coutinho-comenta-se-o-arroz-engorda-ou-nao"
+    },
+    {
+      "posicao": 3,
+      "titulo": "Arroz: vilão ou amigo da dieta?",
+      "link": "https://www.projetomestrecuca.com.br/saude/arroz-vilao-ou-amigo-da-dieta/"
+    },
+    {
+      "posicao": 4,
+      "titulo": "“Não como mais arroz.” “Pode incluir arroz na minha alimentação?” “Arroz engorda, por isso ...",
+      "link": "https://www.instagram.com/reel/DWjOBjZEUOP/"
+    },
+    {
+      "posicao": 5,
+      "titulo": "O arroz não engordou você. Mas é mais fácil culpar ele do que admitir excesso, né? 100g de arroz cozido têm cerca de 120 kcal. Repete comigo",
+      "link": "https://www.instagram.com/reel/DVcBhOAkvs_/"
+    },
+    {
+      "posicao": 6,
+      "titulo": "Os carboidratos do arroz engordam mais fácil do que os de outras fontes? : r/nutrition",
+      "link": "https://www.reddit.com/r/nutrition/comments/151l2kc/do_the_carbs_of_rice_make_us_fat_more_easily_than/?tl=pt-br"
+    },
+    {
+      "posicao": 7,
+      "titulo": "Arroz é Carboidrato ou Amido? E o Arroz Integral? Ele Engorda?",
+      "link": "https://www.mundoecologia.com.br/plantas/arroz-e-carboidrato-ou-amido-e-o-arroz-integral-ele-engorda/"
+    },
+    {
+      "posicao": 8,
+      "titulo": "Mitos da alimentação",
+      "link": "https://setyou.com.br/blogs/setyou-nutri/mitos-da-alimentacao?srsltid=AY6E961BLQRhgmmhFU09PZ0w795hXmtvasavcni-Evqe3nJR_6XDzJiF"
+    }
+  ]
+}
