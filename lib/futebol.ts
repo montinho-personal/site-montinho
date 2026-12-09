@@ -149,7 +149,8 @@ export const PRESETS_MINUTOS = [60, 90, 120] as const;
 export const PELADAS_MAX = 7;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const minutosValidos = (m: number | null): m is number => m !== null && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
+/* Minutos inteiros: com "10,5" o campo e a lateral, arredondados cada um, somavam 11 (auditoria de 09/12/2026). */
+export const minutosValidos = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
 
 /* ───────────────────────── O cálculo ───────────────────────── */
 
@@ -210,8 +211,10 @@ export interface Semana {
 }
 
 export function semana(r: Resultado, peladas: number): Semana {
-  const kcalLiquida = r.kcalLiquida * peladas;
-  return { peladas, kcalLiquida, gramasGordura: (kcalLiquida / KCAL_POR_KG_GORDURA) * 1000 };
+  /* A semana é o jogo como a tela mostra (arredondado) vezes os jogos: 3 × 505 tem de dar 1.515,
+     não 1.510 (auditoria de 09/12/2026). Os gramas seguem a conta sem arredondar. */
+  const kcalLiquida = arredondaKcal(r.kcalLiquida) * peladas;
+  return { peladas, kcalLiquida, gramasGordura: ((r.kcalLiquida * peladas) / KCAL_POR_KG_GORDURA) * 1000 };
 }
 
 /* ───────────────────────── Tabelas estáticas ───────────────────────── */

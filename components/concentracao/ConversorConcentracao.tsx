@@ -48,7 +48,7 @@ const OURO = "#BA9E50";
 
 const MENSAGEM_ERRO: Record<Erro, string> = {
   vazio: "",
-  invalido: "Confira o valor: só números, com vírgula ou ponto.",
+  invalido: "Confira o valor: só números, com vírgula ou ponto para decimal e sem ponto de milhar (mil é 1000).",
   fora_do_limite: "Esse valor está fora do que a ferramenta consegue interpretar com segurança. Confira o rótulo.",
 };
 
@@ -155,9 +155,8 @@ export default function ConversorConcentracao({ placement }: { placement: string
   const vMgPrescrito = validarMg(mgPrescritoTxt);
   const prescrito = concentracao != null && vMgPrescrito.valor != null
     ? localizarQuantidadePrescrita(concentracao, vMgPrescrito.valor) : null;
-  const marcaDesenhada = ultimoAjuste === "dose" && prescrito?.status === "ok"
-    ? prescrito.marcaAproximada
-    : marca ?? (prescrito?.status === "ok" ? prescrito.marcaAproximada : null);
+  /* mg e mL válidos, mas a concentração que sai da conta fica fora dos limites do campo. */
+  const concentracaoForaDoLimite = modo !== "concentracao" && vMg.valor != null && vMl.valor != null && concentracao == null;
   const jaConverteu = useRef(false);
   useEffect(() => {
     if (prescrito && prescrito.status !== "invalido" && !jaConverteu.current) {
@@ -237,13 +236,17 @@ export default function ConversorConcentracao({ placement }: { placement: string
               </p>
             </div>
             <div>
-              <label htmlFor={`${uid}-ml`} className="block text-gray-300 text-sm font-medium mb-2">2. Quanta água foi usada para diluir</label>
+              <label htmlFor={`${uid}-ml`} className="block text-gray-300 text-sm font-medium mb-2">2. Volume de líquido no frasco pronto</label>
               <div className="flex items-center gap-3">
                 <input id={`${uid}-ml`} type="text" inputMode="decimal" autoComplete="off" placeholder="2,5" value={mlTxt} onChange={(e) => setMlTxt(e.target.value)} className={inputCls} aria-describedby={`${uid}-ml-ajuda`} />
                 <span className="text-gray-300 text-lg">mL</span>
               </div>
               <p id={`${uid}-ml-ajuda`} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-                {vMl.erro && vMl.erro !== "vazio" ? MENSAGEM_ERRO[vMl.erro] : "Água bacteriostática ou água para injeção. Se o frasco já veio pronto, é o volume do rótulo."}
+                {vMl.erro && vMl.erro !== "vazio"
+                  ? MENSAGEM_ERRO[vMl.erro]
+                  : concentracaoForaDoLimite
+                    ? "Com esses dois números, a concentração fica fora do que a ferramenta consegue interpretar com segurança. Confira o rótulo."
+                    : "No pó diluído, é a água bacteriostática ou para injeção que foi colocada. Se o frasco já veio pronto, é o volume do rótulo."}
               </p>
             </div>
           </>
@@ -370,6 +373,13 @@ export default function ConversorConcentracao({ placement }: { placement: string
               Nesta concentração, {formatarMg(prescrito.mgPrescrito)} mg ocupariam {formatarMlFino(prescrito.volumeMl)} mL, e a maior dessas seringas vai só até 1,00 mL. Isso costuma significar que a concentração informada ou a quantidade estão trocadas. Confirme as duas com o prescritor ou o farmacêutico.
             </p>
           </div>
+        ) : prescrito?.status === "abaixo_da_primeira_marca" ? (
+          <div role="alert" className="border border-white/40 bg-black/60 p-5">
+            <p className="text-white font-semibold leading-relaxed mb-2">Essa dose fica abaixo da primeira marquinha</p>
+            <p className="text-gray-300 text-sm leading-relaxed">
+              Nesta concentração, {formatarMg(prescrito.mgPrescrito)} mg ocupariam {formatarMlFino(prescrito.volumeMl)} mL, menos que a primeira marquinha da seringa (0,01 mL). Não dá para medir isso com segurança. Isso costuma significar que a concentração informada ou a quantidade estão trocadas. Confirme as duas com o prescritor ou o farmacêutico.
+            </p>
+          </div>
         ) : prescrito?.status === "ok" && escalaOk === "sim" ? (
           <div className="border border-[#BA9E50]/40 bg-[#BA9E50]/[0.06] p-5 sm:p-6">
             <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-1" style={{ color: OURO }}>Puxe até a</p>
@@ -377,7 +387,9 @@ export default function ConversorConcentracao({ placement }: { placement: string
               marquinha {formatarMarca(prescrito.marcaAproximada)}
             </p>
             <div className="mb-4">
-              <SeringaU100 marca={marcaDesenhada} id={`${uid}-seringa`} />
+              {/* O desenho do resultado mostra sempre a marquinha do resultado; o controle de
+                  "cada marquinha" tem o próprio desenho (auditoria de 09/12/2026). */}
+              <SeringaU100 marca={prescrito.marcaAproximada} id={`${uid}-seringa`} />
             </div>
             <p className="text-gray-200 leading-relaxed mb-1">
               São <strong className="text-white">{formatarMlFino(prescrito.volumeMl)} mL</strong>{nome ? ` do seu frasco de ${nome.toLowerCase()}` : ""}, que está a <strong className="text-white">{formatarConcentracao(concentracao!)} mg/mL</strong>.
@@ -539,8 +551,13 @@ export default function ConversorConcentracao({ placement }: { placement: string
                   aria-label="Deslize para escolher a marquinha" className="w-full accent-[#BA9E50]" />
               </div>
               <p id={`${uid}-marca-ajuda`} className="text-gray-400 text-sm mb-3 min-h-[20px]">
-                {marcaTxt && validarMarca(marcaTxt).erro ? `Use um número inteiro de ${MARCA_MIN} a ${MARCA_MAX}.` : "O desenho lá em cima acompanha."}
+                {marcaTxt && validarMarca(marcaTxt).erro ? `Use um número inteiro de ${MARCA_MIN} a ${MARCA_MAX}.` : "O desenho abaixo acompanha."}
               </p>
+              {marca != null && (
+                <div className="mb-3">
+                  <SeringaU100 marca={marca} id={`${uid}-seringa-marca`} />
+                </div>
+              )}
               <div aria-live="polite">
                 {leitura && (
                   <div className="border border-white/20 p-4">

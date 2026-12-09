@@ -6,6 +6,7 @@ import { readFileSync } from "fs";
 import { marked } from "marked";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
+  arredondaKcal,
   ARTIGOS_COM_CALCULADORA_FUTEBOL, JOGOS, KCAL_LATA, MET_ESPERANDO, NOTA_GOLEIRO, NOTA_REVEZAMENTO_MEDIA, calcula, formataLatas,
   MINUTOS_EM_CAMPO_ALERTA, fracaoEmCampo, jogo, minutosValidos, pesoValido, semana, tabelaPorPeso, tabelaRevezamento,
 } from "../lib/futebol";
@@ -56,8 +57,22 @@ ok("meia e menos de meia", formataLatas(0.5) === "meia lata" && formataLatas(0.1
 
 bloco("5. A SEMANA");
 const s2 = semana(hora70, 2);
-ok("duas peladas, o dobro", perto(s2.kcalLiquida, hora70.kcalLiquida * 2));
-ok("gramas pela conta de 7.700 kcal/kg", perto(s2.gramasGordura, (s2.kcalLiquida / 7700) * 1000));
+ok("duas peladas, o dobro do jogo como a tela mostra", s2.kcalLiquida === arredondaKcal(hora70.kcalLiquida) * 2);
+ok("gramas pela conta de 7.700 kcal/kg, sem arredondar", perto(s2.gramasGordura, ((hora70.kcalLiquida * 2) / 7700) * 1000));
+{
+  // Auditoria de 09/12/2026: 80 kg, 1 h, 3×/semana mostrava 505 por jogo e 1.510 na semana.
+  const j = calcula(80, 60, JOGOS.find((x) => x.id === "pelada")!.met, 2);
+  const s3 = semana(j, 3);
+  ok("3 × 505 = 1.515 (a semana bate com o jogo)", arredondaKcal(j.kcalLiquida) === 505 && arredondaKcal(s3.kcalLiquida) === 1515, `${arredondaKcal(j.kcalLiquida)} / ${s3.kcalLiquida}`);
+}
+ok("minutos decimais são recusados ('10,5')", !minutosValidos(10.5) && minutosValidos(10));
+{
+  const comp = readFileSync("components/futebol/CalculadoraFutebol.tsx", "utf8");
+  ok("lateral é o que sobra do campo arredondado", /minLateralTela = resultado \? resultado\.minutosNoLocal - minCampoTela/.test(comp));
+  ok("aria-live só no total, não no bloco inteiro", !/<div aria-live="polite">/.test(comp) && /aria-live="polite" aria-atomic="true" data-testid="total-futebol"/.test(comp));
+  ok("'lata seguinte' só quando o jogo pagou meia lata ou mais", /resultado\.latas >= 0\.5 && " A partir da lata seguinte/.test(comp));
+  ok("'como calculamos' fecha com o mesmo total do topo", /no total, cerca de \{kc\(resultado\.kcal\)\} kcal/.test(comp));
+}
 
 bloco("6. LIMITES");
 ok("peso fora da faixa recusado", !pesoValido(20) && !pesoValido(400) && pesoValido(80));
