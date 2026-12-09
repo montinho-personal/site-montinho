@@ -1,0 +1,65 @@
+[
+  {
+    "busca": "calculadora de calorias de bebidas alcoólicas",
+    "data": "2026-12-09",
+    "aparelho": "mobile",
+    "local": "Sao Paulo,State of Sao Paulo,Brazil",
+    "autocompletar_de": "calorias bebidas alcoólicas",
+    "autocompletar": [
+      "calorias bebidas alcoólicas tabela",
+      "ranking calorias bebidas alcoólicas",
+      "comparativo calorias bebidas alcoólicas",
+      "calorias bebida alcohólica"
+    ],
+    "perguntas": [
+      "Quantas calorias tem 1 cerveja 350ml?",
+      "Quanta bebida para 40 pessoas?",
+      "Qual o cálculo para saber as calorias?",
+      "Quais bebidas alcoólicas têm menos calorias?"
+    ],
+    "outras_pesquisas": [],
+    "visao_de_ia": {
+      "apareceu": true,
+      "texto": null,
+      "fontes": [],
+      "nota": "veio só com page_token; expirou antes da segunda etapa e não foi pedida de novo"
+    },
+    "organicos": [
+      {
+        "posicao": 1,
+        "titulo": "Calcul des calories du vin",
+        "endereco": "https://www.oenofrance.com/pt/calcul-des-calories-du-vin/"
+      },
+      {
+        "posicao": 2,
+        "titulo": "Contando calorias: drinks!",
+        "endereco": "https://www.naocontocalorias.com.br/ncc/contando-calorias-drinks"
+      },
+      {
+        "posicao": 3,
+        "titulo": "Calculadora de calorías del alcohol",
+        "endereco": "https://www.cheers.im/es-419/calculadora-calorias-alcohol"
+      },
+      {
+        "posicao": 4,
+        "titulo": "Vai Faltar Bebida na Festa? Use a Calculadora de Bebidas Grátis - DecorActive",
+        "endereco": "https://decoractive.com.br/calculadora-bebidas/"
+      },
+      {
+        "posicao": 5,
+        "titulo": "Calculadora de Calorías del Alcohol Gratis - Minutos para quemarlas y peso al año",
+        "endereco": "https://miniwebtool.com/es/calculadora-de-calorias-del-alcohol/"
+      },
+      {
+        "posicao": 6,
+        "titulo": "App calcula número de calorias de álcool ingeridas e faz alerta para saúde",
+        "endereco": "https://catracalivre.com.br/saude-bem-estar/app-calcula-numero-de-calorias-de-alcool-ingeridas-e-faz-alerta-para-saude-2/"
+      },
+      {
+        "posicao": 7,
+        "titulo": "Drinks Calculator | DRINKiQ BR",
+        "endereco": "https://www.drinkiq.com/pt-br/calories-calculator-landing-br/module-holder/module---topic-banner"
+      }
+    ]
+  }
+]

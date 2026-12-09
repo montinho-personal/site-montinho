@@ -50,6 +50,8 @@ import { ARTIGOS_COM_CALCULADORA_CAMINHADA, ARTIGOS_COM_LINK_CAMINHADA } from "@
 import CalculadoraCaminhada from "@/components/caminhada/CalculadoraCaminhada";
 import { ARTIGOS_COM_CALCULADORA_ELIPTICO } from "@/lib/eliptico";
 import CalculadoraEliptico from "@/components/eliptico/CalculadoraEliptico";
+import { ARTIGOS_COM_CALCULADORA_BEBIDAS } from "@/lib/bebidas";
+import CalculadoraBebidas from "@/components/bebidas/CalculadoraBebidas";
 import { ARTIGOS_COM_CALCULADORA_BICICLETA } from "@/lib/bicicleta";
 import CalculadoraBicicleta from "@/components/bicicleta/CalculadoraBicicleta";
 import { ARTIGOS_COM_CALCULADORA_CORRIDA } from "@/lib/corrida";
@@ -285,6 +287,8 @@ export default async function BlogPost({ params }: Props) {
                   ? "caminhada"
                   : ARTIGOS_COM_CALCULADORA_ELIPTICO.includes(post.slug)
                     ? "eliptico"
+                    : ARTIGOS_COM_CALCULADORA_BEBIDAS.includes(post.slug)
+                    ? "bebidas"
                     : ARTIGOS_COM_CALCULADORA_BICICLETA.includes(post.slug)
                       ? "bicicleta"
                       : ARTIGOS_COM_CALCULADORA_CORRIDA.includes(post.slug)
@@ -564,6 +568,8 @@ export default async function BlogPost({ params }: Props) {
                   <CalculadoraCaminhada placement={post.slug} />
                 ) : qualCalc === "eliptico" ? (
                   <CalculadoraEliptico placement={post.slug} />
+                ) : qualCalc === "bebidas" ? (
+                  <CalculadoraBebidas placement={post.slug} />
                 ) : qualCalc === "bicicleta" ? (
                   <CalculadoraBicicleta placement={post.slug} />
                 ) : qualCalc === "corrida" ? (
