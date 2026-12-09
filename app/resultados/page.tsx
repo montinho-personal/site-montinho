@@ -4,6 +4,9 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { SITE_URL } from "@/lib/blog";
 import { RESULTADOS as resultados } from "@/lib/resultados";
+import Link from "next/link";
+import YoutubeShortEmbed from "@/components/ui/YoutubeShortEmbed";
+import VideoMedido from "@/components/blog/VideoMedido";
 
 export const metadata: Metadata = {
   title: "Resultados e Transformações — Personal Trainer Alphaville",
@@ -33,6 +36,24 @@ export default function Resultados() {
             subtitle="Histórias reais de pessoas que já tinham começado outras vezes — e desta vez conseguiram continuar. Cada uma com o seu ponto de partida, a sua rotina e os seus altos e baixos."
             accent
           />
+        </div>
+      </section>
+
+      {/* Vídeo da campanha: as cinco histórias em 59 segundos */}
+      <section className="py-14 bg-black border-b border-white/10">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2" style={{ fontFamily: "var(--font-titulo), Georgia, serif" }}>
+            Quantas vezes você já recomeçou?
+          </h2>
+          <p className="text-gray-300 mb-6">Cinco histórias reais em 59 segundos. A próxima pode ser a sua.</p>
+          <div data-video-medido>
+            <YoutubeShortEmbed videoId="ni_T3rLFRKg" title="Quantas vezes você já recomeçou? 5 histórias reais de transformação — Montinho Personal Trainer" capa="/videos/a-proxima-historia-pode-ser-a-sua/capa-vertical.jpg" />
+          </div>
+          <VideoMedido slug="resultados" seletor="[data-video-medido]" />
+          <p className="mt-5 text-sm">
+            <Link href="/videos/a-proxima-historia-pode-ser-a-sua" className="text-gray-400 hover:text-white underline underline-offset-4">Ler o resumo do vídeo</Link>
+          </p>
+          <p className="mt-2 text-xs text-gray-500">Resultados individuais. Variam de pessoa para pessoa.</p>
         </div>
       </section>
 

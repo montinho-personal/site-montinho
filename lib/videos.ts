@@ -51,6 +51,33 @@ export interface VideoCanal {
 
 export const VIDEOS_CANAL: VideoCanal[] = [
   {
+    /* Campanha "A próxima história pode ser a sua" (link enviado pelo Montinho em 09/12/2026). As cinco transformações da página de resultados, com os números de lib/resultados.ts. Sem publicadoEm: a data ainda não foi conferida no YouTube Studio. */
+    id: "ni_T3rLFRKg",
+    slug: "a-proxima-historia-pode-ser-a-sua",
+    titulo: "Quantas vezes você já recomeçou? 5 histórias reais de transformação",
+    metaTitle: "Quantas Vezes Você Já Recomeçou? 5 Histórias Reais (Vídeo)",
+    descricao:
+      "Em 59 segundos, cinco histórias reais de quem já tinha recomeçado muitas vezes: Montinho, Adriana, Natália, Elisa e Bruna. O que elas têm em comum é alguém acompanhando cada etapa.",
+    chamada: "Quantas vezes você já achou que dessa vez seria diferente? Cinco histórias reais em 59 segundos.",
+    texto: [
+      "Quantas vezes você já achou que dessa vez seria diferente? Eu sei como é tentar, desistir e começar de novo. Vivi isso por muitos anos: foram 40 kg, efeito sanfona e mais tentativas frustradas do que eu gostaria de contar.",
+      "A Adriana já treinava havia anos; o que faltava era uma estratégia. A Natália descobriu que não precisava tentar mais, e sim de um novo caminho. A Elisa encontrou uma estratégia que finalmente fazia sentido dentro da rotina dela. A Bruna aprendeu que um recomeço não apaga tudo o que você já construiu.",
+      "Histórias diferentes, dificuldades diferentes, e algo em comum: alguém acompanhando cada etapa do caminho. O ponto não é o peso. É continuar, mesmo quando o caminho não é perfeito.",
+      "Os resultados são individuais: cada pessoa tem a própria genética, rotina e história, com altos e baixos. Não se compare com nenhuma delas. Se você se viu em alguma dessas histórias, a próxima pode ser a sua.",
+    ],
+    artigos: [
+      { href: "/resultados", nome: "Resultados: as histórias completas" },
+      { href: "/minha-historia", nome: "A minha história: 40 kg e muitos recomeços" },
+      { href: "/blog/como-evitar-efeito-sanfona", nome: "Como evitar o efeito sanfona" },
+      { href: "/blog/metas-de-treino-para-2027", nome: "Metas de treino para 2027: como definir e não largar" },
+    ],
+    capa: {
+      vertical: "/videos/a-proxima-historia-pode-ser-a-sua/capa-vertical.jpg",
+      horizontal: "/videos/a-proxima-historia-pode-ser-a-sua/capa-horizontal.jpg",
+      cartao: "/videos/a-proxima-historia-pode-ser-a-sua/capa-cartao.jpg",
+    },
+  },
+  {
     /* Tutorial da Troca Certa (link enviado pelo Montinho em 18/11/2026). Gravação da própria ferramenta no celular, com legendas; sem narração. Números da TACO, pela ferramenta. */
     id: "-43ur6B_NZU",
     slug: "como-trocar-um-alimento-por-outro",
