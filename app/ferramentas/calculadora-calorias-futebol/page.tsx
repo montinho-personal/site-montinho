@@ -7,6 +7,7 @@ import Compartilhar from "@/components/share/Compartilhar";
 import CalculadoraFutebol from "@/components/futebol/CalculadoraFutebol";
 import {
   FONTES_FUTEBOL,
+  FONTE_COMPENDIO_FUTEBOL_2011,
   FONTE_COMPENDIO_FUTEBOL,
   JOGOS,
   KCAL_LATA,
@@ -120,7 +121,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "1 hora de futebol society queima quantas calorias?",
-    answer: `Society entra como pelada no Compêndio de Atividades Físicas (${fmt(PEL.met)} METs). Uma hora de bola rolando dá cerca de ${kc(HORA(PEL.met).kcal)} kcal para ${PESO_PADRAO} kg. Com três times revezando na mesma hora, cai para cerca de ${kc(SOCIETY_3.kcal)} kcal.`,
+    answer: `O Compêndio não tem entrada para society; a calculadora trata society como pelada (futebol casual, ${fmt(PEL.met)} METs no Compêndio). Uma hora de bola rolando dá cerca de ${kc(HORA(PEL.met).kcal)} kcal para ${PESO_PADRAO} kg. Com três times revezando na mesma hora, cai para cerca de ${kc(SOCIETY_3.kcal)} kcal.`,
   },
   {
     question: "Como queimar mais calorias jogando futebol?",
@@ -128,11 +129,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quantas calorias um jogador de futebol gasta por jogo?",
-    answer: `Em jogo competitivo de 90 minutos, a conta pela intensidade média dá cerca de ${kc(JOGO_COMP.kcal)} kcal para ${PESO_PADRAO} kg. Profissionais correm distâncias grandes com muitos sprints, e o gasto varia com a posição; os números de "1.500 kcal por partida" que circulam são estimativas, não medições padronizadas.`,
+    answer: `Em jogo competitivo de 90 minutos, a conta pela intensidade média dá cerca de ${kc(JOGO_COMP.kcal)} kcal para ${PESO_PADRAO} kg. Profissionais correm distâncias grandes com muitos sprints, e o gasto varia com a posição; os números bem mais altos que circulam por aí são estimativas, não medições padronizadas.`,
   },
   {
     question: "Qual esporte gasta mais calorias? Dá para queimar 1.000 calorias em 1 hora?",
-    answer: "Esportes contínuos e intensos, como corrida rápida, natação forte, ciclismo intenso, remo e lutas, ficam no topo. Mil calorias em uma hora só acontecem para pessoas pesadas em esforço muito alto e sustentado; para a maioria, uma hora de esporte fica entre 400 e 800 kcal.",
+    answer: "Esportes contínuos e intensos, como corrida rápida, natação forte, ciclismo intenso, remo e lutas, ficam no topo. Pela conta do Compêndio, mil calorias em uma hora só acontecem para pessoas pesadas em esforço muito alto e sustentado: a 10 METs, perto de 95 kg.",
   },
   {
     question: "2 mil calorias por dia é muito?",
@@ -148,7 +149,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Jogar futebol ajuda a emagrecer?",
-    answer: `Ajuda, e mais quando vira hábito. Três peladas de uma hora por semana acrescentam cerca de ${kc(EX_SEM_3.kcalLiquida)} kcal à semana de quem pesa 80 kg, no máximo ${fmt(EX_SEM_3.gramasGordura, 0)} g de gordura, se a alimentação não subir junto. O futebol puxa o gasto; o que decide o peso é a semana inteira, com a comida e a cerveja depois do jogo.`,
+    answer: `Ajuda, e mais quando vira hábito. Três peladas de uma hora por semana acrescentam cerca de ${kc(EX_SEM_3.kcalLiquida)} kcal à semana de quem pesa 80 kg, no máximo ${Math.floor(EX_SEM_3.gramasGordura).toLocaleString("pt-BR")} g de gordura, se a alimentação não subir junto. O futebol puxa o gasto; o que decide o peso é a semana inteira, com a comida e a cerveja depois do jogo.`,
   },
   {
     question: "Quanto tempo de futebol para queimar 500 calorias?",
@@ -156,7 +157,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Jogar bola uma vez por semana emagrece?",
-    answer: `Ajuda pouco sozinho. Uma pelada de uma hora acrescenta cerca de ${kc(EX_SEM_1.kcalLiquida)} kcal à semana de quem pesa 80 kg — no máximo ${fmt(EX_SEM_1.gramasGordura, 0)} g de gordura, se nada do que se come depois mudar. Duas peladas dobram isso. O que decide é o conjunto: frequência, força de perna e a resenha contada.`,
+    answer: `Ajuda pouco sozinho. Uma pelada de uma hora acrescenta cerca de ${kc(EX_SEM_1.kcalLiquida)} kcal à semana de quem pesa 80 kg — no máximo ${Math.floor(EX_SEM_1.gramasGordura).toLocaleString("pt-BR")} g de gordura, se nada do que se come depois mudar. Duas peladas dobram isso. O que decide é o conjunto: frequência, força de perna e a resenha contada.`,
   },
   {
     question: "Quantas cervejas uma pelada paga?",
@@ -293,7 +294,7 @@ export default function CalculadoraFutebolPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Uma pelada por semana emagrece?</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Uma hora de pelada por semana acrescenta cerca de {kc(EX_SEM_1.kcalLiquida)} kcal à semana de quem
-              pesa 80 kg — no máximo {fmt(EX_SEM_1.gramasGordura, 0)} g de gordura, pela conta linear. Duas peladas levam a{" "}
+              pesa 80 kg — no máximo {Math.floor(EX_SEM_1.gramasGordura).toLocaleString("pt-BR")} g de gordura, pela conta linear. Duas peladas levam a{" "}
               {kc(EX_SEM_2.kcalLiquida)} kcal. A conta linear é teto: o corpo compensa parte do gasto, e o peso
               cai mais devagar do que ela sugere.
             </p>
@@ -312,7 +313,8 @@ export default function CalculadoraFutebolPage() {
               <p className="mt-2">tempo em campo = tempo na quadra × 2 ÷ número de times</p>
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Os METs vêm do {FONTE_COMPENDIO_FUTEBOL.rotuloCurto}, que {FONTE_COMPENDIO_FUTEBOL.resumo} A calculadora usa{" "}
+              Os METs vêm do {FONTE_COMPENDIO_FUTEBOL.rotuloCurto}, que {FONTE_COMPENDIO_FUTEBOL.resumo} O jogo competitivo
+              ainda usa o valor do {FONTE_COMPENDIO_FUTEBOL_2011.rotuloCurto}, que {FONTE_COMPENDIO_FUTEBOL_2011.resumo} A calculadora usa{" "}
               {JOGOS.map((j) => `${j.nome.toLowerCase()} ${fmt(j.met)}`).join(", ")} METs, e {fmt(MET_ESPERANDO)} MET para o tempo
               na lateral, que é ficar em pé parado.
             </p>

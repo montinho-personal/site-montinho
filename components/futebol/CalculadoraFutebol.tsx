@@ -10,6 +10,7 @@ import {
   JOGO_PADRAO,
   KCAL_LATA,
   MET_ESPERANDO,
+  kcalPorMinuto,
   MINUTOS_EM_CAMPO_ALERTA,
   MINUTOS_MAX,
   MINUTOS_MIN,
@@ -284,7 +285,7 @@ export default function CalculadoraFutebol({ placement }: { placement: string })
               <p className="text-gray-300 leading-relaxed">
                 {peladas === 1 ? "Um jogo por semana soma" : `${peladas} jogos por semana somam`} cerca de{" "}
                 <strong className="text-white">{kc(sem.kcalLiquida)} kcal</strong> a mais na semana — no máximo{" "}
-                {fmt(sem.gramasGordura, 0)} g de gordura, se nada do que você come depois mudar.
+                {Math.floor(sem.gramasGordura).toLocaleString("pt-BR")} g de gordura, se nada do que você come depois mudar.
                 {peladas === 1 && " É por isso que um jogo semanal, sozinho, raramente move a balança."}
               </p>
               <p className="text-gray-500 text-xs mt-2">{NOTA_SEMANA}</p>
@@ -308,8 +309,8 @@ export default function CalculadoraFutebol({ placement }: { placement: string })
                     Compêndio de Atividades Físicas ({jg.origem}); o tempo na lateral vale {fmt(MET_ESPERANDO)} MET, que é ficar em pé parado.
                   </p>
                   <p>
-                    Para {fmt(peso)} kg: {formataTempo(minCampoTela)} em campo dão {Math.round(resultado.kcalEmCampo).toLocaleString("pt-BR")} kcal
-                    {resultado.minutosEsperando > 0 && <>, e {formataTempo(minLateralTela)} na lateral, {Math.round(resultado.kcalEsperando).toLocaleString("pt-BR")} kcal</>}
+                    Para {fmt(peso)} kg: {formataTempo(minCampoTela)} em campo dão {Math.round(kcalPorMinuto(jg.met, peso) * minCampoTela).toLocaleString("pt-BR")} kcal
+                    {resultado.minutosEsperando > 0 && <>, e {formataTempo(minLateralTela)} na lateral, {Math.round(kcalPorMinuto(MET_ESPERANDO, peso) * minLateralTela).toLocaleString("pt-BR")} kcal</>}
                     {" "}— no total, cerca de {kc(resultado.kcal)} kcal.
                   </p>
                   <p>{NOTA_LIQUIDA} Cada lata conta {KCAL_LATA} kcal.</p>

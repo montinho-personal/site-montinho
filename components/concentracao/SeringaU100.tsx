@@ -11,7 +11,7 @@
  * 0,01 mL, número a cada 10. Seringas reais variam (0,3 mL, 0,5 mL, meia
  * marca) — por isso o texto ao lado manda conferir a impressa no dispositivo.
  */
-import { formatarMarca, formatarMl } from "@/lib/concentracao/calculo";
+import { formatarMarca, formatarMlFino } from "@/lib/concentracao/calculo";
 
 export default function SeringaU100({ marca, id }: { marca: number | null; id: string }) {
   const m = marca ?? 0;
@@ -22,13 +22,13 @@ export default function SeringaU100({ marca, id }: { marca: number | null; id: s
   const ticks = Array.from({ length: 101 }, (_, i) => i);
   /*
    * A marquinha pode vir quebrada, porque o caminho da dose prescrita não
-   * arredonda: 2 mg num frasco de 16,667 mg/mL caem na 12, mas 2,5 mg caem
+   * arredonda: 2 mg num frasco de 16,667 mg/mL caem na 12, mas 2,07 mg caem
    * na 12,4. Mostrar "12,4" é o ponto — é assim que a pessoa vê, no desenho,
    * que a quantidade não para num risquinho, e que isso é conversa com o
    * prescritor, não arredondamento nosso.
    */
   const rotulo = marca
-    ? `Seringa preenchida até a marquinha ${formatarMarca(marca)}, que corresponde a ${formatarMl(ml)} mL.`
+    ? `Seringa preenchida até a marquinha ${formatarMarca(marca)}, que corresponde a ${formatarMlFino(ml)} mL.`
     : "Seringa vazia. Informe a dose ou escolha uma marquinha para ver o volume correspondente.";
 
   return (
@@ -72,7 +72,7 @@ export default function SeringaU100({ marca, id }: { marca: number | null; id: s
         )}
       </svg>
       <figcaption id={`${id}-legenda`} className="text-gray-400 text-xs leading-relaxed mt-1">
-        {marca ? `Marquinha ${formatarMarca(marca)} = ${formatarMl(ml)} mL.` : "Régua nominal de uma seringa de insulina U-100 de 1 mL: 100 marquinhas, uma a cada 0,01 mL."}{" "}
+        {marca ? `Marquinha ${formatarMarca(marca)} = ${formatarMlFino(ml)} mL.` : "Régua nominal de uma seringa de insulina U-100 de 1 mL: 100 unidades, cada uma de 0,01 mL."}{" "}
         Confira as marcações impressas na sua seringa — nem toda seringa tem a mesma graduação.
       </figcaption>
     </figure>

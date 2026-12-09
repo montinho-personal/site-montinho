@@ -89,12 +89,17 @@ const faq: ItemFAQ[] = [
   {
     question: "O que significa o U-100 escrito na seringa?",
     answer:
-      "É o código da régua dela: 100 unidades cabem em 1 mL, então cada risquinho vale 0,01 mL. É o padrão da seringa de insulina de farmácia. Confira antes de usar qualquer conta: existe a U-40, de insulina veterinária, em que cada risquinho vale 0,025 mL — duas vezes e meia mais líquido na mesma marquinha.",
+      "É o código da régua dela: 100 unidades cabem em 1 mL, então cada unidade vale 0,01 mL. É o padrão da seringa de insulina de farmácia. Confira antes de usar qualquer conta: existe a U-40, de insulina veterinária, em que cada risquinho vale 0,025 mL — duas vezes e meia mais líquido na mesma marquinha.",
   },
   {
     question: "Minha seringa é de 50, não de 100. Muda alguma coisa?",
     answer:
-      "Na conta, nada. A seringa de 30, a de 50 e a de 100 unidades têm exatamente a mesma régua — o que muda é só até onde ela vai, como um copo maior e um menor com a mesma marcação. A marquinha 5 é 0,05 mL nas três. Escolha a que couber na quantidade que você precisa, e confira sempre se está escrito U-100 nela.",
+      "Na conta, nada. A seringa de 30, a de 50 e a de 100 unidades usam a mesma unidade — o que muda é até onde ela vai: 0,3, 0,5 e 1 mL. A marquinha 5 é 0,05 mL nas três. O que pode mudar é o espaço entre os risquinhos (em algumas, cada risquinho pequeno vale 2 unidades), então leia os números impressos em vez de contar risquinhos. Escolha a que couber na quantidade que você precisa, e confira sempre se está escrito U-100 nela.",
+  },
+  {
+    question: "Dá para usar essa conta com a caneta aplicadora?",
+    answer:
+      "Não. Caneta aplicadora pronta não usa seringa: a dose é marcada no próprio dispositivo, e os cliques ou números dela não são marquinhas U-100. Esta conta serve só para frasco e seringa de insulina U-100. Na caneta, siga a bula e quem prescreveu.",
   },
   {
     question: "Quanto é a marquinha 10 da seringa?",
@@ -223,7 +228,7 @@ export default function ConversorMgMlU100Page() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Quanto vale cada marquinha da seringa</h2>
             <p className="text-gray-300 leading-relaxed mb-3">
-              Cada risquinho da seringa de insulina vale 0,01 mL. Cinco deles dão 0,05 mL, dez dão 0,10 mL, cinquenta dão meio mililitro, cem enchem 1 mL. Essa parte não depende do que está dentro do frasco — é a régua física do dispositivo, e vale igual para qualquer líquido. Também não muda com o tamanho: a seringa de 30, a de 50 e a de 100 têm a mesma régua, e o que muda é só até onde ela vai.
+              Cada unidade da seringa de insulina U-100 vale 0,01 mL. Cinco dão 0,05 mL, dez dão 0,10 mL, cinquenta dão meio mililitro, cem enchem 1 mL. Essa parte não depende do que está dentro do frasco — é a régua física do dispositivo, e vale igual para qualquer líquido. Também não muda com o tamanho: a seringa de 30, a de 50 e a de 100 unidades usam a mesma unidade, e o que muda é até onde ela vai. O espaço entre os risquinhos é que pode variar (em algumas seringas cada risquinho pequeno vale 2 unidades, em outras meia), por isso o certo é ler os números impressos, não contar risquinhos.
             </p>
             <p className="text-gray-300 leading-relaxed">
               O que muda com o frasco é quanta substância existe naquele volume. A 24 mg/mL, a marca 10 contém 2,4 mg. A 10 mg/mL, a mesma marca 10 contém 1 mg. Mesma marca, mesmo volume, quantidades diferentes — é por isso que copiar a marca que outra pessoa usa não faz sentido: o frasco dela pode não ter a mesma concentração que o seu.

@@ -25,10 +25,11 @@ export default function MetodologiaEFontes({ placement }: { placement: string })
           <div className="border border-white/10 bg-black/40 p-4 font-mono text-sm text-gray-200 leading-relaxed">
             concentração (mg/mL) = quantidade total (mg) ÷ volume final (mL)<br />
             volume (mL) = marca U-100 ÷ 100<br />
-            quantidade contida (mg) = concentração (mg/mL) × volume (mL)
+            quantidade contida (mg) = concentração (mg/mL) × volume (mL)<br />
+            volume (mL) = quantidade já prescrita (mg) ÷ concentração (mg/mL); marca = volume × 100
           </div>
           <p className="leading-relaxed mb-3">
-            Só isso. Não existe quarta fórmula. A ferramenta nunca recebe uma quantidade desejada e devolve uma marca de seringa: esse caminho inverso é deliberadamente ausente do código, e um teste automatizado reprova o projeto se ele aparecer.
+            A quarta é a terceira lida de trás para frente, e só recebe a quantidade que já foi prescrita para você. A ferramenta nunca sugere quanto usar nem arredonda para uma marca &quot;certa&quot;: quando a quantidade não cai numa marquinha inteira, ela diz isso e manda confirmar com quem prescreveu. Um teste automatizado reprova o projeto se aparecer uma função que receba uma quantidade desejada.
           </p>
           <p className="leading-relaxed mb-3">
             A conferência de instrução compara a quantidade informada com a quantidade contida na marca informada, com tolerância de 2% para absorver arredondamento. Quando não bate, a ferramenta diz que não bate e manda confirmar com o prescritor ou farmacêutico. Ela não sugere a marca “certa”.

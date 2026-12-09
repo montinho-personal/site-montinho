@@ -27,8 +27,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 16 | `/ferramentas/calculadora-calorias-spinning` | 4232 | 52 | 07/12/2026 | Contas certas pelo Compêndio 2011 (30 casos, todos iguais à tela). 8 correções: "0,0 kg/mês", visor arredondado a 5, texto do visor que culpava os watts, "kJ ≈ kcal" sem número, OMS sem fonte e conta de 135 min, ergométrica "moderada", compartilhar repetido, mensagem de watts negativos. Espera decisão: Compêndio 2024 (aula 9,0), peso vs potência (ACSM), título de 61 caracteres. |
 | 17 | `/ferramentas/simulador-emagrecimento` | 4204 | 45 | 08/12/2026 | Contas certas (11 casos refeitos à mão pela nutricionista, todos iguais à tela; Mifflin, Deurenberg e Hall 2011 conferidos). 27 correções de texto, exibição e citação ("1.8 dias", "1 semanas", "−0,0 kg" no ganho, "calorias informadas" sem informar, meta fora de ordem, "2.000" kcal recusado, retatrutida 17,3→17,1%, Racette e Peppard). Pendente: dias fora do plano usam a manutenção estimada e não as calorias informadas; marcos de saúde e curva abaixo de IMC 18,5 |
 | 18 | `/ferramentas/calculadora-calorias-eliptico` | 4114 | 66 | 08/12/2026 | Contas certas (19 casos e as 2 tabelas, METs 5,0 e 9,0 conferidos no Compêndio 2024). 13 correções (milhar "1135", minutos decimais, visor arredondado e percentual com outra base, aviso duplicado, FAQ de 90 kg, bicicleta "diferença pequena", intervalado "leves", origem dos METs). Pendente: esteira inclinada com conta híbrida (8,1 contra 7,7 da ACSM) |
-| 19 | `/ferramentas/calculadora-calorias-futebol` | 3907 | 32 |  |  |
-| 20 | `/ferramentas/conversor-mg-ml-u100` | 2560 | 12 |  |  |
+| 19 | `/ferramentas/calculadora-calorias-futebol` | 3907 | 32 | 09/12/2026 | Contas certas (mais de 60 casos e as tabelas; METs 7,0/7,8/1,3 conferidos no Compêndio 2024). 11 correções: semana 1.510 em vez de 3 × 505 = 1.515, "como calculamos" que não fechava, minutos decimais, latas arredondadas para cima, competitivo 10,0 atribuído a 2024 (é de 2011), afirmações sem fonte; pendente de decisão: trocar 10,0 por 9,5. |
+| 20 | `/ferramentas/conversor-mg-ml-u100` | 2560 | 12 | 09/12/2026 | Contas certas (mais de 30 casos, tabela e FAQ). 17 correções de segurança e texto: "1.000" lido como 1 mg, desenho da seringa diferente do resultado, dose pequena com mensagem de "não cabe", "puxe até a 10,4", legenda 0,10 mL para 0,104, "mesma régua", campo de volume contra o FAQ; pendente de decisão: "UI" no título e a lista de peptídeos. |
 | 21 | `/ferramentas/calculadora-calorias-jiu-jitsu` | 2476 | 36 |  |  |
 | 22 | `/ferramentas/relacao-cintura-altura` | 2288 | 19 |  |  |
 | 23 | `/ferramentas/calculadora-de-proteina` | 2135 | 4 |  |  |
@@ -75,6 +75,68 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 09/12/2026: calculadora de calorias no futebol e conversor mg/mL/U-100
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício (futebol) e farmacêutico clínico (conversor), os dois sem ver o código, e revisor de código para cada uma.
+
+**Futebol.** Fonte: Compêndio de Atividades Físicas 2024 (pacompendium.com: 15610 futebol casual 7,0; 15195 futsal 7,8; 15605 competitivo 9,5; 07040 em pé parado 1,3) e Compêndio 2011 (15605 competitivo 10,0); equação da ACSM. Mais de 60 casos refeitos à mão, todos iguais à tela.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 60 min, pelada, 2 times | 514,5 → 515; líquido 441 → 440 | 515; 440 |
+| 30 kg, 10 min, pelada, 5 times | 18,8 → 19 | 19 |
+| 80 kg, 120 min, pelada, 4 times | 697,2 → 695 | 695 |
+| 70 kg, 90 min, competitivo | 1.102,5 → 1.105 | 1.105 |
+| 72,5 kg, 75 min, futsal, 4 times | 433 → 435 | 435 |
+| 80 kg, 60 min, 3×/semana | 3 × 505 = 1.515 | 1.510 (corrigido para 1.515) |
+
+Corrigido (com teste que trava):
+- semana: a tela mostrava 505 por jogo e 1.510 por semana; agora é o jogo como aparece vezes os jogos;
+- "Como calculamos": 590 + 110 = 700 contra 695 no topo; agora as partes saem dos minutos mostrados e o texto fecha com o mesmo total;
+- minutos decimais recusados ("10,5" dava 7 + 4 = 11 minutos) e lateral = total menos o campo arredondado (75 min com 4 times dava 38 + 38);
+- latas arredondadas para baixo, de meia em meia: 3,36 latas mostrava "3 latas e meia" ao lado de "a partir da lata seguinte";
+- gramas do "no máximo" arredondados para baixo;
+- "a partir da lata seguinte" só aparece de meia lata para cima;
+- leitor de tela: aria-live só no total, não no bloco inteiro;
+- o 10,0 METs do competitivo estava atribuído ao Compêndio 2024, que traz 9,5; a página agora diz que o valor é da edição de 2011 e lista as duas fontes;
+- sem fonte, saíram: "o goleiro percorre cerca de metade da distância", "1.500 kcal por partida", "entre 400 e 800 kcal" e "pela primeira vez, o futsal"; society passou a ser decisão da calculadora, não entrada do Compêndio.
+
+**Conversor mg/mL/U-100.** Fórmulas de primeiros princípios: concentração = mg ÷ volume final; volume = dose prescrita ÷ concentração; marca U-100 = volume × 100. Mais de 30 casos, a tabela e o FAQ: contas certas.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 60 mg / 2,5 mL, 2,4 mg | 0,1 mL, marca 10 | marquinha 10 |
+| 60 mg / 2,5 mL, 2,5 mg | 0,1042 mL, marca 10,42 | "marquinha 10,4" (agora "entre a 10 e a 11", 0,104 mL) |
+| 10 mg / 4 mL, 1 mg | 0,4 mL, marca 40 | marquinha 40 |
+| 10 mg / 3 mL, 1 mg | 0,3 mL, marca 30 | marquinha 30 |
+| 10 mg / 1 mL, 0,099 mg | 0,0099 mL, abaixo da marca 1 | "não cabe… até 1,00 mL" (corrigido) |
+| dose "1.000" | mil (ou recusa) | 1 mg (corrigido: recusado) |
+
+Corrigido (com teste que trava):
+- "1.000", "2.500" e "1 000" passam a ser recusados, com aviso de ponto de milhar (antes "1.000" virava 1 mg, erro de mil vezes);
+- o desenho do resultado mostrava a marquinha do controle de "cada marquinha" (ex.: 50) ao lado de "marquinha 10"; agora cada um tem o próprio desenho;
+- dose abaixo da primeira marquinha tinha a mensagem de "não cabe, a maior vai até 1 mL"; agora tem texto próprio;
+- limite de 1 mL e da marca 1 conferido na marca como a tela mostra (1,00002 mL era recusado aparecendo como 100);
+- concentração calculada passa pelos limites do campo (antes "0 mg/mL");
+- quantidades abaixo de 0,001 mg não aparecem mais como "0 mg";
+- marquinha quebrada não vira "puxe até a 10,4": vira "fica entre a marquinha 10 e a 11", com o número exato abaixo;
+- legenda da seringa com 3 casas (mostrava "10,4 = 0,10 mL" ao lado de "0,104 mL");
+- linha da tabela só destaca a marca igual à do resultado;
+- aviso quando o volume não cabe na seringa de 30 ou de 50 unidades;
+- campo de volume pedia "quanta água foi usada", contra o FAQ, que pede o volume final; agora "volume de líquido no frasco pronto";
+- "a seringa de 30, 50 e 100 têm a mesma régua / cada risquinho vale 0,01 mL": a unidade é a mesma, o espaço entre risquinhos varia; o texto agora manda ler os números impressos;
+- FAQ e texto avisam que caneta aplicadora não é seringa U-100;
+- a metodologia dizia que não existe caminho inverso; agora lista a quarta fórmula (só com dose já prescrita);
+- texto copiado leva "U-100", "não cai numa marquinha inteira" e "conferir com quem prescreveu";
+- campo da marquinha não apaga mais o que foi digitado; "Prefiro não informar" duplicado saiu do seletor; nome do composto com número não vai para minúscula ("bpc-157").
+
+**Pendente de decisão do Montinho (não mudei):**
+1. Futebol competitivo: trocar 10,0 METs (Compêndio 2011) por 9,5 (Compêndio 2024). 90 minutos a 70 kg passariam de 1.105 para cerca de 1.045 kcal.
+2. Conversor, título e H1 com "UI" ("Converta a Dose em mL e UI") enquanto a página ensina a nunca dizer "UI": proposta de título vai à parte (ATUAL / PROPOSTA / MOTIVO).
+3. Conversor, lista de compostos com peptídeos sem registro (retatrutida, BPC-157, TB-500 e outros) ao lado do "puxe até": o farmacêutico sugere rever.
+4. Futebol no celular: o resultado aparece uns 650 px abaixo do campo de minutos, depois de jogo, times, posição e frequência; mudar a ordem é decisão de layout.
+5. Graduação das seringas: a afirmação nova ("em algumas, cada risquinho vale 2 unidades; em outras, meia") veio de fontes secundárias e de um catálogo da BD; vale conferir na embalagem de uma seringa vendida no Brasil.
 
 ### 08/12/2026: simulador de emagrecimento e calculadora de calorias no elíptico
 

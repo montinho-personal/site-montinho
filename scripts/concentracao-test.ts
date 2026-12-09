@@ -272,6 +272,19 @@ bloco("AUDITORIA DE 09/12/2026");
   ok("o desenho do resultado mostra a marquinha do resultado", /<SeringaU100 marca=\{prescrito\.marcaAproximada\}/.test(comp) && !/marcaDesenhada/.test(comp));
   ok("o campo de volume pede o volume do frasco pronto", /Volume de líquido no frasco pronto/.test(comp) && !/Quanta água foi usada para diluir/.test(comp));
   ok("abaixo da primeira marca tem texto próprio", /abaixo da primeira marquinha/.test(comp));
+  const ser = readFileSync("components/concentracao/SeringaU100.tsx", "utf8");
+  ok("legenda da seringa com 3 casas (0,104 mL, não 0,10)", /formatarMlFino\(ml\)/.test(ser) && !/formatarMl\(ml\)/.test(ser));
+  ok("marquinha quebrada vira 'fica entre a 10 e a 11', não 'puxe até a 10,4'", /Fica entre a/.test(comp) && /Number\.isInteger\(prescrito\.marcaAproximada\) \?/.test(comp));
+  ok("linha da tabela só destaca marca igual à do resultado", /prescrito\.marcaAproximada === l\.marca/.test(comp));
+  ok("campo da marquinha não apaga o que foi digitado", /escolherMarca\(v\.valor, e\.target\.value\)/.test(comp));
+  ok("sem 'Prefiro não informar' duplicado no seletor", /c\.id !== "nao-informar"/.test(comp));
+  ok("texto copiado leva U-100 e 'conferir com quem prescreveu'", /da seringa U-100\$\{/.test(comp) && /conferir com quem prescreveu antes de usar/.test(comp));
+  ok("aviso de seringa de 30 e de 50 unidades", /não cabe na seringa de 30 unidades/.test(comp));
+  const pag = readFileSync("app/ferramentas/conversor-mg-ml-u100/page.tsx", "utf8");
+  const met = readFileSync("components/concentracao/MetodologiaEFontes.tsx", "utf8");
+  ok("sem 'mesma régua' (o espaçamento dos risquinhos varia)", !/mesma régua/.test(pag + comp) && /leia os números impressos|ler os números impressos/.test(pag));
+  ok("metodologia lista a quarta fórmula e não diz que o inverso não existe", /quantidade já prescrita/.test(met) && !/Não existe quarta fórmula/.test(met));
+  ok("FAQ avisa que caneta não é seringa U-100", /caneta aplicadora/i.test(pag));
 }
 
 console.log("\n" + "=".repeat(64) + `\n${falhas === 0 ? "TODOS OS TESTES PASSARAM" : `${falhas} FALHA(S)`}\n` + "=".repeat(64));
