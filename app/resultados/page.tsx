@@ -33,6 +33,7 @@ export default function Resultados() {
           <SectionTitle
             eyebrow="Resultados"
             title="Transformações que falam por si"
+            principal
             subtitle="Histórias reais de pessoas que já tinham começado outras vezes — e desta vez conseguiram continuar. Cada uma com o seu ponto de partida, a sua rotina e os seus altos e baixos."
             accent
           />
