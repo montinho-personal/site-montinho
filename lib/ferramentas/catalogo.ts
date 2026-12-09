@@ -223,6 +223,18 @@ export const CATALOGO: FerramentaCatalogo[] = [
     selo: "novo",
   },
   {
+    id: "bebidas",
+    href: "/ferramentas/calculadora-calorias-bebidas",
+    nome: "Calculadora de Calorias de Bebidas",
+    resultado: "Some cerveja, vinho, espumante, destilados e drinks e veja as calorias da noite.",
+    acao: "Somar minhas bebidas",
+    tempo: "20 segundos",
+    categoria: "alimentacao",
+    icone: "tabela",
+    tags: ["bebida alcoolica", "cerveja", "chope", "espumante", "vinho", "caipirinha", "gin tonica", "drinks", "alcool", "festa", "ano novo"],
+    selo: "novo",
+  },
+  {
     id: "cooper",
     href: "/ferramentas/teste-de-cooper",
     nome: "Calculadora do Teste de Cooper",

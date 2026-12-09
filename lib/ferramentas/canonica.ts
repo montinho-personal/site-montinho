@@ -53,6 +53,11 @@ export const CANONICA: Record<string, Canonica> = {
     ancora: "Calculadora de Calorias do Elíptico",
     motivo: "que faz a conta com o seu peso e o seu esforço, compara com o visor do aparelho e com a esteira",
   },
+  bebidas: {
+    href: "/ferramentas/calculadora-calorias-bebidas",
+    ancora: "Calculadora de Calorias de Bebidas",
+    motivo: "que soma latas, taças, doses e drinks e mostra a conta de cada bebida",
+  },
   musculacao: {
     href: "/ferramentas/calculadora-calorias-musculacao",
     ancora: "Calculadora de Calorias da Musculação",

@@ -335,6 +335,12 @@ export type AnalyticsEvent =
   | "elliptical_display_open"
   | "elliptical_methodology_open"
   | "elliptical_tool_click"
+  | "drinks_calculator_view"
+  | "drinks_calculator_use"
+  | "drinks_calculator_reset"
+  | "drinks_custom_open"
+  | "drinks_methodology_open"
+  | "drinks_tool_click"
   /** Calculadora de Calorias por Atividade. `activity` e `mode`; nunca peso nem resultado. */
   | "activity_calculator_view"
   | "activity_calculator_use"

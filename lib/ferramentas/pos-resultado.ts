@@ -60,6 +60,7 @@ export const NOME: Record<Ferramenta, string> = {
   polichinelos: "Calculadora de Polichinelos",
   caminhada: "Calculadora de Calorias da Caminhada",
   eliptico: "Calculadora de Calorias do Elíptico",
+  bebidas: "Calculadora de Calorias de Bebidas",
   musculacao: "Calculadora de Calorias da Musculação",
   atividades: "Calculadora de Calorias por Atividade",
   corrida: "Calculadora de Corrida",
@@ -117,6 +118,7 @@ export const ROTA: Record<Ferramenta, string> = {
   polichinelos: "/ferramentas/calculadora-polichinelos",
   caminhada: "/ferramentas/calculadora-calorias-caminhada",
   eliptico: "/ferramentas/calculadora-calorias-eliptico",
+  bebidas: "/ferramentas/calculadora-calorias-bebidas",
   musculacao: "/ferramentas/calculadora-calorias-musculacao",
   atividades: "/ferramentas/calculadora-calorias-atividades",
   corrida: "/ferramentas/calculadora-corrida",
@@ -169,6 +171,8 @@ export const PROXIMA: Record<Ferramenta, { ferramenta: Ferramenta; label: string
      decide emagrecimento é a do dia inteiro. */
   caminhada: { ferramenta: "tdee", label: "Calcular meu gasto do dia" },
   eliptico: { ferramenta: "tdee", label: "Calcular meu gasto do dia" },
+  /* As calorias da noite só fazem sentido perto do déficit da semana. */
+  bebidas: { ferramenta: "deficit", label: "Ver quanto cabe no meu dia" },
   musculacao: { ferramenta: "volume", label: "Ver se o meu volume de treino está certo" },
   atividades: { ferramenta: "tdee", label: "Calcular meu gasto do dia" },
   /* Quem corre e quer emagrecer esbarra no gasto do dia antes de esbarrar no pace. */
@@ -293,6 +297,19 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
         "Para chegar nesse gasto só caminhando seria muito tempo por dia. Distribuir entre caminhada, musculação e o movimento do dia costuma render mais e sobreviver mais semanas.",
       pergunta: "Quer que eu monte uma distribuição que caiba na sua semana?",
       pedido: "O tempo que saiu foi alto e queria ajuda para distribuir isso na semana.",
+    },
+  },
+  bebidas: {
+    padrao: {
+      interpretacao:
+        "Esse é o número de uma noite, não o da sua semana. Uma festa não desfaz meses de treino; o que pesa é a exceção virar rotina e o treino da semana seguinte não acontecer.",
+      pedido: "Queria ajuda para manter o treino nas semanas de festa sem largar tudo.",
+    },
+    volume_alto: {
+      interpretacao:
+        "É uma noite pesada, e acontece. O que decide é o dia seguinte: dormir, beber água e voltar para a rotina de treino, sem tentar compensar tudo de uma vez.",
+      pergunta: "Quer ajuda para montar uma semana de treino que aguente as festas?",
+      pedido: "Somei as bebidas de uma noite e queria ajuda para não perder o ritmo do treino nas festas.",
     },
   },
   eliptico: {

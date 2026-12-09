@@ -31,6 +31,7 @@ import { ARTIGOS_COM_CALCULADORA_FC, ARTIGOS_COM_LINK_FC } from "../lib/fc";
 import { ARTIGOS_COM_CALCULADORA_POLICHINELO, ARTIGOS_COM_LINK_POLICHINELO } from "../lib/polichinelo";
 import { ARTIGOS_COM_CALCULADORA_CAMINHADA, ARTIGOS_COM_LINK_CAMINHADA } from "../lib/caminhada";
 import { ARTIGOS_COM_CALCULADORA_ELIPTICO } from "../lib/eliptico";
+import { ARTIGOS_COM_CALCULADORA_BEBIDAS } from "../lib/bebidas";
 import { ARTIGOS_COM_CALCULADORA_ATIVIDADES, ARTIGOS_COM_COMPARADOR_ATIVIDADES, ARTIGOS_COM_LINK_ATIVIDADES } from "../lib/atividades";
 import { ARTIGOS_COM_CALCULADORA_CORRIDA } from "../lib/corrida";
 import { ARTIGOS_COM_CALCULADORA_GLP1 } from "../lib/glp1";
@@ -96,6 +97,7 @@ const REGISTROS: [string, string[]][] = [
   ["caminhada", ARTIGOS_COM_CALCULADORA_CAMINHADA],
   ["caminhada (link)", ARTIGOS_COM_LINK_CAMINHADA],
   ["elíptico", ARTIGOS_COM_CALCULADORA_ELIPTICO],
+  ["bebidas", ARTIGOS_COM_CALCULADORA_BEBIDAS],
   ["atividades", ARTIGOS_COM_CALCULADORA_ATIVIDADES],
   ["atividades (link)", ARTIGOS_COM_LINK_ATIVIDADES],
   ["comparador de atividades", ARTIGOS_COM_COMPARADOR_ATIVIDADES],

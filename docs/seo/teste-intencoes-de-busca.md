@@ -2567,3 +2567,20 @@ Pedido do Montinho ("pode seguir com os outros da lista"). Evidência: `docs/seo
 **Ficou de fora e vale pauta:** "método 12-3-3-30" (esteira inclinada; conferir com `caminhada-na-esteira-inclinada` antes: pode ser seção); calculadora de calorias das bebidas (F2b).
 
 **Ferramenta:** os três em ARTIGOS_SEM_FERRAMENTA (o de bebidas com a pendência da F2b). **Capas:** padrão vetorial do site.
+
+## 2026-12-09 — Ferramenta nova: Calculadora de Calorias de Bebidas (F2b)
+
+Pedido do Montinho ("pode fazer a calculadora de bebidas"). Evidência: `docs/seo/serp/calculadora-bebidas-2026-12-09.json` (SerpApi, celular, São Paulo; 2 da cota: página de "calculadora de calorias de bebidas alcoólicas" + autocompletar de "calorias bebidas alcoólicas").
+
+- Autocompletar: ✅ tabela, ranking, comparativo (a página tem a tabela em ordem crescente e a seção "quais têm menos calorias"); ❌ "calorias bebida alcohólica" (espanhol).
+- PAA: ✅ "Quantas calorias tem 1 cerveja 350ml?" (H2 e FAQ, TACO); ✅ "Qual o cálculo para saber as calorias?" (H2 com a conta da Anvisa e FAQ); ✅ "Quais bebidas alcoólicas têm menos calorias?" (H2 e FAQ); ❌ "Quanta bebida para 40 pessoas?" (planejar compra de festa, outro assunto).
+- Outras pesquisas: nenhuma veio.
+- Visão de IA: apareceu, mas só com page_token, que expirou antes da segunda etapa; não foi pedida de novo para não gastar cota.
+- Quem ranqueia: oenofrance (vinícola francesa), naocontocalorias (drinks), cheers.im e miniwebtool (em espanhol), decoractive (quantidade de bebida para festa), Catraca Livre (notícia de app), DRINKiQ. Concorrência fraca: nenhuma calculadora em português que some doses com a conta mostrada.
+- Formato: os primeiros resultados são calculadoras e tabelas, então a página é ferramenta com tabela logo abaixo.
+
+**Números:** cerveja e cachaça pela TACO; vinho, espumante e destilado pela conta da Anvisa (IN 75/2020: 7 kcal/g de álcool, 4 kcal/g de carboidrato; álcool a 0,789 g/ml), com o teor de cada bebida mostrado na tela e dentro da faixa da lei. Os valores batem com a tabela de `calorias-do-espumante` (teste em `scripts/bebidas-test.ts`).
+
+**Ficou de fora e vale pauta:** nada novo ("quanta bebida para 40 pessoas" não cabe: é compra de festa, não treino).
+
+**Ferramenta:** registro `ARTIGOS_COM_CALCULADORA_BEBIDAS` (4 artigos); `calorias-do-espumante` saiu de ARTIGOS_SEM_FERRAMENTA.
