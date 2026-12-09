@@ -5,6 +5,8 @@ interface SectionTitleProps {
   align?: "left" | "center";
   light?: boolean;
   accent?: boolean;
+  /** Título principal da página: renderiza <h1> no lugar de <h2>. */
+  principal?: boolean;
 }
 
 export default function SectionTitle({
@@ -14,7 +16,9 @@ export default function SectionTitle({
   align = "center",
   light = false,
   accent = false,
+  principal = false,
 }: SectionTitleProps) {
+  const Titulo = principal ? "h1" : "h2";
   const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
   const eyebrowColor = accent
     ? ""
@@ -34,12 +38,12 @@ export default function SectionTitle({
           {eyebrow}
         </p>
       )}
-      <h2
+      <Titulo
         className={`text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 ${titleColor}`}
         style={{ fontFamily: "var(--font-titulo), Georgia, serif" }}
       >
         {title}
-      </h2>
+      </Titulo>
       {subtitle && (
         <p className={`text-lg leading-relaxed font-light ${subtitleColor}`}>{subtitle}</p>
       )}
