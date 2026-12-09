@@ -159,6 +159,7 @@ que ficou de fora.
 | 16/11 | ~~`academias-de-jiu-jitsu-em-osasco`, `-carapicuiba`~~ revisados em 25/11; ~~`-cotia`~~ revisado em 28/11; ~~`-santana-de-parnaiba`~~ revisado em 03/12 |
 | ~~05/11~~ | ~~`crucifixo-inverso`, `treino-tabata`~~ revisados em 16/11 |
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
+- ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`quanto-custa-personal-trainer-alphaville` (18/11)~~ revisado em 04/12 (faixas da calculadora, sem número sem fonte; registro em teste-intencoes-de-busca.md). Original: as faixas do artigo (R$ 120 a mais de R$ 600 por sessão) não têm fonte e não batem com a referência usada na calculadora de preço. Alinhar na revisão; a busca principal já foi feita em 18/11 (`docs/seo/serp/calculadora-preco-personal-alphaville-2026-11-18.json`).
 
 ## 5. Capas pendentes

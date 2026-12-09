@@ -2584,3 +2584,22 @@ Pedido do Montinho ("pode fazer a calculadora de bebidas"). Evidência: `docs/se
 **Ficou de fora e vale pauta:** nada novo ("quanta bebida para 40 pessoas" não cabe: é compra de festa, não treino).
 
 **Ferramenta:** registro `ARTIGOS_COM_CALCULADORA_BEBIDAS` (4 artigos); `calorias-do-espumante` saiu de ARTIGOS_SEM_FERRAMENTA.
+
+## 2026-12-09 (rotina diária) — Revisão de `polichinelo-emagrece` (escolhido pelo Search Console)
+
+Fila de revisões vazia; escolhido pelo Search Console (28 dias): 11.268 impressões, 34 cliques, CTR 0,3%, posição 7,8. Buscas do GSC: "polichinelo emagrece" (1.639), "polichinelo emagrece a barriga" (326), "quantos polichinelos por dia para perder barriga" (122), "quantos polichinelos para emagrecer 1 kg" (115), "fazer polichinelo todos os dias emagrece" (98).
+
+Evidência: `docs/seo/serp/polichinelo-emagrece-2026-12-09.json` (SerpApi, celular, São Paulo, busca "polichinelo emagrece"; 2 da cota; visão de IA veio na primeira chamada).
+
+- Autocompletar: ✅ quantos quilos por semana, quantas calorias, quantos por dia, mais que caminhada, igual pular corda, para iniciantes (FAQ e tabela já existentes); ✅ braços, costas, rosto, pernas (seção nova "Polichinelo emagrece a barriga?", com Vispute 2011); ❌ "emagrece rápido" e "emagrece muito" (promessa).
+- PAA: ✅ "Quantos minutos de polichinelo para emagrecer?" (seção nova com a OMS 2020: 75 a 150 min/semana vigorosos ≈ 11 min/dia); ✅ "O que acontece com o corpo se fizer polichinelo todo dia?" (seção e FAQ novas); ✅ "Quantos polichinelos para perder 1 kg?" (FAQ existente); ✅ "Porque polichinelo perde barriga?" (seção nova: não perde de forma localizada).
+- Outras pesquisas: ✅ barriga, quilos por semana, qual parte do corpo, benefícios, 1 kg, braços, 100 polichinelos, quantos por dia, sem impacto, quantas calorias; ✅ "polichinelo e agachamento emagrece" (circuito já descrito).
+- Visão de IA: "Sim, ajuda, desde que faça parte de uma rotina com déficit calórico e constância", em lista (gasto, fôlego, sem equipamento; HIIT, entre séries, versão sem salto). Cita Smart Fit, Tua Saúde, Hipertrofia.org, **este artigo** e TotalPass. O lead ganhou a mesma resposta direta, com o número (7 a 9 kcal/min para 70 kg).
+- Quem ranqueia: Smart Fit, YouTube, TotalPass, Tua Saúde, YouTube, este artigo (6º), Instagram, Facebook. Concorrência média: páginas de rede de academia e vídeo, sem número de gasto nem fonte.
+- Formato: texto com vídeos acima; o artigo já tem Short embutido e link para a calculadora.
+
+**Mudou no texto:** resposta curta no topo; seções novas "Polichinelo emagrece a barriga?" (Vispute et al., 2011) e "O que acontece se fizer polichinelo todo dia?" (com os minutos da OMS, Bull et al., 2020); FAQ nova do "todo dia"; "Não se compare"; duas referências. `updatedAt` 2026-12-09. Números de gasto conferidos com lib/polichinelo.ts (5,5 e 7,5 METs: 6,7 e 9,2 kcal/min para 70 kg).
+
+**Ficou de fora e vale pauta:** nada novo. "Emagrece rápido" e "emagrece muito" não cabem (promessa).
+
+**Viram seção (2 por dia):** nenhum aplicado. Os 3 itens que sobram na seção 2 da pauta continuam travados por falta de fonte (mensalidades de Alphaville, diária da Gaviões e da Bluefit, sopa de macarrão).
