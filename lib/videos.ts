@@ -51,7 +51,7 @@ export interface VideoCanal {
 
 export const VIDEOS_CANAL: VideoCanal[] = [
   {
-    /* Campanha "A próxima história pode ser a sua" (link enviado pelo Montinho em 09/12/2026). As cinco transformações da página de resultados, com os números de lib/resultados.ts. Sem publicadoEm: a data ainda não foi conferida no YouTube Studio. */
+    /* Campanha "A próxima história pode ser a sua" (link enviado pelo Montinho em 08/12/2026, que confirmou a publicação no mesmo dia). As cinco transformações da página de resultados, com os números de lib/resultados.ts. */
     id: "ni_T3rLFRKg",
     slug: "a-proxima-historia-pode-ser-a-sua",
     titulo: "Quantas vezes você já recomeçou? 5 histórias reais de transformação",
@@ -71,6 +71,7 @@ export const VIDEOS_CANAL: VideoCanal[] = [
       { href: "/blog/como-evitar-efeito-sanfona", nome: "Como evitar o efeito sanfona" },
       { href: "/blog/metas-de-treino-para-2027", nome: "Metas de treino para 2027: como definir e não largar" },
     ],
+    publicadoEm: "2026-12-08",
     capa: {
       vertical: "/videos/a-proxima-historia-pode-ser-a-sua/capa-vertical.jpg",
       horizontal: "/videos/a-proxima-historia-pode-ser-a-sua/capa-horizontal.jpg",
