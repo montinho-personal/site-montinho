@@ -34654,7 +34654,12 @@ Verdade: Aeróbico emagrece, mas quem dá forma é o músculo. Sem treino de for
 <p>Com essa estrutura, treinar se torna menos uma decisão diária e mais uma parte automática de quem você é.</p>
 
 <p>No Short abaixo, mostro a recompensa real de quem cumpre o que prometeu a si mesmo — a sensação de dever feito que constrói confiança:</p>
-<div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/GPuqJs_DRoY?rel=0" title="O poder da disciplina: a sensação de dever cumprido — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
+<div style="max-width:360px;width:100%;margin:0 auto 2rem"><div class="yt-embed">
+<p class="yt-caption">Do meu canal: cinco histórias reais de quem recomeçou muitas vezes até a constância aparecer. Resultados individuais.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/ni_T3rLFRKg?rel=0" title="Quantas vezes você já recomeçou? 5 histórias reais de transformação — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
+<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/GPuqJs_DRoY?rel=0" title="O poder da disciplina: a sensação de dever cumprido — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
 
 <h3>Leia Também</h3>
 <ul>
@@ -36537,7 +36542,12 @@ Em pé em uma perna, agache devagar até 30-40° mantendo o joelho alinhado sobr
 <p>Manter a dieta não é sobre motivação — é sobre sistemas. Flexibilidade planejada, ambiente configurado, expectativas realistas e foco no processo são as ferramentas que separam quem transforma o corpo de quem recomeça toda segunda-feira.</p>
 
 <p>No Short abaixo, falo sobre a verdade que aprendi na prática: uma exceção vira duas, duas viram hábito — e quem chega lá é quem protege o objetivo:</p>
-<div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/DiH1OzIR6Yk?rel=0" title="Proteja o seu objetivo: constância vale mais que motivação — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
+<div style="max-width:360px;width:100%;margin:0 auto 2rem"><div class="yt-embed">
+<p class="yt-caption">Do meu canal: cinco histórias reais de quem desistiu e recomeçou muitas vezes. Resultados individuais.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/ni_T3rLFRKg?rel=0" title="Quantas vezes você já recomeçou? 5 histórias reais de transformação — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
+<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/DiH1OzIR6Yk?rel=0" title="Proteja o seu objetivo: constância vale mais que motivação — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
 
 <h3>Leia Também</h3>
 <ul>
@@ -71324,7 +71334,12 @@ Um personal trainer não é luxo para quem tem tempo sobrando. É a diferença e
 <p>Conheça minha <a href="/consultoria">consultoria personalizada</a>. Vamos fazer esse retorno da forma certa.</p>
 
 <p>No vídeo abaixo, do meu canal, mostro como progredir de verdade mesmo treinando sem equipamento — ideal para quem treina no conforto de casa ou do condomínio.</p>
-<div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/TSnJNBfHRb8?rel=0" title="Treino em casa sem equipamento: como progredir de verdade — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
+<div style="max-width:360px;width:100%;margin:0 auto 2rem"><div class="yt-embed">
+<p class="yt-caption">Do meu canal: quantas vezes você já recomeçou? Cinco histórias reais, em 59 segundos. Resultados individuais.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/ni_T3rLFRKg?rel=0" title="Quantas vezes você já recomeçou? 5 histórias reais de transformação — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
+<div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/TSnJNBfHRb8?rel=0" title="Treino em casa sem equipamento: como progredir de verdade — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
 
 <h2>Leia também</h2>
 <ul><li><a href="/blog/como-ganhar-massa-muscular">Como ganhar massa muscular de verdade: guia completo</a></li><li><a href="/blog/erros-comuns-no-treino-de-musculacao">7 erros comuns na musculação que sabotam seus resultados</a></li><li><a href="/blog/como-voltar-aos-treinos-depois-das-ferias">Como Voltar aos Treinos Depois das Férias</a></li></ul>

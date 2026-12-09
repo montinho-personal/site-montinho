@@ -578,6 +578,11 @@ export const FIM_DE_ANO_B_POSTS: BlogPost[] = [
 </ul>
 <p>É aqui que ter alguém acompanhando faz diferença: quando a carga para de subir, quando você falta duas vezes seguidas ou quando a rotina muda, alguém percebe e ajusta o plano junto com você. Se quiser isso em 2027, <a href="/consultoria">conheça o acompanhamento do Montinho</a>.</p>
 
+<div class="yt-embed">
+<p class="yt-caption">Do meu canal: cinco histórias reais de quem já tinha recomeçado muitas vezes, em 59 segundos. Resultados individuais.</p>
+<div class="yt-wrapper yt-wrapper--vertical"><iframe src="https://www.youtube.com/embed/ni_T3rLFRKg?rel=0" title="Quantas vezes você já recomeçou? 5 histórias reais de transformação — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
 <h2>Não se compare</h2>
 <p>Tem gente que posta o treino todo dia em janeiro e quem treina quieto, três vezes por semana, há dez anos. Cada um tem a própria genética, rotina e história, com altos e baixos. O mais importante é encontrar um treino que dê para seguir pelo resto da vida, com aderência e progressão.</p>
 
