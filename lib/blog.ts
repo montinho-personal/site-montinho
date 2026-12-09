@@ -112731,7 +112731,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "Polichinelo virou febre nos desafios de internet, mas será que ele emagrece de verdade? Explico o gasto calórico real do exercício, quantos fazer por dia conforme o seu nível e por que ele funciona melhor dentro de um circuito do que sozinho.",
     category: "Emagrecimento",
     date: "2026-08-12",
-    updatedAt: "2026-10-14",
+    updatedAt: "2026-12-09",
     readTime: "10 min",
     author: "Montinho Personal Trainer",
     tags: ["polichinelo", "emagrecimento", "exercício aeróbico", "HIIT", "treino em casa"],
@@ -112778,6 +112778,11 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
           "Não do jeito que a pergunta imagina. O polichinelo aumenta o gasto do dia, mas nenhum exercício escolhe de onde a gordura sai: isso é decidido por genética e hormônios. A barriga, os braços e as pernas afinam junto com o resto do corpo, quando a semana inteira fica em déficit.",
       },
       {
+        question: "O que acontece com o corpo se fizer polichinelo todo dia?",
+        answer:
+          "Nas primeiras semanas, o fôlego melhora e o mesmo número de saltos passa a cansar menos. O gasto do dia sobe um pouco: 10 minutos em ritmo moderado gastam cerca de 67 calorias para 70 kg. Com volume alto logo de cara, o que costuma aparecer é dor na canela, no joelho ou no tornozelo. O corpo não afina num lugar específico: a gordura sai do corpo todo, e só se a semana estiver em déficit.",
+      },
+      {
         question: "Polichinelo emagrece quantos quilos por semana?",
         answer:
           "Sozinho, gramas. Para quem pesa 70 kg, 500 polichinelos por dia somam cerca de 525 calorias por semana, menos de 70 g de gordura. O que faz a balança descer em quilos é a alimentação em déficit, com o polichinelo e o resto do treino somando ao gasto.",
@@ -112799,6 +112804,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       },
     ],
     content: `
+<p><strong>Resposta curta:</strong> o polichinelo ajuda a emagrecer quando entra numa rotina com déficit calórico e constância. Sozinho, gasta pouco: para quem pesa 70 kg, cerca de 7 a 9 calorias por minuto, conforme o ritmo. Ele não tira gordura da barriga, dos braços ou das pernas em particular; o corpo todo afina junto.</p>
 <p>Se você já caiu num "desafio de 500 polichinelos por dia" no Instagram, esse artigo é pra você. O polichinelo é provavelmente o exercício mais democrático que existe: não precisa de equipamento, cabe em qualquer sala e todo mundo aprendeu na aula de educação física. Mas será que ele emagrece de verdade? A resposta honesta é: sozinho, pouco. Dentro de uma estratégia bem montada, ele pode sim ajudar bastante. Vou explicar a diferença — e ela é enorme.</p>
 <figure style="margin:2rem 0">
   <img src="/blog-images/polichinelo-emagrece.webp" alt="Polichinelo emagrece? Quantos fazer por dia e o papel real no aquecimento e no HIIT" title="Polichinelo emagrece? — Montinho Personal Trainer Alphaville" width="1448" height="1086" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;" />
@@ -112813,6 +112819,12 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <p>Aqui o polichinelo vira outra coisa. Isolado, ele queima pouco; intercalado com agachamento, prancha, corrida estacionária e flexão, ele mantém a frequência cardíaca alta entre exercícios de força — e é isso que faz um circuito queimar 250 a 400 calorias em 30 minutos. Se você quer um modelo pronto, escrevi um guia de <a href="/blog/treino-hiit-em-casa">treino HIIT em casa</a> e também expliquei em detalhes <a href="/blog/hiit-funciona">se o HIIT funciona</a> para emagrecimento (spoiler: funciona, mas não pela mágica que vendem).</p>
 <h3>3. Como quebra de sedentarismo</h3>
 <p>Para quem passa o dia sentado, blocos de 1 minuto de polichinelo a cada hora somam gasto calórico ao longo do dia e melhoram a disposição. Não é treino, mas é movimento — e movimento acumulado conta.</p>
+<h2>Polichinelo emagrece a barriga?</h2>
+<p>Não do jeito que a pergunta imagina. O polichinelo aumenta o gasto do dia, mas nenhum exercício escolhe de onde a gordura sai. Num estudo, 24 pessoas fizeram exercícios abdominais 5 vezes por semana durante 6 semanas, sem mudar a alimentação: o abdômen ficou mais resistente, mas a gordura da barriga, a circunferência e as dobras não mudaram (<a href="https://pubmed.ncbi.nlm.nih.gov/21804427/" target="_blank" rel="noopener noreferrer">Vispute et al., 2011</a>). Se nem o exercício que trabalha a barriga tira gordura da barriga, o polichinelo também não tira.</p>
+<p>O mesmo vale para as outras partes que aparecem na busca: braços, pernas, costas e rosto afinam junto com o resto do corpo, quando a semana fica em déficit. O que o polichinelo faz é somar ao gasto, e é por isso que ele ajuda.</p>
+<h2>O que acontece se fizer polichinelo todo dia?</h2>
+<p>Nas primeiras semanas, o fôlego melhora: o mesmo número de saltos passa a cansar menos. O gasto do dia sobe, mas pouco. Para 70 kg, 10 minutos gastam cerca de 67 calorias em ritmo moderado e 92 em ritmo intenso. Com volume alto logo de cara, o que costuma aparecer primeiro é dor na canela, no joelho ou no tornozelo, e não a balança descendo.</p>
+<p><strong>Quantos minutos de polichinelo para emagrecer?</strong> Não existe um número que emagreça sozinho. Como referência de saúde, a Organização Mundial da Saúde recomenda de 150 a 300 minutos por semana de atividade moderada ou de 75 a 150 de atividade vigorosa (<a href="https://pubmed.ncbi.nlm.nih.gov/33239350/" target="_blank" rel="noopener noreferrer">Bull et al., 2020</a>). Polichinelo em ritmo forte conta como vigoroso: uns 11 minutos por dia já fecham os 75 minutos da semana. Para emagrecer, esses minutos somam ao gasto, e o déficit vem principalmente da alimentação.</p>
 <h2>Quantos polichinelos fazer por dia?</h2>
 <p>Não existe número mágico, mas existe progressão inteligente. Minha sugestão prática, pensando em blocos dentro de um circuito ou como cardio acumulado:</p>
 <table>
@@ -112867,8 +112879,13 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <p>Nenhum exercício isolado emagrece sozinho — o que emagrece de vez é quebrar o ciclo, como falo neste Short do meu canal:</p>
 <div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/n7om2a9r59s?rel=0" title="Como quebrar o ciclo do efeito sanfona e emagrecer de vez — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
 
+<h2>Não se compare</h2>
+<p>Tem gente que faz 500 polichinelos sem sentir nada e gente que sente o joelho com 50. Cada um tem a própria genética, rotina e história, com altos e baixos. O que importa é achar o jeito de treinar que dá para seguir pelo resto da vida, com aderência e progressão, e o polichinelo pode ou não fazer parte dele.</p>
+
 <h2>Referências</h2>
 <ul>
+<li>Vispute SS, Smith JD, LeCheminant JD, Hurley KS. The effect of abdominal exercise on abdominal fat. Journal of Strength and Conditioning Research, 2011. <a href="https://pubmed.ncbi.nlm.nih.gov/21804427/" target="_blank" rel="noopener noreferrer">PubMed</a></li>
+<li>Bull FC et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine, 2020. <a href="https://pubmed.ncbi.nlm.nih.gov/33239350/" target="_blank" rel="noopener noreferrer">PubMed</a></li>
 <li>Ainsworth BE et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine & Science in Sports & Exercise, 2011.</li>
 <li>Donnelly JE et al. Appropriate physical activity intervention strategies for weight loss and prevention of weight regain for adults (ACSM Position Stand). Medicine & Science in Sports & Exercise, 2009.</li>
 <li>Swift DL et al. The role of exercise and physical activity in weight loss and maintenance. Progress in Cardiovascular Diseases, 2014.</li>
