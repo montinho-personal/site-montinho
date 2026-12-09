@@ -62,7 +62,11 @@ export const TOLERANCIA_ABSOLUTA_MG = 0.005;
  */
 export function lerNumero(texto: string | null | undefined): number | null {
   if (texto == null) return null;
-  const limpo = String(texto).trim().replace(/\s+/g, "").replace(",", ".");
+  const bruto = String(texto).trim();
+  /* Espaço no meio ("1 000") e ponto de milhar ("1.000", "2.500") são recusados, não adivinhados:
+     em português "1.000" é mil, e ler 1 mg seria um erro de mil vezes (auditoria de 09/12/2026). */
+  if (/\s/.test(bruto) || /^[1-9]\d{0,2}(\.\d{3})+$/.test(bruto)) return null;
+  const limpo = bruto.replace(",", ".");
   if (!/^\d+(\.\d+)?$/.test(limpo) && !/^\.\d+$/.test(limpo)) return null;
   const n = Number(limpo);
   if (!Number.isFinite(n) || n <= 0) return null;
@@ -92,10 +96,16 @@ export function validarMarca(texto: string | number | null | undefined): { valor
   return { valor: n, erro: null };
 }
 
-/** concentração (mg/mL) = quantidade total (mg) ÷ volume final (mL). */
+/**
+ * concentração (mg/mL) = quantidade total (mg) ÷ volume final (mL).
+ * O resultado passa pelos mesmos limites do campo de concentração: 0,001 mg em
+ * 1.000 mL dava "0 mg/mL" na tela (auditoria de 09/12/2026).
+ */
 export function calcularConcentracao(mgTotal: number, mlFinal: number): number | null {
   if (!Number.isFinite(mgTotal) || !Number.isFinite(mlFinal) || mgTotal <= 0 || mlFinal <= 0) return null;
-  return mgTotal / mlFinal;
+  const c = mgTotal / mlFinal;
+  if (c < CONCENTRACAO_MIN || c > CONCENTRACAO_MAX) return null;
+  return c;
 }
 
 /** Numa seringa U-100 de 1 mL: volume (mL) = marca ÷ 100. Só vale para a escala U-100. */
@@ -127,6 +137,7 @@ export function tabelaU100(concentracaoMgMl: number) {
 export type Prescricao =
   | { status: "ok"; mgPrescrito: number; volumeMl: number; marcaAproximada: number }
   | { status: "fora_da_seringa"; mgPrescrito: number; volumeMl: number }
+  | { status: "abaixo_da_primeira_marca"; mgPrescrito: number; volumeMl: number }
   | { status: "invalido" };
 
 /**
@@ -150,9 +161,12 @@ export function localizarQuantidadePrescrita(concentracaoMgMl: number, mgPrescri
     return { status: "invalido" };
   }
   const volumeMl = mgPrescrito / concentracaoMgMl;
-  const marca = volumeMl * U100_MARCAS_POR_ML;
-  if (marca < MARCA_MIN || marca > MARCA_MAX) return { status: "fora_da_seringa", mgPrescrito, volumeMl };
-  return { status: "ok", mgPrescrito, volumeMl, marcaAproximada: Math.round(marca * 10) / 10 };
+  /* Os limites valem para a marca como a tela mostra (uma casa): 1,00002 mL aparece como "1" e cabe;
+     0,999 aparece como "1,0" e também (auditoria de 09/12/2026). */
+  const marcaAproximada = Math.round(volumeMl * U100_MARCAS_POR_ML * 10) / 10;
+  if (marcaAproximada < MARCA_MIN) return { status: "abaixo_da_primeira_marca", mgPrescrito, volumeMl };
+  if (marcaAproximada > MARCA_MAX) return { status: "fora_da_seringa", mgPrescrito, volumeMl };
+  return { status: "ok", mgPrescrito, volumeMl, marcaAproximada };
 }
 
 export type ResultadoConferencia =
@@ -188,7 +202,11 @@ function fmt(n: number, maxDecimais: number): string {
 }
 
 /** mg: até 3 casas, porque 0,125 mg é uma quantidade real e 0,13 seria mentira. */
-export const formatarMg = (n: number) => fmt(n, 3);
+export const formatarMg = (n: number) =>
+  /* Abaixo de 0,001 mg, três casas viravam "0 mg": mostra três algarismos significativos. */
+  Number.isFinite(n) && n > 0 && n < 0.001
+    ? n.toLocaleString("pt-BR", { maximumSignificantDigits: 3 })
+    : fmt(n, 3);
 /** Marca aproximada: até uma casa. "10,4" precisa continuar visível como não-inteiro. */
 export const formatarMarca = (n: number) => fmt(n, 1);
 /** Volume fino, para o caminho inverso: até 3 casas, porque 0,104 mL não é 0,10 mL. */

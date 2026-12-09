@@ -180,7 +180,7 @@ bloco("8B. O CAMINHO INVERSO: QUANTIDADE PRESCRITA → ONDE ELA CAI");
   ok("2,4 mg a 24 mg/mL caem exatamente na marca 10", (() => { const x = localizarQuantidadePrescrita(c, 2.4); return x.status === "ok" && perto(x.marcaAproximada, 10); })());
   ok("nada acima de 1 mL é apresentado como cabível", localizarQuantidadePrescrita(c, 50).status === "fora_da_seringa");
   ok("mas o volume verdadeiro continua sendo dito", (() => { const x = localizarQuantidadePrescrita(c, 50); return x.status === "fora_da_seringa" && perto(x.volumeMl, 50 / 24); })());
-  ok("quantidade menor que a menor marca também é dita, não arredondada para 1", localizarQuantidadePrescrita(c, 0.05).status === "fora_da_seringa");
+  ok("quantidade menor que a menor marca também é dita, não arredondada para 1", localizarQuantidadePrescrita(c, 0.05).status === "abaixo_da_primeira_marca");
   ok("entrada inválida não vira número", localizarQuantidadePrescrita(c, 0).status === "invalido" && localizarQuantidadePrescrita(0, 2.5).status === "invalido");
   ok("o resultado nunca traz sugestão de quantidade", !("sugestao" in r) && !("recomendado" in r) && !("marcaCorreta" in r));
   ok("o inverso é coerente com o direto", (() => { const x = localizarQuantidadePrescrita(c, 2.4); return x.status === "ok" && perto(lerMarca(c, Math.round(x.marcaAproximada))!.mg, 2.4); })());
@@ -249,6 +249,42 @@ bloco("11. O CONVITE NOS ARTIGOS PROMETE SÓ O QUE A FERRAMENTA ENTREGA");
 
   const artigo = readFileSync("app/blog/[slug]/page.tsx", "utf8");
   ok("o convite só renderiza com a ferramenta publicada", /CONVERSOR_NO_AR && ARTIGOS_COM_LINK_CONCENTRACAO/.test(artigo));
+}
+
+bloco("AUDITORIA DE 09/12/2026");
+{
+  ok("'1.000' é recusado (mil, não 1)", lerNumero("1.000") === null && validarMg("1.000").erro === "invalido");
+  ok("'2.500' e '1 000' também são recusados", lerNumero("2.500") === null && lerNumero("1 000") === null);
+  ok("decimais seguem aceitos: '2,5', '2.5', '0.125', '10.5'", lerNumero("2,5") === 2.5 && lerNumero("2.5") === 2.5 && lerNumero("0.125") === 0.125 && lerNumero("10.5") === 10.5);
+  ok("0,1 mg a 24 mg/mL fica abaixo da primeira marca, não 'não cabe'", localizarQuantidadePrescrita(24, 0.1).status === "abaixo_da_primeira_marca");
+  ok("50 mg a 24 mg/mL continua 'fora da seringa' (acima de 1 mL)", localizarQuantidadePrescrita(24, 50).status === "fora_da_seringa");
+  const c3 = 50 / 3;
+  const x = localizarQuantidadePrescrita(c3, 16.667);
+  ok("16,667 mg a 16,667 mg/mL = marca 100 (1,00002 mL aparece como 100 e cabe)", x.status === "ok" && x.marcaAproximada === 100);
+  const y = localizarQuantidadePrescrita(10 / 0.9, 0.111);
+  ok("0,111 mg a 11,11 mg/mL = marca 1,0 (0,999 arredonda para 1 e cabe)", y.status === "ok" && y.marcaAproximada === 1);
+  ok("concentração calculada fora do limite vira null (0,001 mg em 1.000 mL)", calcularConcentracao(0.001, 1000) === null);
+  ok("e acima do teto também (100.000 mg em 0,01 mL)", calcularConcentracao(100000, 0.01) === null);
+  ok("60 mg em 2,5 mL continua 24", perto(calcularConcentracao(60, 2.5), 24));
+  ok("quantidade muito pequena não vira '0 mg'", formatarMg(0.00025) === "0,00025", formatarMg(0.00025));
+  ok("0,125 mg segue com três casas", formatarMg(0.125) === "0,125");
+  const comp = readFileSync("components/concentracao/ConversorConcentracao.tsx", "utf8");
+  ok("o desenho do resultado mostra a marquinha do resultado", /<SeringaU100 marca=\{prescrito\.marcaAproximada\}/.test(comp) && !/marcaDesenhada/.test(comp));
+  ok("o campo de volume pede o volume do frasco pronto", /Volume de líquido no frasco pronto/.test(comp) && !/Quanta água foi usada para diluir/.test(comp));
+  ok("abaixo da primeira marca tem texto próprio", /abaixo da primeira marquinha/.test(comp));
+  const ser = readFileSync("components/concentracao/SeringaU100.tsx", "utf8");
+  ok("legenda da seringa com 3 casas (0,104 mL, não 0,10)", /formatarMlFino\(ml\)/.test(ser) && !/formatarMl\(ml\)/.test(ser));
+  ok("marquinha quebrada vira 'fica entre a 10 e a 11', não 'puxe até a 10,4'", /Fica entre a/.test(comp) && /Number\.isInteger\(prescrito\.marcaAproximada\) \?/.test(comp));
+  ok("linha da tabela só destaca marca igual à do resultado", /prescrito\.marcaAproximada === l\.marca/.test(comp));
+  ok("campo da marquinha não apaga o que foi digitado", /escolherMarca\(v\.valor, e\.target\.value\)/.test(comp));
+  ok("sem 'Prefiro não informar' duplicado no seletor", /c\.id !== "nao-informar"/.test(comp));
+  ok("texto copiado leva U-100 e 'conferir com quem prescreveu'", /da seringa U-100\$\{/.test(comp) && /conferir com quem prescreveu antes de usar/.test(comp));
+  ok("aviso de seringa de 30 e de 50 unidades", /não cabe na seringa de 30 unidades/.test(comp));
+  const pag = readFileSync("app/ferramentas/conversor-mg-ml-u100/page.tsx", "utf8");
+  const met = readFileSync("components/concentracao/MetodologiaEFontes.tsx", "utf8");
+  ok("sem 'mesma régua' (o espaçamento dos risquinhos varia)", !/mesma régua/.test(pag + comp) && /leia os números impressos|ler os números impressos/.test(pag));
+  ok("metodologia lista a quarta fórmula e não diz que o inverso não existe", /quantidade já prescrita/.test(met) && !/Não existe quarta fórmula/.test(met));
+  ok("FAQ avisa que caneta não é seringa U-100", /caneta aplicadora/i.test(pag));
 }
 
 console.log("\n" + "=".repeat(64) + `\n${falhas === 0 ? "TODOS OS TESTES PASSARAM" : `${falhas} FALHA(S)`}\n` + "=".repeat(64));

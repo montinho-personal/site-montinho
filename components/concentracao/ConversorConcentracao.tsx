@@ -48,7 +48,7 @@ const OURO = "#BA9E50";
 
 const MENSAGEM_ERRO: Record<Erro, string> = {
   vazio: "",
-  invalido: "Confira o valor: só números, com vírgula ou ponto.",
+  invalido: "Confira o valor: só números, com vírgula ou ponto para decimal e sem ponto de milhar (mil é 1000).",
   fora_do_limite: "Esse valor está fora do que a ferramenta consegue interpretar com segurança. Confira o rótulo.",
 };
 
@@ -155,9 +155,8 @@ export default function ConversorConcentracao({ placement }: { placement: string
   const vMgPrescrito = validarMg(mgPrescritoTxt);
   const prescrito = concentracao != null && vMgPrescrito.valor != null
     ? localizarQuantidadePrescrita(concentracao, vMgPrescrito.valor) : null;
-  const marcaDesenhada = ultimoAjuste === "dose" && prescrito?.status === "ok"
-    ? prescrito.marcaAproximada
-    : marca ?? (prescrito?.status === "ok" ? prescrito.marcaAproximada : null);
+  /* mg e mL válidos, mas a concentração que sai da conta fica fora dos limites do campo. */
+  const concentracaoForaDoLimite = modo !== "concentracao" && vMg.valor != null && vMl.valor != null && concentracao == null;
   const jaConverteu = useRef(false);
   useEffect(() => {
     if (prescrito && prescrito.status !== "invalido" && !jaConverteu.current) {
@@ -181,10 +180,12 @@ export default function ConversorConcentracao({ placement }: { placement: string
     if (concentracao != null && !jaCalculou.current) { jaCalculou.current = true; trackEvent("concentration_calculated", { placement, modo }); }
   }, [concentracao, placement, modo]);
 
-  function escolherMarca(n: number | null) {
+  /* O texto digitado fica como foi digitado: "101" ou "5,5" não somem do campo, e o aviso
+     de "número inteiro de 1 a 100" consegue aparecer (auditoria de 09/12/2026). */
+  function escolherMarca(n: number | null, texto?: string) {
     setMarca(n);
     setUltimoAjuste("marquinha");
-    setMarcaTxt(n == null ? "" : String(n));
+    setMarcaTxt(texto ?? (n == null ? "" : String(n)));
     if (n != null && !jaMoveu.current) { jaMoveu.current = true; trackEvent("u100_mark_change", { placement }); }
   }
 
@@ -237,13 +238,17 @@ export default function ConversorConcentracao({ placement }: { placement: string
               </p>
             </div>
             <div>
-              <label htmlFor={`${uid}-ml`} className="block text-gray-300 text-sm font-medium mb-2">2. Quanta água foi usada para diluir</label>
+              <label htmlFor={`${uid}-ml`} className="block text-gray-300 text-sm font-medium mb-2">2. Volume de líquido no frasco pronto</label>
               <div className="flex items-center gap-3">
                 <input id={`${uid}-ml`} type="text" inputMode="decimal" autoComplete="off" placeholder="2,5" value={mlTxt} onChange={(e) => setMlTxt(e.target.value)} className={inputCls} aria-describedby={`${uid}-ml-ajuda`} />
                 <span className="text-gray-300 text-lg">mL</span>
               </div>
               <p id={`${uid}-ml-ajuda`} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-                {vMl.erro && vMl.erro !== "vazio" ? MENSAGEM_ERRO[vMl.erro] : "Água bacteriostática ou água para injeção. Se o frasco já veio pronto, é o volume do rótulo."}
+                {vMl.erro && vMl.erro !== "vazio"
+                  ? MENSAGEM_ERRO[vMl.erro]
+                  : concentracaoForaDoLimite
+                    ? "Com esses dois números, a concentração fica fora do que a ferramenta consegue interpretar com segurança. Confira o rótulo."
+                    : "No pó diluído, é a água bacteriostática ou para injeção que foi colocada. Se o frasco já veio pronto, é o volume do rótulo."}
               </p>
             </div>
           </>
@@ -292,7 +297,7 @@ export default function ConversorConcentracao({ placement }: { placement: string
             aria-describedby={`${uid}-composto-ajuda`}
           >
             <option value="">Prefiro não dizer</option>
-            {COMPOSTOS.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+            {COMPOSTOS.filter((c) => c.id !== "nao-informar").map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
           </select>
           <p id={`${uid}-composto-ajuda`} className="text-gray-400 text-sm mt-2 min-h-[20px]">
             Só nomeia o resultado. A conta é a mesma para todos.
@@ -370,21 +375,50 @@ export default function ConversorConcentracao({ placement }: { placement: string
               Nesta concentração, {formatarMg(prescrito.mgPrescrito)} mg ocupariam {formatarMlFino(prescrito.volumeMl)} mL, e a maior dessas seringas vai só até 1,00 mL. Isso costuma significar que a concentração informada ou a quantidade estão trocadas. Confirme as duas com o prescritor ou o farmacêutico.
             </p>
           </div>
+        ) : prescrito?.status === "abaixo_da_primeira_marca" ? (
+          <div role="alert" className="border border-white/40 bg-black/60 p-5">
+            <p className="text-white font-semibold leading-relaxed mb-2">Essa dose fica abaixo da primeira marquinha</p>
+            <p className="text-gray-300 text-sm leading-relaxed">
+              Nesta concentração, {formatarMg(prescrito.mgPrescrito)} mg ocupariam {formatarMlFino(prescrito.volumeMl)} mL, menos que a primeira marquinha da seringa (0,01 mL). Não dá para medir isso com segurança. Isso costuma significar que a concentração informada ou a quantidade estão trocadas. Confirme as duas com o prescritor ou o farmacêutico.
+            </p>
+          </div>
         ) : prescrito?.status === "ok" && escalaOk === "sim" ? (
           <div className="border border-[#BA9E50]/40 bg-[#BA9E50]/[0.06] p-5 sm:p-6">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-1" style={{ color: OURO }}>Puxe até a</p>
-            <p className="text-white font-bold text-5xl sm:text-6xl leading-none mb-3" style={h}>
-              marquinha {formatarMarca(prescrito.marcaAproximada)}
-            </p>
+            {/* Marquinha quebrada não vira ordem de "puxe até a 10,4": essa marquinha não existe
+                na seringa (auditoria de 09/12/2026). */}
+            {Number.isInteger(prescrito.marcaAproximada) ? (
+              <>
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-1" style={{ color: OURO }}>Puxe até a</p>
+                <p className="text-white font-bold text-5xl sm:text-6xl leading-none mb-3" style={h} data-testid="marca-resultado">
+                  marquinha {formatarMarca(prescrito.marcaAproximada)}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-1" style={{ color: OURO }}>Fica entre a</p>
+                <p className="text-white font-bold text-4xl sm:text-5xl leading-none mb-3" style={h} data-testid="marca-resultado">
+                  marquinha {Math.floor(prescrito.marcaAproximada)} e a {Math.ceil(prescrito.marcaAproximada)}
+                </p>
+              </>
+            )}
             <div className="mb-4">
-              <SeringaU100 marca={marcaDesenhada} id={`${uid}-seringa`} />
+              {/* O desenho do resultado mostra sempre a marquinha do resultado; o controle de
+                  "cada marquinha" tem o próprio desenho (auditoria de 09/12/2026). */}
+              <SeringaU100 marca={prescrito.marcaAproximada} id={`${uid}-seringa`} />
             </div>
             <p className="text-gray-200 leading-relaxed mb-1">
-              São <strong className="text-white">{formatarMlFino(prescrito.volumeMl)} mL</strong>{nome ? ` do seu frasco de ${nome.toLowerCase()}` : ""}, que está a <strong className="text-white">{formatarConcentracao(concentracao!)} mg/mL</strong>.
+              São <strong className="text-white">{formatarMlFino(prescrito.volumeMl)} mL</strong>{nome ? ` do seu frasco de ${/\d/.test(nome) ? nome : nome.toLowerCase()}` : " do seu frasco"}, que está a <strong className="text-white">{formatarConcentracao(concentracao!)} mg/mL</strong>.
             </p>
+            {prescrito.marcaAproximada > 30 && (
+              <p className="text-gray-300 text-sm leading-relaxed mt-3">
+                {prescrito.marcaAproximada > 50
+                  ? "Esse volume não cabe na seringa de 30 nem na de 50 unidades: só na de 100 (1 mL)."
+                  : "Esse volume não cabe na seringa de 30 unidades (0,3 mL): use a de 50 ou a de 100."}
+              </p>
+            )}
             {!Number.isInteger(prescrito.marcaAproximada) && (
               <p className="text-gray-300 text-sm leading-relaxed mt-3">
-                Repare que não cai numa marquinha inteira. Seringa não tem precisão de décimo de marquinha — se a diferença importa no seu caso, quem resolve isso é quem prescreveu.
+                Repare que não cai numa marquinha inteira: o número exato seria {formatarMarca(prescrito.marcaAproximada)}. Seringa não tem precisão de décimo de marquinha — se a diferença importa no seu caso, quem resolve isso é quem prescreveu.
               </p>
             )}
             <p className="text-white text-sm leading-relaxed font-semibold mt-3">
@@ -393,7 +427,7 @@ export default function ConversorConcentracao({ placement }: { placement: string
             <button
               type="button"
               onClick={() => {
-                const linha = `Frasco: ${formatarConcentracao(concentracao!)} mg/mL${nome ? ` (${nome})` : ""} · ${formatarMg(prescrito.mgPrescrito)} mg = ${formatarMlFino(prescrito.volumeMl)} mL = marquinha ${formatarMarca(prescrito.marcaAproximada)} da seringa`;
+                const linha = `Frasco: ${formatarConcentracao(concentracao!)} mg/mL${nome ? ` (${nome})` : ""} · ${formatarMg(prescrito.mgPrescrito)} mg = ${formatarMlFino(prescrito.volumeMl)} mL = marquinha ${formatarMarca(prescrito.marcaAproximada)} da seringa U-100${Number.isInteger(prescrito.marcaAproximada) ? "" : " (não cai numa marquinha inteira)"} · conferir com quem prescreveu antes de usar`;
                 navigator.clipboard?.writeText(linha).then(() => {
                   setCopiado(true);
                   trackEvent("result_copied", { placement });
@@ -452,7 +486,7 @@ export default function ConversorConcentracao({ placement }: { placement: string
               </thead>
               <tbody>
                 {tabela.map((l) => (
-                  <tr key={l.marca} className={`border-b border-white/10 ${prescrito.marcaAproximada >= l.marca - 0.5 && prescrito.marcaAproximada < l.marca + 0.5 ? "text-white bg-[#BA9E50]/10" : "text-gray-200"}`}>
+                  <tr key={l.marca} className={`border-b border-white/10 ${prescrito.marcaAproximada === l.marca ? "text-white bg-[#BA9E50]/10" : "text-gray-200"}`}>
                     <td className="py-2 pr-3 font-semibold text-white">{formatarMg(l.mg)} mg</td>
                     <td className="py-2 pr-3">{formatarMl(l.volumeMl)} mL</td>
                     <td className="py-2 font-semibold" style={{ color: OURO }}>{l.marca}</td>
@@ -522,7 +556,7 @@ export default function ConversorConcentracao({ placement }: { placement: string
 
             <Explica titulo="O que cada marquinha vale" ao={() => trackEvent("u100_education_open", { placement })}>
               <p className="text-gray-300 leading-relaxed mb-3">
-                Cada marquinha vale 0,01 mL. Dez dão 0,10 mL, cinquenta dão 0,50 mL, cem enchem 1 mL. A seringa de 30, a de 50 e a de 100 têm a mesma régua — muda só até onde ela vai.
+                Cada unidade da seringa U-100 vale 0,01 mL. Dez dão 0,10 mL, cinquenta dão 0,50 mL, cem enchem 1 mL. A seringa de 30, a de 50 e a de 100 unidades usam a mesma unidade — muda até onde ela vai. O espaço entre os risquinhos pode mudar de uma seringa para outra (em algumas, cada risquinho pequeno vale 2 unidades; em outras, meia): leia os números impressos, não conte risquinhos. Caneta aplicadora pronta não é seringa: os cliques dela não são marquinhas U-100.
               </p>
               <p className="text-gray-300 leading-relaxed mb-4">
                 Se o líquido não é insulina, esses risquinhos são só medida de volume. A marquinha 10 continua sendo 0,10 mL, mas isso não significa que o outro composto possua 10 unidades internacionais. UI não tem conversão fixa para mg: muda de substância para substância. Por isso aqui a gente diz “marquinha 10”, e nunca “10 UI”.
@@ -533,14 +567,19 @@ export default function ConversorConcentracao({ placement }: { placement: string
               <label htmlFor={`${uid}-marca`} className="block text-gray-300 text-sm font-medium mb-2">Escolha uma marquinha</label>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
                 <input id={`${uid}-marca`} type="text" inputMode="numeric" autoComplete="off" placeholder="10" value={marcaTxt}
-                  onChange={(e) => { setMarcaTxt(e.target.value); const v = validarMarca(e.target.value); escolherMarca(v.valor); }}
+                  onChange={(e) => { const v = validarMarca(e.target.value); escolherMarca(v.valor, e.target.value); }}
                   className="w-full sm:w-32 bg-black border border-white/25 focus:border-[#BA9E50] text-white text-2xl font-bold px-4 py-3 outline-none transition-colors" aria-describedby={`${uid}-marca-ajuda`} />
                 <input type="range" min={0} max={MARCA_MAX} step={1} value={marca ?? 0} onChange={(e) => escolherMarca(Number(e.target.value) || null)}
                   aria-label="Deslize para escolher a marquinha" className="w-full accent-[#BA9E50]" />
               </div>
               <p id={`${uid}-marca-ajuda`} className="text-gray-400 text-sm mb-3 min-h-[20px]">
-                {marcaTxt && validarMarca(marcaTxt).erro ? `Use um número inteiro de ${MARCA_MIN} a ${MARCA_MAX}.` : "O desenho lá em cima acompanha."}
+                {marcaTxt && validarMarca(marcaTxt).erro ? `Use um número inteiro de ${MARCA_MIN} a ${MARCA_MAX}.` : "O desenho abaixo acompanha."}
               </p>
+              {marca != null && (
+                <div className="mb-3">
+                  <SeringaU100 marca={marca} id={`${uid}-seringa-marca`} />
+                </div>
+              )}
               <div aria-live="polite">
                 {leitura && (
                   <div className="border border-white/20 p-4">

@@ -10,6 +10,7 @@ import {
   JOGO_PADRAO,
   KCAL_LATA,
   MET_ESPERANDO,
+  kcalPorMinuto,
   MINUTOS_EM_CAMPO_ALERTA,
   MINUTOS_MAX,
   MINUTOS_MIN,
@@ -89,6 +90,9 @@ export default function CalculadoraFutebol({ placement }: { placement: string })
 
   const resultado = pesoOk && minutosOk && !goleiro ? calcula(peso, minutos, jg.met, times) : null;
   const sem = resultado ? semana(resultado, peladas) : null;
+  /* Campo e lateral somam os minutos digitados: a lateral é o que sobra do campo arredondado. */
+  const minCampoTela = resultado ? Math.round(resultado.minutosEmCampo) : 0;
+  const minLateralTela = resultado ? resultado.minutosNoLocal - minCampoTela : 0;
   const tempoAlto = resultado !== null && resultado.minutosEmCampo > MINUTOS_EM_CAMPO_ALERTA;
 
   useEffect(() => {
@@ -234,7 +238,7 @@ export default function CalculadoraFutebol({ placement }: { placement: string })
         </div>
       </div>
 
-      <div aria-live="polite">
+      <div>
         {goleiro && (
           <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border border-white/15 p-4" data-testid="nota-goleiro">
             {NOTA_GOLEIRO}
@@ -249,13 +253,13 @@ export default function CalculadoraFutebol({ placement }: { placement: string })
             <div className="grid gap-4 sm:grid-cols-2 mb-5">
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado</p>
-                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
+                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h} aria-live="polite" aria-atomic="true" data-testid="total-futebol">
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
                   {times === 2
                     ? `${formataTempo(resultado.minutosEmCampo)} de bola rolando`
-                    : `${formataTempo(resultado.minutosEmCampo)} em campo e ${formataTempo(resultado.minutosEsperando)} na lateral`}
+                    : `${formataTempo(minCampoTela)} em campo e ${formataTempo(minLateralTela)} na lateral`}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -273,15 +277,15 @@ export default function CalculadoraFutebol({ placement }: { placement: string })
 
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
               Descontando o que você gastaria em casa no mesmo tempo, o jogo acrescentou cerca de{" "}
-              <strong className="text-white">{kc(resultado.kcalLiquida)} kcal</strong> ao seu dia. A partir da
-              lata seguinte, a resenha começa a comer o que o jogo gastou.
+              <strong className="text-white">{kc(resultado.kcalLiquida)} kcal</strong> ao seu dia.
+              {resultado.latas >= 0.5 && " A partir da lata seguinte, a resenha começa a comer o que o jogo gastou."}
             </p>
 
             <div className="mb-5 max-w-2xl">
               <p className="text-gray-300 leading-relaxed">
                 {peladas === 1 ? "Um jogo por semana soma" : `${peladas} jogos por semana somam`} cerca de{" "}
                 <strong className="text-white">{kc(sem.kcalLiquida)} kcal</strong> a mais na semana — no máximo{" "}
-                {fmt(sem.gramasGordura, 0)} g de gordura, se nada do que você come depois mudar.
+                {Math.floor(sem.gramasGordura).toLocaleString("pt-BR")} g de gordura, se nada do que você come depois mudar.
                 {peladas === 1 && " É por isso que um jogo semanal, sozinho, raramente move a balança."}
               </p>
               <p className="text-gray-500 text-xs mt-2">{NOTA_SEMANA}</p>
@@ -305,8 +309,9 @@ export default function CalculadoraFutebol({ placement }: { placement: string })
                     Compêndio de Atividades Físicas ({jg.origem}); o tempo na lateral vale {fmt(MET_ESPERANDO)} MET, que é ficar em pé parado.
                   </p>
                   <p>
-                    Para {fmt(peso)} kg: {formataTempo(resultado.minutosEmCampo)} em campo dão {kc(resultado.kcalEmCampo)} kcal
-                    {resultado.minutosEsperando > 0 && <>, e {formataTempo(resultado.minutosEsperando)} na lateral, {kc(resultado.kcalEsperando)} kcal</>}.
+                    Para {fmt(peso)} kg: {formataTempo(minCampoTela)} em campo dão {Math.round(kcalPorMinuto(jg.met, peso) * minCampoTela).toLocaleString("pt-BR")} kcal
+                    {resultado.minutosEsperando > 0 && <>, e {formataTempo(minLateralTela)} na lateral, {Math.round(kcalPorMinuto(MET_ESPERANDO, peso) * minLateralTela).toLocaleString("pt-BR")} kcal</>}
+                    {" "}— no total, cerca de {kc(resultado.kcal)} kcal.
                   </p>
                   <p>{NOTA_LIQUIDA} Cada lata conta {KCAL_LATA} kcal.</p>
                 </div>

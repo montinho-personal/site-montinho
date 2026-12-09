@@ -33,7 +33,7 @@
  * GOLEIRO NÃO TEM NÚMERO
  *
  * O Compêndio não tem entrada para goleiro. Os estudos de campo mostram
- * que o goleiro percorre cerca de metade da distância do jogador de
+ * que o goleiro corre bem menos que o jogador de
  * linha, mas distância não é MET, e esta calculadora não inventa um. Ela
  * diz isso em vez de devolver um número de linha para quem ficou no gol.
  */
@@ -58,10 +58,24 @@ export const FONTE_COMPENDIO_FUTEBOL: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2024)",
   url: "https://pacompendium.com/sports/",
   resumo:
-    "lista o futebol casual em 7,0 METs, o futebol competitivo em 10,0 METs e, pela primeira vez, o futsal como atividade própria, em 7,8 METs. Não há entrada para goleiro.",
+    "lista o futebol casual em 7,0 METs (código 15610), o futsal em 7,8 METs (15195), o futebol competitivo em 9,5 METs (15605) e ficar em pé parado em 1,3 MET (07040). Não há entrada para goleiro.",
 };
 
-export const FONTES_FUTEBOL: Fonte[] = [FONTE_COMPENDIO_FUTEBOL, FONTE_ACSM];
+/*
+ * O jogo competitivo usa 10,0 METs, que é o valor da edição de 2011 (código
+ * 15605). A auditoria de 09/12/2026 mostrou que a página atribuía o 10,0 à
+ * edição de 2024, que traz 9,5. A atribuição foi corrigida; trocar o valor
+ * para 9,5 é troca de referência e foi levada ao Montinho como proposta.
+ */
+export const FONTE_COMPENDIO_FUTEBOL_2011: Fonte = {
+  rotulo:
+    "Ainsworth BE, Haskell WL, Herrmann SD, et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine & Science in Sports & Exercise, 2011",
+  rotuloCurto: "Compêndio de Atividades Físicas (2011)",
+  url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
+  resumo: "trazia o futebol competitivo em 10,0 METs (código 15605), o valor que a calculadora usa para o jogo competitivo.",
+};
+
+export const FONTES_FUTEBOL: Fonte[] = [FONTE_COMPENDIO_FUTEBOL, FONTE_COMPENDIO_FUTEBOL_2011, FONTE_ACSM];
 
 /* ───────────────────────── Tipos de jogo ───────────────────────── */
 
@@ -102,7 +116,7 @@ export const JOGOS: Jogo[] = [
     nome: "Competitivo",
     met: 10.0,
     comoReconhecer: "Campeonato ou jogo valendo: ritmo alto do começo ao fim, ninguém anda.",
-    origem: "futebol, competitivo",
+    origem: "futebol, competitivo, na edição de 2011; a de 2024 traz 9,5",
   },
 ];
 
@@ -149,7 +163,8 @@ export const PRESETS_MINUTOS = [60, 90, 120] as const;
 export const PELADAS_MAX = 7;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const minutosValidos = (m: number | null): m is number => m !== null && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
+/* Minutos inteiros: com "10,5" o campo e a lateral, arredondados cada um, somavam 11 (auditoria de 09/12/2026). */
+export const minutosValidos = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
 
 /* ───────────────────────── O cálculo ───────────────────────── */
 
@@ -193,7 +208,9 @@ export function calcula(pesoKg: number, minutosNoLocal: number, met: number, tim
 
 /** Latas em meias unidades: "3", "3 e meia". Mais precisão que isso é ruído. */
 export function formataLatas(latas: number): string {
-  const meias = Math.round(latas * 2) / 2;
+  /* Arredonda PARA BAIXO, de meia em meia: "o jogo pagou 3 latas e meia" com 3,36 dizia que a
+     última meia ainda estava paga, e não estava (auditoria de 09/12/2026). */
+  const meias = Math.floor(latas * 2 + 1e-9) / 2;
   if (meias < 0.5) return "menos de meia lata";
   const inteiras = Math.floor(meias);
   const temMeia = meias - inteiras > 0;
@@ -210,8 +227,10 @@ export interface Semana {
 }
 
 export function semana(r: Resultado, peladas: number): Semana {
-  const kcalLiquida = r.kcalLiquida * peladas;
-  return { peladas, kcalLiquida, gramasGordura: (kcalLiquida / KCAL_POR_KG_GORDURA) * 1000 };
+  /* A semana é o jogo como a tela mostra (arredondado) vezes os jogos: 3 × 505 tem de dar 1.515,
+     não 1.510 (auditoria de 09/12/2026). Os gramas seguem a conta sem arredondar. */
+  const kcalLiquida = arredondaKcal(r.kcalLiquida) * peladas;
+  return { peladas, kcalLiquida, gramasGordura: ((r.kcalLiquida * peladas) / KCAL_POR_KG_GORDURA) * 1000 };
 }
 
 /* ───────────────────────── Tabelas estáticas ───────────────────────── */
@@ -259,7 +278,7 @@ export const NOTA_REVEZAMENTO_MEDIA =
   "O revezamento usa a média, como se cada time jogasse uma fatia igual da noite. Na prática, quem ganha fica mais em campo e quem perde fica mais na lateral.";
 
 export const NOTA_GOLEIRO =
-  "O Compêndio de Atividades Físicas não tem medida para goleiro, e esta calculadora não inventa uma. O goleiro percorre cerca de metade da distância do jogador de linha, com poucos piques curtos — o gasto fica bem abaixo do que ela mostraria para a linha.";
+  "O Compêndio de Atividades Físicas não tem medida para goleiro, e esta calculadora não inventa uma. O goleiro corre bem menos que o jogador de linha, com poucos piques curtos — o gasto fica abaixo do que ela mostraria para a linha.";
 
 export const NOTA_LIQUIDA =
   "As latas saem do gasto líquido: o que o jogo acrescentou ao que você gastaria em casa, parado. É a conta honesta para comparar com o que se come e bebe depois.";
