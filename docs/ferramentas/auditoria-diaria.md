@@ -138,6 +138,8 @@ Corrigido (com teste que trava):
 4. Futebol no celular: o resultado aparece uns 650 px abaixo do campo de minutos, depois de jogo, times, posição e frequência; mudar a ordem é decisão de layout.
 5. Graduação das seringas: a afirmação nova ("em algumas, cada risquinho vale 2 unidades; em outras, meia") veio de fontes secundárias e de um catálogo da BD; vale conferir na embalagem de uma seringa vendida no Brasil.
 
+**Resposta do Montinho (09/12/2026):** os itens 2, 3 e 5 do conversor ficam como estão por enquanto. Não reabrir na próxima volta da fila sem ele pedir.
+
 ### 08/12/2026: simulador de emagrecimento e calculadora de calorias no elíptico
 
 Especialistas: nutricionista esportivo (simulador) e fisiologista do exercício (elíptico), os dois sem ver o código; engenheiro de QA no computador e no iPhone 13; revisor de código nos motores.
