@@ -29,8 +29,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 18 | `/ferramentas/calculadora-calorias-eliptico` | 4114 | 66 | 08/12/2026 | Contas certas (19 casos e as 2 tabelas, METs 5,0 e 9,0 conferidos no Compêndio 2024). 13 correções (milhar "1135", minutos decimais, visor arredondado e percentual com outra base, aviso duplicado, FAQ de 90 kg, bicicleta "diferença pequena", intervalado "leves", origem dos METs). Pendente: esteira inclinada com conta híbrida (8,1 contra 7,7 da ACSM) |
 | 19 | `/ferramentas/calculadora-calorias-futebol` | 3907 | 32 | 09/12/2026 | Contas certas (mais de 60 casos e as tabelas; METs 7,0/7,8/1,3 conferidos no Compêndio 2024). 11 correções: semana 1.510 em vez de 3 × 505 = 1.515, "como calculamos" que não fechava, minutos decimais, latas arredondadas para cima, competitivo 10,0 atribuído a 2024 (é de 2011), afirmações sem fonte; pendente de decisão: trocar 10,0 por 9,5. |
 | 20 | `/ferramentas/conversor-mg-ml-u100` | 2560 | 12 | 09/12/2026 | Contas certas (mais de 30 casos, tabela e FAQ). 17 correções de segurança e texto: "1.000" lido como 1 mg, desenho da seringa diferente do resultado, dose pequena com mensagem de "não cabe", "puxe até a 10,4", legenda 0,10 mL para 0,104, "mesma régua", campo de volume contra o FAQ; pendente de decisão: "UI" no título e a lista de peptídeos. |
-| 21 | `/ferramentas/calculadora-calorias-jiu-jitsu` | 2476 | 36 |  |  |
-| 22 | `/ferramentas/relacao-cintura-altura` | 2288 | 19 |  |  |
+| 21 | `/ferramentas/calculadora-calorias-jiu-jitsu` | 2476 | 36 | 10/12/2026 | Contas certas (33 casos na tela e todas as tabelas; METs 5,3/10,3/1,3 conferidos no Compêndio 2024, iguais aos de 2011). 10 correções: partes que não somavam o total (305 + 310 contra 620), "no máximo 0,9 kg" arredondado para cima, minutos decimais, "1 rolas", "— de rola", "ritmo de luta" no lugar de "ritmo moderado", aria-live no bloco inteiro. |
+| 22 | `/ferramentas/relacao-cintura-altura` | 2288 | 19 | 10/12/2026 | Contas certas (mais de 40 casos, os cortes 0,40/0,50/0,60 e as 27 células da tabela; cortes da NICE). 11 correções: "0 cm acima/abaixo" com altura em metros, metade arredondada para cima (87,7 para 175,3), "0x50" e "1e2" aceitos, "passou da metade" com a cintura exatamente na metade, FAQ "acima de 0,5", "previsão" no fechamento, resultado atrás do cabeçalho; teste novo. |
 | 23 | `/ferramentas/calculadora-de-proteina` | 2135 | 4 |  |  |
 | 24 | `/ferramentas/calculadora-calorias-crossfit` | 2098 | 21 |  |  |
 | 25 | `/ferramentas/calculadora-calorias-hyrox` | 2059 | 34 |  |  |
@@ -75,6 +75,61 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 10/12/2026: calculadora de calorias no jiu-jitsu e relação cintura-altura
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício (jiu-jitsu) e avaliador físico (cintura-altura), os dois sem ver o código, e revisor de código para cada uma.
+
+**Jiu-jitsu.** Fonte: Compêndio de Atividades Físicas (15425 artes marciais em ritmo lento, 5,3 METs; 15430 em ritmo moderado, que cita jiu-jitsu, 10,3; 07040 em pé parado, 1,3; os três iguais em 2011 e 2024) e equação da ACSM. 33 casos refeitos à mão, todos iguais à tela, e as tabelas e o FAQ.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 75 min, 4 rolas de 6 com 1 de descanso | 619,2 → 620; líquido 527,4 → 525 | 620; 525 |
+| 70 kg, 60 min, 1 rola | 426,3 → 425 | 425 |
+| 70 kg, 90 min, 8 rolas | 844,0 → 845 | 845 |
+| 250 kg, 75 min | 2.211,4 → 2.210 | 2.210 |
+| 70 kg, 20 min, só técnica | 129,9 → 130 | 130 |
+| 3 aulas por semana, 70 kg, "no máximo" | 0,89 kg → 0,8 | 0,9 (corrigido para 0,8) |
+
+Corrigido (com teste que trava):
+- "305 kcal nos rolas, 310 na técnica" contra 620 no total: agora as partes incluem o descanso e somam o número grande;
+- "no máximo" em kg arredondava para cima (0,89 → 0,9); agora para baixo, e abaixo de 0,1 kg diz "menos de 0,1" (antes "0,0");
+- minutos decimais recusados (6,5 min de rola fazia técnica + rola + descanso somar 76 em aula de 75);
+- resumo do WhatsApp: "1 rolas" e "0 rolas" viraram "1 rola" e "só de técnica";
+- "como calculamos" não mostra mais "— de rola" ou "— de técnica" com parte zero;
+- um rola a mais que reduz o gasto ganhou texto próprio (antes "quase não muda");
+- 15430 descrito como "ritmo moderado" (a página dizia "ritmo de luta");
+- "rola é esforço máximo" virou "esforço alto", com o aviso de que rola duro pode gastar mais que a estimativa;
+- "uma das atividades mais intensas que existem" virou "atividade vigorosa"; a FAQ da arte marcial que mais gasta diz a edição de cada valor e cita entradas mais altas (boxe no ringue 12,3; taekwondo em combate 14,3);
+- aria-live só no total.
+
+**Relação cintura-altura.** Fonte: cortes da NICE (0,4 a 0,49 saudável; 0,5 a 0,59 aumentada; 0,6 ou mais alta), Ashwell, Gunn e Gibson (2012) e Vispute et al. (2011), conferidos no PubMed. Mais de 40 casos, os cortes exatos e as 27 células da tabela: contas e faixas certas.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 80 / 170 | 0,4706 → 0,47 saudável | 0,47 saudável |
+| 85 / 170 | 0,500 → 0,50 aumentada | 0,50 aumentada |
+| 102 / 170 | 0,600 → 0,60 alta | 0,60 alta |
+| 84,9 / 170 | 0,4994 → 0,49 saudável | 0,49 saudável |
+| 110 / "2,20" | exatamente na metade | "0 cm abaixo" (corrigido) |
+| metade de 175,3 | 87,65 | "87,7", já aumentada (corrigido) |
+
+Corrigido (com teste novo, scripts/cintura-altura-test.ts):
+- altura em metros arredondada a 0,01 cm ("2,20" virava 220,00000000000003 e a frase dizia "0 cm abaixo");
+- diferença para a metade em centésimos: 0 vira "exatamente nela";
+- metade mostrada com 2 casas (87,65, não 87,7);
+- "0x50" e "1e2" deixaram de ser aceitos;
+- texto da faixa aumentada: "chegou à metade da altura ou passou dela";
+- FAQ: "resultado de 0,5 ou mais" (antes "acima de 0,5");
+- fechamento fala de "número", não de "previsão";
+- cintura conferida antes da altura; erro some ao corrigir; mensagem diz que a altura vale em cm ou m;
+- resultado não fica mais atrás do cabeçalho fixo; leitor de tela anuncia só número e faixa;
+- "a que mais pesa no risco" virou "ligada a mais risco", com Ashwell 2012; "abdominal não queima a barriga" com Vispute 2011; a página explica que o resultado é cortado em duas casas.
+
+**Pendente de decisão do Montinho (não mudei):**
+1. Cintura-altura: a faixa aumentada não sugere conversar com um médico (só a alta sugere), e o FAQ diz que 0,5 ou mais já é motivo. Uniformizar para qual lado?
+2. Cintura-altura: as recomendações 1.9.14 e 1.9.15 da NICE citadas na página não puderam ser abertas (nice.org.uk bloqueado neste ambiente). Vale conferir.
+3. A calculadora de artes marciais (fila, linha 28) também descreve o 10,3 como "ritmo de luta"; corrijo quando ela chegar na fila.
 
 ### 09/12/2026: calculadora de calorias no futebol e conversor mg/mL/U-100
 

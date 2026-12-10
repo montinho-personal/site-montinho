@@ -38,6 +38,8 @@ import {
   pesoValido,
   rolaValido,
   rolasValidos,
+  partesNaTela,
+  kgTeto,
 } from "@/lib/jiujitsu";
 
 /**
@@ -67,7 +69,7 @@ const chip = (ativo: boolean) =>
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** Kcal arredondada e com ponto de milhar. */
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kg = kgTeto;
 
 export default function CalculadoraJiuJitsu({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -124,7 +126,7 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
     }
   }, [temResultado, placement, nRolas, vezes]);
 
-  const resumoWhats = resultado ? `${formataTempo(resultado.minutosAula)} de jiu-jitsu com ${resultado.rolas} rolas ≈ ${kc(resultado.kcal)} kcal` : null;
+  const resumoWhats = resultado ? `${formataTempo(resultado.minutosAula)} de jiu-jitsu ${resultado.rolas === 0 ? "só de técnica" : `com ${resultado.rolas} ${resultado.rolas === 1 ? "rola" : "rolas"}`} ≈ ${kc(resultado.kcal)} kcal` : null;
   const linhasShare = resultado ? [`${formataTempo(resultado.minutosAula)} de jiu-jitsu`, `${resultado.rolas} ${resultado.rolas === 1 ? "rola" : "rolas"}`, `≈ ${kc(resultado.kcal)} kcal`] : [];
   const idc = (s: string) => `${s}-jj-${placement}`;
 
@@ -182,12 +184,12 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
         </div>
         <div>
           <label htmlFor={idc("rola")} className="block text-gray-300 text-sm font-medium mb-2">Min/rola</label>
-          <input id={idc("rola")} type="text" inputMode="decimal" autoComplete="off" value={rolaTexto}
+          <input id={idc("rola")} type="text" inputMode="numeric" autoComplete="off" value={rolaTexto}
             onChange={(e) => setRolaTexto(e.target.value)} className={`w-full ${campo}`} />
         </div>
         <div>
           <label htmlFor={idc("desc")} className="block text-gray-300 text-sm font-medium mb-2">Descanso</label>
-          <input id={idc("desc")} type="text" inputMode="decimal" autoComplete="off" value={descansoTexto}
+          <input id={idc("desc")} type="text" inputMode="numeric" autoComplete="off" value={descansoTexto}
             onChange={(e) => setDescansoTexto(e.target.value)} className={`w-full ${campo}`} />
         </div>
       </div>
@@ -215,20 +217,20 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
         </div>
       </div>
 
-      <div aria-live="polite">
+      <div>
         {resultado && pesoOk && kgMes !== null && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
             <div className="grid gap-4 sm:grid-cols-2 mb-5">
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado da aula</p>
-                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
+                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h} aria-live="polite" aria-atomic="true" data-testid="total-jiujitsu">
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
                   {resultado.rolas === 0
                     ? "só técnica, sem rola"
-                    : `${kc(resultado.kcalRola)} kcal nos rolas, ${kc(resultado.kcalTecnica)} na técnica`}
+                    : (() => { const p = partesNaTela(resultado); return `${p.rola.toLocaleString("pt-BR")} kcal nos rolas, ${p.tecnica.toLocaleString("pt-BR")} na técnica${p.descanso > 0 ? ` e ${p.descanso.toLocaleString("pt-BR")} no descanso` : ""}`; })()}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -249,6 +251,8 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
                 A mesma aula só com técnica gastaria cerca de {kc(semRola.kcal)} kcal.{" "}
                 {extra >= ROLA_EXTRA_MINIMO
                   ? <>Cada rola a mais, na mesma duração, soma só cerca de {kc(extra)} kcal — o rola gasta o dobro por minuto, mas é curto.</>
+                  : extra <= -ROLA_EXTRA_MINIMO
+                  ? <>Com rolas de {formataTempo(rola!)} e {formataTempo(descanso!)} de descanso, um rola a mais até reduz o gasto, em cerca de {kc(-extra)} kcal — o descanso entre eles gasta menos que a técnica que ele substitui.</>
                   : <>Com rolas de {formataTempo(rola!)} e {formataTempo(descanso!)} de descanso, um rola a mais quase não muda o gasto — o descanso entre eles gasta menos que a técnica que ele substitui.</>}{" "}
                 Quem quer gastar mais precisa de mais aulas, não de emendar rolas.
               </p>
@@ -268,11 +272,14 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. Técnica e drill valem {metF(MET_TECNICA)} METs
                     (artes marciais em ritmo lento de treino, no Compêndio de Atividades Físicas); o rola vale {metF(MET_ROLA)} (artes
-                    marciais em ritmo de luta); o descanso entre rolas vale {metF(MET_DESCANSO)}, que é ficar em pé.
+                    marciais em ritmo moderado, a entrada que cita o jiu-jitsu); o descanso entre rolas vale {metF(MET_DESCANSO)}, que é ficar em pé.
                   </p>
                   <p>
-                    Na sua aula: {formataTempo(resultado.minutosTecnica)} de técnica, {formataTempo(resultado.minutosRola)} de rola
-                    {resultado.minutosDescanso > 0 && <> e {formataTempo(resultado.minutosDescanso)} de descanso</>}.
+                    Na sua aula: {[
+                      resultado.minutosTecnica > 0 ? `${formataTempo(resultado.minutosTecnica)} de técnica` : null,
+                      resultado.minutosRola > 0 ? `${formataTempo(resultado.minutosRola)} de rola` : null,
+                      resultado.minutosDescanso > 0 ? `${formataTempo(resultado.minutosDescanso)} de descanso` : null,
+                    ].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " e $1")}.
                   </p>
                   <p>Os quilos saem do gasto líquido da semana, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa parte do gasto.</p>
                 </div>

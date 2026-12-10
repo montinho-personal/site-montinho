@@ -9,7 +9,7 @@
  * Uma aula de jiu-jitsu tem duas atividades muito diferentes: técnica e
  * drill, com explicação e repetição, e o rola, que é luta de verdade. O
  * Compêndio mede as duas em separado — artes marciais em ritmo lento de
- * treino, 5,3 METs, e em ritmo de luta, 10,3. O artigo `jiu-jitsu-emagrece`
+ * treino, 5,3 METs, e em ritmo moderado (a entrada que cita o jiu-jitsu), 10,3. O artigo `jiu-jitsu-emagrece`
  * já organiza as aulas pelo número de rolas. A calculadora pergunta a
  * duração da aula, quantos rolas e de quantos minutos, e trata o resto
  * como técnica.
@@ -53,7 +53,7 @@ export const FONTE_COMPENDIO_JIU: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2011)",
   url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
   resumo:
-    "mede as artes marciais em ritmo lento de treino em 5,3 METs e em ritmo de luta — jiu-jitsu, judô, caratê, muay thai — em 10,3 METs.",
+    "mede as artes marciais em ritmo lento de treino em 5,3 METs (código 15425) e em ritmo moderado — que cita jiu-jitsu, judô, caratê e muay thai — em 10,3 METs (15430). Os dois valores são os mesmos na edição de 2024. Ficar em pé parado vale 1,3 MET (07040).",
 };
 
 export const FONTES_JIU: Fonte[] = [FONTE_COMPENDIO_JIU, FONTE_ACSM, FONTE_HALL];
@@ -62,7 +62,7 @@ export const FONTES_JIU: Fonte[] = [FONTE_COMPENDIO_JIU, FONTE_ACSM, FONTE_HALL]
 
 /** Técnica, drill e aquecimento: artes marciais em ritmo lento de treino. */
 export const MET_TECNICA = 5.3;
-/** Rola: artes marciais em ritmo de luta. */
+/** Rola: artes marciais em ritmo moderado (15430), que é o que o Compêndio usa para luta de jiu-jitsu. */
 export const MET_ROLA = 10.3;
 /** Descanso entre rolas: em pé, parado. */
 export const MET_DESCANSO = 1.3;
@@ -84,10 +84,29 @@ export const DESCANSO_PADRAO = 1;
 export const VEZES_SEMANA = [1, 2, 3, 4, 5] as const;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const aulaValida = (m: number | null): m is number => m !== null && m >= AULA_MIN && m <= AULA_MAX;
+/* Minutos inteiros: com "6,5" a técnica, o rola e o descanso, arredondados cada um, somavam 76 em aula de 75 (auditoria de 10/12/2026). */
+export const aulaValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= AULA_MIN && m <= AULA_MAX;
 export const rolasValidos = (r: number | null): r is number => r !== null && Number.isInteger(r) && r >= 0 && r <= ROLAS_MAX;
-export const rolaValido = (m: number | null): m is number => m !== null && m >= ROLA_MIN_MIN && m <= ROLA_MIN_MAX;
-export const descansoValido = (m: number | null): m is number => m !== null && m >= 0 && m <= DESCANSO_MAX;
+export const rolaValido = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= ROLA_MIN_MIN && m <= ROLA_MIN_MAX;
+export const descansoValido = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= 0 && m <= DESCANSO_MAX;
+
+/**
+ * As partes da aula como a tela mostra: rola e descanso arredondados ao inteiro, e a técnica
+ * fica com o que sobra do total arredondado. Assim "X nos rolas, Y na técnica e Z no descanso"
+ * soma o número grande (auditoria de 10/12/2026: 305 + 310 contra 620).
+ */
+export function partesNaTela(r: { kcal: number; kcalRola: number; kcalDescanso: number }) {
+  const total = arredondaKcal(r.kcal);
+  const rola = Math.round(r.kcalRola);
+  const descanso = Math.round(r.kcalDescanso);
+  return { total, rola, descanso, tecnica: total - rola - descanso };
+}
+
+/** "No máximo X kg": arredonda para baixo, para o teto nunca passar da conta. */
+export function kgTeto(kg: number): string {
+  if (kg < 0.1) return "menos de 0,1";
+  return (Math.floor(kg * 10 + 1e-9) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
 
 /* ───────────────────────── O cálculo ───────────────────────── */
 
@@ -199,7 +218,7 @@ export const NOTA_SEM_PERDA_LOCALIZADA =
   "Nenhum treino escolhe de onde o corpo tira gordura. O jiu-jitsu aumenta o gasto da semana; onde a gordura sai primeiro é decidido por genética e hormônio.";
 
 export const NOTA_SEGURANCA =
-  "Rola é esforço máximo em rounds. Com alguma condição cardiovascular, ou voltando depois de muito tempo parado, converse com quem acompanha você antes de emendar rolas.";
+  "Rola é esforço alto em rounds, e um rola duro pode gastar mais do que esta estimativa, que usa o ritmo moderado do Compêndio. Com alguma condição cardiovascular, ou voltando depois de muito tempo parado, converse com quem acompanha você antes de emendar rolas.";
 
 /* ───────────────────────── Artigos ───────────────────────── */
 

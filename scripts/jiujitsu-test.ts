@@ -9,6 +9,7 @@ import {
   ARTIGOS_COM_CALCULADORA_JIU, MET_DESCANSO, MET_ROLA, MET_TECNICA, aulaValida, calcula, descansoValido, kcalPorRolaExtra, kgPorMes,
   ROLA_EXTRA_MINIMO, pesoValido, rolaValido, rolasValidos, tabelaCenarios,
 } from "../lib/jiujitsu";
+import { partesNaTela as _partes, kgTeto as _kgTeto, calcula as _calc, kgPorMes as _kgMes, aulaValida as _aulaOk, rolaValido as _rolaOk, descansoValido as _descOk } from "../lib/jiujitsu";
 import { ARTIGOS_COM_CALCULADORA_ATIVIDADES, ATIVIDADES } from "../lib/atividades";
 import { CANONICA } from "../lib/ferramentas/canonica";
 import { NOME, ROTA } from "../lib/ferramentas/pos-resultado";
@@ -81,6 +82,30 @@ const titulo = pag.match(/title: "([^"]+)"/)![1];
 const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
+
+console.log("\nAUDITORIA DE 10/12/2026");
+{
+  const r1 = _calc(70, 75, 4, 6, 1)!;
+  const p1 = _partes(r1);
+  ok("70 kg, 75 min, 4×6/1: total 620 e as partes somam 620 (era 305 + 310 = 615)", p1.total === 620 && p1.rola + p1.tecnica + p1.descanso === 620, JSON.stringify(p1));
+  const r2 = _calc(90, 90, 8, 6, 1)!;
+  const p2 = _partes(r2);
+  ok("90 kg, 90 min, 8 rolas: partes somam o total (era 780 + 290 contra 1.085)", p2.rola + p2.tecnica + p2.descanso === p2.total);
+  ok("'no máximo' arredonda para baixo: 0,8904 kg → 0,8", _kgTeto(0.8904) === "0,8");
+  ok("1,187 → 1,1 e 1,696 → 1,6", _kgTeto(1.187) === "1,1" && _kgTeto(1.696) === "1,6");
+  ok("abaixo de 0,1 kg: 'menos de 0,1' (era '0,0')", _kgTeto(0.025) === "menos de 0,1");
+  ok("3 aulas típicas a 70 kg: no máximo 0,8 kg/mês", _kgTeto(_kgMes(r1, 3)) === "0,8", _kgTeto(_kgMes(r1, 3)));
+  ok("minutos decimais recusados (aula, rola e descanso)", !_aulaOk(75.5) && !_rolaOk(6.5) && !_descOk(1.5) && _aulaOk(75) && _rolaOk(6) && _descOk(0));
+  const comp = readFileSync("components/jiujitsu/CalculadoraJiuJitsu.tsx", "utf8");
+  ok("aria-live só no total", !/<div aria-live="polite">/.test(comp) && /aria-live="polite" aria-atomic="true" data-testid="total-jiujitsu"/.test(comp));
+  ok("WhatsApp: '1 rola' no singular e 'só de técnica' com 0", /rolas === 0 \? "só de técnica"/.test(comp) && /rolas === 1 \? "rola" : "rolas"/.test(comp));
+  ok("'como calculamos' não mostra '— de rola' com parte zero", /minutosRola > 0 \?/.test(comp) && /minutosTecnica > 0 \?/.test(comp));
+  ok("rola a mais que reduz o gasto tem texto próprio", /até reduz o gasto/.test(comp));
+  const lib = readFileSync("lib/jiujitsu.ts", "utf8");
+  ok("15430 descrito como ritmo moderado, não 'ritmo de luta'", !/ritmo de luta/.test(lib + comp) && /ritmo moderado/.test(lib));
+  const pg = readFileSync("app/ferramentas/calculadora-calorias-jiu-jitsu/page.tsx", "utf8");
+  ok("FAQ sem 'das atividades mais intensas que existem'", !/mais intensas que existem/.test(pg));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

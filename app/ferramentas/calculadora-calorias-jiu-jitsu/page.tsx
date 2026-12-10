@@ -20,6 +20,7 @@ import {
   kcalPorRolaExtra,
   kgPorMes,
   tabelaCenarios,
+  kgTeto,
 } from "@/lib/jiujitsu";
 import { aula as aulaBoxe } from "@/lib/boxe";
 
@@ -86,7 +87,7 @@ const DUAS_10 = calcula(PESO_PADRAO, 120, 10, ROLA_PADRAO, DESCANSO_PADRAO)!;
 const QUATRO = kgPorMes(TIPICA, 4);
 const mil = (n: number) => n.toLocaleString("pt-BR");
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kg = kgTeto;
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
 
 const faq: ItemFAQ[] = [
@@ -100,11 +101,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Jiu-jitsu queima muitas calorias?",
-    answer: `O rola, sim: com ${metF(MET_ROLA)} METs no Compêndio de Atividades Físicas, é uma das atividades mais intensas que existem. A aula inteira gasta menos, porque boa parte dela é técnica (${metF(MET_TECNICA)} METs) e pausa. O que mais aumenta o gasto é treinar mais vezes por semana.`,
+    answer: `O rola, sim: com ${metF(MET_ROLA)} METs no Compêndio de Atividades Físicas, é atividade vigorosa, bem acima dos 6 METs que marcam esse nível. A aula inteira gasta menos, porque boa parte dela é técnica (${metF(MET_TECNICA)} METs) e pausa. O que mais aumenta o gasto é treinar mais vezes por semana.`,
   },
   {
     question: "Qual é a arte marcial que mais queima calorias?",
-    answer: `Minuto a minuto, o rola do jiu-jitsu (${metF(MET_ROLA)} METs) fica acima do sparring de boxe (${metF(SPAR_BOXE.met)}) e do saco de pancada (${metF(SACO_BOXE.met)}), pelo Compêndio de Atividades Físicas. Numa aula real, com técnica e pausas, a diferença entre as lutas diminui: pesa mais quanto tempo você passa lutando e quantas vezes treina na semana.`,
+    answer: `Minuto a minuto, o rola do jiu-jitsu (${metF(MET_ROLA)} METs) fica acima do sparring de boxe (${metF(SPAR_BOXE.met)}) e do saco de pancada (${metF(SACO_BOXE.met)}), pelo Compêndio de Atividades Físicas (o jiu-jitsu com o mesmo valor nas edições de 2011 e 2024; o boxe, na de 2024). O Compêndio tem entradas ainda mais altas, como luta de boxe no ringue (12,3 METs) e simulação de combate de taekwondo (14,3). Numa aula real, com técnica e pausas, a diferença entre as lutas diminui: pesa mais quanto tempo você passa lutando e quantas vezes treina na semana.`,
   },
   {
     question: "Qual é a tabela de MET do jiu-jitsu?",
