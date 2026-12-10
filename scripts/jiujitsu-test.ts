@@ -100,6 +100,8 @@ console.log("\nAUDITORIA DE 10/12/2026");
   ok("aria-live só no total", !/<div aria-live="polite">/.test(comp) && /aria-live="polite" aria-atomic="true" data-testid="total-jiujitsu"/.test(comp));
   ok("WhatsApp: '1 rola' no singular e 'só de técnica' com 0", /rolas === 0 \? "só de técnica"/.test(comp) && /rolas === 1 \? "rola" : "rolas"/.test(comp));
   ok("'como calculamos' não mostra '— de rola' com parte zero", /minutosRola > 0 \?/.test(comp) && /minutosTecnica > 0 \?/.test(comp));
+  ok("partes zeradas não aparecem ('0 na técnica')", /p\.tecnica > 0 \?/.test(comp));
+  ok("'rola a mais' só quando outro rola cabe na aula", /cabeOutroRola = resultado \? resultado\.minutosTecnica >= rola! \+ descanso!/.test(comp));
   ok("rola a mais que reduz o gasto tem texto próprio", /até reduz o gasto/.test(comp));
   const lib = readFileSync("lib/jiujitsu.ts", "utf8");
   ok("15430 descrito como ritmo moderado, não 'ritmo de luta'", !/ritmo de luta/.test(lib + comp) && /ritmo moderado/.test(lib));

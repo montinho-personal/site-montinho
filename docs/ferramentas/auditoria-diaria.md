@@ -101,7 +101,8 @@ Corrigido (com teste que trava):
 - 15430 descrito como "ritmo moderado" (a página dizia "ritmo de luta");
 - "rola é esforço máximo" virou "esforço alto", com o aviso de que rola duro pode gastar mais que a estimativa;
 - "uma das atividades mais intensas que existem" virou "atividade vigorosa"; a FAQ da arte marcial que mais gasta diz a edição de cada valor e cita entradas mais altas (boxe no ringue 12,3; taekwondo em combate 14,3);
-- aria-live só no total.
+- aria-live só no total;
+- parte zerada não aparece ("0 na técnica"), e a frase do "rola a mais" só aparece quando outro rola ainda cabe na aula.
 
 **Relação cintura-altura.** Fonte: cortes da NICE (0,4 a 0,49 saudável; 0,5 a 0,59 aumentada; 0,6 ou mais alta), Ashwell, Gunn e Gibson (2012) e Vispute et al. (2011), conferidos no PubMed. Mais de 40 casos, os cortes exatos e as 27 células da tabela: contas e faixas certas.
 

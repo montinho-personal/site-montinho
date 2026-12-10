@@ -100,6 +100,8 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
   const kgMes = resultado ? kgPorMes(resultado, vezes) : null;
   const semRola = resultado && resultado.rolas > 0 ? calcula(peso!, aula!, 0, rola!, descanso!) : null;
   const extra = resultado ? kcalPorRolaExtra(peso!, rola!, descanso!) : 0;
+  /* A frase do "rola a mais" só faz sentido se outro rola (com o descanso antes dele) ainda cabe na técnica. */
+  const cabeOutroRola = resultado ? resultado.minutosTecnica >= rola! + descanso! : false;
 
   useEffect(() => {
     const el = raiz.current;
@@ -230,7 +232,7 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
                 <p className="text-gray-400 text-sm mt-2">
                   {resultado.rolas === 0
                     ? "só técnica, sem rola"
-                    : (() => { const p = partesNaTela(resultado); return `${p.rola.toLocaleString("pt-BR")} kcal nos rolas, ${p.tecnica.toLocaleString("pt-BR")} na técnica${p.descanso > 0 ? ` e ${p.descanso.toLocaleString("pt-BR")} no descanso` : ""}`; })()}
+                    : (() => { const p = partesNaTela(resultado); const itens = [`${p.rola.toLocaleString("pt-BR")} kcal nos rolas`, p.tecnica > 0 ? `${p.tecnica.toLocaleString("pt-BR")} na técnica` : null, p.descanso > 0 ? `${p.descanso.toLocaleString("pt-BR")} no descanso` : null].filter(Boolean) as string[]; return itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens[itens.length - 1]}` : itens[0]; })()}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -249,7 +251,9 @@ export default function CalculadoraJiuJitsu({ placement }: { placement: string }
             {semRola && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-rola">
                 A mesma aula só com técnica gastaria cerca de {kc(semRola.kcal)} kcal.{" "}
-                {extra >= ROLA_EXTRA_MINIMO
+                {!cabeOutroRola
+                  ? <>Nessa aula não cabe outro rola: a técnica que sobra é menor que um rola e o descanso antes dele.</>
+                  : extra >= ROLA_EXTRA_MINIMO
                   ? <>Cada rola a mais, na mesma duração, soma só cerca de {kc(extra)} kcal — o rola gasta o dobro por minuto, mas é curto.</>
                   : extra <= -ROLA_EXTRA_MINIMO
                   ? <>Com rolas de {formataTempo(rola!)} e {formataTempo(descanso!)} de descanso, um rola a mais até reduz o gasto, em cerca de {kc(-extra)} kcal — o descanso entre eles gasta menos que a técnica que ele substitui.</>
