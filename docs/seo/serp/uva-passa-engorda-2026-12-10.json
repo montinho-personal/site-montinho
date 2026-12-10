@@ -1,0 +1,114 @@
+[
+  {
+    "busca": "uva passa engorda",
+    "data": "2026-12-10",
+    "aparelho": "mobile",
+    "local": "Sao Paulo,State of Sao Paulo,Brazil",
+    "autocompletar": [
+      "uva passa engorda muito",
+      "uva passa engorda calorias",
+      "uva passa seca engorda",
+      "uva passa preta engorda",
+      "uva passa branca engorda",
+      "uva passa faz engordar",
+      "uva passa para engordar",
+      "google uva passa engorda",
+      "uva passa ajuda engordar",
+      "uva passa com amendoim engorda",
+      "granola com uva passa engorda",
+      "uva passa na salada engorda",
+      "benefícios da uva passa engorda",
+      "uva passa e ameixa seca engorda",
+      "iogurte natural com uva passa engorda"
+    ],
+    "perguntas": [
+      "Quanto de uva passa eu posso comer por dia?",
+      "Qual é a fruta mais calórica?",
+      "Quantas calorias tem 1 colher de sopa de uva passa?",
+      "O que é mais calórico, banana ou uva?"
+    ],
+    "outras_pesquisas": [],
+    "visao_de_ia": {
+      "texto": [
+        "A uva-passa não engorda sozinha, mas pode favorecer o ganho de peso se você comer em excesso .",
+        "Como ela é uma uva desidratada, perde a água e concentra o açúcar e as calorias. Por isso, uma porção pequena já tem bastante energia.",
+        "O que você precisa saber",
+        "Calorias: cerca de 290 a 300 kcal a cada 100g.",
+        "Porção moderada: algo em torno de 1 a 2 colheres de sopa costuma caber bem numa rotina equilibrada.",
+        "Saciedade: como perdeu água e ocupa menos volume no estômago que a uva fresca, é fácil passar do ponto se você comer direto do pacote.",
+        "Benefícios: tem fibras, antioxidantes e minerais (como potássio e ferro), além de ajudar a matar a vontade de doce sem precisar de açúcar refinado.",
+        "Como encaixar sem pesar",
+        "Misture em saladas, arroz, farofas ou aveia para ajudar no controle da porção e da glicemia.",
+        "Evite comer \"no punhado\" enquanto assiste TV ou cozinha.",
+        "Qual é o seu objetivo hoje — emagrecer, manter o peso ou ganhar massa? Se quiser, me diga também como você costuma consumir (no dia a dia, no pré-treino ou em receitas) para ajustarmos as porções."
+      ],
+      "fontes": [
+        {
+          "fonte": "Globo",
+          "endereco": "https://receitas.globo.com/blog/alimentacao-e-saude/beneficios-da-uva-passa-descubra-curiosidades-sobre-a-fruta.ghtml"
+        },
+        {
+          "fonte": "Instagram",
+          "endereco": "https://www.instagram.com/reel/DdpKOkMPYOl/"
+        },
+        {
+          "fonte": "ge",
+          "endereco": "https://ge.globo.com/eu-atleta/nutricao/guia/2023/12/22/uva-passa-engorda-beneficios-e-maleficios-da-polemica-fruta-seca.ghtml"
+        },
+        {
+          "fonte": "Tua Saúde",
+          "endereco": "https://www.tuasaude.com/uva-passa/"
+        },
+        {
+          "fonte": "Assine Abril",
+          "endereco": "https://boaforma.abril.com.br/coluna/boa-forma-responde/uva-passa-engorda/"
+        },
+        {
+          "fonte": "www.montinhopersonal.com.br",
+          "endereco": "https://www.montinhopersonal.com.br/blog/uva-passa-engorda"
+        },
+        {
+          "fonte": "YouTube",
+          "endereco": "https://www.youtube.com/shorts/qsEJZpBnpmM"
+        }
+      ]
+    },
+    "organicos": [
+      {
+        "posicao": 1,
+        "titulo": "Uva Passa, por que não? - Nutritécnica",
+        "endereco": "https://www.nutritecnica.com.br/post/uva-passa-por-que-n%C3%A3o"
+      },
+      {
+        "posicao": 2,
+        "titulo": "Quatro motivos para incluir a uva-passa em sua dieta",
+        "endereco": "https://artritereumatoide.blog.br/quatro-motivos-para-incluir-a-uva-passa-em-sua-dieta/"
+      },
+      {
+        "posicao": 3,
+        "titulo": "Armazém - Você sabia que acrescentar uva passa à dieta tem efeito positivo nos lípides ...",
+        "endereco": "https://www.facebook.com/armazemsaovito/photos/voc%C3%AA-sabia-que-acrescentar-uva-passa-%C3%A0-dieta-tem-efeito-positivo-nos-l%C3%ADpides-san/5855315927859239/"
+      },
+      {
+        "posicao": 4,
+        "titulo": "Uva passa: saiba benefícios e melhor maneira de incluir no cardápio",
+        "endereco": "https://www.portalmulheramazonica.com.br/site/noticia/uva-passa--saiba-beneficios-e-melhor-maneira-de-incluir-no-cardapio/"
+      },
+      {
+        "posicao": 5,
+        "titulo": "A polêmica da uva passa: com ou sem?",
+        "endereco": "https://drrondo.com/a-polemica-da-uva-passa-com-ou-sem/"
+      },
+      {
+        "posicao": 6,
+        "titulo": "Você comendo uva passa ou tâmara achando que é “levezinho” só porque é natural… Existe um erro muito comum no processo de emagrecimento ou hipertrofia",
+        "endereco": "https://www.instagram.com/p/Db_yVxkzOIJ/"
+      },
+      {
+        "posicao": 7,
+        "titulo": "Uva passa ajuda a manter a saciedade por mais tempo?",
+        "endereco": "https://minhasaude.proteste.org.br/uva-passa-ajuda-a-manter-a-saciedade-por-mais-tempo/"
+      }
+    ]
+  }
+]
