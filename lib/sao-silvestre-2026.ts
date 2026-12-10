@@ -529,12 +529,12 @@ ${FONTES_SS}`,
       "Quando e onde retirar o kit da 101ª São Silvestre, o que vem em cada kit e o que levar para não perder a viagem.",
     category: "Treinamento",
     date: "2026-10-05",
-    updatedAt: "2026-10-22",
+    updatedAt: "2026-12-10",
     readTime: "4 min",
     author: AUTOR,
     tags: ["São Silvestre", "São Silvestre 2026", "kit", "retirada do kit", "corrida de rua"],
     content: `<img src="/blog-images/retirada-kit-sao-silvestre-2026-capa.webp" alt="Capa: retirada do kit da São Silvestre 2026" title="Retirada do kit da São Silvestre 2026 — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;margin:0 0 2rem" />
-<blockquote><p><strong>Datas, horários e local confirmados no regulamento oficial da 101ª edição.</strong> Última verificação: 22 de outubro de 2026.</p></blockquote>
+<blockquote><p><strong>Datas, horários e local confirmados no regulamento oficial da 101ª edição.</strong> Última verificação: 10 de dezembro de 2026.</p></blockquote>
 <p>Quem se inscreveu na <strong>101ª São Silvestre</strong> precisa retirar o kit antes da prova: é nele que vem o número de peito com o chip, sem o qual não dá para correr. A prova é na quinta-feira, <strong>31 de dezembro de 2026</strong>.</p>
 
 <h2>Datas e horários da retirada do kit</h2>
@@ -553,6 +553,7 @@ ${FONTES_SS}`,
 <li><strong>Intermediário (R$ 459,90):</strong> o do básico mais uma camiseta finisher.</li>
 <li><strong>Premium (R$ 1.039,90):</strong> camiseta, camiseta finisher, corta-vento, porta-tênis, chinelo, boné e número de peito, além de serviços na feira e na arena da prova.</li>
 </ul>
+<p><strong>A medalha de 2026</strong> foi divulgada pela organização em 12 de novembro: pela primeira vez combina detalhes dourados e prateados, traz a frase "A primeira dos próximos cem anos" na fita e o percurso de 15 km em alto-relevo no verso, sobre o mapa de São Paulo (<a href="https://www.gazetaesportiva.com/sao-silvestre-conteudo/sao-silvestre-revela-medalha-da-101a-edicao-e-aposta-em-novo-visual/" target="_blank" rel="noopener noreferrer">Gazeta Esportiva</a>). Ela não vem no kit: é entregue depois da chegada.</p>
 <p>Detalhes da inscrição no <a href="/blog/inscricao-sao-silvestre-2026">guia da inscrição da São Silvestre 2026</a>.</p>
 
 <h2>O que levar na retirada</h2>
@@ -576,13 +577,14 @@ ${FONTES_SS}`,
 
 <h2>Não se compare</h2>
 <p>Cada um tem a própria genética, rotina e história. Na São Silvestre tem gente que corre para ganhar e gente que caminha boa parte do trajeto, e as duas terminam a prova. Se quiser ajuda para chegar bem em 31/12, <a href="/consultoria-online">conheça o acompanhamento</a> ou fale comigo pelo WhatsApp no fim da página.</p>
-<p><small>Fontes: regulamento oficial da 101ª São Silvestre (datas, horários, local, retirada por terceiros e troca de titularidade), FAQ oficial (confirmação de inscrição) e Esportividade (itens de cada kit).</small></p>
+<p><small>Fontes: regulamento oficial da 101ª São Silvestre (datas, horários, local, retirada por terceiros e troca de titularidade), FAQ oficial (confirmação de inscrição) e Esportividade (itens de cada kit) e Gazeta Esportiva, da Fundação Cásper Líbero, organizadora da prova (medalha).</small></p>
 `,
     faq: [
       { question: "Quando é a retirada do kit da São Silvestre 2026?", answer: "Pelo regulamento, de 26 a 29 de dezembro, das 9h às 20h, e em 30 de dezembro, das 9h às 18h." },
       { question: "Onde retirar o kit da São Silvestre?", answer: "No prédio da Fundação Bienal (Pavilhão Ciccillo Matarazzo), dentro do Parque Ibirapuera, em São Paulo." },
       { question: "Dá para retirar o kit no dia da prova?", answer: "Não. O regulamento proíbe a entrega no dia da prova; o último dia é 30 de dezembro, das 9h às 18h." },
       { question: "Outra pessoa pode retirar meu kit?", answer: "Pode. Ela leva o documento original com foto dela e uma cópia simples do seu documento, que pode ser foto no celular." },
+      { question: "Como é a medalha da São Silvestre 2026?", answer: "Divulgada em 12 de novembro, combina pela primeira vez detalhes dourados e prateados, tem a frase \"A primeira dos próximos cem anos\" na fita e o percurso de 15 km em alto-relevo no verso. É entregue a quem conclui a prova, não na retirada do kit." },
       { question: "Dá para trocar o titular da inscrição?", answer: "Sim, só no dia da retirada do kit, com taxa de R$ 100." },
     ],
   },
