@@ -2603,3 +2603,21 @@ Evidência: `docs/seo/serp/polichinelo-emagrece-2026-12-09.json` (SerpApi, celul
 **Ficou de fora e vale pauta:** nada novo. "Emagrece rápido" e "emagrece muito" não cabem (promessa).
 
 **Viram seção (2 por dia):** nenhum aplicado. Os 3 itens que sobram na seção 2 da pauta continuam travados por falta de fonte (mensalidades de Alphaville, diária da Gaviões e da Bluefit, sopa de macarrão).
+
+## 2026-12-10 (rotina diária) — Revisão de `uva-passa-engorda` (escolhido pelo Search Console)
+
+Fila de revisões vazia; escolhido pelo Search Console (28 dias): 4.980 impressões, 1 clique, posição 10,1, sem pesquisa anterior. Buscas do GSC: "uva passa engorda" (1.074), "uvas passas engorda" (438), "uva passas engorda" (221), "passas engorda" (108), "comer uva engorda" (57), "quantas calorias tem uva" (38).
+
+Evidência: `docs/seo/serp/uva-passa-engorda-2026-12-10.json` (SerpApi, celular, São Paulo, busca "uva passa engorda"; 2 da cota; visão de IA veio na primeira chamada).
+
+- Autocompletar: ✅ muito, calorias, seca, faz engordar (já cobertos); ✅ "para engordar" e "ajuda engordar" (seção nova); ✅ "na salada", "granola com", "iogurte natural com" (a seção de dieta já fala de misturar a uma refeição); ❌ preta e branca (sem dado separado de fonte confiável); ❌ "com amendoim", "e ameixa seca" (outros alimentos; não cabem sem tabela própria); ❌ "google uva passa engorda" (ruído).
+- PAA: ✅ "Quanto de uva passa eu posso comer por dia?" (seção nova: não há quantidade oficial; medidas do IBGE); ✅ "Quantas calorias tem 1 colher de sopa de uva passa?" (18 g, cerca de 54 kcal, IBGE + valor do artigo); ✅ "O que é mais calórico, banana ou uva?" (TACO: banana prata 98, nanica 92, uva Itália 53); ❌ "Qual é a fruta mais calórica?" (assunto de outro artigo; vai à pauta).
+- Outras pesquisas: nenhuma veio.
+- Visão de IA: "não engorda sozinha, mas pode favorecer o ganho de peso se comer em excesso"; 290 a 300 kcal em 100 g; porção de 1 a 2 colheres de sopa; saciedade menor que a da uva fresca. Cita Globo, Instagram, ge, Tua Saúde, Abril, **este artigo** e YouTube. O artigo já respondia do mesmo jeito; ganhou a colher de sopa com o peso do IBGE.
+- Quem ranqueia: Nutritécnica, blog de artrite, Facebook, portal regional, Dr. Rondó, Instagram, Proteste. O site não aparece entre os 7 orgânicos do celular, apesar de citado na visão de IA. Concorrência fraca (rede social e blogs sem tabela).
+
+**Mudou no texto:** seções novas "Quanto de uva passa posso comer por dia?", "O que é mais calórico, banana ou uva?" e "Uva passa ajuda a engordar?"; tabela com 1 passa, 1 e 2 colheres de sopa cheias; 4 FAQs novas; fontes atualizadas (IBGE colher e unidade; TACO bananas). `updatedAt` 2026-12-10.
+
+**Ficou de fora e vale pauta:** "Qual é a fruta mais calórica?" (PAA). O acervo tem só `melhores-frutas-para-emagrecer` e `frutas-antes-do-treino`; um ranking de frutas por caloria com a TACO cabe. Entrou na pauta.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.

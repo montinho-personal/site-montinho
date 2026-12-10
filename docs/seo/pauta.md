@@ -88,6 +88,7 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | ~~Y1~~ | ~~Mobilidade para quem dirige muito~~ publicado em 25/11 como `exercicios-para-quem-dirige-muito` | a consultar | agenda de temas enviada pelo Montinho (25/11) | Nada sobre motorista ou carro no acervo (busca normalizada por dirig, motorista, carro, volante). Público de Alphaville que passa horas no trânsito; liga no Teste de Mobilidade e em `postura-trabalho-sentado-exercicios`. Pesquisa no SerpApi antes de escrever |
 | ~~Y2~~ | ~~Treino para golfe~~ publicado em 25/11 como `treino-para-golfe` (demanda baixa, mas a primeira página é só de marca estrangeira traduzida: entrou curto) | a consultar | agenda de temas enviada pelo Montinho (25/11) | Nada de golfe no acervo. Conferir volume da busca antes de escrever; se vier fraca, não entra |
 | Y3 | O que não fazer depois do treino (e o que fazer) | a consultar | PAA de "como treinar no calor" ("O que não se deve fazer depois do treino?"), 25/11 | Nada no acervo com essa intenção (só `alongamento-antes-ou-depois-do-treino` e proteína). Pergunta ampla de iniciante; liga em recuperação, alongamento e hidratação. Pesquisa própria antes de escrever |
+| M21 | Fruta mais calórica: ranking das frutas por caloria (TACO), fresca e seca | — | PAA de "uva passa engorda" (10/12/2026) | O acervo não tem ranking de frutas por caloria; a TACO dá o dado. Linkar `uva-passa-engorda` e `melhores-frutas-para-emagrecer`. |
 
 ## 2. Viram seção ou FAQ de um artigo que já existe
 
@@ -160,6 +161,7 @@ que ficou de fora.
 | ~~05/11~~ | ~~`crucifixo-inverso`, `treino-tabata`~~ revisados em 16/11 |
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
+- ~~`uva-passa-engorda`~~ revisado em 10/12 (fila vazia; escolhido pelo Search Console: 4.980 impressões, 1 clique, posição 10,1; sem pesquisa anterior).
 - ~~`quanto-custa-personal-trainer-alphaville` (18/11)~~ revisado em 04/12 (faixas da calculadora, sem número sem fonte; registro em teste-intencoes-de-busca.md). Original: as faixas do artigo (R$ 120 a mais de R$ 600 por sessão) não têm fonte e não batem com a referência usada na calculadora de preço. Alinhar na revisão; a busca principal já foi feita em 18/11 (`docs/seo/serp/calculadora-preco-personal-alphaville-2026-11-18.json`).
 
 ## 5. Capas pendentes
