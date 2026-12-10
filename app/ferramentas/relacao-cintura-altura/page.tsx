@@ -56,7 +56,7 @@ const faq: ItemFAQ[] = [
   { question: "Qual a diferença para a relação cintura-quadril?", answer: "A relação cintura-quadril divide a cintura pelo quadril e tem outros cortes. A cintura-altura é mais simples de medir e serve para os dois sexos com o mesmo número. Esta ferramenta calcula só a cintura-altura." },
   { question: "A relação cintura-altura é melhor que o IMC?", answer: "Ela mostra algo que o IMC não mostra: onde está a gordura. Por isso a NICE recomenda usar as duas juntas em adultos com IMC abaixo de 35, inclusive em quem tem muita massa muscular." },
   { question: "Como medir a cintura do jeito certo, em homem e mulher?", answer: "Do mesmo jeito nos dois: em pé, sem roupa na região, solte o ar normalmente e passe a fita no meio do caminho entre a última costela e o topo do osso do quadril, sem apertar. A altura vai em centímetros, descalço." },
-  { question: "A relação cintura-altura diagnostica obesidade?", answer: "Não diagnostica sozinha: é uma triagem que mostra se há gordura acumulada na barriga. Os cortes usados aqui (0,5 e 0,6) são os da NICE, do Reino Unido. Resultado acima de 0,5 é motivo para conversar com um médico, não um diagnóstico." },
+  { question: "A relação cintura-altura diagnostica obesidade?", answer: "Não diagnostica sozinha: é uma triagem que mostra se há gordura acumulada na barriga. Os cortes usados aqui (0,5 e 0,6) são os da NICE, do Reino Unido. Resultado de 0,5 ou mais é motivo para conversar com um médico, não um diagnóstico." },
   { question: "Como baixar a relação cintura-altura?", answer: "Reduzindo a gordura do corpo, o que pede um pequeno déficit calórico mantido por semanas, treino de força e constância. Abdominal sozinho não tira gordura da barriga." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) };
@@ -92,7 +92,7 @@ export default function RelacaoCinturaAlturaPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-gray-300 leading-relaxed">
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>O que é a relação cintura-altura?</h2>
-            <p>É a medida da cintura dividida pela altura. Ela mostra quanta gordura se acumula na barriga, a que mais pesa no risco de diabetes tipo 2, pressão alta e doença cardiovascular. Também é chamada de relação cintura-estatura (RCE) ou RCA.</p>
+            <p>É a medida da cintura dividida pela altura. Ela mostra quanta gordura se acumula na barriga, ligada a mais risco de diabetes tipo 2, pressão alta e doença cardiovascular. Também é chamada de relação cintura-estatura (RCE) ou RCA. Numa revisão com mais de 300 mil adultos, ela previu esse risco melhor que a cintura sozinha e que o IMC (<a href="https://pubmed.ncbi.nlm.nih.gov/22106927/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Ashwell, Gunn e Gibson, 2012</a>). A calculadora corta o resultado em duas casas, sem arredondar: 0,4994 aparece como 0,49, para o número e a faixa nunca discordarem.</p>
           </div>
 
           <div>
@@ -122,7 +122,7 @@ export default function RelacaoCinturaAlturaPage() {
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Tabela de cintura por altura</h2>
-            <p className="mb-3">A cintura máxima de cada faixa, em centímetros inteiros, para homens e mulheres:</p>
+            <p className="mb-3">As faixas de cintura, em centímetros inteiros, para homens e mulheres:</p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border border-white/15">
                 <thead><tr className="text-left text-white bg-white/5"><th className="p-3">Altura</th><th className="p-3">Saudável</th><th className="p-3">Aumentada</th><th className="p-3">Alta</th></tr></thead>
@@ -142,7 +142,7 @@ export default function RelacaoCinturaAlturaPage() {
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Como reduzir a cintura na prática</h2>
-            <p>Abdominal não queima a gordura da barriga: onde a gordura sai primeiro é decidido pelo corpo. O que move a cintura é perder gordura no geral, com um déficit pequeno mantido por semanas, treino de força para segurar o músculo e uma rotina que você consiga repetir. Meça a cintura a cada duas ou quatro semanas, sempre do mesmo jeito: ela costuma cair mesmo quando a balança empaca.</p>
+            <p>Abdominal não queima a gordura da barriga: num estudo, seis semanas de abdominal sem mudar a alimentação não reduziram a gordura nem a circunferência da barriga (<a href="https://pubmed.ncbi.nlm.nih.gov/21804427/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Vispute et al., 2011</a>). O que move a cintura é perder gordura no geral, com um déficit pequeno mantido por semanas, treino de força para segurar o músculo e uma rotina que você consiga repetir. Meça a cintura a cada duas ou quatro semanas, sempre do mesmo jeito: ela mostra a mudança que a balança às vezes esconde.</p>
           </div>
 
           <div>
