@@ -230,6 +230,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-12-03",
+    updatedAt: "2026-12-11",
     readTime: "4 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC 335", "Charles do Bronx", "Diego Lopes", "Alex Poatan"],
@@ -241,7 +242,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <p>As preliminares iniciais começam às <strong>19h</strong>, as preliminares às <strong>21h</strong> e o card principal às <strong>23h</strong>, no horário de Brasília, pela página oficial do UFC.</p>
 
 <h2>Onde assistir ao UFC 335 ao vivo</h2>
-<p>No <strong>Paramount+</strong>, que a página oficial do UFC indica para o Brasil.</p>
+<p>No <strong>Paramount+</strong>, que a página oficial do UFC indica para o Brasil. As quatro primeiras lutas das preliminares iniciais passam de graça na <strong>Pluto TV</strong>, a partir das 19h, segundo o Lance e o Mix Vale; o card principal é só no Paramount+.</p>
 
 <h2>Card do UFC 335</h2>
 <p>Os brasileiros estão em negrito. Veja todos eles em <a href="/blog/brasileiros-ufc-335">brasileiros no UFC 335</a>.</p>
@@ -285,7 +286,8 @@ export const UFC_2026_POSTS: BlogPost[] = [
     faq: [
       { question: "Quando é o UFC 335?", answer: "No sábado, 12 de dezembro de 2026, na T-Mobile Arena, em Las Vegas." },
       { question: "Que horas começa o UFC 335?", answer: "Preliminares iniciais às 19h, preliminares às 21h e card principal às 23h, horário de Brasília." },
-      { question: "Onde assistir ao UFC 335?", answer: "No Paramount+, que a página oficial do UFC indica para o Brasil." },
+      { question: "Onde assistir ao UFC 335?", answer: "No Paramount+, que a página oficial do UFC indica para o Brasil. As quatro primeiras lutas das preliminares iniciais passam de graça na Pluto TV, a partir das 19h de Brasília; o card principal é só no Paramount+." },
+      { question: "Dá para assistir ao UFC 335 de graça?", answer: "Só o começo: as quatro primeiras lutas das preliminares iniciais passam na Pluto TV, a partir das 19h de Brasília, segundo o Lance e o Mix Vale. As outras preliminares e o card principal, com Charles do Bronx x Diego Lopes e Poatan x Pavlovich, são no Paramount+." },
       { question: "Qual é a luta principal do UFC 335?", answer: "Charles Oliveira x Diego Lopes, no peso-leve, valendo o cinturão BMF. A co-principal é Alex Poatan x Sergei Pavlovich, no peso-pesado." },
     ],
   },
@@ -300,6 +302,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-12-03",
+    updatedAt: "2026-12-11",
     readTime: "3 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC 335", "brasileiros no UFC", "Charles do Bronx", "Alex Poatan"],
@@ -318,7 +321,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 </ul>
 
 <h2>Que horas lutam os brasileiros</h2>
-<p>As preliminares iniciais começam às <strong>19h</strong>, as preliminares às <strong>21h</strong> e o card principal às <strong>23h</strong>, no horário de Brasília. A transmissão é no Paramount+. A ordem exata das lutas pode mudar até o dia do evento.</p>
+<p>As preliminares iniciais começam às <strong>19h</strong>, as preliminares às <strong>21h</strong> e o card principal às <strong>23h</strong>, no horário de Brasília. A transmissão é no Paramount+; as quatro primeiras lutas das preliminares iniciais também passam de graça na Pluto TV. A ordem exata das lutas pode mudar até o dia do evento.</p>
 <p>O card completo está em <a href="/blog/ufc-335-charles-oliveira-diego-lopes">UFC 335: horário, card e onde assistir</a>, e o resultado de cada luta entra no dia em <a href="/blog/resultado-ufc-335">resultado do UFC 335</a>. Para entender a preparação, veja <a href="/blog/corte-de-peso-ufc">corte de peso no UFC</a> e <a href="/blog/treino-de-lutador-mma">treino de lutador de MMA</a>.</p>
 
 <h2>Não se compare</h2>
