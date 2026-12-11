@@ -2621,3 +2621,21 @@ Evidência: `docs/seo/serp/uva-passa-engorda-2026-12-10.json` (SerpApi, celular,
 **Ficou de fora e vale pauta:** "Qual é a fruta mais calórica?" (PAA). O acervo tem só `melhores-frutas-para-emagrecer` e `frutas-antes-do-treino`; um ranking de frutas por caloria com a TACO cabe. Entrou na pauta.
 
 **Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.
+
+## 2026-12-11 (rotina diária) — Revisão de `whey-protein-para-quem-usa-mounjaro` (escolhido pelo Search Console)
+
+Fila de revisões vazia; escolhido pelo Search Console (28 dias): 5.494 impressões, 10 cliques, posição 9,3, sem pesquisa anterior. Buscas do GSC: "qual melhor whey protein para quem toma mounjaro" (362), "whey para quem toma mounjaro" (114), "whey protein para quem toma mounjaro" (87), "qual o melhor whey isolado para quem toma mounjaro" (65), "quem toma mounjaro pode tomar whey?" (47).
+
+Evidência: `docs/seo/serp/whey-protein-para-quem-usa-mounjaro-2026-12-11.json` (SerpApi, celular, São Paulo, busca "qual melhor whey protein para quem toma mounjaro"; autocompletar de "whey para quem toma mounjaro"; 2 da cota).
+
+- Autocompletar: ✅ qual o melhor, é bom, indicado, recomendado, serve, tipo de whey, isolado, hidrolisado, concentrado (seção nova "Qual o melhor whey para quem toma Mounjaro?" e FAQ); ✅ "creatina ou whey" e "whey e creatina" (seção e FAQ novas); ❌ "receitas com whey" (receita é plano alimentar, fora do serviço).
+- PAA: ✅ "Quem toma Mounjaro pode tomar creatina e whey protein?"; ✅ "Qual proteína devo comer tomando Mounjaro?" (link já existente para proteina-para-quem-usa-mounjaro); ❌ "Qual o melhor suplemento para quem está tomando Mounjaro?" (vale artigo, vai à pauta como M22); ❌ "Qual a melhor marca de whey isolado para emagrecer?" (marca; o comparador de whey responde pelo preço da proteína, sem ranking de marca).
+- Outras pesquisas: nenhuma veio.
+- Visão de IA: "o isolado costuma ser a melhor escolha geral, o hidrolisado se há muito enjoo"; diferenças entre isolado, hidrolisado e concentrado; rótulo com 20 g ou mais por dose; pouco líquido e goles devagar. Cita Complete Bari, Growth, IndCaps, Instagram e YouTube; não cita o site. O artigo responde no topo, mas sem prometer "melhor": não há estudo comparando os tipos em quem usa tirzepatida.
+- Quem ranqueia: os 10 primeiros do celular são reels do Instagram. Concorrência fraca; o site não aparece entre eles (posição média 9,3 no GSC, que soma computador).
+
+**Mudou no texto (e por quê):** resposta curta no topo; seções "Qual o melhor whey" e "Creatina e whey juntos?"; 3 FAQs novas; "Não se compare". Correções de regra: saíram a "regra prática que uso com meus alunos" (quanto da proteína vem da comida, que é decisão do nutricionista) e o "plano integrado de treino e nutrição" do CTA. Correções de fonte: o link de "Stokes 2015" levava a Antonio et al. 2015 e o de "Helms 2014" a Pasiakos et al. 2013; agora Pasiakos 2013 (dobro da proteína recomendada preservou mais massa magra no déficit) e Helms 2014 (PMID 24092765) estão com o texto certo; Morton 2018 deixou de dizer que o efeito é maior em déficit (o estudo diz: maior em treinados, menor com a idade). Saíram afirmações sem fonte: "300-400 ml de água", "gordura do leite piora a náusea" (virou sugestão), "Mounjaro age no sistema nervoso autônomo". Removido o bloco `faqSchema` com perguntas de creatina, BCAA e pré-treino que não são desta página (o campo não é usado pelo site). `updatedAt` 2026-12-11.
+
+**Ficou de fora e vale pauta:** M22 (suplementos para quem usa Mounjaro).
+
+**Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.
