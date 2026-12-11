@@ -4,6 +4,7 @@ import { readFileSync } from "fs";
  *   npx tsx scripts/crossfit-test.ts
  */
 import { marked } from "marked";
+import { kgTeto as _kgTeto, partesTempoNaTela as _partesT, calcula as _calcCF, aulaValida as _aulaCF, parteValida as _parteCF, emomValido as _emomCF } from "../lib/crossfit";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_CROSSFIT, AULAS, MET_AQUECIMENTO, MET_FORCA, MET_PARADO, MET_WOD, aulaValida, calcula, emomValido,
@@ -95,6 +96,27 @@ const titulo = pag.match(/title: "([^"]+)"/)![1];
 const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
+
+console.log("\nAUDITORIA DE 11/12/2026");
+{
+  ok("'no máximo' arredonda para baixo: 0,276 → 0,2; 0,553 → 0,5; 0,691 → 0,6", _kgTeto(0.276) === "0,2" && _kgTeto(0.553) === "0,5" && _kgTeto(0.691) === "0,6");
+  ok("valor minúsculo: 'menos de 0,1' (era '0,0')", _kgTeto(0.0038) === "menos de 0,1");
+  ok("minutos e segundos de EMOM só inteiros", !_aulaCF(60.5) && !_parteCF(12.5) && !_emomCF(30.5) && _aulaCF(60) && _parteCF(0) && _emomCF(40));
+  const r = _calcCF(70, 60, 12, 15, 10, "emom", 45)!;
+  const t = _partesT(r);
+  ok("EMOM de 45 s com WOD de 10: partes mostradas somam a aula (era 61)", t.aquecimento + t.forca + t.trabalho + t.parado === 60, JSON.stringify(t));
+  const comp2 = readFileSync("components/crossfit/CalculadoraCrossfit.tsx", "utf8");
+  ok("'Na sua aula' não mostra parte zerada ('— de força')", /\.filter\(\(\[m\]\) => m > 0\)/.test(comp2));
+  ok("aria-live só no total", !/<div aria-live="polite">/.test(comp2) && /aria-live="polite" aria-atomic="true" data-testid="total-crossfit"/.test(comp2));
+  ok("sem '0 no resto da aula'", /restoNaTela\(resultado\) > 0/.test(comp2) && /a aula inteira foi WOD/.test(comp2));
+  const lib2 = readFileSync("lib/crossfit.ts", "utf8");
+  const pag2 = readFileSync("app/ferramentas/calculadora-calorias-crossfit/page.tsx", "utf8");
+  ok("força 5,0 descrita como 02052 (agachamento e terra), não 'musculação vigorosa'", /02052/.test(lib2) && !/musculação vigorosa|levantamento de peso vigoroso/.test(lib2 + comp2 + pag2));
+  ok("remo 8,5 descrito como vigoroso, 150 a 199 W", /esforço vigoroso, de 150 a 199 watts/.test(pag2) && !/remo ergométrico em esforço moderado/.test(pag2));
+  ok("corrida a 8 km/h atribuída à equação da ACSM", /equação de corrida da ACSM/.test(pag2));
+  ok("H2 'quase metade' (46%)", /faz quase metade do gasto/.test(pag2));
+  ok("700 a 1.000 kcal sem 'peso alto' genérico", !/exige peso alto/.test(pag2));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

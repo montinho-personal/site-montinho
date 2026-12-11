@@ -31,14 +31,14 @@ export const FAIXAS: FaixaProteina[] = [
   {
     id: "eficaz",
     gPorKg: 1.6,
-    titulo: "Referência eficaz",
+    titulo: "Ponto de platô",
     descricao:
       "Uma referência sólida para quem pratica musculação e quer garantir uma ingestão adequada de proteína.",
   },
   {
     id: "pratica",
     gPorKg: 2.0,
-    titulo: "Meta prática",
+    titulo: "Meio da faixa",
     descricao:
       "Um valor intermediário, fácil de usar como referência no dia a dia dentro da faixa.",
     destaque: true,

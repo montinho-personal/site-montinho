@@ -229,7 +229,7 @@ for (const a of ALIMENTOS) {
 const ovo = ALIMENTOS.find((a) => a.nome === "Ovo cozido")!;
 ok(
   `ovo: artigo bate com a calculadora (${ovo.proteinaG}g por unidade)`,
-  new RegExp(`<td[^>]*>Ovo inteiro</td>\\s*<td[^>]*>[^<]*</td>\\s*<td[^>]*>${ovo.proteinaG}g</td>`, "i").test(TABELA)
+  new RegExp(`<td[^>]*>Ovo inteiro(?: cozido)?</td>\\s*<td[^>]*>[^<]*</td>\\s*<td[^>]*>${ovo.proteinaG}g</td>`, "i").test(TABELA)
 );
 
 /** A faixa citada no artigo é a mesma da calculadora — 1,6 a 2,2. */
@@ -335,6 +335,24 @@ ok(
   "o <select> de g/kg foi removido: dois controles para uma decisão só criam dúvida",
 );
 ok("a troca de faixa é medida sem o peso", /trackEvent\("protein_range_select", \{ placement, range/.test(componente));
+
+console.log("\nAUDITORIA DE 11/12/2026");
+{
+  const pr = fs.readFileSync("lib/ferramentas/pos-resultado.ts", "utf8");
+  const ini = pr.indexOf("  proteina: {\n    padrao");
+  const bloco = pr.slice(ini, pr.indexOf("  macros: {", ini));
+  ok("pós-resultado não diz que quem quer massa precisa de mais que 1,6 (Morton diz o contrário)", !/costuma precisar de um pouco mais/.test(bloco));
+  ok("pós-resultado não oferece avaliar a meta de proteína (é do nutricionista)", !/faixa é a certa para você|vale subir essa meta/.test(bloco) && /nutricionista/.test(bloco));
+  ok("cartões sem 'Referência eficaz' nem 'Meta prática'", !FAIXAS.some((f) => /eficaz|Meta prática/i.test(f.titulo)));
+  ok("aviso acima de 120 kg (peso total superestima)", /peso > 120 &&/.test(componente) && /massa magra ou um peso ajustado/.test(componente));
+  ok("aria-live só no resumo, não no bloco inteiro", !/<div aria-live="polite">/.test(componente) && /className="sr-only" aria-live="polite"/.test(componente));
+  ok("copiar usa o peso lido, não o texto cru", /Para \$\{String\(peso\)/.test(componente));
+  ok("erro fora do limite diz os limites", /Use um peso entre \$\{PESO_MIN\} e \$\{PESO_MAX\} kg/.test(componente));
+  const pg = fs.readFileSync("app/ferramentas/calculadora-de-proteina/page.tsx", "utf8");
+  ok("FAQ dos rins com fonte (Devries 2018)", /Devries et al\., 2018/.test(pg));
+  ok("dia de exemplo não é apresentado como cardápio", /não um cardápio/.test(pg) && !/aumentando as porções/.test(pg));
+  ok("'suficiente para N kg' arredonda para baixo", /Math\.floor\(TOTAL_DIA_EXEMPLO/.test(pg));
+}
 
 console.log(falhas === 0 ? "\nTODOS OS TESTES PASSARAM\n" : `\n${falhas} TESTE(S) FALHARAM\n`);
 process.exit(falhas === 0 ? 0 : 1);

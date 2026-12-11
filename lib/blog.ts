@@ -63573,7 +63573,7 @@ Dentro dessa faixa:
 
 | Alimento | Porção | Proteína | Calorias |
 |---------|--------|---------|---------|
-| Ovo inteiro cozido | 1 unidade (50g) | 6,5g | 73 kcal |
+| Ovo inteiro cozido | 1 unidade (50g) | 7g | 73 kcal |
 | Clara de ovo | 1 unidade (33g) | 4g | 17 kcal |
 | Iogurte grego natural (0%) | 200g | 17g | 100 kcal |
 | Queijo cottage | 100g | 14g | 98 kcal |
@@ -63694,7 +63694,7 @@ Não se compare com quem come o dobro de proteína ou treina mais que você. A m
 `,
     category: "Hipertrofia",
     date: "2026-06-28",
-    updatedAt: "2026-12-07",
+    updatedAt: "2026-12-11",
     readTime: "9 min",
     author: "Montinho Personal Trainer",
     tags: ["proteína em alimentos", "tabela de proteínas", "alimentos proteicos", "nutrição musculação", "meta de proteína"],

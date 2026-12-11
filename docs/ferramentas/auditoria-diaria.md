@@ -31,8 +31,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 20 | `/ferramentas/conversor-mg-ml-u100` | 2560 | 12 | 09/12/2026 | Contas certas (mais de 30 casos, tabela e FAQ). 17 correções de segurança e texto: "1.000" lido como 1 mg, desenho da seringa diferente do resultado, dose pequena com mensagem de "não cabe", "puxe até a 10,4", legenda 0,10 mL para 0,104, "mesma régua", campo de volume contra o FAQ; pendente de decisão: "UI" no título e a lista de peptídeos. |
 | 21 | `/ferramentas/calculadora-calorias-jiu-jitsu` | 2476 | 36 | 10/12/2026 | Contas certas (33 casos na tela e todas as tabelas; METs 5,3/10,3/1,3 conferidos no Compêndio 2024, iguais aos de 2011). 10 correções: partes que não somavam o total (305 + 310 contra 620), "no máximo 0,9 kg" arredondado para cima, minutos decimais, "1 rolas", "— de rola", "ritmo de luta" no lugar de "ritmo moderado", aria-live no bloco inteiro. |
 | 22 | `/ferramentas/relacao-cintura-altura` | 2288 | 19 | 10/12/2026 | Contas certas (mais de 40 casos, os cortes 0,40/0,50/0,60 e as 27 células da tabela; cortes da NICE). 11 correções: "0 cm acima/abaixo" com altura em metros, metade arredondada para cima (87,7 para 175,3), "0x50" e "1e2" aceitos, "passou da metade" com a cintura exatamente na metade, FAQ "acima de 0,5", "previsão" no fechamento, resultado atrás do cabeçalho; teste novo. |
-| 23 | `/ferramentas/calculadora-de-proteina` | 2135 | 4 |  |  |
-| 24 | `/ferramentas/calculadora-calorias-crossfit` | 2098 | 21 |  |  |
+| 23 | `/ferramentas/calculadora-de-proteina` | 2135 | 4 | 11/12/2026 | Contas certas (mais de 60 casos, as 36 células da tabela, o dia de exemplo e o FAQ; Morton 2018 conferido). 10 correções: texto pós-resultado contra a fonte e com cara de orientação de dieta, ovo 6,5 g no artigo contra 7 g na calculadora, "Referência eficaz", aviso acima de 120 kg, dia de exemplo como cardápio, FAQ dos rins sem fonte (Devries 2018), aria-live, copiar com texto cru. |
+| 24 | `/ferramentas/calculadora-calorias-crossfit` | 2098 | 21 | 11/12/2026 | Contas certas (12 casos refeitos à mão e mais de 80 na tela; tabelas e FAQ). 13 correções: "no máximo" arredondado para cima, "0,0 kg", minutos decimais, "— de força", partes somando 61 em aula de 60, força 5,0 descrita como "vigorosa" (é a 02052), remo "moderado" com o MET do vigoroso, corrida sem fonte, aria-live; pendente de decisão: WOD 8,0 (2011) ou 7,5 (2024), força 5,0 ou 6,0, Tabata. |
 | 25 | `/ferramentas/calculadora-calorias-hyrox` | 2059 | 34 |  |  |
 | 26 | `/ferramentas/calculadora-calorias-muay-thai` | 2018 | 33 |  |  |
 | 27 | `/ferramentas/calculadora-calorias-boxe` | 1881 | 23 |  |  |
@@ -75,6 +75,57 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 11/12/2026: calculadora de proteína e calculadora de calorias no CrossFit
+
+Especialistas: QA no navegador (computador e iPhone 13), nutricionista esportiva (proteína) e fisiologista do exercício (CrossFit), as duas sem ver o código, e revisor de código para cada uma.
+
+**Proteína.** Fonte: Morton et al. (2018), meta-análise de 49 estudos (platô perto de 1,6 g/kg, intervalo até 2,2); DRI 0,8 g/kg; TACO 4ª edição. Mais de 60 casos, as 36 células da tabela por peso, o dia de exemplo e o FAQ: contas certas.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg | 112 / 140 / 154 g | 112 / 140 / 154 |
+| 30 kg (mínimo) | 48 / 60 / 66 g | 48 / 60 / 66 |
+| 300 kg (máximo) | 480 / 600 / 660 g | 480 / 600 / 660 |
+| 71,25 kg | 114 / 142,5 → 143 / 156,75 → 157 | 114 / 143 / 157 |
+| ovo cozido, 50 g | 13,3 g/100 g → 6,65 → 7 g | artigo dizia 6,5 g (corrigido para 7) |
+
+Corrigido (com teste que trava):
+- o texto depois do resultado dizia que quem quer ganhar massa "costuma precisar de mais" que 1,6 g/kg (Morton diz o contrário) e oferecia avaliar a meta de proteína da pessoa (orientação de macros, fora do serviço); agora diz que a meta é com o nutricionista e oferece ajuda com o treino;
+- artigo `proteina-em-alimentos-tabela-completa`: ovo 6,5 g → 7 g, igual à calculadora e à TACO (updatedAt 11/12);
+- cartões: "Referência eficaz" → "Ponto de platô", "Meta prática" → "Meio da faixa";
+- aviso acima de 120 kg: a conta pelo peso total superestima (a própria página já dizia isso no FAQ);
+- dia de exemplo: "exemplo de escala, não um cardápio"; saiu "aumentando as porções";
+- FAQ dos rins com fonte (Devries et al., 2018, 28 estudos, 1.358 adultos);
+- erro fora do limite diz os limites; copiar usa o peso lido; aria-live só numa linha de resumo; "suficiente para N kg" arredonda para baixo.
+
+**CrossFit.** Fonte: Compêndio de Atividades Físicas, conferido no guia oficial que lista os METs de 2011 e 2024 por código (02040 circuito vigoroso 8,0 em 2011 e 7,5 em 2024; 02052 agachamento e terra 5,0; 02030 calistenia leve a moderada 3,5; 07040 em pé 1,3), equação da ACSM e Hall (2011). 12 casos refeitos à mão e mais de 80 na tela, todos iguais.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, aula típica (60: 12/15/15 AMRAP) | 319,0 → 320; WOD 147 → 145 | 320; 145 |
+| 90 kg, aula típica | 410,1 → 410 | 410 |
+| 250 kg, aula típica | 1.139 → 1.140 | 1.140 |
+| 80 kg, 120 min, 15/40/40 | 847 → 845 | 845 |
+| 70 kg, 2× por semana, "no máximo" | 0,276 kg → 0,2 | 0,3 (corrigido para 0,2) |
+
+Corrigido (com teste que trava):
+- "no máximo" em kg arredondava para cima (0,276 → 0,3); agora para baixo, e abaixo de 0,1 diz "menos de 0,1" (antes "0,0");
+- minutos e segundos de EMOM só inteiros (12,5 e 15,5 faziam as partes somarem 62 em aula de 60);
+- "Na sua aula": sem "— de força" no preset sem força; o tempo em pé fecha a conta da aula (EMOM de 45 s somava 61);
+- "0 no resto da aula" virou "a aula inteira foi WOD";
+- aria-live só no total;
+- força 5,0 descrita como "musculação vigorosa": é a 02052 (agachamento e terra); a "vigorosa" (02050) vale 6,0;
+- remo "em esforço moderado" com 8,5 METs: 8,5 é o vigoroso, de 150 a 199 W, edição de 2011;
+- corrida a 8 km/h (8,6 METs) atribuída à equação de corrida da ACSM, de onde o número sai;
+- FAQ do iniciante diz a divisão da aula (15/15/10); "tira cerca de 41 kcal" virou 40, como a tela; "700 a 1.000 kcal exige peso alto" virou os pesos da conta (83 e 119 kg);
+- nota do tempo em pé cita o Tabata; H2 "quase metade" (46%); aquecimento "calistenia leve a moderada".
+
+**Pendente de decisão do Montinho (não mudei):**
+1. CrossFit: o WOD usa 8,0 METs (circuito vigoroso, edição de 2011); a edição de 2024 traz 7,5. Trocar baixa todos os números do WOD em 6,25% (aula típica a 70 kg: de 320 para cerca de 310).
+2. CrossFit: a parte de força usa 5,0 (02052, agachamento e terra); se a intenção é "força vigorosa", o código é 02050, com 6,0.
+3. CrossFit: o Tabata é calculado como 2/3 do tempo a 8,0 METs; o Compêndio de 2024 tem entrada própria de HIIT com Tabata a 11,0. A FAQ "AMRAP gasta mais que Tabata" sai dessa escolha.
+4. Proteína: o texto "Uso o peso atual?" manda usar o peso atual e logo diz que superestima em obesidade; entrou o aviso acima de 120 kg, mas a decisão de limitar o peso máximo (hoje 300 kg) é sua.
 
 ### 10/12/2026: calculadora de calorias no jiu-jitsu e relação cintura-altura
 

@@ -17,7 +17,8 @@
  * Compêndio de Atividades Físicas de 2011, confirmado por busca pelos
  * códigos, sem valor informado: 02040, treino em circuito vigoroso, com
  * kettlebell, movimento aeróbico e pouco descanso, 8,0 — é o WOD; 02052,
- * musculação vigorosa (levantamento de peso), 5,0 — é a parte de força;
+ * treino de força com agachamento e levantamento terra, 5,0 — é a parte
+ * de força (a entrada "vigorosa", 02050, vale 6,0 e não é a usada);
  * 02030, calistenia leve a moderada, 3,5 — é o aquecimento. O resto da
  * aula (explicação, montar material, pausas) vale ficar em pé, 1,3, o mesmo
  * das outras calculadoras do site. O Compêndio não tem uma entrada chamada
@@ -46,7 +47,7 @@ export const FONTE_COMPENDIO_CROSSFIT: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2011)",
   url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
   resumo:
-    "mede o treino em circuito vigoroso, com pouco descanso, em 8,0 METs; a musculação vigorosa em 5,0; e a calistenia leve do aquecimento em 3,5.",
+    "mede o treino em circuito vigoroso, com pouco descanso, em 8,0 METs; o treino de força com agachamento e levantamento terra (código 02052) em 5,0; e a calistenia leve a moderada do aquecimento (02030) em 3,5.",
 };
 
 export const FONTES_CROSSFIT: Fonte[] = [FONTE_COMPENDIO_CROSSFIT, FONTE_ACSM, FONTE_HALL];
@@ -55,7 +56,7 @@ export const FONTES_CROSSFIT: Fonte[] = [FONTE_COMPENDIO_CROSSFIT, FONTE_ACSM, F
 
 /** O WOD: treino em circuito vigoroso, pouco descanso. */
 export const MET_WOD = 8.0;
-/** A parte de força ou técnica: levantamento de peso vigoroso. */
+/** A parte de força ou técnica: treino de força com agachamento e terra (02052). */
 export const MET_FORCA = 5.0;
 /** Aquecimento e mobilidade: calistenia leve a moderada. */
 export const MET_AQUECIMENTO = 3.5;
@@ -97,10 +98,24 @@ export const EMOM_MAX = 55;
 export const EMOM_PADRAO = 40;
 export const VEZES_SEMANA = [1, 2, 3, 4, 5] as const;
 
+/** "No máximo X kg": arredonda para baixo, para o teto nunca passar da conta. */
+export function kgTeto(kg: number): string {
+  if (kg < 0.1) return "menos de 0,1";
+  return (Math.floor(kg * 10 + 1e-9) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+/** As partes da aula como a tela mostra: trabalho do WOD arredondado, e o tempo em pé fecha a conta da aula. */
+export function partesTempoNaTela(r: { minutosAula: number; minutosAquecimento: number; minutosForca: number; minutosWodTrabalho: number }) {
+  const trabalho = Math.round(r.minutosWodTrabalho);
+  const parado = r.minutosAula - r.minutosAquecimento - r.minutosForca - trabalho;
+  return { aquecimento: r.minutosAquecimento, forca: r.minutosForca, trabalho, parado };
+}
+
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const aulaValida = (m: number | null): m is number => m !== null && m >= AULA_MIN && m <= AULA_MAX;
-export const parteValida = (m: number | null): m is number => m !== null && m >= 0 && m <= PARTE_MAX;
-export const emomValido = (s: number | null): s is number => s !== null && s >= EMOM_MIN && s <= EMOM_MAX;
+/* Minutos inteiros: com "12,5" as partes, arredondadas cada uma, somavam 61 em aula de 60 (auditoria de 11/12/2026). */
+export const aulaValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= AULA_MIN && m <= AULA_MAX;
+export const parteValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= 0 && m <= PARTE_MAX;
+export const emomValido = (s: number | null): s is number => s !== null && Number.isInteger(s) && s >= EMOM_MIN && s <= EMOM_MAX;
 
 /* ───────────────────────── O cálculo ───────────────────────── */
 
@@ -206,7 +221,7 @@ export const NOTA_ESTIMATIVA =
   "É uma estimativa. Duas pessoas do mesmo peso gastam diferente no mesmo WOD — muda com a carga, o ritmo e quanto cada uma para entre as repetições.";
 
 export const NOTA_PARTES =
-  "O que sobra da aula — explicação, montar e guardar material, a pausa dentro do EMOM — conta como tempo em pé. É por isso que a aula gasta bem menos que uma hora de WOD.";
+  "O que sobra da aula — explicação, montar e guardar material, a pausa dentro do EMOM e do Tabata — conta como tempo em pé. É por isso que a aula gasta bem menos que uma hora de WOD.";
 
 export const NOTA_LINEAR =
   "A conta em quilos é linear e serve como teto: o corpo compensa parte do gasto, e o peso cai mais devagar do que ela sugere.";

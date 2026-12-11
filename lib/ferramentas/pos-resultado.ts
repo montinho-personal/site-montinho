@@ -238,20 +238,20 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
   proteina: {
     padrao: {
       interpretacao:
-        "Esse número é o ponto de partida. O que decide o resultado é conseguir encaixar essa meta na rotina, no treino e nas calorias do dia.",
-      pedido: "Quero entender como encaixar isso na minha rotina e no meu treino.",
+        "Esse número é uma referência dos estudos. O que decide o resultado é o treino que faz o corpo usar essa proteína, semana após semana. O plano alimentar é com o nutricionista.",
+      pedido: "Quero entender como o meu treino caminha junto com essa meta.",
     },
     alta: {
       interpretacao:
-        "Você está na faixa alta. Ela faz sentido em déficit ou com bastante treino, mas em dia comum pode ser mais proteína do que dá para comer com prazer.",
-      pergunta: "Quer que eu veja se essa faixa é a certa para você?",
-      pedido: "Fiquei na faixa alta e queria saber se ela faz sentido para o meu caso.",
+        "Você está no topo da faixa dos estudos: acima de cerca de 1,6 g/kg, eles não mostraram ganho de músculo claramente maior. Qual meta é a sua, quem define é o nutricionista; o que eu cuido é o treino.",
+      pergunta: "Quer ajuda para o treino aproveitar essa proteína?",
+      pedido: "Fiquei na faixa alta e queria ajuda com o treino que acompanha essa meta.",
     },
     baixa: {
       interpretacao:
-        "Você está na faixa mínima. Ela protege músculo em quem treina; quem quer ganhar massa costuma precisar de um pouco mais.",
-      pergunta: "Quer saber se vale subir essa meta?",
-      pedido: "Fiquei na faixa mínima e queria saber se vale subir para o meu objetivo.",
+        "Cerca de 1,6 g/kg já está dentro da faixa dos estudos: é o ponto a partir do qual mais proteína não mostrou ganho de músculo claramente maior. O que mais pesa daqui para frente é o treino.",
+      pergunta: "Quer ajuda para o treino aproveitar essa proteína?",
+      pedido: "Fiquei na referência de proteína mais baixa e queria ajuda com o treino que acompanha essa meta.",
     },
   },
   macros: {

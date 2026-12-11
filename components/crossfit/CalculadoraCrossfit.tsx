@@ -37,6 +37,8 @@ import {
   parteValida,
   pesoValido,
   type FormatoId,
+  kgTeto,
+  partesTempoNaTela,
 } from "@/lib/crossfit";
 
 /**
@@ -66,8 +68,10 @@ const chip = (ativo: boolean) =>
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** Kcal arredondada e com ponto de milhar. */
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kg = kgTeto;
 const pct = (n: number) => `${Math.round(n * 100)}%`;
+/** O resto da aula como a tela mostra: total arredondado menos WOD arredondado, para os dois somarem o número grande. */
+const restoNaTela = (r: { kcal: number; kcalWod: number }) => arredondaKcal(r.kcal) - arredondaKcal(r.kcalWod);
 
 export default function CalculadoraCrossfit({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -251,18 +255,20 @@ export default function CalculadoraCrossfit({ placement }: { placement: string }
         </div>
       </div>
 
-      <div aria-live="polite">
+      <div>
         {resultado && pesoOk && kgMes !== null && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
             <div className="grid gap-4 sm:grid-cols-2 mb-5">
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado da aula</p>
-                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
+                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h} aria-live="polite" aria-atomic="true" data-testid="total-crossfit">
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
-                  {kc(resultado.kcalWod)} no WOD, {(arredondaKcal(resultado.kcal) - arredondaKcal(resultado.kcalWod)).toLocaleString("pt-BR")} no resto da aula
+                  {restoNaTela(resultado) > 0
+                    ? <>{kc(resultado.kcalWod)} no WOD, {restoNaTela(resultado).toLocaleString("pt-BR")} no resto da aula</>
+                    : "a aula inteira foi WOD"}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -279,7 +285,7 @@ export default function CalculadoraCrossfit({ placement }: { placement: string }
               <strong className="text-white">{kc(resultado.kcalLiquida)} kcal</strong> ao seu dia.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-wod">
-              O WOD foi {Math.round(resultado.minutosWod)} dos {Math.round(resultado.minutosAula)} minutos de aula e fez{" "}
+              O WOD foi {formataTempo(resultado.minutosWod)} dos {formataTempo(resultado.minutosAula)} de aula e fez{" "}
               <strong className="text-white">{pct(resultado.kcalWod / resultado.kcal)} do gasto</strong>.
               {resultado.minutosWod < resultado.minutosAula && arredondaKcal(resultado.kcal) < 1000 && (
                 <> Se a aula inteira fosse WOD sem pausa, daria {kc(tudoWod)} kcal — é dessa conta que saem os números de mil calorias.</>
@@ -308,13 +314,17 @@ export default function CalculadoraCrossfit({ placement }: { placement: string }
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto, parte por parte. No Compêndio de
-                    Atividades Físicas: o WOD é treino em circuito vigoroso, {metF(MET_WOD)} METs; a força é levantamento de peso vigoroso,{" "}
-                    {metF(MET_FORCA)}; o aquecimento é calistenia leve, {metF(MET_AQUECIMENTO)}; o resto da aula e a pausa dentro do WOD
+                    Atividades Físicas: o WOD é treino em circuito vigoroso, {metF(MET_WOD)} METs; a força é treino de força com agachamento e levantamento terra,{" "}
+                    {metF(MET_FORCA)}; o aquecimento é calistenia leve a moderada, {metF(MET_AQUECIMENTO)}; o resto da aula e a pausa dentro do WOD
                     valem {metF(MET_PARADO)}, que é ficar em pé.
                   </p>
                   <p>
-                    Na sua aula: {formataTempo(resultado.minutosAquecimento)} de aquecimento, {formataTempo(resultado.minutosForca)} de força,{" "}
-                    {formataTempo(resultado.minutosWodTrabalho)} de trabalho no WOD e {formataTempo(resultado.minutosParado)} em pé.
+                    Na sua aula: {(() => {
+                      const t = partesTempoNaTela(resultado);
+                      const itens = ([[t.aquecimento, "de aquecimento"], [t.forca, "de força"], [t.trabalho, "de trabalho no WOD"], [t.parado, "em pé"]] as [number, string][])
+                        .filter(([m]) => m > 0).map(([m, r]) => `${formataTempo(m)} ${r}`);
+                      return itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens[itens.length - 1]}` : itens[0];
+                    })()}.
                   </p>
                   <p>Os quilos saem do gasto líquido da semana, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa parte do gasto.</p>
                 </div>
