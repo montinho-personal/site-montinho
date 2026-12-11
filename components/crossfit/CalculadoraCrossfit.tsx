@@ -70,6 +70,8 @@ const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
 const kg = kgTeto;
 const pct = (n: number) => `${Math.round(n * 100)}%`;
+/** O resto da aula como a tela mostra: total arredondado menos WOD arredondado, para os dois somarem o número grande. */
+const restoNaTela = (r: { kcal: number; kcalWod: number }) => arredondaKcal(r.kcal) - arredondaKcal(r.kcalWod);
 
 export default function CalculadoraCrossfit({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -264,7 +266,9 @@ export default function CalculadoraCrossfit({ placement }: { placement: string }
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
-                  {kc(resultado.kcalWod)} no WOD, {(arredondaKcal(resultado.kcal) - arredondaKcal(resultado.kcalWod)).toLocaleString("pt-BR")} no resto da aula
+                  {restoNaTela(resultado) > 0
+                    ? <>{kc(resultado.kcalWod)} no WOD, {restoNaTela(resultado).toLocaleString("pt-BR")} no resto da aula</>
+                    : "a aula inteira foi WOD"}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -310,8 +314,8 @@ export default function CalculadoraCrossfit({ placement }: { placement: string }
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto, parte por parte. No Compêndio de
-                    Atividades Físicas: o WOD é treino em circuito vigoroso, {metF(MET_WOD)} METs; a força é levantamento de peso vigoroso,{" "}
-                    {metF(MET_FORCA)}; o aquecimento é calistenia leve, {metF(MET_AQUECIMENTO)}; o resto da aula e a pausa dentro do WOD
+                    Atividades Físicas: o WOD é treino em circuito vigoroso, {metF(MET_WOD)} METs; a força é treino de força com agachamento e levantamento terra,{" "}
+                    {metF(MET_FORCA)}; o aquecimento é calistenia leve a moderada, {metF(MET_AQUECIMENTO)}; o resto da aula e a pausa dentro do WOD
                     valem {metF(MET_PARADO)}, que é ficar em pé.
                   </p>
                   <p>

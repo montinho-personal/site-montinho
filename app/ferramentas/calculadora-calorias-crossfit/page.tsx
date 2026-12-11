@@ -117,15 +117,15 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quantas calorias um iniciante gasta no CrossFit?",
-    answer: `Na aula de iniciante, com mais aquecimento e técnica e WOD curto, de 10 minutos, cerca de ${kc(INICIANTE.kcal)} kcal por hora para ${PESO} kg. O gasto sobe conforme o WOD fica mais longo, não com o desespero no treino.`,
+    answer: `Na aula de iniciante, com 15 minutos de aquecimento, 15 de técnica e força e um WOD curto, de 10 minutos, cerca de ${kc(INICIANTE.kcal)} kcal numa aula de uma hora para ${PESO} kg. O gasto sobe conforme o WOD fica mais longo, não com o desespero no treino.`,
   },
   {
     question: "CrossFit gasta mais calorias que musculação?",
-    answer: `Por minuto de WOD, sim: ${metF(MET_WOD)} METs contra ${metF(MET_FORCA)} da musculação vigorosa. Na aula inteira, não necessariamente: com aquecimento, explicação e pausas, a aula típica gasta cerca de ${mil(AULA_TIPICA(PESO))} kcal para ${PESO} kg, perto de uma hora de musculação vigorosa (≈ ${kc(MUSC_HORA)} kcal) feita sem enrolar. O que emagrece mais é o que você mantém por anos, e a musculação preserva o músculo enquanto o peso cai.`,
+    answer: `Por minuto de WOD, sim: ${metF(MET_WOD)} METs contra ${metF(MET_FORCA)} do treino de força com agachamento e terra. Na aula inteira, não necessariamente: com aquecimento, explicação e pausas, a aula típica gasta cerca de ${mil(AULA_TIPICA(PESO))} kcal para ${PESO} kg, perto de uma hora de treino de força com agachamento e terra (≈ ${kc(MUSC_HORA)} kcal) feita sem enrolar. O que emagrece mais é o que você mantém por anos, e a musculação preserva o músculo enquanto o peso cai.`,
   },
   {
     question: "Quantas calorias gasta o remo no CrossFit?",
-    answer: `O remo ergométrico em esforço moderado vale ${metF(REMO.met)} METs no Compêndio: cerca de ${metF(kcalPorMinuto(REMO.met, PESO))} kcal por minuto para ${PESO} kg. O número do monitor do remo costuma sair diferente, porque muitos aparelhos não perguntam o seu peso.`,
+    answer: `O remo ergométrico em esforço vigoroso, de 150 a 199 watts, vale ${metF(REMO.met)} METs no Compêndio (edição de 2011): cerca de ${metF(kcalPorMinuto(REMO.met, PESO))} kcal por minuto para ${PESO} kg. O número do monitor do remo costuma sair diferente, porque muitos aparelhos não perguntam o seu peso.`,
   },
   {
     question: "CrossFit queima 1.000 calorias por aula?",
@@ -133,7 +133,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "AMRAP, EMOM ou Tabata: qual gasta mais?",
-    answer: `No mesmo tempo, o AMRAP e o For time, que não têm pausa programada. Na aula típica, trocar o AMRAP de ${T.wod} minutos por um EMOM de blocos de 40 segundos tira cerca de ${kc(TIPICA.kcal - EMOM.kcal)} kcal para ${PESO} kg.`,
+    answer: `No mesmo tempo, o AMRAP e o For time, que não têm pausa programada. Na aula típica, trocar o AMRAP de ${T.wod} minutos por um EMOM de blocos de 40 segundos tira cerca de ${(arredondaKcal(TIPICA.kcal) - arredondaKcal(EMOM.kcal)).toLocaleString("pt-BR")} kcal para ${PESO} kg.`,
   },
   {
     question: "CrossFit emagrece quantos quilos por mês?",
@@ -149,7 +149,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "CrossFit ou corrida: qual queima mais calorias?",
-    answer: `Minuto a minuto, ficam perto: o WOD vale ${metF(MET_WOD)} METs e correr a 8 km/h, cerca de ${metF(CORRIDA_8)}. Na hora inteira, a corrida contínua leva vantagem: uns ${kc(kcalPorMinuto(CORRIDA_8, PESO) * 60)} kcal para ${PESO} kg, contra cerca de ${mil(AULA_TIPICA(PESO))} da aula típica, que tem aquecimento, força e explicação.`,
+    answer: `Minuto a minuto, ficam perto: o WOD vale ${metF(MET_WOD)} METs e correr a 8 km/h, cerca de ${metF(CORRIDA_8)} pela equação de corrida da ACSM. Na hora inteira, a corrida contínua leva vantagem: uns ${kc(kcalPorMinuto(CORRIDA_8, PESO) * 60)} kcal para ${PESO} kg, contra cerca de ${mil(AULA_TIPICA(PESO))} da aula típica, que tem aquecimento, força e explicação.`,
   },
   {
     question: "Como gastar mais calorias no CrossFit?",
@@ -165,7 +165,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Homem e mulher gastam calorias diferentes no CrossFit?",
-    answer: `A conta muda com o peso, não com o sexo. A mesma aula típica gasta cerca de ${mil(AULA_TIPICA(60))} kcal para quem pesa 60 kg e ${mil(AULA_TIPICA(90))} para 90 kg. Como os homens costumam pesar mais e usar cargas maiores, o número médio deles sai mais alto, mas a faixa de 700 a 1.000 kcal por hora exige peso alto e WOD quase sem pausa.`,
+    answer: `A conta muda com o peso, não com o sexo. A mesma aula típica gasta cerca de ${mil(AULA_TIPICA(60))} kcal para quem pesa 60 kg e ${mil(AULA_TIPICA(90))} para 90 kg. Como os homens costumam pesar mais e usar cargas maiores, o número médio deles sai mais alto, mas 700 a 1.000 kcal numa hora exigem WOD quase sem pausa: pela conta do Compêndio, uns ${Math.round(700 / kcalPorMinuto(MET_WOD, 1) / 60)} kg para 700 e ${Math.round(1000 / kcalPorMinuto(MET_WOD, 1) / 60)} kg para 1.000.`,
   },
   {
     question: "CrossFit perde barriga?",
@@ -264,7 +264,7 @@ export default function CalculadoraCrossfitPage() {
               </table>
             </div>
             <p className="text-gray-400 text-sm">
-              Uma hora de musculação vigorosa gasta cerca de {kc(MUSC_HORA)} kcal para {PESO} kg. Para comparar com corrida, remo e
+              Uma hora de treino de força com agachamento e terra gasta cerca de {kc(MUSC_HORA)} kcal para {PESO} kg. Para comparar com corrida, remo e
               estações de prova, veja a <Link href="/ferramentas/calculadora-calorias-hyrox" className={ln}>Calculadora de Calorias do HYROX</Link>.
             </p>
           </div>
