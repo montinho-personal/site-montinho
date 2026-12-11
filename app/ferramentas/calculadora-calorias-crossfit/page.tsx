@@ -20,6 +20,7 @@ import {
   kcalSeFosseTudoWod,
   kgPorMes,
   tabelaAulas,
+  kgTeto,
 } from "@/lib/crossfit";
 import { ESTACOES as ESTACOES_HYROX } from "@/lib/hyrox";
 import { metDoRitmo } from "@/lib/corrida";
@@ -89,7 +90,7 @@ const WOD_MAIS_5 = (kcalPorMinuto(MET_WOD, PESO) - kcalPorMinuto(MET_PARADO, PES
 const REMO = ESTACOES_HYROX.find((e) => e.id === "remo")!;
 const mil = (n: number) => n.toLocaleString("pt-BR");
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kg = kgTeto;
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
@@ -269,7 +270,7 @@ export default function CalculadoraCrossfitPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-white mb-4" style={h}>O WOD é curto, mas faz metade do gasto</h2>
+            <h2 className="text-2xl font-bold text-white mb-4" style={h}>O WOD é curto, mas faz quase metade do gasto</h2>
             <p className="text-gray-300 leading-relaxed">
               Na aula típica, o WOD ocupa {T.wod} dos 60 minutos e faz <strong className="text-white">{pct(TIPICA.kcalWod / TIPICA.kcal)} do
               gasto</strong>: cerca de {kc(TIPICA.kcalWod)} de {kc(TIPICA.kcal)} kcal para {PESO} kg. É a parte mais intensa —{" "}

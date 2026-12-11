@@ -98,7 +98,7 @@ const PERGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "Proteína demais faz mal aos rins?",
-    a: "Em pessoas com rins saudáveis, ingestões dentro dessa faixa não mostraram dano renal nos estudos disponíveis. Quem já tem doença renal ou outra condição que exige controle de proteína precisa seguir a orientação do próprio médico, e não uma calculadora.",
+    a: "Em pessoas com rins saudáveis, ingestões dentro dessa faixa não mostraram dano renal: numa meta-análise de 28 estudos com 1.358 adultos saudáveis, comer 1,5 g/kg ou mais não piorou a função dos rins em relação a quem comia menos (Devries et al., 2018, Journal of Nutrition). Quem já tem doença renal ou outra condição que exige controle de proteína precisa seguir a orientação do próprio médico, e não uma calculadora.",
   },
 ];
 
@@ -265,12 +265,12 @@ export default function CalculadoraProteinaPage() {
             </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Gramas de proteína não são gramas de comida: 100 g de frango não
-              são 100 g de proteína. Um dia comum fica assim, com valores da
-              TACO ({ALIMENTOS[0].versaoFonte}):
+              são 100 g de proteína. Um exemplo de quanto de proteína há num dia comum, com valores da
+              TACO, {ALIMENTOS[0].versaoFonte}:
             </p>
             <div className="overflow-x-auto rounded-lg border border-white/10">
               <table className="w-full min-w-[420px] text-sm text-gray-300">
-                <caption className="sr-only">Exemplo de dia alimentar e a proteína de cada refeição</caption>
+                <caption className="sr-only">Exemplo de quanto de proteína há em alimentos de um dia comum</caption>
                 <thead className="bg-white/5 text-left text-xs uppercase tracking-wider text-zinc-400">
                   <tr>
                     <th scope="col" className="px-3 py-2 font-medium">Refeição</th>
@@ -297,10 +297,11 @@ export default function CalculadoraProteinaPage() {
             <p className="text-gray-300 leading-relaxed mt-4">
               São {TOTAL_DIA_EXEMPLO} g sem nenhum suplemento — o suficiente
               para uma pessoa de{" "}
-              {Math.round(TOTAL_DIA_EXEMPLO / FAIXAS[0].gPorKg)} kg na
+              {Math.floor(TOTAL_DIA_EXEMPLO / FAIXAS[0].gPorKg)} kg na
               referência de {String(FAIXAS[0].gPorKg).replace(".", ",")} g/kg.
-              Quem pesa mais chega lá aumentando as porções de carne, ovo e
-              laticínio, que são as que carregam o peso da conta. A lista
+              Porções maiores de carne, ovo e laticínio somam mais proteína,
+              e são elas que carregam o peso da conta. É um exemplo de escala,
+              não um cardápio: o plano alimentar é com o nutricionista. A lista
               completa de fontes está em{" "}
               <Link href="/blog/alimentos-ricos-em-proteina" className={ln}>
                 alimentos ricos em proteína

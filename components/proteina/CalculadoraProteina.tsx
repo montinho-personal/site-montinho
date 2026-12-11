@@ -120,7 +120,7 @@ export default function CalculadoraProteina({
   function copiarResultado() {
     if (!valido) return;
     const linhas = [
-      `Para ${texto.replace(".", ",")} kg:`,
+      `Para ${String(peso).replace(".", ",")} kg:`,
       ...FAIXAS.map((f) => `${String(f.gPorKg).replace(".", ",")} g/kg = ${gramasPorDia(peso, f.gPorKg)} g/dia`),
       "Calculado no Montinho Personal.",
     ].join("\n");
@@ -178,13 +178,18 @@ export default function CalculadoraProteina({
           {texto.trim() === ""
             ? "Exemplo: para 70 kg, 1,6 g/kg corresponde a 112 g de proteína por dia."
             : !valido
-              ? "Confira o peso informado."
+              ? foraDoLimite ? `Use um peso entre ${PESO_MIN} e ${PESO_MAX} kg.` : "Confira o peso informado."
               : ""}
         </p>
       </div>
 
-      {/* Resultados — aria-live anuncia a atualização para leitores de tela */}
-      <div aria-live="polite">
+      {/* Resultados. Leitor de tela: só a linha de resumo é anunciada, não o bloco inteiro (auditoria de 11/12/2026). */}
+      {valido && (
+        <p className="sr-only" aria-live="polite">
+          {`${String(peso).replace(".", ",")} kg: ${FAIXAS.map((f) => `${gramasPorDia(peso, f.gPorKg)} g`).join(", ")} por dia.`}
+        </p>
+      )}
+      <div>
         {valido && (
           <>
             {/*
@@ -287,6 +292,12 @@ export default function CalculadoraProteina({
                   criavam a dúvida de qual manda.
                 */}
               </div>
+              {peso > 120 && (
+                <p className="text-gray-300 text-sm leading-relaxed border-l-2 pl-4 mb-4" style={{ borderColor: "#BA9E50" }} data-testid="aviso-peso-alto">
+                  Acima de uns 120 kg, a conta pelo peso total tende a superestimar: as faixas vêm de estudos com pessoas sem obesidade.
+                  Nesses casos, o nutricionista costuma calcular sobre a massa magra ou um peso ajustado.
+                </p>
+              )}
               {refeicoes !== null && totalPratico !== null && (
                 <div>
                   <p className="text-gray-200 text-base">

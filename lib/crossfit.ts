@@ -97,10 +97,24 @@ export const EMOM_MAX = 55;
 export const EMOM_PADRAO = 40;
 export const VEZES_SEMANA = [1, 2, 3, 4, 5] as const;
 
+/** "No máximo X kg": arredonda para baixo, para o teto nunca passar da conta. */
+export function kgTeto(kg: number): string {
+  if (kg < 0.1) return "menos de 0,1";
+  return (Math.floor(kg * 10 + 1e-9) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+/** As partes da aula como a tela mostra: trabalho do WOD arredondado, e o tempo em pé fecha a conta da aula. */
+export function partesTempoNaTela(r: { minutosAula: number; minutosAquecimento: number; minutosForca: number; minutosWodTrabalho: number }) {
+  const trabalho = Math.round(r.minutosWodTrabalho);
+  const parado = r.minutosAula - r.minutosAquecimento - r.minutosForca - trabalho;
+  return { aquecimento: r.minutosAquecimento, forca: r.minutosForca, trabalho, parado };
+}
+
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const aulaValida = (m: number | null): m is number => m !== null && m >= AULA_MIN && m <= AULA_MAX;
-export const parteValida = (m: number | null): m is number => m !== null && m >= 0 && m <= PARTE_MAX;
-export const emomValido = (s: number | null): s is number => s !== null && s >= EMOM_MIN && s <= EMOM_MAX;
+/* Minutos inteiros: com "12,5" as partes, arredondadas cada uma, somavam 61 em aula de 60 (auditoria de 11/12/2026). */
+export const aulaValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= AULA_MIN && m <= AULA_MAX;
+export const parteValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= 0 && m <= PARTE_MAX;
+export const emomValido = (s: number | null): s is number => s !== null && Number.isInteger(s) && s >= EMOM_MIN && s <= EMOM_MAX;
 
 /* ───────────────────────── O cálculo ───────────────────────── */
 
