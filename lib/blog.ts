@@ -11027,9 +11027,9 @@ RIR 3 = parou com 3 reps sobrando.</p>
   {
     slug: "whey-protein-para-quem-usa-mounjaro",
     title: "Whey Protein Para Quem Usa Mounjaro: Quando e Como Usar",
-    metaTitle: "Whey Protein e Mounjaro: Quando Tomar e Como Evitar Náusea",
+    metaTitle: "Whey para Quem Toma Mounjaro: Qual o Melhor e Como Tomar",
     metaDescription:
-      "Uma dose de 30 g entrega cerca de 25 g de proteína — mais que 100 g de frango, em muito menos volume. Veja o melhor momento e o que corta o enjoo.",
+      "Quem toma Mounjaro pode tomar whey. Veja a diferença entre isolado, hidrolisado e concentrado, se dá para juntar com creatina e como evitar o enjoo.",
     excerpt:
       "Quando o Mounjaro tira toda a sua fome, comer proteína suficiente vira um desafio real. O whey protein é a solução mais prática — mas há forma certa de usar. Veja quando, quanto e como.",
     category: "Saúde",
