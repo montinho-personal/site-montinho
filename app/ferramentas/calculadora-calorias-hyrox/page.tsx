@@ -101,7 +101,7 @@ const faq: ItemFAQ[] = [
   {
     question: "Quem faz HYROX precisa fazer musculação?",
     answer:
-      "Precisa. Sled push, sled pull, farmers carry, sandbag lunges e wall balls são força sob fadiga, com o coração já alto da corrida. A musculação dá a força para essas estações e protege joelho, lombar e ombro nas semanas de treino. Quem só corre costuma perder a prova nos trenós.",
+      "Precisa. Sled push, sled pull, farmers carry, sandbag lunges e wall balls são força sob fadiga, com o coração já alto da corrida. A musculação dá a força para essas estações e protege joelho, lombar e ombro nas semanas de treino. Sem essa base, os trenós e as passadas com saco viram o trecho mais difícil da prova.",
   },
   {
     question: "O que gasta mais no Hyrox: a corrida ou as estações?",

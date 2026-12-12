@@ -28,6 +28,7 @@ import {
   parseTempoProva,
   pesoValido,
   tempoValido,
+  estacoesNaTela,
 } from "@/lib/hyrox";
 
 /**
@@ -176,18 +177,20 @@ export default function CalculadoraHyrox({ placement }: { placement: string }) {
           : paceTexto.trim() !== "" && !paceOk
             ? `Use o pace por km entre ${formataPace(PACE_MIN_SEG)} e ${formataPace(PACE_MAX_SEG)}, como 6:00.`
             : naoCabe
-              ? `Nesse pace, os ${KM_CORRIDA} km de corrida quase não deixam tempo para as estações. Confira o tempo final ou o pace.`
+              ? tempoOk && paceOk && (KM_CORRIDA * pace!) / 60 >= tempo!
+                ? `Nesse pace, só os ${KM_CORRIDA} km de corrida já levam mais que o tempo final. Confira o tempo final ou o pace.`
+                : `Nesse pace, os ${KM_CORRIDA} km de corrida quase não deixam tempo para as estações. Confira o tempo final ou o pace.`
               : "Tempo final como 1h30 ou 1:30. Pace médio das corridas de 1 km, como 6:00."}
       </p>
 
-      <div aria-live="polite">
+      <div>
         {resultado && pesoOk && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
             <div className="grid gap-4 sm:grid-cols-2 mb-5">
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado da prova</p>
-                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
+                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h} aria-live="polite" aria-atomic="true" data-testid="total-hyrox">
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">em {hm(resultado.minutosTotais)}</p>
@@ -205,8 +208,12 @@ export default function CalculadoraHyrox({ placement }: { placement: string }) {
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-corrida">
               Os {KM_CORRIDA} km de corrida levaram cerca de {hm(resultado.minutosCorrida)} —{" "}
               {pct(resultado.minutosCorrida / resultado.minutosTotais)} da prova — e fizeram{" "}
-              <strong className="text-white">{pct(resultado.kcalCorrida / resultado.kcal)} do gasto</strong>. O Hyrox tem cara de prova de
-              estações, mas é, antes de tudo, uma prova de corrida.
+              <strong className="text-white">{pct(resultado.kcalCorrida / resultado.kcal)} do gasto</strong>.{" "}
+              {resultado.kcalCorrida / resultado.kcal > 0.55
+                ? "O Hyrox tem cara de prova de estações, mas, no seu ritmo, a corrida pesou mais no gasto."
+                : resultado.kcalCorrida / resultado.kcal >= 0.45
+                  ? "No seu ritmo, corrida e estações dividiram o gasto quase meio a meio."
+                  : "No seu ritmo, as estações pesaram mais no gasto que a corrida."}
             </p>
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
               Descontando o que você gastaria parado, a prova acrescentou cerca de{" "}
@@ -220,10 +227,10 @@ export default function CalculadoraHyrox({ placement }: { placement: string }) {
               </button>
               {mostrarEstacoes && (
                 <ul className="mt-3 space-y-1.5 text-sm max-w-md" data-testid="lista-estacoes">
-                  {resultado.kcalPorEstacao.map(({ estacao, kcal }) => (
+                  {estacoesNaTela(resultado).map(({ estacao, kcal }) => (
                     <li key={estacao.id} className="flex justify-between gap-4 border-b border-white/10 pb-1.5">
                       <span className="text-gray-300">{estacao.nome} · {estacao.distancia}</span>
-                      <span className="text-white tabular-nums">≈ {kc(kcal)} kcal</span>
+                      <span className="text-white tabular-nums">≈ {kcal.toLocaleString("pt-BR")} kcal</span>
                     </li>
                   ))}
                 </ul>
@@ -245,6 +252,7 @@ export default function CalculadoraHyrox({ placement }: { placement: string }) {
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. A corrida usa a equação de corrida da ACSM, a
                     mesma da <Link href="/ferramentas/calculadora-corrida" className={ln}>Calculadora de Corrida</Link>: no seu pace, {metF(resultado.metCorrida)} METs,
                     por {hm(resultado.minutosCorrida)}.
+                    {resultado.corridaNoPiso && <> Abaixo de 8 km/h (pace acima de 7:30), a conta usa o valor de 8 km/h; num pace mais lento, o gasto real da corrida fica abaixo deste.</>}
                   </p>
                   <p>
                     O resto do tempo — {hm(resultado.minutosEstacoes)} — é estação, dividido igualmente entre as oito. No Compêndio de

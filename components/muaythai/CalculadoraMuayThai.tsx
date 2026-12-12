@@ -39,13 +39,15 @@ import {
   pesoValido,
   roundValido,
   roundsValidos,
+  partesNaTela,
+  kgTeto,
 } from "@/lib/muaythai";
 
 /**
  * A Calculadora de Calorias no Muay Thai.
  *
  * A pessoa informa a duração da aula e quantos rounds fortes fez (manopla,
- * saco em ritmo de luta, sparring). O resto da aula vira técnica. Nada sai
+ * saco em ritmo forte, sparring). O resto da aula vira técnica. Nada sai
  * do navegador; os eventos registram rounds e frequência, nunca o peso.
  */
 
@@ -60,7 +62,7 @@ const chip = (ativo: boolean) =>
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 /** Kcal arredondada e com ponto de milhar. */
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kg = kgTeto;
 
 export default function CalculadoraMuayThai({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -91,6 +93,8 @@ export default function CalculadoraMuayThai({ placement }: { placement: string }
   const kgMes = resultado ? kgPorMes(resultado, vezes) : null;
   const semRound = resultado && resultado.rounds > 0 ? calcula(peso!, aula!, 0, round!, descanso!) : null;
   const extra = resultado ? kcalPorRoundExtra(peso!, round!, descanso!) : 0;
+  /* A frase do "round a mais" só faz sentido se outro round (com o descanso antes dele) ainda cabe na técnica. */
+  const cabeOutroRound = resultado ? resultado.minutosTecnica >= round! + descanso! : false;
 
   useEffect(() => {
     const el = raiz.current;
@@ -117,7 +121,7 @@ export default function CalculadoraMuayThai({ placement }: { placement: string }
     }
   }, [temResultado, placement, nRounds, vezes]);
 
-  const resumoWhats = resultado ? `${formataTempo(resultado.minutosAula)} de muay thai com ${resultado.rounds} rounds fortes ≈ ${kc(resultado.kcal)} kcal` : null;
+  const resumoWhats = resultado ? `${formataTempo(resultado.minutosAula)} de muay thai ${resultado.rounds === 0 ? "só de técnica" : `com ${resultado.rounds} ${resultado.rounds === 1 ? "round forte" : "rounds fortes"}`} ≈ ${kc(resultado.kcal)} kcal` : null;
   const linhasShare = resultado ? [`${formataTempo(resultado.minutosAula)} de muay thai`, `${resultado.rounds} ${resultado.rounds === 1 ? "round forte" : "rounds fortes"}`, `≈ ${kc(resultado.kcal)} kcal`] : [];
   const idc = (s: string) => `${s}-mt-${placement}`;
 
@@ -175,12 +179,12 @@ export default function CalculadoraMuayThai({ placement }: { placement: string }
         </div>
         <div>
           <label htmlFor={idc("round")} className="block text-gray-300 text-sm font-medium mb-2">Min/round</label>
-          <input id={idc("round")} type="text" inputMode="decimal" autoComplete="off" value={roundTexto}
+          <input id={idc("round")} type="text" inputMode="numeric" autoComplete="off" value={roundTexto}
             onChange={(e) => setRoundTexto(e.target.value)} className={`w-full ${campo}`} />
         </div>
         <div>
           <label htmlFor={idc("desc")} className="block text-gray-300 text-sm font-medium mb-2">Descanso</label>
-          <input id={idc("desc")} type="text" inputMode="decimal" autoComplete="off" value={descansoTexto}
+          <input id={idc("desc")} type="text" inputMode="numeric" autoComplete="off" value={descansoTexto}
             onChange={(e) => setDescansoTexto(e.target.value)} className={`w-full ${campo}`} />
         </div>
       </div>
@@ -193,7 +197,7 @@ export default function CalculadoraMuayThai({ placement }: { placement: string }
               ? `O descanso vai de 0 a ${DESCANSO_MAX} minutos.`
               : naoCabe
                 ? "Esses rounds não cabem nessa aula. Confira a duração da aula ou o número de rounds."
-                : "Rounds fortes: manopla, saco em ritmo de luta ou sparring. Descanso entre eles, em minutos. O resto da aula conta como técnica."}
+                : "Rounds fortes: manopla, saco em ritmo forte ou sparring. Descanso entre eles, em minutos. O resto da aula conta como técnica."}
       </p>
 
       <div className="mb-7">
@@ -208,20 +212,20 @@ export default function CalculadoraMuayThai({ placement }: { placement: string }
         </div>
       </div>
 
-      <div aria-live="polite">
+      <div>
         {resultado && pesoOk && kgMes !== null && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
             <div className="grid gap-4 sm:grid-cols-2 mb-5">
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado da aula</p>
-                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
+                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h} aria-live="polite" aria-atomic="true" data-testid="total-muaythai">
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
                   {resultado.rounds === 0
                     ? "só técnica, sem round forte"
-                    : `${kc(resultado.kcalRound)} kcal nos rounds, ${kc(resultado.kcalTecnica)} na técnica`}
+                    : (() => { const p = partesNaTela(resultado); const itens = [`${p.round.toLocaleString("pt-BR")} kcal nos rounds`, p.tecnica > 0 ? `${p.tecnica.toLocaleString("pt-BR")} na técnica` : null, p.descanso > 0 ? `${p.descanso.toLocaleString("pt-BR")} no descanso` : null].filter(Boolean) as string[]; return itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens[itens.length - 1]}` : itens[0]; })()}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
@@ -240,8 +244,12 @@ export default function CalculadoraMuayThai({ placement }: { placement: string }
             {semRound && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-round">
                 A mesma aula só com técnica gastaria cerca de {kc(semRound.kcal)} kcal.{" "}
-                {extra >= ROUND_EXTRA_MINIMO
+                {!cabeOutroRound
+                  ? <>Nessa aula não cabe outro round: a técnica que sobra é menor que um round e o descanso antes dele.</>
+                  : extra >= ROUND_EXTRA_MINIMO
                   ? <>Cada round forte a mais, na mesma duração, soma só cerca de {kc(extra)} kcal: o round gasta o dobro por minuto, mas é curto.</>
+                  : extra <= -ROUND_EXTRA_MINIMO
+                  ? <>Com rounds de {formataTempo(round!)} e {formataTempo(descanso!)} de descanso, um round a mais até reduz o gasto, em cerca de {kc(-extra)} kcal: o descanso entre eles gasta menos que a técnica que ele substitui.</>
                   : <>Com rounds de {formataTempo(round!)} e {formataTempo(descanso!)} de descanso, um round a mais quase não muda o gasto: o descanso entre eles gasta menos que a técnica que ele substitui.</>}{" "}
                 Quem quer gastar mais precisa de mais aulas, não de emendar rounds.
               </p>
@@ -261,11 +269,14 @@ export default function CalculadoraMuayThai({ placement }: { placement: string }
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. Técnica e drill valem {metF(MET_TECNICA)} METs
                     (artes marciais em ritmo lento de treino, no Compêndio de Atividades Físicas); o round forte vale {metF(MET_ROUND)} (artes
-                    marciais em ritmo de luta, que inclui o muay thai); o descanso entre rounds vale {metF(MET_DESCANSO)}, que é ficar em pé.
+                    marciais em ritmo moderado, a entrada que cita o muay thai); o descanso entre rounds vale {metF(MET_DESCANSO)}, que é ficar em pé.
                   </p>
                   <p>
-                    Na sua aula: {formataTempo(resultado.minutosTecnica)} de técnica, {formataTempo(resultado.minutosRound)} de rounds fortes
-                    {resultado.minutosDescanso > 0 && <> e {formataTempo(resultado.minutosDescanso)} de descanso</>}.
+                    Na sua aula: {[
+                      resultado.minutosTecnica > 0 ? `${formataTempo(resultado.minutosTecnica)} de técnica` : null,
+                      resultado.minutosRound > 0 ? `${formataTempo(resultado.minutosRound)} de rounds fortes` : null,
+                      resultado.minutosDescanso > 0 ? `${formataTempo(resultado.minutosDescanso)} de descanso` : null,
+                    ].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " e $1")}.
                   </p>
                   <p>Os quilos saem do gasto líquido da semana, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa parte do gasto.</p>
                 </div>

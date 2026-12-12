@@ -19,7 +19,7 @@
  *
  *   - SkiErg: aparelho de esqui, 6,8 METs (02080), confirmado por busca
  *     pelo código, sem valor informado;
- *   - remo: remo ergométrico a 100 W, esforço moderado, 8,5 METs (02073).
+ *   - remo: remo ergométrico a 150 W, esforço vigoroso, 8,5 METs (02073).
  *     As buscas pelo código do remo devolveram valores inconsistentes
  *     entre entradas vizinhas; este valor foi CONFIRMADO PELO DONO DO SITE
  *     antes de ir ao ar;
@@ -57,7 +57,7 @@ export const FONTE_COMPENDIO_HYROX: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2011)",
   url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
   resumo:
-    "mede o aparelho de esqui em 6,8 METs, o remo ergométrico em esforço moderado em 8,5 e o treino em circuito vigoroso em 8,0.",
+    "mede o aparelho de esqui em 6,8 METs, o remo ergométrico em esforço vigoroso, a 150 W, em 8,5 e o treino em circuito vigoroso em 8,0.",
 };
 
 export const FONTES_HYROX: Fonte[] = [FONTE_ACSM_CORRIDA, FONTE_COMPENDIO_HYROX, FONTE_ACSM, FONTE_HALL];
@@ -109,12 +109,20 @@ export const paceValido = (s: number | null): s is number => s !== null && s >= 
 export function parseTempoProva(texto: string): number | null {
   const t = texto.trim().toLowerCase().replace(/\s/g, "");
   if (!t) return null;
+  /* h:mm:ss, como sai no resultado oficial ("1:25:30"), e hora cheia ("1h") — auditoria de 12/12/2026. */
+  const hms = t.match(/^(\d):(\d{2}):(\d{2})$/);
+  if (hms) {
+    const m = Number(hms[2]), sg = Number(hms[3]);
+    return m < 60 && sg < 60 ? Number(hms[1]) * 60 + m + sg / 60 : null;
+  }
+  const hCheia = t.match(/^(\d)h$/);
+  if (hCheia) return Number(hCheia[1]) * 60;
   const hm = t.match(/^(\d{1,2})(?:h|:)(\d{1,2})(?:min|m)?$/);
   if (hm) {
     const m = Number(hm[2]);
     return m < 60 ? Number(hm[1]) * 60 + m : null;
   }
-  const n = parseNumero(t.replace(/min|m$/, ""));
+  const n = parseNumero(t.replace(/(min|m)$/, ""));
   return n !== null && Number.isFinite(n) ? n : null;
 }
 
@@ -125,6 +133,7 @@ export interface Resultado {
   minutosCorrida: number;
   minutosEstacoes: number;
   metCorrida: number;
+  corridaNoPiso: boolean;
   kcalCorrida: number;
   kcalEstacoes: number;
   kcalPorEstacao: { estacao: Estacao; kcal: number }[];
@@ -152,12 +161,34 @@ export function calcula(pesoKg: number, minutosTotais: number, paceSegPorKm: num
     minutosCorrida,
     minutosEstacoes,
     metCorrida: met,
+    /* Abaixo de 8 km/h a conta usa o MET de 8 km/h; a tela avisa (auditoria de 12/12/2026). */
+    corridaNoPiso: velocidade < VELOCIDADE_MIN_CORRIDA,
     kcalCorrida,
     kcalEstacoes,
     kcalPorEstacao,
     kcal,
     kcalLiquida: kcal - kcalPorMinuto(1, pesoKg) * minutosTotais,
   };
+}
+
+/**
+ * As estações como a tela mostra: cada uma arredondada ao inteiro, com o resto distribuído pelas
+ * maiores frações, para as oito somarem o "kcal nas estações" do topo (auditoria de 12/12/2026:
+ * 31 + 37 × 6 + 39 = 292 contra 290).
+ */
+export function estacoesNaTela(r: Resultado): { estacao: Estacao; kcal: number }[] {
+  const alvo = arredondaKcal(r.kcal) - arredondaKcal(r.kcalCorrida);
+  const base = r.kcalPorEstacao.map((x) => ({ ...x, piso: Math.floor(x.kcal), frac: x.kcal - Math.floor(x.kcal) }));
+  let falta = alvo - base.reduce((s, x) => s + x.piso, 0);
+  const ordem = [...base.keys()].sort((a, b) => (falta >= 0 ? base[b].frac - base[a].frac : base[a].frac - base[b].frac));
+  const ajuste = base.map(() => 0);
+  for (let k = 0; falta !== 0 && k < ordem.length * 10; k++) {
+    const i = ordem[k % ordem.length];
+    const passo = falta > 0 ? 1 : -1;
+    ajuste[i] += passo;
+    falta -= passo;
+  }
+  return base.map((x, i) => ({ estacao: x.estacao, kcal: x.piso + ajuste[i] }));
 }
 
 /* ───────────────────────── Provas do artigo ───────────────────────── */
