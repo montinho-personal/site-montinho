@@ -102328,9 +102328,9 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   {
     slug: "quantas-calorias-tem-1kg-de-gordura",
     title: "Quantas Calorias Tem 1kg de Gordura? A Matemática do Emagrecimento",
-    metaTitle: "Quantas Calorias Tem 1 kg de Gordura? Calcule o Déficit",
+    metaTitle: "Quantas Calorias Tem 1 kg de Gordura? E Quanto Tempo Leva para Perder",
     metaDescription:
-      "A régua funciona no papel, mas o corpo não é calculadora. Veja como virar meta semanal, por que os primeiros quilos desmentem a conta e onde ela falha.",
+      "1 kg de gordura corporal guarda cerca de 7.700 kcal, não 9.000. Veja quanto déficit por dia leva a 1 kg, em quanto tempo e quanto a gordura gasta parada.",
     excerpt:
       "1kg de gordura corporal armazena cerca de 7.700 kcal. Esse número é uma régua poderosa para planejar sua perda de peso — desde que você entenda onde a conta funciona e onde o corpo insiste em não ser calculadora.",
     category: "Emagrecimento",

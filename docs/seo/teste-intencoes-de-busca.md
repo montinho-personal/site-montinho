@@ -2665,3 +2665,9 @@ Evidência: `docs/seo/serp/quantas-calorias-tem-1kg-de-gordura-2026-12-12.json` 
 **Ficou de fora e vale pauta:** nada novo. "Perder 1 kg por semana é saudável?" vira FAQ de `quantos-quilos-da-para-perder-por-mes`.
 
 **Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobravam continuam travados por falta de fonte. O item novo de hoje (perder 1 kg por semana) tem fonte possível, mas foi registrado hoje e fica para a próxima rotina.
+
+### 2026-12-12 — Título e descrição de `quantas-calorias-tem-1kg-de-gordura` trocados (aprovado pelo Montinho)
+
+- Título: "Quantas Calorias Tem 1 kg de Gordura? Calcule o Déficit" → "Quantas Calorias Tem 1 kg de Gordura? E Quanto Tempo Leva para Perder".
+- Descrição: "A régua funciona no papel, mas o corpo não é calculadora…" → "1 kg de gordura corporal guarda cerca de 7.700 kcal, não 9.000. Veja quanto déficit por dia leva a 1 kg, em quanto tempo e quanto a gordura gasta parada."
+- Linha de base (GSC, 28 dias até 12/12/2026): 5.318 impressões, 3 cliques, CTR 0,06%, posição 15,1. Medir em 09/01/2027; se o clique não subir, voltar.
