@@ -2645,3 +2645,23 @@ Evidência: `docs/seo/serp/whey-protein-para-quem-usa-mounjaro-2026-12-11.json` 
 - Título: "Whey Protein e Mounjaro: Quando Tomar e Como Evitar Náusea" → "Whey para Quem Toma Mounjaro: Qual o Melhor e Como Tomar".
 - Descrição: "Uma dose de 30 g entrega cerca de 25 g de proteína…" → "Quem toma Mounjaro pode tomar whey. Veja a diferença entre isolado, hidrolisado e concentrado, se dá para juntar com creatina e como evitar o enjoo."
 - Linha de base (GSC, 28 dias até 09/12/2026): 5.494 impressões, 10 cliques, CTR 0,18%, posição 9,3. Medir em 09/01/2027; se o clique não subir, voltar.
+
+## 2026-12-12 (rotina diária) — Revisão de `quantas-calorias-tem-1kg-de-gordura` (escolhido pelo Search Console)
+
+Fila de revisões vazia; escolhido pelo Search Console (28 dias até 12/12): 5.318 impressões, 3 cliques, CTR 0,06%, posição 15,1. A pesquisa anterior (14/10) era do Answer the Public, sem SerpApi.
+
+Evidência: `docs/seo/serp/quantas-calorias-tem-1kg-de-gordura-2026-12-12.json` (SerpApi, celular, São Paulo, busca "quantas calorias tem 1kg de gordura" e autocompletar; 2 da cota).
+
+- Formato: a primeira página não tem calculadora nem vídeo no topo; é texto (ge 2014, Herbalife, Boa Forma, Marcos Hirata, MD.Saúde) e 3 reels do Instagram. Concorrência fraca (rede social e página antiga).
+- Autocompletar: ✅ "corporal", "no corpo", "humana" (resposta no lead); ✅ "quantas calorias 1kg de gordura gasta" (seção e FAQ novas, Wang 2010); ✅ "tem que gastar/queimar para perder 1kg" (seção de déficit já existente); ✅ "tem que comer para ganhar 1kg de gordura" (FAQ nova); ❌ "1kg de picanha sem gordura" (outra intenção, alimento).
+- PAA: ✅ "Quantas calorias queima 1 kg de gordura?" (seção e FAQ novas); ✅ "Quantas calorias por dia para perder 5 kg?" (FAQ reescrita com o déficit por dia em 2 e 3 meses); ✅ "Quanto tempo leva para perder 1 kg de gordura?" (FAQ nova); ✅ "Quantas kcal tem 1kg de gordura?" (lead).
+- Outras pesquisas: ✅ "quantas calorias para perder 1kg", "1.000 calorias é 1 kg", "1 kg de gordura e 1 kg de músculo", "calorias para perder 1 kg por semana", "quantas calorias tem 1 kg de músculo", "1 kg de gordura corporal" (já cobertas no texto e no FAQ); ❌ "como perder 1kg em 3 dias", "como perder 7.700 calorias por dia" (promessa); ❌ "cardápio para emagrecer 1 kg por dia", "perder 1 kg por semana com jejum intermitente" (dieta); ❌ "como perder 1 kg de gordura por semana", "perder 1 kg por semana é saudável" (cabem em `quantos-quilos-da-para-perder-por-mes`; foram para a seção 2 da pauta).
+- Visão de IA: resposta curta, "cerca de 7.700 calorias (estimativas entre 7.000 e 7.700)", lista com o motivo (tecido adiposo tem água e proteína; 9 kcal/g da gordura pura) e um exemplo de déficit. Cita ge (2014), Boa Forma, MD.Saúde, YouTube e Instagram. O lead passou a responder do mesmo jeito: número e motivo na primeira frase.
+
+**Mudou no texto (e por quê):** lead com o número e o motivo; seção nova "Quantas calorias 1 kg de gordura queima por dia?" (4,5 kcal/kg/dia do tecido adiposo e 13 do músculo, Elia, conferido por Wang et al. 2010, PMID 20962155); 3 FAQs novas (tempo para perder 1 kg, quanto 1 kg de gordura gasta, quanto para ganhar 1 kg) e a de 5 kg reescrita por dia; referência nova. Correção de regra: o CTA falava em "aplicar essa matemática com um plano feito para o seu corpo" (soava como plano alimentar); agora diz que a conta da comida é com o nutricionista e a do treino é com ele. updatedAt 12/12.
+
+**Título e descrição:** proposta enviada ao Montinho (não trocados).
+
+**Ficou de fora e vale pauta:** nada novo. "Perder 1 kg por semana é saudável?" vira FAQ de `quantos-quilos-da-para-perder-por-mes`.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobravam continuam travados por falta de fonte. O item novo de hoje (perder 1 kg por semana) tem fonte possível, mas foi registrado hoje e fica para a próxima rotina.

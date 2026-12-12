@@ -102335,7 +102335,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "1kg de gordura corporal armazena cerca de 7.700 kcal. Esse número é uma régua poderosa para planejar sua perda de peso — desde que você entenda onde a conta funciona e onde o corpo insiste em não ser calculadora.",
     category: "Emagrecimento",
     date: "2026-07-30",
-    updatedAt: "2026-10-14",
+    updatedAt: "2026-12-12",
     readTime: "10 min",
     author: "Montinho Personal Trainer",
     tags: ["calorias", "gordura corporal", "déficit calórico", "emagrecimento", "matemática do emagrecimento"],
@@ -102381,9 +102381,24 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
           "A pouco menos de 1 kg de gordura corporal, cerca de 910 g. Em déficit de 500 kcal por dia, 7.000 calorias levam duas semanas para se acumular.",
       },
       {
-        question: "Quantas calorias para perder 5 kg?",
+        question: "Quantas calorias por dia para perder 5 kg?",
         answer:
-          "Cerca de 38.500 kcal de déficit, somando os 7.700 de cada quilo. Com 500 kcal a menos por dia, isso leva perto de 11 semanas no papel. Na prática demora um pouco mais, porque o corpo mais leve gasta menos e se adapta ao déficit.",
+          "Depende do prazo. Os 5 kg de gordura somam cerca de 38.500 kcal de déficit (5 × 7.700). Em 2 meses, dá perto de 640 kcal a menos por dia; em 3 meses, perto de 430. Com 500 kcal a menos por dia, são cerca de 11 semanas no papel. Na prática demora um pouco mais, porque o corpo mais leve gasta menos e se adapta ao déficit.",
+      },
+      {
+        question: "Quanto tempo leva para perder 1 kg de gordura?",
+        answer:
+          "Divida 7.700 pelo seu déficit diário. Com 500 kcal a menos por dia, cerca de 15 dias; com 300, cerca de 26 dias; com 700, cerca de 11. É o ritmo da gordura: na balança, água e intestino fazem o peso subir e descer no meio do caminho.",
+      },
+      {
+        question: "Quantas calorias 1 kg de gordura queima por dia?",
+        answer:
+          "Pouco: cerca de 4,5 kcal por dia em repouso, segundo os valores de Elia confirmados por Wang e colegas (2010) com ressonância e calorimetria. O músculo gasta perto de 13 kcal por quilo por dia, quase três vezes mais. Não confunda com as 7.700 kcal: essas são a energia guardada no quilo de gordura, não o que ele gasta.",
+      },
+      {
+        question: "Quantas calorias a mais para ganhar 1 kg de gordura?",
+        answer:
+          "Pela mesma régua, cerca de 7.700 kcal acima do que você gasta, somadas ao longo dos dias. Não precisa ser de uma vez: 100 kcal a mais por dia já chegam perto disso em uns dois meses e meio.",
       },
       {
         question: "Quanto engorda 100 calorias a mais por dia?",
@@ -102402,7 +102417,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       },
     ],
     content: `
-<p>Se você quer emagrecer, esse é talvez o número mais útil que você pode aprender: 1kg de gordura corporal armazena aproximadamente 7.700 kcal.</p>
+<p>1 kg de gordura corporal guarda cerca de 7.700 kcal. A gordura pura tem 9 kcal por grama, mas o tecido adiposo também tem água e um pouco de proteína, por isso o quilo rende menos que 9.000. Se você quer emagrecer, esse é talvez o número mais útil que você pode aprender.</p>
 <figure style="margin:2rem 0">
   <img src="/blog-images/quantas-calorias-tem-1kg-de-gordura.webp" alt="Quantas calorias tem 1 kg de gordura: a matemática do déficit calórico no emagrecimento" title="Quantas calorias tem 1kg de gordura? — Montinho Personal Trainer Alphaville" width="1448" height="1086" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;" />
 </figure>
@@ -102413,6 +102428,10 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <h2>De onde vêm as 7.700 kcal?</h2>
 <p>A gordura pura tem cerca de 9 kcal por grama. Mas o tecido adiposo humano não é gordura pura: tem água, proteínas e outras estruturas. Na prática, cada grama de tecido adiposo rende em torno de 7,7 kcal — logo, 1kg equivale a aproximadamente 7.700 kcal.</p>
 <p>A referência clássica é o trabalho de Max Wishnofsky, de 1958, que estabeleceu o equivalente de <a href="https://pubmed.ncbi.nlm.nih.gov/13594881/" target="_blank" rel="noopener">3.500 kcal por libra de peso corporal perdido</a> — o que dá as nossas 7.700 kcal por quilo. É um número com limitações (volto a elas adiante), mas continua sendo a régua didática mais útil do emagrecimento.</p>
+
+<h2>Quantas calorias 1 kg de gordura queima por dia?</h2>
+<p>Muita gente pesquisa "quantas calorias 1 kg de gordura queima" querendo saber outra coisa: quanto a gordura gasta só por existir. A resposta é pouco. Em repouso, o tecido adiposo gasta cerca de <strong>4,5 kcal por quilo por dia</strong>; o músculo esquelético, cerca de 13. São os valores de Elia, que <a href="https://pubmed.ncbi.nlm.nih.gov/20962155/" target="_blank" rel="noopener">Wang e colegas (2010)</a> conferiram em 131 adultos com ressonância magnética e calorimetria.</p>
+<p>Na prática: 10 kg de gordura gastam perto de 45 kcal por dia. Por isso "acelerar o metabolismo" perdendo gordura é pouca coisa, e por isso o músculo conta: além de gastar quase três vezes mais por quilo, é ele que segura o treino e o gasto do dia. As 7.700 kcal são outra conta: a energia guardada no quilo, a que sai quando você fica em déficit.</p>
 
 <h2>A matemática na prática: quanto tempo para perder 1kg?</h2>
 <p>Se 1kg de gordura são ~7.700 kcal, basta dividir pelo seu déficit diário:</p>
@@ -102468,7 +102487,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <h2>A conta que mudou a minha vida</h2>
 <p>Quando eu estava obeso, eu achava que emagrecer era sorte, genética ou sofrimento heroico. Foi quando fiz essa conta pela primeira vez que a ficha caiu: os meus mais de 40kg extras eram, grosso modo, mais de 300 mil calorias acumuladas — construídas em anos de pequenos excessos diários, não numa semana.</p>
 <p>E a saída seria pelo mesmo caminho, na direção contrária: déficits moderados, repetidos por meses, com paciência de quem entende a matemática. Foi exatamente assim que os 40kg saíram — e não voltaram. Essa trajetória completa está em <a href="/minha-historia">minha história</a>.</p>
-<p>Se você quer aplicar essa matemática com um plano feito para o seu corpo e a sua rotina — com ajustes conforme o gasto muda —, é isso que faço na <a href="/consultoria">consultoria online</a>.</p>
+<p>A conta da comida é com o nutricionista. A do treino é comigo: se a carga parou de subir, se a rotina mudou ou se você faltou a semana inteira, alguém precisa perceber e ajustar. É isso que faço na <a href="/consultoria">consultoria online</a>.</p>
 
 <p>Da matemática à prática — no vídeo abaixo, do meu canal:</p>
 <div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/nEhysMtPPVw?rel=0" title="Perda de gordura na prática — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
@@ -102483,6 +102502,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <ul>
 <li>Wishnofsky M. Caloric equivalents of gained or lost weight. The American Journal of Clinical Nutrition, 1958.</li>
 <li>Hall KD, et al. Energy balance and its components: implications for body weight regulation. American Journal of Clinical Nutrition, 2012.</li>
+<li>Wang Z, et al. Specific metabolic rates of major organs and tissues across adulthood: evaluation by mechanistic model of resting energy expenditure. American Journal of Clinical Nutrition, 2010;92(6):1369-77.</li>
 </ul>
 `,
   },
