@@ -121,6 +121,7 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | ~~Como sair do sedentarismo em casa~~ aplicado em 25/11 (H2 e FAQ, OMS) | `como-sair-do-sedentarismo` | PAA de "exercícios para quem dirige muito" (25/11) |
 | ~~10 exercícios de mobilidade~~ aplicado em 25/11 (H2 com a lista e FAQ) | `mobilidade-articular-pre-treino` | PAA de "exercícios para quem dirige muito" (25/11) |
 | ~~É bom correr 30 minutos todos os dias?~~ aplicado em 26/11 (H2 com OMS 2020 e Lee 2014, FAQ; entrou também "Não se compare") | FAQ em `corrida-de-rua-iniciante` (já tem "correr todos os dias sendo iniciante"; falta a de 30 minutos) | PAA de "corrida e musculação" (25/11) |
+| Perder 1 kg por semana é saudável? Como perder 1 kg de gordura por semana (sem cardápio nem jejum: o ritmo, o déficit de cerca de 1.100 kcal por dia e por que a maioria não sustenta). | `quantos-quilos-da-para-perder-por-mes` | outras pesquisas de "quantas calorias tem 1kg de gordura" (12/12) |
 | Sopa de macarrão engorda? (390/mês). 26/11: a base de alimentos não tem sopa (só "colher de sopa"); fica. | `sopa-emagrece` ou `macarrao-engorda`, quando houver dado de sopa na base | outras pesquisas de "macarrão engorda" (16/11) |
 | ~~Zona de queima de gordura ("fat burn", 1.000/mês)~~ aplicado em 18/11 (FAQ e menção na seção) | `zonas-de-frequencia-cardiaca` (já explica a "zona de queima" da esteira; falta o FAQ "o que é fat burn?") | PAA de "efeito afterburn" (16/11) |
 | ~~Muay thai: desvantagens e em quanto tempo define o corpo~~ aplicado em 18/11 (desvantagens já existiam; entrou "em quanto tempo define", subseção e FAQ) | `beneficios-do-muay-thai` | pauta de lutas (outubro) |
@@ -163,6 +164,7 @@ que ficou de fora.
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`uva-passa-engorda`~~ revisado em 10/12 (fila vazia; escolhido pelo Search Console: 4.980 impressões, 1 clique, posição 10,1; sem pesquisa anterior).
+- ~~`quantas-calorias-tem-1kg-de-gordura`~~ revisado em 12/12 (fila vazia; escolhido pelo Search Console: 5.318 impressões, 3 cliques, posição 15,1; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`whey-protein-para-quem-usa-mounjaro`~~ revisado em 11/12 (fila vazia; escolhido pelo Search Console: 5.494 impressões, 10 cliques, posição 9,3; sem pesquisa anterior).
 - ~~`quanto-custa-personal-trainer-alphaville` (18/11)~~ revisado em 04/12 (faixas da calculadora, sem número sem fonte; registro em teste-intencoes-de-busca.md). Original: as faixas do artigo (R$ 120 a mais de R$ 600 por sessão) não têm fonte e não batem com a referência usada na calculadora de preço. Alinhar na revisão; a busca principal já foi feita em 18/11 (`docs/seo/serp/calculadora-preco-personal-alphaville-2026-11-18.json`).
 

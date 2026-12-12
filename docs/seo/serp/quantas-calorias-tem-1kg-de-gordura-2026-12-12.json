@@ -1,0 +1,117 @@
+{
+  "busca": "quantas calorias tem 1kg de gordura",
+  "data": "2026-12-12",
+  "aparelho": "mobile",
+  "local": "Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "quantas calorias tem 1kg de gordura corporal",
+    "quantas calorias tem 1kg de picanha sem.gordura",
+    "quantas calorias 1kg de gordura gasta",
+    "quantas calorias tem que gastar para perder 1kg de gordura",
+    "quantas calorias tem que queimar para perder 1kg de gordura",
+    "quantas calorias tem que comer para ganhar 1kg de gordura",
+    "quantas calorias tem 1kg de gordura humana",
+    "quantas calorias tem 1 kg de gordura no corpo"
+  ],
+  "perguntas": [
+    "Quantas calorias queima 1 kg de gordura?",
+    "Quantas calorias por dia para perder 5 kg?",
+    "Quanto tempo leva para perder 1 kg de gordura?",
+    "Quantas kcal tem 1kg de gordura?"
+  ],
+  "outras_pesquisas": [
+    "Quantas calorias para perder 1kg de gordura",
+    "1.000 calorias é 1 kg",
+    "1 kg de gordura e 1 kg de músculo",
+    "Calorias para perder 1 kg por semana",
+    "Quantas calorias tem 1 kg de musculo",
+    "1 kg de gordura corporal",
+    "Como perder 1kg em 3 dias",
+    "Como perder 7.700 calorias por dia",
+    "Como perder 1 kg de gordura por semana",
+    "Perder 1 kg por semana e saudável",
+    "Como perder 1 kg por semana com jejum intermitente",
+    "Cardápio para emagrecer 1 kg por dia"
+  ],
+  "visao_de_ia": {
+    "texto": [
+      "1 kg de gordura corporal corresponde a cerca de [Início do texto destacado] 7.700 calorias [Fim do texto destacado] (com estimativas práticas variando entre 7.000 e 7.700 kcal).",
+      "Alguns pontos importantes para entender essa conta na prática:",
+      [
+        "Tecido adiposo não é gordura pura: ele também contém água e pequenas quantidades de proteína, por isso o valor fica em torno de 7.700 kcal (e não 9.000 kcal, que seria o valor de 1 kg de lipídio puro, já que 1 g de gordura tem cerca de 9 kcal).",
+        "Déficit acumulado: você não precisa gastar ou cortar essas calorias de uma vez. Um déficit de 500 kcal por dia, por exemplo, soma cerca de 3.500 kcal na semana.",
+        "Variações do corpo: retenção de líquidos, glicogênio, metabolismo e adaptações do organismo fazem o peso na balança oscilar e não seguem uma linha reta."
+      ],
+      "Você pode conferir mais detalhes sobre como calcular o gasto diário e montar um déficit no artigo de MD.Saúde sobre calorias para emagrecer.",
+      "Se quiser, me conte qual é o seu objetivo (emagrecer, ganhar massa ou manter o peso) e sua rotina de treinos para conversarmos sobre como aplicar essa conta no dia a dia."
+    ],
+    "fontes": [
+      {
+        "titulo": "Nutricionista mostra como perder até 1kg por semana diminuindo calorias",
+        "link": "https://ge.globo.com/eu-atleta/nutricao/noticia/2014/05/nutricionista-mostra-como-perder-ate-1kg-por-semana-diminuindo-calorias.html"
+      },
+      {
+        "titulo": "How many calories do I need to burn to lose 1kg of fat?",
+        "link": "https://www.youtube.com/watch?t=26&v=UsEpxCGN1xE"
+      },
+      {
+        "titulo": "Quantas calorias são necessárias para perder 1kg de peso? Estima ...",
+        "link": "https://www.instagram.com/p/DFNJslBxC_A/"
+      },
+      {
+        "titulo": "Quanto consumir para acumular 1 kg de gordura? Entenda a relação das ...",
+        "link": "https://boaforma.abril.com.br/alimentacao/calorias-para-ganhar-1-kg-de-gordura/"
+      },
+      {
+        "titulo": "Learn How to Calculate Calories in Foods and Meals | Carbohydrates ...",
+        "link": "https://www.youtube.com/watch?v=PnDD-cvgYaY"
+      },
+      {
+        "titulo": "Calorias Para Emagrecer [até 1 kg por semana] - MD.Saúde",
+        "link": "https://www.mdsaude.com/obesidade/calorias-para-emagrecer/"
+      }
+    ]
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "Nutricionista mostra como perder até 1kg por semana diminuindo calorias | eu atleta",
+      "link": "https://ge.globo.com/eu-atleta/nutricao/noticia/2014/05/nutricionista-mostra-como-perder-ate-1kg-por-semana-diminuindo-calorias.html"
+    },
+    {
+      "posicao": 2,
+      "titulo": "1 kg de gordura equivale a 7.700 calorias. Se você pesa 60 kg, fazemos uma conta simples",
+      "link": "https://www.instagram.com/reel/DVHMuMcCdP-/"
+    },
+    {
+      "posicao": 3,
+      "titulo": "​​Artigos | Calorias e noções básicas de peso corporal | Herbalife Brasil​",
+      "link": "https://www.herbalife.com/pt-br/recursos-de-bem-estar/artigos/calories-and-basic-body-weight-concepts"
+    },
+    {
+      "posicao": 4,
+      "titulo": "O que representa 1kg de gordura? Para perder ...",
+      "link": "https://www.instagram.com/reel/DPR-z83jvKU/"
+    },
+    {
+      "posicao": 5,
+      "titulo": "Quanto consumir para acumular 1 kg de gordura? Entenda a relação das calorias",
+      "link": "https://boaforma.abril.com.br/alimentacao/calorias-para-ganhar-1-kg-de-gordura/"
+    },
+    {
+      "posicao": 6,
+      "titulo": "Quantas calorias tem 1 kg de gordura corporal? - Marcos Hirata",
+      "link": "https://marcoshirata.com.br/quantas-calorias-tem-1kg-de-gordura/"
+    },
+    {
+      "posicao": 7,
+      "titulo": "Calorias Para Emagrecer [até 1 kg por semana]",
+      "link": "https://www.mdsaude.com/obesidade/calorias-para-emagrecer/"
+    },
+    {
+      "posicao": 8,
+      "titulo": "Para perder 1 kg de gordura corporal, é necessário gerar um déficit calórico ...",
+      "link": "https://www.instagram.com/reel/DChGxqXPF5I/?hl=pt"
+    }
+  ]
+}
