@@ -2639,3 +2639,9 @@ Evidência: `docs/seo/serp/whey-protein-para-quem-usa-mounjaro-2026-12-11.json` 
 **Ficou de fora e vale pauta:** M22 (suplementos para quem usa Mounjaro).
 
 **Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.
+
+### 2026-12-12 — Título e descrição de `whey-protein-para-quem-usa-mounjaro` trocados (aprovado pelo Montinho)
+
+- Título: "Whey Protein e Mounjaro: Quando Tomar e Como Evitar Náusea" → "Whey para Quem Toma Mounjaro: Qual o Melhor e Como Tomar".
+- Descrição: "Uma dose de 30 g entrega cerca de 25 g de proteína…" → "Quem toma Mounjaro pode tomar whey. Veja a diferença entre isolado, hidrolisado e concentrado, se dá para juntar com creatina e como evitar o enjoo."
+- Linha de base (GSC, 28 dias até 09/12/2026): 5.494 impressões, 10 cliques, CTR 0,18%, posição 9,3. Medir em 09/01/2027; se o clique não subir, voltar.
