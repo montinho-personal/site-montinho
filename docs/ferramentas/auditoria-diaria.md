@@ -33,8 +33,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 22 | `/ferramentas/relacao-cintura-altura` | 2288 | 19 | 10/12/2026 | Contas certas (mais de 40 casos, os cortes 0,40/0,50/0,60 e as 27 células da tabela; cortes da NICE). 11 correções: "0 cm acima/abaixo" com altura em metros, metade arredondada para cima (87,7 para 175,3), "0x50" e "1e2" aceitos, "passou da metade" com a cintura exatamente na metade, FAQ "acima de 0,5", "previsão" no fechamento, resultado atrás do cabeçalho; teste novo. |
 | 23 | `/ferramentas/calculadora-de-proteina` | 2135 | 4 | 11/12/2026 | Contas certas (mais de 60 casos, as 36 células da tabela, o dia de exemplo e o FAQ; Morton 2018 conferido). 10 correções: texto pós-resultado contra a fonte e com cara de orientação de dieta, ovo 6,5 g no artigo contra 7 g na calculadora, "Referência eficaz", aviso acima de 120 kg, dia de exemplo como cardápio, FAQ dos rins sem fonte (Devries 2018), aria-live, copiar com texto cru. |
 | 24 | `/ferramentas/calculadora-calorias-crossfit` | 2098 | 21 | 11/12/2026 | Contas certas (12 casos refeitos à mão e mais de 80 na tela; tabelas e FAQ). 13 correções: "no máximo" arredondado para cima, "0,0 kg", minutos decimais, "— de força", partes somando 61 em aula de 60, força 5,0 descrita como "vigorosa" (é a 02052), remo "moderado" com o MET do vigoroso, corrida sem fonte, aria-live; pendente de decisão: WOD 8,0 (2011) ou 7,5 (2024), força 5,0 ou 6,0, Tabata. |
-| 25 | `/ferramentas/calculadora-calorias-hyrox` | 2059 | 34 |  |  |
-| 26 | `/ferramentas/calculadora-calorias-muay-thai` | 2018 | 33 |  |  |
+| 25 | `/ferramentas/calculadora-calorias-hyrox` | 2059 | 34 | 12/12/2026 | Contas certas (13 casos à mão e mais de 40 na tela; tabelas e FAQ; METs 6,8/8,5/8,0 conferidos no Compêndio 2011; equação de corrida do ACSM). 9 correções: remo 8,5 descrito como "moderado" (é o vigoroso, 150 W), estações que não somavam o número de cima (791 contra 795), "1h", "4h" e o tempo oficial "1:25:30" recusados, piso de 8 km/h escondido, "antes de tudo uma prova de corrida" quando a corrida era metade do gasto, mensagem própria quando a corrida passa do tempo final, aria-live, FAQ sem fonte; pendente de decisão: pace mais lento que 7:30 e tempo mínimo das estações. |
+| 26 | `/ferramentas/calculadora-calorias-muay-thai` | 2018 | 33 | 12/12/2026 | Contas certas (19 casos à mão e mais de 30 na tela; as duas tabelas e o FAQ; METs 5,3/10,3/1,3 conferidos no Compêndio 2011 e 2024). 11 correções: partes sem o descanso (190 + 265 contra 460), "0,0 kg", minutos decimais, "ritmo de luta" (é "ritmo moderado"), boxe 5,8 atribuído a 2011 (é 2024), "passa de 595" (dá 594), "o dobro de rounds", 8,6 METs da corrida sem a equação do ACSM, "round a mais" que não cabe ou que reduz o gasto, FAQ que se contradizia, aria-live. |
 | 27 | `/ferramentas/calculadora-calorias-boxe` | 1881 | 23 |  |  |
 | 28 | `/ferramentas/calculadora-calorias-artes-marciais` | 1346 | 11 |  |  |
 | 29 | `/ferramentas/meu-shape-12-semanas` | 931 | 11 |  |  |
@@ -75,6 +75,37 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 12/12/2026: calculadora de calorias no Hyrox e calculadora de calorias no muay thai
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício para as duas (sem ver o código) e revisor de código para cada uma.
+
+**Hyrox.** Fontes: Compêndio de Atividades Físicas 2011 (02080 esqui 6,8; 02073 remo 150 W, vigoroso, 8,5; 02040 circuito vigoroso 8,0), equação de corrida do ACSM e hyrox.com (formato e estações).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 1h30, 6:00 | 1.025,9 → 1.025 (618,8 + 407,1) | 1.025 (620 + 405) |
+| 90 kg, 1h10, 5:00 | 1.156,9 → 1.155 | 1.155 |
+| 90 kg, 1h55, 7:00 | 1.543,5 → 1.545 | 1.545 |
+| 30 kg, 1h30, 6:00 (mínimo) | 439,7 → 440 | 440 |
+| 250 kg, 1h30, 6:00 (máximo) | 3.663,9 → 3.665 | 3.665 |
+| 90 kg, 2h00, 7:00, estações somadas | 795 | 791 (corrigido: 795) |
+
+Corrigido (com teste que trava): remo descrito como vigoroso a 150 W; as 8 estações somam o número de cima (maior resto); "1h", "4h" e "1:25:30" aceitos; aviso de que pace acima de 7:30 usa o MET de 8 km/h; frase da corrida conforme a parte dela no gasto; mensagem própria quando só a corrida passa do tempo final; aria-live só no total; FAQ da musculação sem afirmação sem fonte.
+
+Pendente de decisão do Montinho: pace mais lento que 7:30 (limitar o campo a 7:30 ou usar a equação de caminhada, como a Calculadora de Corrida); tempo mínimo das estações (hoje 8 min, 1 por estação).
+
+**Muay thai.** Fonte: Compêndio 2011 (15425 técnica 5,3; 15430 artes marciais em ritmo moderado, que cita o muay thai, 10,3; 07040 parado 1,3), boxe na edição de 2024 (saco 5,8; sparring 7,8).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 60 min, 5×3, 1 | 461,8 → 460; partes 190 + 265 + 6 | 460; partes 190 + 265 (corrigido: com o descanso) |
+| 90 kg, 75 min, 10×3, 1 | 805,6 → 805 | 805 |
+| 30 kg, 20 min, sem round | 55,65 → 56 | 56 |
+| 250 kg, 180 min, 20×5, 3 | 5.363,75 → 5.365 | 5.365 |
+| 70 kg, 5×1, 3 de descanso: round a mais | −8,6 kcal | "quase não muda" (corrigido: "até reduz o gasto") |
+
+Corrigido (com teste que trava): partes somam o total; "menos de 0,1 kg"; minutos só inteiros; "ritmo de luta" → "ritmo moderado"; boxe citado na edição de 2024; "fica perto de 595"; "10 rounds fortes"; 8,6 METs da corrida pela equação do ACSM; "round a mais" só quando cabe; FAQ "Como gastar mais" sem contradição; "esforço perto do máximo" → "esforço alto"; plural no WhatsApp; aria-live só no total.
 
 ### 11/12/2026: calculadora de proteína e calculadora de calorias no CrossFit
 

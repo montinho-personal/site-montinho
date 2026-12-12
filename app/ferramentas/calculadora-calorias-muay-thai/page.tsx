@@ -6,7 +6,7 @@ import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
 import FAQ, { type ItemFAQ } from "@/components/ui/FAQ";
 import Compartilhar from "@/components/share/Compartilhar";
 import CalculadoraMuayThai from "@/components/muaythai/CalculadoraMuayThai";
-import { aula as aulaBoxe } from "@/lib/boxe";
+import { aula as aulaBoxe, FONTE_COMPENDIO_BOXE } from "@/lib/boxe";
 import { metDoRitmo } from "@/lib/corrida";
 import {
   DESCANSO_PADRAO,
@@ -27,6 +27,7 @@ import {
   kgPorMes,
   tabelaCenarios,
   tabelaHora,
+  kgTeto,
 } from "@/lib/muaythai";
 
 /**
@@ -36,7 +37,7 @@ import {
  * quantas calorias", "muay thai emagrece quantos quilos por semana", "qual
  * arte marcial queima mais") pedem número por hora e por aula. A visão por
  * IA do Google repete 500 a 1.000 kcal por hora; a conta pelo Compêndio
- * mostra por que esse teto só existe numa hora inteira em ritmo de luta.
+ * mostra por que esse teto só existe numa hora inteira no ritmo dos rounds fortes.
  */
 
 const CAMINHO = "/ferramentas/calculadora-calorias-muay-thai";
@@ -93,18 +94,18 @@ const CORRIDA_8 = metDoRitmo(8).met;
 const MIN_500 = Math.round(500 / (TIPICA.kcal / 60));
 const mil = (n: number) => n.toLocaleString("pt-BR");
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kg = kgTeto;
 const g = (n: number) => Math.round(n * 1000).toLocaleString("pt-BR");
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
 
 const faq: ItemFAQ[] = [
   {
     question: "1 hora de muay thai queima quantas calorias?",
-    answer: `Para ${PESO_PADRAO} kg, uma aula de uma hora com ${ROUNDS_PADRAO} rounds fortes gasta cerca de ${mil(H70.tipica)} kcal; só técnica, cerca de ${mil(H70.tecnica)} kcal. Com 90 kg, a aula típica passa de ${mil(H90.tipica)} kcal. Uma hora inteira em ritmo de luta, sem pausa, chegaria a ${kc(horaSemParar(PESO_PADRAO))} kcal, mas nenhuma aula real é assim.`,
+    answer: `Para ${PESO_PADRAO} kg, uma aula de uma hora com ${ROUNDS_PADRAO} rounds fortes gasta cerca de ${mil(H70.tipica)} kcal; só técnica, cerca de ${mil(H70.tecnica)} kcal. Com 90 kg, a aula típica fica perto de ${mil(H90.tipica)} kcal. Uma hora inteira no ritmo dos rounds fortes, sem pausa, chegaria a ${kc(horaSemParar(PESO_PADRAO))} kcal, mas nenhuma aula real é assim.`,
   },
   {
     question: "Muay thai queima de 600 a 1.000 calorias por hora?",
-    answer: `Os 600 aparecem numa aula com ${ROUNDS_PADRAO} rounds fortes para quem pesa uns ${PESO_600} kg; com ${PESO_PADRAO} kg, a mesma aula fica perto de ${mil(H70.tipica)} kcal. Os 1.000, quase nunca: para ${PESO_PADRAO} kg, nem uma hora inteira em ritmo de luta chega lá (≈ ${kc(horaSemParar(PESO_PADRAO))} kcal). Os 1.000 kcal supõem uma pessoa pesada em esforço máximo o tempo todo, sem técnica nem descanso.`,
+    answer: `Os 600 aparecem numa aula com ${ROUNDS_PADRAO} rounds fortes para quem pesa uns ${PESO_600} kg; com ${PESO_PADRAO} kg, a mesma aula fica perto de ${mil(H70.tipica)} kcal. Os 1.000, quase nunca: para ${PESO_PADRAO} kg, nem uma hora inteira no ritmo dos rounds fortes chega lá (≈ ${kc(horaSemParar(PESO_PADRAO))} kcal). Os 1.000 kcal supõem uma pessoa pesada em esforço máximo o tempo todo, sem técnica nem descanso.`,
   },
   {
     question: "Muay thai emagrece quantos quilos por semana?",
@@ -112,11 +113,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Muay thai queima muitas calorias?",
-    answer: `Nos rounds fortes, sim: o Compêndio de Atividades Físicas dá ${metF(MET_ROUND)} METs às artes marciais em ritmo de luta, e cita o muay thai pelo nome. A aula inteira gasta menos, porque boa parte dela é técnica (${metF(MET_TECNICA)} METs) e descanso.`,
+    answer: `Nos rounds fortes, sim: o Compêndio de Atividades Físicas dá ${metF(MET_ROUND)} METs às artes marciais em ritmo moderado, e cita o muay thai pelo nome. A aula inteira gasta menos, porque boa parte dela é técnica (${metF(MET_TECNICA)} METs) e descanso.`,
   },
   {
     question: "Qual é a arte marcial que mais queima calorias?",
-    answer: `Minuto a minuto, muay thai e jiu-jitsu em ritmo de luta ficam no topo (${metF(MET_ROUND)} METs), acima do sparring de boxe (${metF(SPAR_BOXE.met)}) e do saco de pancada (${metF(SACO_BOXE.met)}). Numa aula real, a diferença entre as lutas diminui: pesa mais quantos rounds fortes você faz e quantas vezes treina na semana.`,
+    answer: `Minuto a minuto, muay thai e jiu-jitsu nos rounds (${metF(MET_ROUND)} METs, artes marciais em ritmo moderado) ficam acima do sparring de boxe (${metF(SPAR_BOXE.met)}) e do saco de pancada (${metF(SACO_BOXE.met)}, valores do boxe na edição de 2024 do Compêndio). Numa aula real, a diferença entre as lutas diminui: pesa mais quantos rounds fortes você faz e quantas vezes treina na semana.`,
   },
   {
     question: "O que emagrece mais, academia ou muay thai?",
@@ -130,7 +131,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "30 minutos de muay thai queimam quantas calorias?",
-    answer: `Para ${PESO_PADRAO} kg, um treino de 30 minutos com 3 rounds fortes gasta cerca de ${kc(MEIA_HORA.kcal)} kcal. Duas horas de treino, com o dobro de rounds, chegam a cerca de ${kc(DUAS_HORAS.kcal)} kcal. Mude o tempo e os rounds na calculadora para ver o seu caso.`,
+    answer: `Para ${PESO_PADRAO} kg, um treino de 30 minutos com 3 rounds fortes gasta cerca de ${kc(MEIA_HORA.kcal)} kcal. Duas horas de treino, com ${ROUNDS_PADRAO * 2} rounds fortes, chegam a cerca de ${kc(DUAS_HORAS.kcal)} kcal. Mude o tempo e os rounds na calculadora para ver o seu caso.`,
   },
   {
     question: "Em quanto tempo o muay thai emagrece e define o corpo?",
@@ -170,7 +171,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Muay thai ou corrida: qual queima mais calorias?",
-    answer: `No round forte, o muay thai (${metF(MET_ROUND)} METs) gasta mais por minuto que correr a 8 km/h (≈ ${metF(CORRIDA_8)}). Na hora inteira, a corrida contínua ganha: cerca de ${kc(kcalPorMinuto(CORRIDA_8, PESO_PADRAO) * 60)} kcal para ${PESO_PADRAO} kg, contra cerca de ${mil(H70.tipica)} da aula com ${ROUNDS_PADRAO} rounds, que tem técnica e descanso.`,
+    answer: `No round forte, o muay thai (${metF(MET_ROUND)} METs) gasta mais por minuto que correr a 8 km/h (≈ ${metF(CORRIDA_8)}, pela equação de corrida do ACSM). Na hora inteira, a corrida contínua ganha: cerca de ${kc(kcalPorMinuto(CORRIDA_8, PESO_PADRAO) * 60)} kcal para ${PESO_PADRAO} kg, contra cerca de ${mil(H70.tipica)} da aula com ${ROUNDS_PADRAO} rounds, que tem técnica e descanso.`,
   },
   {
     question: "Boxe ou muay thai: qual emagrece mais?",
@@ -186,7 +187,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Como gastar mais calorias no muay thai?",
-    answer: `Fazendo mais rounds fortes. Cada round a mais no lugar de técnica soma cerca de ${kc(EXTRA)} kcal para ${PESO_PADRAO} kg, então o que mais rende é treinar mais vezes na semana, não se matar numa aula só.`,
+    answer: `Mais rounds fortes ajudam pouco: cada round a mais no lugar de técnica soma cerca de ${kc(EXTRA)} kcal para ${PESO_PADRAO} kg. O que mais rende é treinar mais vezes na semana, não se matar numa aula só.`,
   },
   {
     question: "Muay thai em casa queima as mesmas calorias?",
@@ -263,7 +264,7 @@ export default function CalculadoraMuayThaiPage() {
             </div>
             <p className="text-gray-400 text-sm">
               A internet fala em 500 a 1.000 kcal por hora. Para chegar perto de 1.000, é preciso pesar bem mais que {PESO_PADRAO} kg e
-              passar a hora inteira em ritmo de luta.
+              passar a hora inteira no ritmo dos rounds fortes.
             </p>
           </div>
 
@@ -301,8 +302,8 @@ export default function CalculadoraMuayThaiPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Qual arte marcial queima mais calorias?</h2>
             <p className="text-gray-300 leading-relaxed">
-              Pelo Compêndio de Atividades Físicas, muay thai e jiu-jitsu em ritmo de luta valem {metF(MET_ROUND)} METs, o sparring de boxe{" "}
-              {metF(SPAR_BOXE.met)} e o saco de pancada {metF(SACO_BOXE.met)}. Na prática, a aula que gasta mais é a que tem mais tempo de
+              Pelo Compêndio de Atividades Físicas, muay thai e jiu-jitsu nos rounds (artes marciais em ritmo moderado) valem {metF(MET_ROUND)} METs, o sparring de boxe{" "}
+              {metF(SPAR_BOXE.met)} e o saco de pancada {metF(SACO_BOXE.met)} (boxe na edição de 2024). Na prática, a aula que gasta mais é a que tem mais tempo de
               luta de verdade. Compare nas calculadoras do{" "}
               <Link href="/ferramentas/calculadora-calorias-boxe" className={ln}>boxe</Link> e do{" "}
               <Link href="/ferramentas/calculadora-calorias-jiu-jitsu" className={ln}>jiu-jitsu</Link>.
@@ -349,7 +350,7 @@ export default function CalculadoraMuayThaiPage() {
           <div>
             <h3 className="text-xl font-bold text-white mb-3" style={h}>Referências</h3>
             <ul className="space-y-2 text-sm text-gray-400 leading-relaxed">
-              {FONTES_MUAY.map((f) => (
+              {[...FONTES_MUAY, FONTE_COMPENDIO_BOXE].map((f) => (
                 <li key={f.rotulo}>
                   <a href={f.url} target="_blank" rel="noopener noreferrer" className={ln}>{f.rotulo}</a> — {f.resumo}
                 </li>

@@ -10,6 +10,7 @@ import {
   parseTempoProva, pesoValido, tabelaProvas, tempoValido,
 } from "../lib/hyrox";
 import { metCorrida } from "../lib/corrida";
+import { calcula as _calcH, estacoesNaTela as _est, parseTempoProva as _ptp, arredondaKcal as _ak, FONTE_COMPENDIO_HYROX as _FH } from "../lib/hyrox";
 import { CANONICA } from "../lib/ferramentas/canonica";
 import { NOME, ROTA } from "../lib/ferramentas/pos-resultado";
 import { blogPosts } from "../lib/blog";
@@ -87,6 +88,22 @@ const titulo = pag.match(/title: "([^"]+)"/)![1];
 const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
+
+console.log("\nAUDITORIA DE 12/12/2026");
+for (const [k, t, pc] of [[70, 70, 300], [90, 90, 360], [55, 85, 330], [70, 120, 600]] as const) {
+  const r = _calcH(k, t, pc)!;
+  const soma = _est(r).reduce((s, x) => s + x.kcal, 0);
+  ok(`${k} kg, ${t} min, pace ${pc}s: as 8 estações somam o 'kcal nas estações' (${soma})`, soma === _ak(r.kcal) - _ak(r.kcalCorrida));
+}
+ok("pace acima de 7:30 avisa que usa o MET de 8 km/h", _calcH(70, 120, 600)!.corridaNoPiso && !_calcH(70, 90, 360)!.corridaNoPiso);
+ok("tempo oficial h:mm:ss ('1:25:30' = 85,5 min) e '1h' = 60", _ptp("1:25:30") === 85.5 && _ptp("1h") === 60);
+ok("'1min30' não vira 130 minutos", _ptp("1min30") !== 130);
+ok("remo 8,5 descrito como vigoroso, 150 W", /esforço vigoroso, a 150 W, em 8,5/.test(_FH.resumo) && !/remo ergométrico em esforço moderado/.test(_FH.resumo));
+{
+  const compH = readFileSync("components/hyrox/CalculadoraHyrox.tsx", "utf8");
+  ok("aria-live só no total", !/<div aria-live="polite">/.test(compH) && /data-testid="total-hyrox"/.test(compH));
+  ok("mensagem própria quando a corrida sozinha passa do tempo final", /já levam mais que o tempo final/.test(compH));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

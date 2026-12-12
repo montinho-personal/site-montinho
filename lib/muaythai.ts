@@ -36,7 +36,7 @@ import { MET_DESCANSO, MET_ROLA, MET_TECNICA } from "./jiujitsu";
 
 export { arredondaKcal, formataTempo, kcalPorMinuto, parseNumero, KCAL_POR_KG_GORDURA, FONTE_HALL, MET_DESCANSO, MET_TECNICA };
 
-/** Round forte (manopla, saco em ritmo de luta, sparring): artes marciais em ritmo de luta. */
+/** Round forte (manopla, saco em ritmo moderado, sparring): artes marciais em ritmo moderado. */
 export const MET_ROUND = MET_ROLA;
 
 /* ───────────────────────── Fontes ───────────────────────── */
@@ -47,7 +47,7 @@ export const FONTE_COMPENDIO_MUAY: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2011)",
   url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
   resumo:
-    "mede as artes marciais em ritmo lento de treino em 5,3 METs e em ritmo de luta — muay thai, kickboxing, jiu-jitsu, judô, caratê — em 10,3 METs.",
+    "mede as artes marciais em ritmo lento de treino em 5,3 METs e em ritmo moderado — muay thai, kickboxing, jiu-jitsu, judô, caratê — em 10,3 METs.",
 };
 
 export const FONTES_MUAY: Fonte[] = [FONTE_COMPENDIO_MUAY, FONTE_ACSM, FONTE_HALL];
@@ -70,10 +70,25 @@ export const ROUNDS_PADRAO = 5;
 export const VEZES_SEMANA = [1, 2, 3, 4, 5] as const;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const aulaValida = (m: number | null): m is number => m !== null && m >= AULA_MIN && m <= AULA_MAX;
+/* Minutos inteiros: com "2,5" a técnica, os rounds e o descanso, arredondados cada um, somavam 61 em aula de 60 (auditoria de 12/12/2026). */
+export const aulaValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= AULA_MIN && m <= AULA_MAX;
 export const roundsValidos = (r: number | null): r is number => r !== null && Number.isInteger(r) && r >= 0 && r <= ROUNDS_MAX;
-export const roundValido = (m: number | null): m is number => m !== null && m >= ROUND_MIN_MIN && m <= ROUND_MIN_MAX;
-export const descansoValido = (m: number | null): m is number => m !== null && m >= 0 && m <= DESCANSO_MAX;
+export const roundValido = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= ROUND_MIN_MIN && m <= ROUND_MIN_MAX;
+export const descansoValido = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= 0 && m <= DESCANSO_MAX;
+
+/** As partes da aula como a tela mostra: rounds e descanso inteiros, a técnica fica com o resto do total arredondado. */
+export function partesNaTela(r: { kcal: number; kcalRound: number; kcalDescanso: number }) {
+  const total = arredondaKcal(r.kcal);
+  const round = Math.round(r.kcalRound);
+  const descanso = Math.round(r.kcalDescanso);
+  return { total, round, descanso, tecnica: total - round - descanso };
+}
+
+/** "No máximo X kg": arredonda para baixo, para o teto nunca passar da conta. */
+export function kgTeto(kg: number): string {
+  if (kg < 0.1) return "menos de 0,1";
+  return (Math.floor(kg * 10 + 1e-9) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
 
 /* ───────────────────────── O cálculo ───────────────────────── */
 
@@ -129,7 +144,7 @@ export function kgPorMes(r: Resultado, vezes: number): number {
   return ((r.kcalLiquida * vezes) / KCAL_POR_KG_GORDURA) * (52 / 12);
 }
 
-/** Uma hora inteira em ritmo de luta, sem pausa: o teto teórico, não uma aula real. */
+/** Uma hora inteira em ritmo moderado, sem pausa: o teto teórico, não uma aula real. */
 export function horaSemParar(pesoKg: number): number {
   return kcalPorMinuto(MET_ROUND, pesoKg) * 60;
 }
@@ -198,7 +213,7 @@ export const NOTA_SEM_PERDA_LOCALIZADA =
   "Nenhum treino escolhe de onde o corpo tira gordura. O muay thai aumenta o gasto da semana; onde a gordura sai primeiro é decidido por genética e hormônio.";
 
 export const NOTA_SEGURANCA =
-  "Round forte é esforço perto do máximo. Com alguma condição cardiovascular, ou voltando depois de muito tempo parado, converse com quem acompanha você antes de emendar rounds.";
+  "Round forte é esforço alto, com o coração lá em cima. Com alguma condição cardiovascular, ou voltando depois de muito tempo parado, converse com quem acompanha você antes de emendar rounds.";
 
 /* ───────────────────────── Artigos ───────────────────────── */
 
