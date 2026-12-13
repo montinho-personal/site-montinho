@@ -230,7 +230,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-12-03",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-13",
     readTime: "4 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC 335", "Charles do Bronx", "Diego Lopes", "Alex Poatan"],
@@ -271,7 +271,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <p>Charles do Bronx e Diego Lopes disputam o cinturão BMF, o título simbólico do "lutador mais casca-grossa" do UFC. Segundo o próprio UFC, é a quinta disputa desse cinturão. Os dois aparecem com a bandeira do Brasil na página oficial, então a luta principal é entre brasileiros. Para entender como os lutadores chegam ao peso, veja <a href="/blog/corte-de-peso-ufc">corte de peso no UFC</a>, e como treinam, <a href="/blog/treino-de-lutador-mma">treino de lutador de MMA</a>.</p>
 
 <h2>Quem ganhou?</h2>
-<p>O resultado entra no dia do evento em <a href="/blog/resultado-ufc-335">resultado do UFC 335</a>.</p>
+<p><strong>Diego Lopes</strong> venceu Charles Oliveira por nocaute aos 58 segundos do 1º round e ficou com o cinturão BMF. No co-principal, <strong>Alex Poatan</strong> nocauteou Sergei Pavlovich no 2º round. Todos os resultados em <a href="/blog/resultado-ufc-335">resultado do UFC 335</a>.</p>
 
 <h2>Quanto se gasta numa aula de boxe</h2>
 <p>Poatan é um dos maiores trocadores do UFC, e boa parte do treino de quem luta de pé é com luvas. Se você treina boxe ou muay thai e quer saber quanto gasta numa aula, faça a conta com o seu peso na calculadora abaixo.</p>
@@ -348,44 +348,53 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-11-27",
+    updatedAt: "2026-12-13",
     readTime: "4 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC 335", "resultado UFC", "Charles do Bronx", "Diego Lopes", "Alex Poatan"],
     content: `<img src="/blog-images/resultado-ufc-335-capa.webp" alt="Capa: resultado do UFC 335, quem venceu em 12/12" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<blockquote><p><strong>Esta página é atualizada assim que sair o resultado.</strong> O UFC 335 é no sábado, 12 de dezembro de 2026, na T-Mobile Arena, em Las Vegas, com card principal às 23h (Brasília). Cada resultado entra aqui com fonte oficial ou de dois veículos.</p></blockquote>
+<blockquote><p><strong>O UFC 335 terminou.</strong> Foi no sábado, 12 de dezembro de 2026, na T-Mobile Arena, em Las Vegas. Os resultados abaixo são os da página oficial do evento, conferida em 13/12/2026.</p></blockquote>
 
 <h2>Quem ganhou Charles Oliveira x Diego Lopes?</h2>
-<p>Aguardando o evento (12/12). A luta principal é no peso-leve e vale o cinturão BMF, o título simbólico do "lutador mais casca-grossa" do UFC. Segundo o próprio UFC, é a quinta disputa desse cinturão. Os dois aparecem com a bandeira do Brasil na página oficial do evento, então o card tem uma luta principal entre brasileiros.</p>
+<p><strong>Diego Lopes</strong> venceu Charles Oliveira por nocaute (KO/TKO) aos 58 segundos do 1º round e ficou com o cinturão BMF, o título simbólico do "lutador mais casca-grossa" do UFC. Segundo o próprio UFC, era a quinta disputa desse cinturão. A vitória rendeu a Lopes um bônus de Performance da Noite. Os dois aparecem com a bandeira do Brasil na página oficial, então a luta principal foi entre brasileiros.</p>
 
 <h2>Quem ganhou Alex Poatan x Sergei Pavlovich?</h2>
-<p>Aguardando o evento (12/12). A luta co-principal é no peso-pesado: Alex "Poatan" Pereira enfrenta o russo Sergei Pavlovich.</p>
+<p><strong>Alex "Poatan" Pereira</strong> venceu o russo Sergei Pavlovich por nocaute (KO/TKO) aos 2min28s do 2º round, no peso-pesado. Também levou bônus de Performance da Noite.</p>
 
 <h2>Card completo e resultados do UFC 335</h2>
 <table><thead><tr><th>Luta</th><th>Categoria</th><th>Resultado</th></tr></thead><tbody>
-<tr><td colspan="3"><strong>Card principal (23h)</strong></td></tr>
-<tr><td><strong>Charles Oliveira</strong> x <strong>Diego Lopes</strong></td><td>Peso-leve (cinturão BMF)</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td><strong>Alex Pereira</strong> x Sergei Pavlovich</td><td>Peso-pesado</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td>Brandon Moreno x Charles Johnson</td><td>Peso-mosca</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td>Damian Pinas x Baisangur Susurkaev</td><td>Peso meio-pesado</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td>Kyler Phillips x Ethyn Ewing</td><td>Peso-galo</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td colspan="3"><strong>Card preliminar (21h)</strong></td></tr>
-<tr><td>Chase Hooper x Chris Padilla</td><td>Peso-leve</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td>Chris Gutierrez x Cody Haddon</td><td>Peso-galo</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td colspan="3"><strong>Preliminares iniciais (19h)</strong></td></tr>
-<tr><td>Jacqueline Cavalcanti x Michelle Montague</td><td>Peso-galo feminino</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td>Quentin Pasley x Junior Tafa</td><td>Peso meio-pesado</td><td>Aguardando o evento (12/12)</td></tr>
-<tr><td><strong>Roque Conceição</strong> x Nilson Rojas</td><td>Peso-mosca</td><td>Aguardando o evento (12/12)</td></tr>
+<tr><td colspan="3"><strong>Card principal</strong></td></tr>
+<tr><td>Charles Oliveira x <strong>Diego Lopes</strong></td><td>Peso-leve (cinturão BMF)</td><td>Diego Lopes, por nocaute (KO/TKO), 0min58s do 1º round</td></tr>
+<tr><td><strong>Alex Pereira</strong> x Sergei Pavlovich</td><td>Peso-pesado</td><td>Alex Pereira, por nocaute (KO/TKO), 2min28s do 2º round</td></tr>
+<tr><td><strong>Brandon Moreno</strong> x Charles Johnson</td><td>Peso-mosca</td><td>Brandon Moreno, por decisão unânime</td></tr>
+<tr><td>King Green x <strong>Jared Gordon</strong></td><td>Peso combinado</td><td>Jared Gordon, por decisão unânime</td></tr>
+<tr><td><strong>Damian Pinas</strong> x Chris Ewert</td><td>Peso meio-pesado</td><td>Damian Pinas, por nocaute (KO/TKO), 2min31s do 1º round</td></tr>
+<tr><td colspan="3"><strong>Card preliminar</strong></td></tr>
+<tr><td>Kyler Phillips x <strong>Ethyn Ewing</strong></td><td>Peso-galo</td><td>Ethyn Ewing, por decisão unânime</td></tr>
+<tr><td>Chase Hooper x Chris Padilla</td><td>Peso-leve</td><td>Sem resultado (no contest): um lutador não pôde continuar, 1min28s do 2º round</td></tr>
+<tr><td>Chris Gutierrez x <strong>Cody Haddon</strong></td><td>Peso-galo</td><td>Cody Haddon, por finalização, 1min36s do 2º round</td></tr>
+<tr><td>Quentin Pasley x <strong>Junior Tafa</strong></td><td>Peso combinado</td><td>Junior Tafa, por nocaute (KO/TKO), 3min54s do 1º round</td></tr>
+<tr><td>Jacqueline Cavalcanti x <strong>Michelle Montague</strong></td><td>Peso-galo feminino</td><td>Michelle Montague, por finalização, 2min20s do 2º round</td></tr>
+<tr><td>Malcolm Wellmaker x <strong>John Yannis</strong></td><td>Peso-pena</td><td>John Yannis, por decisão dividida (Luta da Noite)</td></tr>
+<tr><td><strong>Angela Hill</strong> x Shanelle Dyer</td><td>Peso-palha feminino</td><td>Angela Hill, por decisão unânime</td></tr>
+<tr><td><strong>Roque Conceição</strong> x Nilson Rojas</td><td>Peso-mosca</td><td>Roque Conceição, por decisão unânime</td></tr>
 </tbody></table>
-<p>O card é o publicado na página oficial do UFC em 03/12. Até a pesagem ainda pode haver troca de lutador, e a página é ajustada se isso acontecer.</p>
+<p>O card mudou depois de 03/12: Chris Ewert entrou no lugar de Baisangur Susurkaev contra Damian Pinas, e entraram King Green x Jared Gordon, Malcolm Wellmaker x John Yannis e Angela Hill x Shanelle Dyer. A tabela segue a ordem da página oficial; vencedor em negrito.</p>
 
 <h2>Resultados dos brasileiros no UFC 335</h2>
-<p>Pela bandeira da página oficial, são quatro brasileiros no card: <strong>Charles Oliveira</strong> e <strong>Diego Lopes</strong>, na luta principal, <strong>Alex Pereira</strong>, no co-principal, e <strong>Roque Conceição</strong>, no card preliminar. Quem vencer entra aqui no dia.</p>
+<p>Pela bandeira da página oficial, eram quatro brasileiros no card, e três venceram:</p>
+<ul>
+<li><strong>Diego Lopes</strong>: venceu Charles Oliveira por nocaute no 1º round (luta principal).</li>
+<li><strong>Alex Pereira</strong>: venceu Sergei Pavlovich por nocaute no 2º round (co-principal).</li>
+<li><strong>Roque Conceição</strong>: venceu Nilson Rojas por decisão unânime (card preliminar).</li>
+<li><strong>Charles Oliveira</strong>: perdeu para Diego Lopes.</li>
+</ul>
 
-<h2>Que horas começa o UFC 335 e onde assistir</h2>
+<h2>Que horas foi o UFC 335 e onde passou</h2>
 <ul>
 <li><strong>Card preliminar:</strong> blocos às 19h e às 21h (Brasília).</li>
 <li><strong>Card principal:</strong> 23h (Brasília).</li>
-<li><strong>Onde assistir:</strong> no <strong>Paramount+</strong>, que a página oficial do UFC indica para o Brasil.</li>
+<li><strong>Transmissão:</strong> <strong>Paramount+</strong>, que a página oficial do UFC indica para o Brasil.</li>
 </ul>
 
 <h2>Como os lutadores chegam à luta</h2>
@@ -396,16 +405,17 @@ export const UFC_2026_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.ufc.com.br/event/ufc-335" target="_blank" rel="noopener noreferrer">UFC — UFC 335: Oliveira x Lopes (página oficial: card, categorias, bandeiras, horários e transmissão, conferida em 03/12/2026)</a></li>
+<li><a href="https://www.ufc.com.br/event/ufc-335" target="_blank" rel="noopener noreferrer">UFC — UFC 335: Oliveira x Lopes (página oficial: card, categorias, bandeiras, horários, transmissão e resultados, conferida em 03/12/2026 e, com os resultados, em 13/12/2026)</a></li>
 <li><a href="https://www.bjpenn.com/mma-news/charles-oliveira/ufc-335-main-card-confirmed-charles-oliveira-vs-diego-lopes-officially-headlines/" target="_blank" rel="noopener noreferrer">BJPenn.com — UFC 335 main card confirmed, Oliveira x Lopes pelo cinturão BMF</a></li>
 <li><a href="https://bloodyelbow.com/2026/11/15/ufc-335-gets-new-main-card-matchup-announced-less-than-a-month-out-via-released-bout-order/" target="_blank" rel="noopener noreferrer">Bloody Elbow — ordem das lutas do UFC 335</a></li>
 </ul>`,
     faq: [
-      { question: "Quem ganhou Charles Oliveira x Diego Lopes?", answer: "A luta é no sábado, 12 de dezembro de 2026, em Las Vegas. O resultado entra nesta página assim que sair, com fonte oficial ou de dois veículos." },
-      { question: "Quem ganhou Alex Poatan x Pavlovich?", answer: "A luta co-principal do UFC 335 é no sábado, 12 de dezembro. O resultado entra nesta página assim que sair." },
-      { question: "Quando é o UFC 335?", answer: "Sábado, 12 de dezembro de 2026, na T-Mobile Arena, em Las Vegas. Card preliminar a partir das 19h e principal às 23h, horário de Brasília." },
-      { question: "Onde assistir ao UFC 335?", answer: "No Paramount+, que a página oficial do UFC indica para o Brasil." },
-      { question: "Quais brasileiros lutam no UFC 335?", answer: "Pela bandeira da página oficial: Charles Oliveira e Diego Lopes (luta principal), Alex Pereira (co-principal) e Roque Conceição (card preliminar)." },
+      { question: "Quem ganhou Charles Oliveira x Diego Lopes?", answer: "Diego Lopes, por nocaute (KO/TKO) aos 58 segundos do 1º round, no UFC 335, em 12 de dezembro de 2026, em Las Vegas. Ficou com o cinturão BMF." },
+      { question: "Quem ganhou Alex Poatan x Pavlovich?", answer: "Alex Poatan, por nocaute (KO/TKO) aos 2min28s do 2º round, na luta co-principal do UFC 335." },
+      { question: "Quem ganhou o UFC 335?", answer: "Na luta principal, Diego Lopes nocauteou Charles Oliveira no 1º round. Dos brasileiros, Diego Lopes, Alex Pereira e Roque Conceição venceram; Charles Oliveira perdeu." },
+      { question: "Quando foi o UFC 335?", answer: "Sábado, 12 de dezembro de 2026, na T-Mobile Arena, em Las Vegas. Card preliminar a partir das 19h e principal às 23h, horário de Brasília." },
+      { question: "Onde passou o UFC 335?", answer: "No Paramount+, que a página oficial do UFC indica para o Brasil." },
+      { question: "Quais brasileiros lutaram no UFC 335?", answer: "Pela bandeira da página oficial: Charles Oliveira e Diego Lopes (luta principal), Alex Pereira (co-principal) e Roque Conceição (card preliminar). Venceram Lopes, Pereira e Roque." },
     ],
   },
   {
