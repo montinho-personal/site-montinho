@@ -35,8 +35,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 24 | `/ferramentas/calculadora-calorias-crossfit` | 2098 | 21 | 11/12/2026 | Contas certas (12 casos refeitos à mão e mais de 80 na tela; tabelas e FAQ). 13 correções: "no máximo" arredondado para cima, "0,0 kg", minutos decimais, "— de força", partes somando 61 em aula de 60, força 5,0 descrita como "vigorosa" (é a 02052), remo "moderado" com o MET do vigoroso, corrida sem fonte, aria-live; pendente de decisão: WOD 8,0 (2011) ou 7,5 (2024), força 5,0 ou 6,0, Tabata. |
 | 25 | `/ferramentas/calculadora-calorias-hyrox` | 2059 | 34 | 12/12/2026 | Contas certas (13 casos à mão e mais de 40 na tela; tabelas e FAQ; METs 6,8/8,5/8,0 conferidos no Compêndio 2011; equação de corrida do ACSM). 9 correções: remo 8,5 descrito como "moderado" (é o vigoroso, 150 W), estações que não somavam o número de cima (791 contra 795), "1h", "4h" e o tempo oficial "1:25:30" recusados, piso de 8 km/h escondido, "antes de tudo uma prova de corrida" quando a corrida era metade do gasto, mensagem própria quando a corrida passa do tempo final, aria-live, FAQ sem fonte; pendente de decisão: pace mais lento que 7:30 e tempo mínimo das estações. |
 | 26 | `/ferramentas/calculadora-calorias-muay-thai` | 2018 | 33 | 12/12/2026 | Contas certas (19 casos à mão e mais de 30 na tela; as duas tabelas e o FAQ; METs 5,3/10,3/1,3 conferidos no Compêndio 2011 e 2024). 11 correções: partes sem o descanso (190 + 265 contra 460), "0,0 kg", minutos decimais, "ritmo de luta" (é "ritmo moderado"), boxe 5,8 atribuído a 2011 (é 2024), "passa de 595" (dá 594), "o dobro de rounds", 8,6 METs da corrida sem a equação do ACSM, "round a mais" que não cabe ou que reduz o gasto, FAQ que se contradizia, aria-live. |
-| 27 | `/ferramentas/calculadora-calorias-boxe` | 1881 | 23 |  |  |
-| 28 | `/ferramentas/calculadora-calorias-artes-marciais` | 1346 | 11 |  |  |
+| 27 | `/ferramentas/calculadora-calorias-boxe` | 1881 | 23 | 13/12/2026 | Contas certas (25 casos à mão e mais de 40 na tela; as três tabelas e o FAQ; METs 5,8/7,8/7,0/8,5/10,8 conferidos no Compêndio 2024). 15 correções: partes que não somavam o total (375 + 18 contra 390), "— de descanso", "1.000 kcal" na tela com o cartão de "quanto falta", número do relógio arredondado (803 → 805), "15% acima" contra "dentro de 15%", "no máximo 0,6 kg" (é 0,59), sombra 5,5 atribuída ao Compêndio 2024 (não existe o código; é o saco de 2011), "o Compêndio mediu com as pausas" sem fonte, rola "um pouco acima" (é um terço), 53 → 52 min, minutos e contagem decimais, "1 socos", aria-live; pendente de decisão: o valor da sombra. |
+| 28 | `/ferramentas/calculadora-calorias-artes-marciais` | 1346 | 11 | 13/12/2026 | Contas certas (22 casos à mão e 30 na tela; tabelas e FAQ). 13 correções: partes que não somavam o total (63 + 355 contra 420), "0 na técnica", "— de luta" no WhatsApp e no compartilhar, "no luta" no taekwondo, "mma" minúsculo, "ritmo de luta" (é ritmo moderado), "o Compêndio não ranqueia os estilos" (o de 2024 tem judô, taekwondo e kickboxing), kung fu, tai chi e wrestling "sem valor" (têm), gordura pelo gasto bruto (188 g → 158 g, líquido), minutos decimais, "entre X a Y", aria-live; pendente de decisão: usar os valores próprios de 2024. |
 | 29 | `/ferramentas/meu-shape-12-semanas` | 931 | 11 |  |  |
 | 30 | `/ferramentas/calculadora-cafeina` | 882 | 4 |  |  |
 | 31 | `/ferramentas/calculadora-1rm` | 830 | 7 |  |  |
@@ -75,6 +75,40 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 13/12/2026: calculadora de calorias no boxe e calculadora de calorias nas artes marciais
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício para as duas (sem ver o código, com o Compêndio de 2024 e o guia com as edições 1993 a 2024) e revisor de código para cada uma.
+
+**Boxe.** Fontes: Compêndio 2024 (15110 saco 5,8; 15120 sparring 7,8; 15113/15115/15118 saco a 60/120/180 por minuto 7,0/8,5/10,8; 07040 parado 1,3).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 60 min, saco | 426,3 → 425; líquido 352,8 → 355 | 425 / 355 |
+| 70 kg, 60 min, sparring | 573,3 → 575 | 575 |
+| 70 kg, 12×3/1, forte | 392,4 → 390; partes 374,4 + 18,0 | 390; partes 375 + 18 = 393 (corrigido: 372 + 18) |
+| 30 kg, 5 min, sombra (mínimo) | 13,9 → 14 | 14 |
+| 250 kg, 20×5/3, máximo | 5.049,2 → 5.050 | 5.050 |
+| 61 kg, 2 h de sparring | 999,2 → 1.000, "você passou" | 1.000 com "para chegar às 1.000" (corrigido) |
+
+Corrigido (com teste que trava): partes somam o total; "sem descanso" no lugar de "— de descanso"; o cartão das 1.000 kcal decide pelo número da tela; relógio mostrado como digitado; diferença do relógio arredondada para cima; "no máximo" com kgTeto (0,5); minutos e contagem de socos só inteiros, com mensagem; "1 soco"; aria-live só no total; sombra descrita como aproximação (o Compêndio não tem código de sombra; 5,5 é o saco de 2011); sem "o Compêndio mediu com as pausas"; rola "cerca de um terço acima" do sparring; 500 kcal de sparring em 52 min.
+
+Pendente de decisão do Montinho: o valor da sombra (tirar a opção, ou manter 5,5 como aproximação declarada).
+
+**Artes marciais.** Fontes: Compêndio 2011 e 2024 (15425 5,3; 15430 10,3, iguais nas duas edições), boxe pelos valores acima, Hall et al. (7.700 kcal/kg).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Jiu-jitsu 70 kg, 60 min, 15 de rola | 481,4 → 480 (190 + 290) | 480 (190 + 290) |
+| Jiu-jitsu 70 kg, 60 min, 5 de rola | 419,8 → 420; partes 63 + 357 | 63 + 355 (corrigido: 63 + 357) |
+| MMA 120 kg, 90 min, 30 de luta | 1.316,7 → 1.315 | 1.315; partes 650 + 670 (corrigido) |
+| Muay thai 100 kg, 90 min, só luta | 1.622,3 → 1.620 | 1.620; "0 na técnica" (corrigido: "só luta") |
+| Jiu-jitsu 30 kg (mínimo) e 250 kg (máximo) | 206,3 → 205; 1.719,4 → 1.720 | 205; 1.720 |
+| 3 aulas por semana, gordura | líquido 1.223,8 kcal → 158 g | 188 g pelo bruto (corrigido) |
+
+Corrigido (com teste que trava): partes somam o total; "só técnica" e "só luta, sem técnica" no lugar de "—" e "0"; "na luta" no taekwondo; "MMA" em maiúsculas; minutos só inteiros; "ritmo moderado (código 15430)" no lugar de "ritmo de luta"; "o Compêndio não ranqueia os estilos" e "kung fu, tai chi e wrestling sem valor" reescritos com os valores de 2024; gordura pelo gasto líquido, arredondada para baixo, com Hall nas referências; "entre X e Y"; aria-live só no total.
+
+Pendente de decisão do Montinho: usar os valores próprios do Compêndio de 2024 (judô 11,3; taekwondo em simulação de combate 14,3; kickboxing 7,3) no lugar do valor geral de artes marciais.
 
 ### 12/12/2026: calculadora de calorias no Hyrox e calculadora de calorias no muay thai
 

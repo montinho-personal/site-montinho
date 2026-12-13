@@ -374,8 +374,8 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
                   <p className="text-gray-400 text-xs mb-1">As {KCAL_PROPAGANDA.toLocaleString("pt-BR")} kcal da propaganda</p>
                   <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>Você passou</p>
                   <p className="text-gray-400 text-sm mt-2">
-                    com o seu peso e {formataTempo(resultado.minutosTotais)} de treino. Numa aula de uma hora, para {PESO_PADRAO} kg, o
-                    número não chega.
+                    com o seu peso e {formataTempo(resultado.minutosTotais)} de treino. Para {PESO_PADRAO} kg, uma hora de treino não
+                    chega a esse número.
                   </p>
                 </div>
               )}
@@ -417,8 +417,8 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
                   </p>
                   {modo === "rounds" && (
                     <p>
-                      Para {fmt(peso)} kg: {formataTempo(resultado.minutosAtivos)} de round dão {partesNaTela(resultado).ativa.toLocaleString("pt-BR")} kcal
-                      {resultado.minutosDescanso > 0 && <>, e {formataTempo(resultado.minutosDescanso)} de descanso, {partesNaTela(resultado).descanso.toLocaleString("pt-BR")} kcal</>}.
+                      Para {fmt(peso)} kg: {formataTempo(resultado.minutosAtivos)} de round, {partesNaTela(resultado).ativa.toLocaleString("pt-BR")} kcal
+                      {partesNaTela(resultado).descanso > 0 && <>; {formataTempo(resultado.minutosDescanso)} de descanso, {partesNaTela(resultado).descanso.toLocaleString("pt-BR")} kcal</>}.
                     </p>
                   )}
                   <p>{NOTA_LIQUIDA}</p>
