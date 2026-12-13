@@ -137,6 +137,11 @@ ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.le
   ok("sem '— de descanso'", /socando, sem descanso/.test(comp));
   ok("aria-live só no total", !/<div aria-live="polite">/.test(comp) && /data-testid="total-boxe"/.test(comp));
   ok("FAQ do mês usa kgTeto", /kgTeto\(KG_MES_3X\)/.test(pag));
+  ok("sombra: o Compêndio não tem código; 5,5 é o saco de 2011", /Não tem código para treino de sombra/.test(B.FONTE_COMPENDIO_BOXE.resumo) && !/treino de sombra em 5,5/.test(B.FONTE_COMPENDIO_BOXE.resumo));
+  ok("sem 'O Compêndio mediu assim' (pausas)", !/mediu assim|medido com as pausas|como ela é praticada — com as pausas/.test(pag + comp));
+  ok("rola cerca de um terço acima do sparring (10,3 contra 7,8)", /um terço acima/.test(pag) && !/um pouco acima do sparring/.test(pag));
+  ok("500 kcal de sparring: 52 min (52,3)", /Math\.round\(500 \/ KCAL_MIN_SPAR\)/.test(pag));
+  ok("'1 soco'", /contagem === 1 \? "soco"/.test(comp));
 }
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);

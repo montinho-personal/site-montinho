@@ -307,7 +307,7 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
               )}
               {sugerido && (
                 <p className="text-gray-400 text-sm mt-2">
-                  {contagem} socos em 10 segundos são cerca de {fmt(contagem! * 6, 0)} por minuto — o ritmo medido mais perto é o{" "}
+                  {contagem} {contagem === 1 ? "soco" : "socos"} em 10 segundos são cerca de {fmt(contagem! * 6, 0)} por minuto — o ritmo medido mais perto é o{" "}
                   {sugerido.nome.toLowerCase()} ({sugerido.socosPorMinuto}/min).
                 </p>
               )}
@@ -412,7 +412,7 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto.{" "}
                     {modo === "aula"
-                      ? <>{au.nome} vale {fmt(au.met)} METs no Compêndio de Atividades Físicas ({au.origem}), medido na aula como ela é praticada — com as pausas que ela tem.</>
+                      ? <>{au.nome} vale {fmt(au.met)} METs pelo Compêndio de Atividades Físicas ({au.origem}), sem separar pausas.</>
                       : <>O ritmo {rt.nome.toLowerCase()} ({rt.socosPorMinuto} socos por minuto) vale {fmt(rt.met)} METs no Compêndio, em trabalho contínuo no saco. O descanso entre rounds vale {fmt(MET_DESCANSO)} MET, que é ficar em pé parado.</>}
                   </p>
                   {modo === "rounds" && (

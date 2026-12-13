@@ -70,7 +70,7 @@ export const FONTE_COMPENDIO_BOXE: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2024)",
   url: "https://pacompendium.com/sports/",
   resumo:
-    "lista o boxe no saco de pancada em 5,8 METs, o sparring em 7,8 METs e o treino de sombra em 5,5 METs, e mede o saco em três cadências: 7,0 METs a 60 socos por minuto, 8,5 a 120 e 10,8 a 180.",
+    "lista o boxe no saco de pancada em 5,8 METs (código 15110) e o sparring em 7,8 (15120), e mede o saco em três cadências: 7,0 METs a 60 por minuto, 8,5 a 120 e 10,8 a 180 (15113, 15115 e 15118). Não tem código para treino de sombra: para ele usamos 5,5, o valor do saco de pancada na edição de 2011, como aproximação.",
 };
 
 export const FONTES_BOXE: Fonte[] = [FONTE_COMPENDIO_BOXE, FONTE_ACSM];
@@ -99,7 +99,7 @@ export const AULAS: Aula[] = [
     nome: "Sombra e técnica",
     met: 5.5,
     comoReconhecer: "Fundamentos, deslocamento e golpes no ar, sem saco nem parceiro.",
-    origem: "boxe, treino de sombra",
+    origem: "sem código próprio; aproximado pelo saco de pancada da edição de 2011",
   },
   {
     id: "saco",

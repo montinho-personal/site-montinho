@@ -93,7 +93,7 @@ const SOMBRA = aula("sombra");
 const MIN = (m: number, met: number) => deAula(PESO_PADRAO, m, met).kcal;
 const TEMPOS = [20, 30, 60] as const;
 const KCAL_MIN_SPAR = MIN(1, SPAR.met);
-const MIN_500_SPAR = Math.ceil(500 / KCAL_MIN_SPAR);
+const MIN_500_SPAR = Math.round(500 / KCAL_MIN_SPAR);
 const TEMPOS_EXTRA = [10, 15, 120] as const;
 /** Teto de gordura por mês com 3 aulas de 1 h por semana, se a alimentação não mudar. */
 const KG_MES_3X = (HORA(SACO.met).kcalLiquida * 3 * (52 / 12)) / KCAL_POR_KG_GORDURA;
@@ -117,11 +117,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Treino de sombra no boxe queima quantas calorias?",
-    answer: `Cerca de ${kc(MIN(30, SOMBRA.met))} kcal em 30 minutos e ${kc(MIN(60, SOMBRA.met))} kcal em 1 hora para ${PESO_PADRAO} kg. É um pouco menos que o saco, e dá para fazer em casa.`,
+    answer: `Cerca de ${kc(MIN(30, SOMBRA.met))} kcal em 30 minutos e ${kc(MIN(60, SOMBRA.met))} kcal em 1 hora para ${PESO_PADRAO} kg. É um pouco menos que o saco, e dá para fazer em casa. O Compêndio não tem código próprio para sombra: o número usa o valor do saco de pancada da edição de 2011 como aproximação.`,
   },
   {
     question: "Qual luta queima mais calorias?",
-    answer: `Pelo Compêndio de Atividades Físicas, o rola do jiu-jitsu (${fmt(MET_ROLA)} METs) e o sparring de boxe (${fmt(SPAR.met)} METs) estão entre os mais intensos. Em 30 minutos, para ${PESO_PADRAO} kg: rola ≈ ${kc(MIN(30, MET_ROLA))} kcal e sparring ≈ ${kc(MIN(30, SPAR.met))} kcal. Numa aula de verdade, com técnica e pausas, a diferença entre as lutas fica pequena: o que mais pesa é quanto tempo você passa lutando.`,
+    answer: `Pelo Compêndio de Atividades Físicas, as artes marciais em ritmo moderado, que incluem o jiu-jitsu (${fmt(MET_ROLA)} METs), ficam cerca de um terço acima do sparring de boxe (${fmt(SPAR.met)} METs). Em 30 minutos, para ${PESO_PADRAO} kg: rola ≈ ${kc(MIN(30, MET_ROLA))} kcal e sparring ≈ ${kc(MIN(30, SPAR.met))} kcal. Numa aula de verdade, com técnica e pausas, a diferença entre as lutas fica pequena: o que mais pesa é quanto tempo você passa lutando.`,
   },
   {
     question: "Dá para queimar 500 calorias em 30 minutos de boxe?",
@@ -246,7 +246,7 @@ export default function CalculadoraBoxePage() {
               </table>
             </div>
             <p className="text-gray-400 text-sm">
-              Uma hora de aula, com as pausas que a aula tem. O Compêndio mediu assim, então nada é descontado de novo.
+              Uma hora de aula, no valor do Compêndio para cada formato. O Compêndio não separa as pausas, então a calculadora não desconta nada à parte.
             </p>
           </div>
 
@@ -277,7 +277,7 @@ export default function CalculadoraBoxePage() {
               </table>
             </div>
             <p className="text-gray-400 text-sm">
-              Qual luta queima mais? O rola do jiu-jitsu fica um pouco acima do sparring: veja a{" "}
+              Qual luta queima mais? O rola do jiu-jitsu, no valor de artes marciais em ritmo moderado, fica cerca de um terço acima do sparring: veja a{" "}
               <Link href="/ferramentas/calculadora-calorias-jiu-jitsu" className={ln}>Calculadora de Calorias do Jiu-Jitsu</Link>.
             </p>
           </div>
@@ -355,8 +355,8 @@ export default function CalculadoraBoxePage() {
               {RITMOS.map((r) => `${fmt(r.met)} a ${r.socosPorMinuto} socos por minuto`).join(", ")} para os rounds.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
-              A aula e os rounds medem coisas diferentes. O MET da aula foi medido com as pausas que a aula tem; o do ritmo,
-              em trabalho contínuo. Por isso só os rounds descontam o descanso. A contagem de socos não é interpolada: a
+              A aula e os rounds medem coisas diferentes. O MET da aula é o valor do Compêndio para o formato inteiro, sem separar pausas; o do ritmo
+              é de trabalho contínuo no saco. Por isso só os rounds descontam o descanso. A contagem de socos não é interpolada: a
               calculadora aponta o ritmo medido mais perto.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
