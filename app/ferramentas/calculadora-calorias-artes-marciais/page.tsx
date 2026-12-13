@@ -74,7 +74,7 @@ const f = (id: ModalidadeId) => FAIXA.find((l) => l.modalidade.id === id)!;
 const mil = (n: number) => n.toLocaleString("pt-BR");
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
-const faixaTexto = (id: ModalidadeId) => `${mil(f(id).tecnica)} a ${mil(f(id).luta)} kcal`;
+const faixaTexto = (id: ModalidadeId) => `${mil(f(id).tecnica)} e ${mil(f(id).luta)} kcal`;
 
 /** Aula típica de referência: 60 min com LUTA_PADRAO de luta. */
 const TIPICA = calcula("jiujitsu", PESO_PADRAO, 60, LUTA_PADRAO)!;
