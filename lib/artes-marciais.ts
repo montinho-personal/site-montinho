@@ -30,7 +30,8 @@
  *
  * O QUE FICA DE FORA
  *
- * Kung fu, capoeira, tai chi, wrestling: sem valor verificado no site, não
+ * Kung fu, capoeira, tai chi, wrestling: a capoeira não está no Compêndio e
+ * os outros três têm valores de outro formato (ginástica, leve, luta de 5 min); não
  * entram. Não inventamos MET.
  */
 
@@ -55,7 +56,7 @@ export const FONTE_COMPENDIO_ARTES: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2011)",
   url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
   resumo:
-    "mede as artes marciais juntas, não cada uma: ritmo lento de treino em 5,3 METs e ritmo de luta — que cita jiu-jitsu, judô, caratê, kickboxing e muay thai — em 10,3 METs.",
+    "mede as artes marciais juntas, não cada uma: ritmo lento, de iniciante, em treino (código 15425) em 5,3 METs e ritmo moderado (código 15430), que cita jiu-jitsu, judô, caratê, taekwondo, kickboxing e muay thai, em 10,3 METs. Os dois valores são os mesmos na edição de 2024.",
 };
 
 export const FONTES_ARTES: Fonte[] = [FONTE_COMPENDIO_ARTES, FONTE_COMPENDIO_BOXE, FONTE_ACSM];
@@ -69,6 +70,10 @@ export interface Modalidade {
   nome: string;
   /** Como a parte de luta se chama nessa modalidade. */
   luta: string;
+  /** Artigo de "luta": "o rola", "a luta". */
+  artigo?: "o" | "a";
+  /** Nome no meio da frase ("de jiu-jitsu", "de MMA"). */
+  nomeFrase?: string;
   metTecnica: number;
   metLuta: number;
   /** Calculadora dedicada, quando existe. */
@@ -90,10 +95,10 @@ export const MODALIDADES: Modalidade[] = [
   },
   { id: "judo", nome: "Judô", luta: "randori", metTecnica: MET_TECNICA, metLuta: MET_ROLA },
   { id: "karate", nome: "Caratê", luta: "kumite", metTecnica: MET_TECNICA, metLuta: MET_ROLA },
-  { id: "taekwondo", nome: "Taekwondo", luta: "luta", metTecnica: MET_TECNICA, metLuta: MET_ROLA },
+  { id: "taekwondo", nome: "Taekwondo", luta: "luta", artigo: "a", metTecnica: MET_TECNICA, metLuta: MET_ROLA },
   { id: "kickboxing", nome: "Kickboxing", luta: "sparring", metTecnica: MET_TECNICA, metLuta: MET_ROLA },
   {
-    id: "mma", nome: "MMA", luta: "sparring", metTecnica: MET_TECNICA, metLuta: MET_ROLA,
+    id: "mma", nome: "MMA", nomeFrase: "MMA", luta: "sparring", metTecnica: MET_TECNICA, metLuta: MET_ROLA,
     nota: "O Compêndio não tem uma entrada própria para o MMA. Como ele mistura essas artes, usamos os mesmos valores delas.",
   },
   {
@@ -120,8 +125,14 @@ export const PRESETS_AULA = [60, 75, 90] as const;
 export const LUTA_PADRAO = 15;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const aulaValida = (m: number | null): m is number => m !== null && m >= AULA_MIN && m <= AULA_MAX;
-export const lutaValida = (m: number | null): m is number => m !== null && m >= 0 && m <= AULA_MAX;
+export const aulaValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= AULA_MIN && m <= AULA_MAX;
+export const lutaValida = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= 0 && m <= AULA_MAX;
+
+/** "jiu-jitsu", "MMA". */
+export const nomeNaFrase = (m: Modalidade): string => m.nomeFrase ?? m.nome.toLowerCase();
+/** "no rola" / "na luta"; "O rola" / "A luta". */
+export const noLuta = (m: Modalidade): string => `${m.artigo === "a" ? "na" : "no"} ${m.luta}`;
+export const oLuta = (m: Modalidade): string => `${m.artigo === "a" ? "A" : "O"} ${m.luta}`;
 
 /* ───────────────────────── O cálculo ───────────────────────── */
 
@@ -168,6 +179,18 @@ export function faixaHora(pesoKg: number = PESO_PADRAO): FaixaHora[] {
     tecnica: arredondaKcal(calcula(m.id, pesoKg, 60, 0)!.kcal),
     luta: arredondaKcal(calcula(m.id, pesoKg, 60, 60)!.kcal),
   }));
+}
+
+/**
+ * As partes como aparecem na tela, somando o total arredondado: a luta é
+ * arredondada ao inteiro e a técnica leva o resto.
+ */
+export function partesNaTela(r: Resultado): { total: number; luta: number; tecnica: number } {
+  const total = arredondaKcal(r.kcal);
+  if (r.minutosLuta === 0) return { total, luta: 0, tecnica: total };
+  if (r.minutosTecnica === 0) return { total, luta: total, tecnica: 0 };
+  const luta = Math.round(r.kcalLuta);
+  return { total, luta, tecnica: total - luta };
 }
 
 /* ───────────────────────── Textos fixos ───────────────────────── */

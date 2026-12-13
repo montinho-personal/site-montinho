@@ -189,7 +189,7 @@ export const DESCANSO_PADRAO = 1;
 export const KCAL_PROPAGANDA = 1000;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const minutosValidos = (m: number | null): m is number => m !== null && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
+export const minutosValidos = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
 export const roundsValidos = (r: number | null): r is number => r !== null && Number.isInteger(r) && r >= ROUNDS_MIN && r <= ROUNDS_MAX;
 export const roundValido = (m: number | null): m is number => m !== null && m >= ROUND_MIN_MIN && m <= ROUND_MIN_MAX;
 export const descansoValido = (m: number | null): m is number => m !== null && m >= DESCANSO_MIN && m <= DESCANSO_MAX;
@@ -246,6 +246,26 @@ export function deRounds(pesoKg: number, rounds: number, minutosPorRound: number
     met,
   };
 }
+
+/**
+ * As partes do modo rounds como aparecem na tela, somando o total
+ * arredondado: o descanso é arredondado ao inteiro e os rounds levam o resto.
+ */
+export function partesNaTela(r: Resultado): { total: number; ativa: number; descanso: number } {
+  const total = arredondaKcal(r.kcal);
+  if (r.minutosDescanso === 0) return { total, ativa: total, descanso: 0 };
+  const descanso = Math.round(r.kcalDescanso);
+  return { total, ativa: total - descanso, descanso };
+}
+
+/** "No máximo X kg": arredonda para baixo, para o teto nunca passar da conta. */
+export function kgTeto(kg: number): string {
+  if (kg < 0.1) return "menos de 0,1";
+  return (Math.floor(kg * 10 + 1e-9) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+/** Contagem de socos em 10 s: inteiro, de 1 a 60. */
+export const contagemValida = (c: number | null): c is number => c !== null && Number.isInteger(c) && c > 0 && c <= 60;
 
 /** Quanto tempo nesse MET seria preciso para chegar às 1.000 kcal da propaganda. */
 export function minutosAtePropaganda(pesoKg: number, met: number): number {

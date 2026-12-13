@@ -6,7 +6,7 @@ import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
 import FAQ, { type ItemFAQ } from "@/components/ui/FAQ";
 import Compartilhar from "@/components/share/Compartilhar";
 import CalculadoraArtesMarciais from "@/components/artes-marciais/CalculadoraArtesMarciais";
-import { KCAL_POR_KG_GORDURA } from "@/lib/polichinelo";
+import { FONTE_HALL, KCAL_POR_KG_GORDURA } from "@/lib/polichinelo";
 import { TREINO } from "@/lib/simulador/emagrecimento";
 import {
   FONTES_ARTES,
@@ -81,7 +81,9 @@ const TIPICA = calcula("jiujitsu", PESO_PADRAO, 60, LUTA_PADRAO)!;
 const TIPICA_BOXE = calcula("boxe", PESO_PADRAO, 60, LUTA_PADRAO)!;
 const MUSCULACAO = kcalPorMinuto(TREINO.musculacao.met, PESO_PADRAO) * 60;
 const SEMANA3 = TIPICA.kcal * 3;
-const G_SEMANA3 = Math.round((SEMANA3 / KCAL_POR_KG_GORDURA) * 1000);
+/* A gordura sai do gasto líquido: tira 1 MET, o que a pessoa gastaria parada no mesmo tempo. */
+const SEMANA3_LIQUIDA = SEMANA3 - kcalPorMinuto(1, PESO_PADRAO) * 60 * 3;
+const G_SEMANA3 = Math.floor((SEMANA3_LIQUIDA / KCAL_POR_KG_GORDURA) * 1000);
 const BOXE = modalidade("boxe");
 
 const respostaHora = (id: ModalidadeId, nome: string) => ({
@@ -106,15 +108,15 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Qual arte marcial (ou luta) gasta mais calorias?",
-    answer: `A que tem mais tempo de luta de verdade dentro da aula. O Compêndio de Atividades Físicas não ranqueia os estilos: mede as artes marciais juntas, ${metF(MET_TECNICA)} METs em treino e ${metF(MET_ROLA)} em ritmo de luta. O sparring de boxe tem MET menor (${metF(BOXE.metLuta)}). Uma aula de judô com muito randori gasta mais que uma de muay thai só de técnica, e vice-versa.`,
+    answer: `A que tem mais tempo de luta de verdade dentro da aula. Esta calculadora usa os valores gerais de artes marciais do Compêndio de Atividades Físicas, ${metF(MET_TECNICA)} METs em treino e ${metF(MET_ROLA)} em ritmo moderado, que o próprio Compêndio aplica a jiu-jitsu, judô, caratê, taekwondo, kickboxing e muay thai. A edição de 2024 também traz alguns valores próprios (judô 11,3; simulação de combate de taekwondo 14,3; kickboxing 7,3), que a calculadora ainda não usa. O sparring de boxe tem MET menor (${metF(BOXE.metLuta)}). Uma aula de judô com muito randori gasta mais que uma de muay thai só de técnica, e vice-versa.`,
   },
   {
     question: "Qual queima mais calorias, jiu-jitsu ou muay thai?",
-    answer: `No mesmo ritmo, os dois empatam: o Compêndio dá o mesmo valor a qualquer arte marcial em ritmo de luta (${metF(MET_ROLA)} METs). Para ${PESO_PADRAO} kg, uma hora inteira lutando daria cerca de ${kc(FAIXA[0].luta)} kcal em qualquer um. O que muda de uma aula para outra é quanto tempo dela é luta de verdade.`,
+    answer: `No mesmo ritmo, os dois empatam: o Compêndio dá o mesmo valor a qualquer arte marcial em ritmo moderado (${metF(MET_ROLA)} METs). Para ${PESO_PADRAO} kg, uma hora inteira lutando daria cerca de ${kc(f("jiujitsu").luta)} kcal em qualquer um. O que muda de uma aula para outra é quanto tempo dela é luta de verdade.`,
   },
   {
     question: "Dá para queimar 1.000 calorias em 1 hora de luta?",
-    answer: `Para ${PESO_PADRAO} kg, nem uma hora inteira em ritmo de luta chega lá (≈ ${kc(FAIXA[0].luta)} kcal). Os 1.000 kcal pedem uma pessoa bem mais pesada em esforço máximo sem pausa, o que nenhuma aula real é. Use a calculadora com o seu peso para ver o seu número.`,
+    answer: `Para ${PESO_PADRAO} kg, nem uma hora inteira em ritmo moderado chega lá (≈ ${kc(f("jiujitsu").luta)} kcal). Os 1.000 kcal pedem uma pessoa bem mais pesada em esforço máximo sem pausa, o que nenhuma aula real é. Use a calculadora com o seu peso para ver o seu número.`,
   },
   {
     question: "Qual a melhor luta para perder barriga ou definir o corpo?",
@@ -126,20 +128,20 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Luta emagrece mais que academia?",
-    answer: `Por hora, a aula de luta gasta mais: para ${PESO_PADRAO} kg, uma aula de 1 hora com ${LUTA_PADRAO} minutos de rola dá cerca de ${kc(TIPICA.kcal)} kcal, contra cerca de ${kc(MUSCULACAO)} kcal de uma hora de musculação (${metF(TREINO.musculacao.met)} METs no Compêndio). Mas a musculação preserva músculo enquanto você emagrece. O melhor é combinar; se tiver de escolher, fique com o que você consegue manter.`,
+    answer: `Por hora, a aula de luta gasta mais: para ${PESO_PADRAO} kg, uma aula de 1 hora com ${LUTA_PADRAO} minutos de luta dá cerca de ${kc(TIPICA.kcal)} kcal, contra cerca de ${kc(MUSCULACAO)} kcal de uma hora de musculação (${metF(TREINO.musculacao.met)} METs no Compêndio). Mas a musculação preserva músculo enquanto você emagrece. O melhor é combinar; se tiver de escolher, fique com o que você consegue manter.`,
   },
   {
     question: "Quantas calorias gasta na luta por dia?",
-    answer: `É o gasto de cada aula vezes quantas aulas você faz. Três aulas por semana de 1 hora com ${LUTA_PADRAO} minutos de luta somam cerca de ${mil(arredondaKcal(SEMANA3))} kcal por semana para ${PESO_PADRAO} kg; a calculadora acima dá o número da sua aula.`,
+    answer: `Depende de quantas aulas você faz: no dia da aula, é o gasto dela; para ${PESO_PADRAO} kg, 1 hora com ${LUTA_PADRAO} minutos de luta dá cerca de ${kc(TIPICA.kcal)} kcal. Três aulas por semana de 1 hora com ${LUTA_PADRAO} minutos de luta somam cerca de ${mil(arredondaKcal(SEMANA3))} kcal por semana para ${PESO_PADRAO} kg; a calculadora acima dá o número da sua aula.`,
   },
   {
     question: "Muay thai emagrece quantos quilos por semana?",
-    answer: `Só das aulas, pouco: três aulas de 1 hora com ${LUTA_PADRAO} minutos de sparring somam cerca de ${mil(arredondaKcal(SEMANA3))} kcal, o equivalente a uns ${mil(G_SEMANA3)} g de gordura por semana (a ${mil(KCAL_POR_KG_GORDURA)} kcal por quilo), se nada mais mudar. É estimativa e teto: o corpo compensa parte do gasto, e o resto vem da alimentação.`,
+    answer: `Só das aulas, pouco: três aulas de 1 hora com ${LUTA_PADRAO} minutos de sparring somam cerca de ${mil(arredondaKcal(SEMANA3))} kcal, e, descontado o que você gastaria parado, equivalem a uns ${mil(G_SEMANA3)} g de gordura por semana (a ${mil(KCAL_POR_KG_GORDURA)} kcal por quilo), se nada mais mudar. É estimativa e teto: o corpo compensa parte do gasto, e o resto vem da alimentação.`,
   },
   {
     question: "E as artes marciais chinesas, como o kung fu?",
     answer:
-      "Ficaram de fora. O kung fu não aparece pelo nome no Compêndio, e o tai chi é outra atividade, bem mais leve, que não se mede como luta. Capoeira e wrestling também não estão na calculadora: sem um valor verificado, preferimos não inventar número.",
+      "Ficaram de fora desta calculadora. O Compêndio de 2024 só tem o kung fu como ginástica (5,5 METs), não como luta, e o tai chi é outra atividade, bem mais leve (3,3 METs). O wrestling tem valor próprio de competição (6,0 METs por luta de 5 minutos), num formato diferente da aula; a capoeira não aparece no Compêndio.",
   },
   {
     question: "Como é calculado?",
@@ -223,8 +225,9 @@ export default function CalculadoraArtesMarciaisPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Qual luta mais queima calorias?</h2>
             <p className="text-gray-300 leading-relaxed">
-              O Compêndio não ranqueia os estilos: jiu-jitsu, muay thai, judô, caratê, taekwondo e kickboxing têm os mesmos valores,{" "}
-              {metF(MET_TECNICA)} METs em treino e {metF(MET_ROLA)} em luta. O sparring de boxe fica abaixo ({metF(BOXE.metLuta)}). Na
+              Nos valores gerais de artes marciais do Compêndio, que esta calculadora usa, jiu-jitsu, muay thai, judô, caratê, taekwondo e kickboxing
+              ficam juntos: {metF(MET_TECNICA)} METs em treino e {metF(MET_ROLA)} em ritmo moderado. A edição de 2024 trouxe alguns valores próprios
+              (judô 11,3, simulação de combate de taekwondo 14,3, kickboxing 7,3), ainda fora da conta. O sparring de boxe fica abaixo ({metF(BOXE.metLuta)}). Na
               prática, gasta mais a aula em que você luta mais: com {LUTA_PADRAO} minutos de luta em 1 hora, a aula de jiu-jitsu dá cerca
               de {kc(TIPICA.kcal)} kcal e a de boxe cerca de {kc(TIPICA_BOXE.kcal)} kcal.
             </p>
@@ -234,7 +237,7 @@ export default function CalculadoraArtesMarciaisPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Lutar emagrece?</h2>
             <p className="text-gray-300 leading-relaxed">
               Ajuda: a aula gasta bem e, para muita gente, é o treino que dá vontade de repetir. Três aulas típicas por semana somam cerca
-              de {mil(arredondaKcal(SEMANA3))} kcal para {PESO_PADRAO} kg, uns {mil(G_SEMANA3)} g de gordura se nada mais mudar. O resto
+              de {mil(arredondaKcal(SEMANA3))} kcal para {PESO_PADRAO} kg, uns {mil(G_SEMANA3)} g de gordura por semana, descontado o que você gastaria parado, se nada mais mudar. O resto
               vem da alimentação. Veja os artigos sobre{" "}
               <Link href="/blog/muay-thai-emagrece" className={ln}>muay thai</Link>,{" "}
               <Link href="/blog/jiu-jitsu-emagrece" className={ln}>jiu-jitsu</Link> e{" "}
@@ -251,7 +254,7 @@ export default function CalculadoraArtesMarciaisPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               O {FONTE_COMPENDIO_ARTES.rotuloCurto} {FONTE_COMPENDIO_ARTES.resumo} O MMA não tem entrada própria e usa esses valores. O
               boxe vem do {FONTE_COMPENDIO_BOXE.rotuloCurto}: saco de pancada como técnica ({metF(BOXE.metTecnica)}) e sparring como luta
-              ({metF(BOXE.metLuta)}). Kung fu, capoeira, tai chi e wrestling ficaram de fora por não termos valor verificado.
+              ({metF(BOXE.metLuta)}). Kung fu, capoeira, tai chi e wrestling ficaram de fora: a capoeira não aparece no Compêndio, e os outros três têm valores medidos em outros formatos (ginástica, exercício leve, luta de competição).
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
               Revisado em 3 de outubro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
@@ -273,7 +276,7 @@ export default function CalculadoraArtesMarciaisPage() {
           <div>
             <h3 className="text-xl font-bold text-white mb-3" style={h}>Referências</h3>
             <ul className="space-y-2 text-sm text-gray-400 leading-relaxed">
-              {FONTES_ARTES.map((x) => (
+              {[...FONTES_ARTES, FONTE_HALL].map((x) => (
                 <li key={x.rotulo}>
                   <a href={x.url} target="_blank" rel="noopener noreferrer" className={ln}>{x.rotulo}</a> — {x.resumo}
                 </li>

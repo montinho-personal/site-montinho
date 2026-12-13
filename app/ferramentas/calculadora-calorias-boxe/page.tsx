@@ -27,6 +27,7 @@ import {
   tabelaPorPeso,
   tabelaPorRitmo,
   KCAL_POR_KG_GORDURA,
+  kgTeto,
 } from "@/lib/boxe";
 import { MET_ROLA } from "@/lib/jiujitsu";
 
@@ -155,7 +156,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto peso dá para perder fazendo boxe 3 vezes por semana?",
-    answer: `Só com o boxe, pouco: três aulas de 1 hora no saco por semana acrescentam, no máximo, cerca de ${fmt(KG_MES_3X)} kg de gordura por mês para quem pesa ${PESO_PADRAO} kg, se o que se come não mudar. O resto vem da alimentação e de manter a frequência por meses.`,
+    answer: `Só com o boxe, pouco: três aulas de 1 hora no saco por semana acrescentam, no máximo, cerca de ${kgTeto(KG_MES_3X)} kg de gordura por mês para quem pesa ${PESO_PADRAO} kg, se o que se come não mudar. O resto vem da alimentação e de manter a frequência por meses.`,
   },
   {
     question: "Boxe ajuda a perder barriga?",

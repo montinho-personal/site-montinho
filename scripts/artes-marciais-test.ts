@@ -45,6 +45,32 @@ ok("fechamento antes do FAQ", pag.indexOf("FECHAMENTO_COMPARACAO.titulo") > 0 &&
 for (const p of ["jiu-jitsu", "muay-thai", "boxe"])
   ok(`página de ${p} linka a nova`, /calculadora-calorias-artes-marciais/.test(readFileSync(`app/ferramentas/calculadora-calorias-${p}/page.tsx`, "utf8")));
 
+// Auditoria de 13/12/2026
+{
+  const AM = require("../lib/artes-marciais") as typeof import("../lib/artes-marciais");
+  const r = AM.calcula("jiujitsu", 70, 60, 5)!;
+  const p = AM.partesNaTela(r);
+  ok("70 kg, 60 min, 5 de rola: partes somam o total (era 63 + 355 contra 420)", p.luta + p.tecnica === p.total && p.total === 420);
+  for (const [id, kg, a, l] of [["judo", 70.5, 60, 10], ["jiujitsu", 70, 60, 1], ["jiujitsu", 70, 60, 7], ["taekwondo", 120, 120, 30]] as const) {
+    const q = AM.partesNaTela(AM.calcula(id, kg, a, l)!);
+    ok(`${id} ${kg}/${a}/${l}: partes somam o total`, q.luta + q.tecnica === q.total);
+  }
+  const t = AM.partesNaTela(AM.calcula("jiujitsu", 70, 60, 60)!);
+  ok("aula toda de luta: técnica 0 e luta = total", t.tecnica === 0 && t.luta === t.total);
+  ok("minutos só inteiros", !AM.aulaValida(60.5) && !AM.lutaValida(15.5) && AM.aulaValida(60) && AM.lutaValida(0));
+  const tkd = AM.modalidade("taekwondo");
+  ok("taekwondo: 'na luta' / 'A luta'", AM.noLuta(tkd) === "na luta" && AM.oLuta(tkd) === "A luta");
+  ok("jiu-jitsu: 'no rola'", AM.noLuta(AM.modalidade("jiujitsu")) === "no rola");
+  ok("MMA em maiúsculas na frase", AM.nomeNaFrase(AM.modalidade("mma")) === "MMA" && AM.nomeNaFrase(AM.modalidade("judo")) === "judô");
+  const lib = readFileSync("lib/artes-marciais.ts", "utf8");
+  ok("sem 'ritmo de luta' (15430 é ritmo moderado)", !/ritmo de luta/.test(lib + comp + pag) && /ritmo moderado \(código 15430\)/.test(AM.FONTE_COMPENDIO_ARTES.resumo));
+  ok("sem 'não ranqueia os estilos' (o Compêndio 2024 tem judô, taekwondo e kickboxing)", !/não ranqueia/.test(pag) && /judô 11,3/.test(pag));
+  ok("sem 'não aparece pelo nome' nem 'sem valor verificado'", !/não aparece pelo nome|não termos valor verificado/.test(pag));
+  ok("gordura pelo gasto líquido e arredondada para baixo", /SEMANA3_LIQUIDA/.test(pag) && /Math\.floor\(\(SEMANA3_LIQUIDA/.test(pag));
+  ok("aria-live só no total", !/<div aria-live="polite">/.test(comp) && /data-testid="total-artesmarciais"/.test(comp));
+  ok("sem '— de' no WhatsApp e no compartilhar", /só técnica/.test(comp) && /sem técnica/.test(comp) && !/toLowerCase\(\)\} com \$\{formataTempo/.test(comp));
+}
+
 console.log("\nFaixas 1 h, 70 kg:");
 for (const l of faixaHora(70)) console.log(`  ${l.modalidade.nome}: ${l.tecnica}–${l.luta} kcal`);
 if (falhas) { console.error(`${falhas} falha(s)`); process.exit(1); }

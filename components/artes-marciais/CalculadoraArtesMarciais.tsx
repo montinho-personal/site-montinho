@@ -24,7 +24,11 @@ import {
   formataTempo,
   lutaValida,
   modalidade,
+  noLuta,
+  nomeNaFrase,
+  oLuta,
   parseNumero,
+  partesNaTela,
   pesoValido,
   type ModalidadeId,
 } from "@/lib/artes-marciais";
@@ -98,12 +102,20 @@ export default function CalculadoraArtesMarciais({ placement }: { placement: str
     }
   }, [temResultado, placement, mod]);
 
+  const parteLuta = resultado
+    ? resultado.minutosLuta === 0
+      ? "só técnica"
+      : resultado.minutosTecnica === 0
+        ? `só ${m.luta}, sem técnica`
+        : `${formataTempo(resultado.minutosLuta)} de ${m.luta}`
+    : "";
   const resumoWhats = resultado
-    ? `${formataTempo(resultado.minutosAula)} de ${m.nome.toLowerCase()} com ${formataTempo(resultado.minutosLuta)} de ${m.luta} ≈ ${kc(resultado.kcal)} kcal`
+    ? `${formataTempo(resultado.minutosAula)} de ${nomeNaFrase(m)}, ${parteLuta} ≈ ${kc(resultado.kcal)} kcal`
     : null;
   const linhasShare = resultado
-    ? [`${formataTempo(resultado.minutosAula)} de ${m.nome.toLowerCase()}`, `${formataTempo(resultado.minutosLuta)} de ${m.luta}`, `≈ ${kc(resultado.kcal)} kcal`]
+    ? [`${formataTempo(resultado.minutosAula)} de ${nomeNaFrase(m)}`, parteLuta, `≈ ${kc(resultado.kcal)} kcal`]
     : [];
+  const partes = resultado ? partesNaTela(resultado) : null;
   const idc = (s: string) => `${s}-am-${placement}`;
 
   return (
@@ -157,7 +169,7 @@ export default function CalculadoraArtesMarciais({ placement }: { placement: str
           <span className="text-gray-300 text-lg">minutos</span>
         </div>
         <p id={idc("aula-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-          {aulaTexto.trim() !== "" && !aulaOk ? `Use um valor entre ${AULA_MIN} e ${AULA_MAX} minutos.` : "A aula inteira: aquecimento, técnica e luta."}
+          {aulaTexto.trim() !== "" && !aulaOk ? `Use um número inteiro entre ${AULA_MIN} e ${AULA_MAX} minutos.` : "A aula inteira: aquecimento, técnica e luta."}
         </p>
       </div>
 
@@ -172,26 +184,28 @@ export default function CalculadoraArtesMarciais({ placement }: { placement: str
         </div>
         <p id={idc("luta-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px] max-w-xl" data-testid="ajuda-luta">
           {lutaTexto.trim() !== "" && !lutaOk
-            ? "Informe os minutos de luta, de 0 até a duração da aula."
+            ? "Informe os minutos de luta, em número inteiro, de 0 até a duração da aula."
             : naoCabe
-              ? `O ${m.luta} não pode passar da duração da aula.`
+              ? `${oLuta(m)} não pode passar da duração da aula.`
               : `Some só o tempo lutando de verdade. O resto da aula conta como técnica.`}
         </p>
       </div>
 
-      <div aria-live="polite">
-        {resultado && pesoOk && (
+      <div>
+        {resultado && partes && pesoOk && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
             <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5 mb-5 max-w-md">
-              <p className="text-gray-400 text-xs mb-1">Gasto estimado da aula de {m.nome.toLowerCase()}</p>
-              <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
-                {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
+              <p className="text-gray-400 text-xs mb-1">Gasto estimado da aula de {nomeNaFrase(m)}</p>
+              <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h} aria-live="polite" aria-atomic="true" data-testid="total-artesmarciais">
+                {partes.total.toLocaleString("pt-BR")}<span className="text-lg font-normal text-gray-300"> kcal</span>
               </p>
               <p className="text-gray-400 text-sm mt-2">
                 {resultado.minutosLuta === 0
                   ? "só técnica, sem luta"
-                  : `${kc(resultado.kcalLuta)} kcal no ${m.luta}, ${kc(resultado.kcalTecnica)} na técnica`}
+                  : resultado.minutosTecnica === 0
+                    ? `só ${m.luta}, sem técnica`
+                    : `${partes.luta.toLocaleString("pt-BR")} kcal ${noLuta(m)}, ${partes.tecnica.toLocaleString("pt-BR")} na técnica`}
               </p>
             </div>
 
@@ -237,11 +251,14 @@ export default function CalculadoraArtesMarciais({ placement }: { placement: str
               {mostrarMetodo && (
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
-                    <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. Em {m.nome.toLowerCase()}, a técnica vale{" "}
-                    {metF(m.metTecnica)} METs e o {m.luta} vale {metF(m.metLuta)}.
+                    <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. Em {nomeNaFrase(m)}, a técnica vale{" "}
+                    {metF(m.metTecnica)} METs e {oLuta(m).toLowerCase()} vale {metF(m.metLuta)}.
                   </p>
                   <p>
-                    Na sua aula: {formataTempo(resultado.minutosTecnica)} de técnica e {formataTempo(resultado.minutosLuta)} de {m.luta}.
+                    Na sua aula: {[
+                      resultado.minutosTecnica > 0 ? `${formataTempo(resultado.minutosTecnica)} de técnica` : null,
+                      resultado.minutosLuta > 0 ? `${formataTempo(resultado.minutosLuta)} de ${m.luta}` : null,
+                    ].filter(Boolean).join(" e ")}.
                   </p>
                 </div>
               )}
