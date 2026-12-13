@@ -48,6 +48,8 @@ import {
   relogioValido,
   ritmo as ritmoDe,
   ritmoPelaContagem,
+  partesNaTela,
+  contagemValida,
   roundValido,
   roundsValidos,
   type AulaId,
@@ -121,13 +123,15 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
   const au = aulaDe(aulaId);
   const rt = ritmoDe(ritmoId);
   const contagem = parseNumero(contagemTexto);
-  const sugerido = contagem !== null && contagem > 0 && contagem <= 60 ? ritmoPelaContagem(contagem) : null;
+  const sugerido = contagemValida(contagem) ? ritmoPelaContagem(contagem) : null;
 
   const resultado = !pesoOk
     ? null
     : modo === "aula"
       ? minutosOk ? deAula(peso, minutos, au.met) : null
       : roundsOk && roundOk && descansoOk ? deRounds(peso, rounds, round, descanso, rt.met) : null;
+  /* Decide pelo número da tela: 999,2 aparece como 1.000. */
+  const passouPropaganda = resultado !== null && arredondaKcal(resultado.kcal) >= KCAL_PROPAGANDA;
   const diffRelogio = resultado && relogioOk ? comparaVisor(relogio, resultado.kcal) : null;
   const metAtivo = modo === "aula" ? au.met : rt.met;
   const nomeTreino = modo === "aula" ? au.nome.toLowerCase() : `rounds em ritmo ${rt.nome.toLowerCase()}`;
@@ -298,9 +302,12 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
                   </button>
                 )}
               </div>
+              {contagemTexto.trim() !== "" && !sugerido && (
+                <p className="text-gray-400 text-sm mt-2">Conte os socos em 10 segundos: um número inteiro, de 1 a 60.</p>
+              )}
               {sugerido && (
                 <p className="text-gray-400 text-sm mt-2">
-                  {contagem} socos em 10 segundos são cerca de {fmt(contagem! * 6, 0)} por minuto — o ritmo medido mais perto é o{" "}
+                  {contagem} {contagem === 1 ? "soco" : "socos"} em 10 segundos são cerca de {fmt(contagem! * 6, 0)} por minuto — o ritmo medido mais perto é o{" "}
                   {sugerido.nome.toLowerCase()} ({sugerido.socosPorMinuto}/min).
                 </p>
               )}
@@ -334,23 +341,25 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
         )}
       </div>
 
-      <div aria-live="polite">
+      <div>
         {resultado && pesoOk && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
             <div className="grid gap-4 sm:grid-cols-2 mb-5">
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado</p>
-                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
+                <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h} aria-live="polite" aria-atomic="true" data-testid="total-boxe">
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
                   {modo === "aula"
                     ? `${formataTempo(resultado.minutosTotais)} de ${au.nome.toLowerCase()}`
-                    : `${formataTempo(resultado.minutosAtivos)} socando e ${formataTempo(resultado.minutosDescanso)} de descanso`}
+                    : resultado.minutosDescanso > 0
+                      ? `${formataTempo(resultado.minutosAtivos)} socando e ${formataTempo(resultado.minutosDescanso)} de descanso`
+                      : `${formataTempo(resultado.minutosAtivos)} socando, sem descanso`}
                 </p>
               </div>
-              {resultado.kcal < KCAL_PROPAGANDA ? (
+              {!passouPropaganda ? (
                 <div className="border border-white/15 p-5">
                   <p className="text-gray-400 text-xs mb-1">Para chegar às {KCAL_PROPAGANDA.toLocaleString("pt-BR")} kcal da propaganda</p>
                   <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
@@ -365,8 +374,8 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
                   <p className="text-gray-400 text-xs mb-1">As {KCAL_PROPAGANDA.toLocaleString("pt-BR")} kcal da propaganda</p>
                   <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>Você passou</p>
                   <p className="text-gray-400 text-sm mt-2">
-                    com o seu peso e {formataTempo(resultado.minutosTotais)} de treino. Numa aula de uma hora, para {PESO_PADRAO} kg, o
-                    número não chega.
+                    com o seu peso e {formataTempo(resultado.minutosTotais)} de treino. Para {PESO_PADRAO} kg, uma hora de treino não
+                    chega a esse número.
                   </p>
                 </div>
               )}
@@ -380,10 +389,10 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
             {diffRelogio !== null && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="leitura-relogio">
                 {leituraVisor(diffRelogio) === "parecido"
-                  ? `O relógio (${kc(relogio!)} kcal) está dentro de ${VISOR_TOLERANCIA_PCT}% da estimativa — os dois contam a mesma história.`
+                  ? `O relógio (${relogio!.toLocaleString("pt-BR")} kcal) está dentro de ${VISOR_TOLERANCIA_PCT}% da estimativa — os dois contam a mesma história.`
                   : leituraVisor(diffRelogio) === "acima"
-                    ? `O relógio (${kc(relogio!)} kcal) está cerca de ${Math.round(diffRelogio)}% acima da estimativa. No boxe isso é comum: a frequência cardíaca sobe com tensão e adrenalina, não só com esforço, e o relógio lê tudo como gasto. Use o número dele para comparar um treino com outro, não para decidir quanto comer.`
-                    : `O relógio (${kc(relogio!)} kcal) está cerca de ${Math.round(-diffRelogio)}% abaixo da estimativa. Pode ser um peso cadastrado menor que o seu, ou um treino mais leve que o formato que você marcou aqui.`}
+                    ? `O relógio (${relogio!.toLocaleString("pt-BR")} kcal) está cerca de ${Math.ceil(diffRelogio)}% acima da estimativa. No boxe isso é comum: a frequência cardíaca sobe com tensão e adrenalina, não só com esforço, e o relógio lê tudo como gasto. Use o número dele para comparar um treino com outro, não para decidir quanto comer.`
+                    : `O relógio (${relogio!.toLocaleString("pt-BR")} kcal) está cerca de ${Math.ceil(-diffRelogio)}% abaixo da estimativa. Pode ser um peso cadastrado menor que o seu, ou um treino mais leve que o formato que você marcou aqui.`}
               </p>
             )}
 
@@ -403,13 +412,13 @@ export default function CalculadoraBoxe({ placement }: { placement: string }) {
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto.{" "}
                     {modo === "aula"
-                      ? <>{au.nome} vale {fmt(au.met)} METs no Compêndio de Atividades Físicas ({au.origem}), medido na aula como ela é praticada — com as pausas que ela tem.</>
+                      ? <>{au.nome} vale {fmt(au.met)} METs pelo Compêndio de Atividades Físicas ({au.origem}), sem separar pausas.</>
                       : <>O ritmo {rt.nome.toLowerCase()} ({rt.socosPorMinuto} socos por minuto) vale {fmt(rt.met)} METs no Compêndio, em trabalho contínuo no saco. O descanso entre rounds vale {fmt(MET_DESCANSO)} MET, que é ficar em pé parado.</>}
                   </p>
                   {modo === "rounds" && (
                     <p>
-                      Para {fmt(peso)} kg: {formataTempo(resultado.minutosAtivos)} de round dão {kc(resultado.kcalAtiva)} kcal
-                      {resultado.minutosDescanso > 0 && <>, e {formataTempo(resultado.minutosDescanso)} de descanso, {kc(resultado.kcalDescanso)} kcal</>}.
+                      Para {fmt(peso)} kg: {formataTempo(resultado.minutosAtivos)} de round, {partesNaTela(resultado).ativa.toLocaleString("pt-BR")} kcal
+                      {partesNaTela(resultado).descanso > 0 && <>; {formataTempo(resultado.minutosDescanso)} de descanso, {partesNaTela(resultado).descanso.toLocaleString("pt-BR")} kcal</>}.
                     </p>
                   )}
                   <p>{NOTA_LIQUIDA}</p>

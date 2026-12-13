@@ -70,7 +70,7 @@ export const FONTE_COMPENDIO_BOXE: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2024)",
   url: "https://pacompendium.com/sports/",
   resumo:
-    "lista o boxe no saco de pancada em 5,8 METs, o sparring em 7,8 METs e o treino de sombra em 5,5 METs, e mede o saco em três cadências: 7,0 METs a 60 socos por minuto, 8,5 a 120 e 10,8 a 180.",
+    "lista o boxe no saco de pancada em 5,8 METs (código 15110) e o sparring em 7,8 (15120), e mede o saco em três cadências: 7,0 METs a 60 por minuto, 8,5 a 120 e 10,8 a 180 (15113, 15115 e 15118). Não tem código para treino de sombra: para ele usamos 5,5, o valor do saco de pancada na edição de 2011, como aproximação.",
 };
 
 export const FONTES_BOXE: Fonte[] = [FONTE_COMPENDIO_BOXE, FONTE_ACSM];
@@ -99,7 +99,7 @@ export const AULAS: Aula[] = [
     nome: "Sombra e técnica",
     met: 5.5,
     comoReconhecer: "Fundamentos, deslocamento e golpes no ar, sem saco nem parceiro.",
-    origem: "boxe, treino de sombra",
+    origem: "sem código próprio; aproximado pelo saco de pancada da edição de 2011",
   },
   {
     id: "saco",
@@ -189,7 +189,7 @@ export const DESCANSO_PADRAO = 1;
 export const KCAL_PROPAGANDA = 1000;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const minutosValidos = (m: number | null): m is number => m !== null && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
+export const minutosValidos = (m: number | null): m is number => m !== null && Number.isInteger(m) && m >= MINUTOS_MIN && m <= MINUTOS_MAX;
 export const roundsValidos = (r: number | null): r is number => r !== null && Number.isInteger(r) && r >= ROUNDS_MIN && r <= ROUNDS_MAX;
 export const roundValido = (m: number | null): m is number => m !== null && m >= ROUND_MIN_MIN && m <= ROUND_MIN_MAX;
 export const descansoValido = (m: number | null): m is number => m !== null && m >= DESCANSO_MIN && m <= DESCANSO_MAX;
@@ -246,6 +246,26 @@ export function deRounds(pesoKg: number, rounds: number, minutosPorRound: number
     met,
   };
 }
+
+/**
+ * As partes do modo rounds como aparecem na tela, somando o total
+ * arredondado: o descanso é arredondado ao inteiro e os rounds levam o resto.
+ */
+export function partesNaTela(r: Resultado): { total: number; ativa: number; descanso: number } {
+  const total = arredondaKcal(r.kcal);
+  if (r.minutosDescanso === 0) return { total, ativa: total, descanso: 0 };
+  const descanso = Math.round(r.kcalDescanso);
+  return { total, ativa: total - descanso, descanso };
+}
+
+/** "No máximo X kg": arredonda para baixo, para o teto nunca passar da conta. */
+export function kgTeto(kg: number): string {
+  if (kg < 0.1) return "menos de 0,1";
+  return (Math.floor(kg * 10 + 1e-9) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+/** Contagem de socos em 10 s: inteiro, de 1 a 60. */
+export const contagemValida = (c: number | null): c is number => c !== null && Number.isInteger(c) && c > 0 && c <= 60;
 
 /** Quanto tempo nesse MET seria preciso para chegar às 1.000 kcal da propaganda. */
 export function minutosAtePropaganda(pesoKg: number, met: number): number {

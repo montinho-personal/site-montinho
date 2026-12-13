@@ -109,7 +109,7 @@ ok("o blog embute pelo registro", /ARTIGOS_COM_CALCULADORA_BOXE\.includes\(post\
 ok("hub e sitemap", /calculadora-calorias-boxe/.test(readFileSync("lib/ferramentas/catalogo.ts", "utf8")) && /calculadora-calorias-boxe/.test(readFileSync("app/sitemap.ts", "utf8")));
 ok("sem chamada de rede", !/fetch\(|sendBeacon|localStorage/.test(comp));
 ok("os eventos nunca levam peso nem relógio", !/trackEvent\([^)]*(peso|relogio)/.test(comp));
-ok("quem passa das 1.000 kcal não recebe 'quanto falta'", /resultado\.kcal < KCAL_PROPAGANDA \?/.test(comp) && /passou-propaganda/.test(comp));
+ok("quem passa das 1.000 kcal não recebe 'quanto falta'", /arredondaKcal\(resultado\.kcal\) >= KCAL_PROPAGANDA/.test(comp) && /!passouPropaganda \?/.test(comp) && /passou-propaganda/.test(comp));
 ok("o caso da auditoria passa mesmo das 1.000", deAula(120, 120, 7.8).kcal > KCAL_PROPAGANDA);
 ok("kcal com ponto de milhar", /toLocaleString\("pt-BR"\)/.test(comp) && !/\{arredondaKcal\(/.test(comp));
 ok("aria-live", /aria-live="polite"/.test(comp));
@@ -118,6 +118,31 @@ const titulo = pag.match(/title: "([^"]+)"/)![1];
 const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
+
+// Auditoria de 13/12/2026
+{
+  const B = require("../lib/boxe") as typeof import("../lib/boxe");
+  for (const [kg, met] of [[70, 8.5], [70, 7.0], [70, 10.8], [90, 8.5]] as const) {
+    const r = B.deRounds(kg, 12, 3, 1, met);
+    const p = B.partesNaTela(r);
+    ok(`${kg} kg, 12×3/1, MET ${met}: rounds + descanso = total (${p.ativa} + ${p.descanso} = ${p.total})`, p.ativa + p.descanso === p.total);
+  }
+  ok("70 kg, 12×3/1 forte: 390 no total", B.partesNaTela(B.deRounds(70, 12, 3, 1, 8.5)).total === 390);
+  ok("'no máximo' arredonda para baixo (0,5956 → 0,5; 0,05 → menos de 0,1)", B.kgTeto(0.5956) === "0,5" && B.kgTeto(0.05) === "menos de 0,1");
+  ok("minutos da aula só inteiros", !B.minutosValidos(45.5) && B.minutosValidos(45));
+  ok("contagem só inteira, de 1 a 60", !B.contagemValida(10.5) && !B.contagemValida(61) && B.contagemValida(18));
+  ok("61 kg, 2 h de sparring: 999,2 aparece como 1.000 e conta como passou", B.arredondaKcal(B.deAula(61, 120, 7.8).kcal) === 1000 && /passouPropaganda/.test(comp));
+  ok("relógio mostrado como digitado (803, não 805)", /relogio!\.toLocaleString\("pt-BR"\)/.test(comp) && !/kc\(relogio!\)/.test(comp));
+  ok("diferença do relógio arredondada para cima (15,4% → 16%)", /Math\.ceil\(diffRelogio\)/.test(comp) && /Math\.ceil\(-diffRelogio\)/.test(comp));
+  ok("sem '— de descanso'", /socando, sem descanso/.test(comp));
+  ok("aria-live só no total", !/<div aria-live="polite">/.test(comp) && /data-testid="total-boxe"/.test(comp));
+  ok("FAQ do mês usa kgTeto", /kgTeto\(KG_MES_3X\)/.test(pag));
+  ok("sombra: o Compêndio não tem código; 5,5 é o saco de 2011", /Não tem código para treino de sombra/.test(B.FONTE_COMPENDIO_BOXE.resumo) && !/treino de sombra em 5,5/.test(B.FONTE_COMPENDIO_BOXE.resumo));
+  ok("sem 'O Compêndio mediu assim' (pausas)", !/mediu assim|medido com as pausas|como ela é praticada — com as pausas/.test(pag + comp));
+  ok("rola cerca de um terço acima do sparring (10,3 contra 7,8)", /um terço acima/.test(pag) && !/um pouco acima do sparring/.test(pag));
+  ok("500 kcal de sparring: 52 min (52,3)", /Math\.round\(500 \/ KCAL_MIN_SPAR\)/.test(pag));
+  ok("'1 soco'", /contagem === 1 \? "soco"/.test(comp));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);
