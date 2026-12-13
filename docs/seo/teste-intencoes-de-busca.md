@@ -2671,3 +2671,24 @@ Evidência: `docs/seo/serp/quantas-calorias-tem-1kg-de-gordura-2026-12-12.json` 
 - Título: "Quantas Calorias Tem 1 kg de Gordura? Calcule o Déficit" → "Quantas Calorias Tem 1 kg de Gordura? E Quanto Tempo Leva para Perder".
 - Descrição: "A régua funciona no papel, mas o corpo não é calculadora…" → "1 kg de gordura corporal guarda cerca de 7.700 kcal, não 9.000. Veja quanto déficit por dia leva a 1 kg, em quanto tempo e quanto a gordura gasta parada."
 - Linha de base (GSC, 28 dias até 12/12/2026): 5.318 impressões, 3 cliques, CTR 0,06%, posição 15,1. Medir em 09/01/2027; se o clique não subir, voltar.
+
+## 2026-12-13 (rotina diária) — Revisão de `crossover-vs-crucifixo` (escolhido pelo Search Console)
+
+Fila de revisões vazia; escolhido pelo Search Console (28 dias até 12/12): 5.100 impressões, 10 cliques, CTR 0,2%, posição 16,7. A pesquisa anterior (14/10) era do Answer the Public, sem SerpApi.
+
+Evidência: `docs/seo/serp/crossover-vs-crucifixo-2026-12-13.json` (SerpApi, celular, São Paulo, busca "crossover ou crucifixo" e autocompletar; 2 da cota).
+
+- Formato: a primeira página tem vídeos curtos (Leandro Twin, shorts) e 2 reels/tiktoks entre os orgânicos; o site aparece em 4º no celular e é citado na visão de IA. O texto concorre com vídeo; não dá para fazer vídeo aqui, fica registrado.
+- Autocompletar: ✅ "na polia", "no cabo", "com halteres", "reto", "inclinado", "qual o melhor", "diferença", "polia alta ou crucifixo" (seções e FAQs existentes e a nova seção de nomes).
+- PAA: ✅ "Qual é melhor, crossover ou crucifixo?" (lead reescrito); ✅ "Posso substituir o crucifixo no crossover?" (seção e FAQ novas); ✅ "Qual exercício é melhor para mim: crucifixo na polia ou crossover?" (seção nova: é o mesmo exercício; FAQ nova); ✅ "Qual músculo trabalha o crossover?" (já existia).
+- Outras pesquisas: ✅ "crucifixo crossover polia baixa", "crossover com halteres no banco", "crucifixo com halteres", "crucifixo na máquina", "crossover na polia" (já cobertas); ✅ "qual exercício substitui o crossover polia alta" (parágrafo e FAQ novos).
+- Visão de IA: lista curta, "crucifixo foca no alongamento e perde tensão no topo; crossover mantém tensão em quase todo o arco", depois "qual escolher". Cita Treino Mestre, TikTok, este site, Instagram, Reddit e YouTube. O lead passou a responder do mesmo jeito na primeira frase.
+- Quem ranqueia: Instagram, fórum hipertrofia.org, RepCount, este site, YouTube, Treino Mestre. Concorrência fraca (rede social, fórum).
+
+**Mudou no texto (e por quê):** lead com a resposta direta; seção nova "Crucifixo na polia, crucifixo no crossover e crossover: é a mesma coisa?"; substituto da polia alta; 3 FAQs novas. Correções: a citação vaga "Journal of Human Kinetics, 2022" saiu e entrou Maeo et al. 2023 (PMID 35819335), dito como evidência de outro músculo; a tabela "Análise por objetivo" deixou de afirmar "melhor escolha" e "menor risco articular" sem fonte; o FAQ "supino é insubstituível" foi suavizado; o atributo title do vídeo estava quebrado (aspas a mais). updatedAt 13/12.
+
+**Título e descrição:** sem proposta de troca. O título atual já usa as palavras do autocompletar ("qual o melhor", "halteres", "máquina") e a página já é citada na visão de IA.
+
+**Ficou de fora e vale pauta:** nada; todas as buscas couberam.
+
+**Viram seção (2 por dia):** 1 aplicado. "Perder 1 kg por semana é saudável? / Como perder 1 kg de gordura por semana" entrou como 2 FAQs em `quantos-quilos-da-para-perder-por-mes` (fonte: Jensen et al. 2014, já citada no artigo, e a conta dos 7.700 kcal; sem cardápio). updatedAt 13/12. Os outros 3 itens continuam travados por falta de fonte.
