@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
-import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
 import {
   BEBIDAS, HORAS_ANTES_CAFE, HORAS_ANTES_PRE_TREINO, LIMITE_DIA_ADULTO, LIMITE_DOSE_UNICA, arred5, arred5Cima, doseTreino, fmt1, fmtInt, horarioLimite, limiteExibido, parseNumero, status, type Perfil,
 } from "@/lib/cafeina";
@@ -96,7 +95,7 @@ export default function CalculadoraCafeina() {
         </fieldset>
         <label className="block">
           <span className="block text-sm text-gray-300 mb-1">Pré-treino ou cápsula de cafeína (mg do rótulo)</span>
-          <input inputMode="numeric" className={campo} value={extra} onChange={(e) => { comecou(); setExtra(e.target.value); setRes(null); }} placeholder="Ex.: 200" />
+          <input inputMode="decimal" className={campo} value={extra} onChange={(e) => { comecou(); setExtra(e.target.value); setRes(null); }} placeholder="Ex.: 200" />
         </label>
         {erro && <p role="alert" className="text-sm text-red-400">{erro}</p>}
         <button type="submit" className={`w-full bg-white text-black px-6 py-3.5 text-sm font-semibold min-h-[52px] hover:bg-gray-100 ${foco}`}>Calcular minha cafeína</button>
@@ -124,10 +123,10 @@ export default function CalculadoraCafeina() {
           {res.perfil === "adulto" && (
             <div className="border border-white/15 p-4">
               <p className="text-white font-semibold mb-1">Cafeína para treinar</p>
-              <p className="text-gray-300 text-sm leading-relaxed">Os estudos usam de 3 a 6 mg por kg, uns 60 minutos antes: para {fmt1(res.peso)} kg, de <strong className="text-white">{fmtInt(arred5Cima(dose.de))} a {fmtInt(arred5(dose.ate))} mg</strong>. Doses a partir de 2 mg por kg ({fmtInt(arred5Cima(dose.minima))} mg) podem já funcionar.{" "}
+              <p className="text-gray-300 text-sm leading-relaxed">Nos estudos da ISSN, 3 a 6 mg por kg, uns 60 minutos antes, equivaleriam para {fmt1(res.peso)} kg a <strong className="text-white">{fmtInt(arred5Cima(dose.de))} a {fmtInt(arred5(dose.ate))} mg</strong>. Doses a partir de 2 mg por kg ({fmtInt(arred5Cima(dose.minima))} mg) podem já funcionar.{" "}
                 {arred5Cima(dose.de) > LIMITE_DOSE_UNICA && <>Repare que a ponta de baixo já passa dos 200 mg que a EFSA considera seguros numa dose única; os estudos sugerem começar pela ponta de baixo.</>}
                 {arred5(dose.ate) > LIMITE_DIA_ADULTO && <> A ponta de cima passa do limite de {LIMITE_DIA_ADULTO} mg do dia inteiro.</>}
-                {" "}Acima de 9 mg por kg ({fmtInt(arred5(dose.excessiva))} mg) os efeitos colaterais disparam sem ganho no treino.</p>
+                {" "}Acima de 9 mg por kg ({fmtInt(arred5(dose.excessiva))} mg) os efeitos colaterais aumentam muito, sem ganho a mais comprovado no treino. Usar ou não suplemento é decisão com médico ou nutricionista.</p>
             </div>
           )}
 
@@ -145,9 +144,7 @@ export default function CalculadoraCafeina() {
           <p className="text-xs text-gray-500">O teor de cada bebida é a média da EFSA; o café de verdade varia muito com o pó e o preparo. Para entender dose e horário no treino, leia <Link href="/blog/cafeina-no-treino-dose-timing" className={ln}>cafeína como pré-treino</Link>.</p>
 
           <div className="border border-white/15 p-4">
-            <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-2" style={{ color: "#BA9E50" }}>{FECHAMENTO_COMPARACAO.titulo}</p>
-            {FECHAMENTO_COMPARACAO.paragrafos.map((t) => <p key={t} className="text-white text-sm leading-relaxed mb-3">{t}</p>)}
-            <p className="text-gray-200 text-sm leading-relaxed">Esse número é um ponto de partida. Quer ajuda para encaixar isso num plano de treino?</p>
+            <p className="text-gray-200 text-sm leading-relaxed">A cafeína é detalhe; o que muda o resultado é o treino acontecer toda semana. Quer ajuda para montar e acompanhar o seu?</p>
             <a href={getWhatsAppUrl("Oi Montinho! Usei a calculadora de cafeína do site e queria ajuda para montar meu plano de treino.")} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("caffeine_whatsapp", { perfil: res.perfil })} className={`mt-3 inline-flex items-center justify-center border border-white/25 text-white px-5 py-3 text-sm min-h-[48px] hover:border-white/60 ${foco}`}>Falar com o Montinho no WhatsApp</a>
           </div>
         </div>

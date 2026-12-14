@@ -55,7 +55,9 @@ ok("aviso da ponta de baixo pelo número da tela", /arred5Cima\(dose\.de\) > LIM
 ok("aviso quando a ponta de cima passa dos 400 do dia", /arred5\(dose\.ate\) > LIMITE_DIA_ADULTO/.test(comp));
 ok("pré-treino e horário dele só para adulto", /hPre && res\.perfil === "adulto"/.test(comp));
 ok("sem orientação individual ('comece por baixo e veja como você reage')", !/veja como você reage/.test(comp));
-ok("CTA fala em treino", /plano de treino\?/.test(comp));
+ok("CTA fala em treino, sem plano de cafeína", /o treino acontecer toda semana/.test(comp) && !/plano para você/.test(comp));
+ok("sem orientação de suplemento: decisão com médico ou nutricionista", /decisão com médico ou nutricionista/.test(comp) && /equivaleriam/.test(comp));
+ok("página: FDA e Health Canada, não 'maioria dos órgãos'", /Health Canada/.test(pag) && !/maioria dos órgãos/.test(pag));
 ok("aria-live fora do bloco inteiro", !/tabIndex=\{-1\} aria-live/.test(comp) && /data-testid="status-cafeina"/.test(comp));
 ok("tabela usa porcoesNoLimite", /porcoesNoLimite\(b\.mg\)/.test(pag) && !/400 \/ b\.mg/.test(pag));
 ok("FAQ cita 400 mg, 8,8 e 13,2", /400 mg/.test(pag) && /8,8/.test(pag) && /13,2/.test(pag));
