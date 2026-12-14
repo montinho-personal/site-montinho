@@ -2692,3 +2692,24 @@ Evidência: `docs/seo/serp/crossover-vs-crucifixo-2026-12-13.json` (SerpApi, cel
 **Ficou de fora e vale pauta:** nada; todas as buscas couberam.
 
 **Viram seção (2 por dia):** 1 aplicado. "Perder 1 kg por semana é saudável? / Como perder 1 kg de gordura por semana" entrou como 2 FAQs em `quantos-quilos-da-para-perder-por-mes` (fonte: Jensen et al. 2014, já citada no artigo, e a conta dos 7.700 kcal; sem cardápio). updatedAt 13/12. Os outros 3 itens continuam travados por falta de fonte.
+
+## 2026-12-14 (rotina diária) — Revisão de `treino-upper-lower-superior-inferior` (escolhido pelo Search Console)
+
+Fila de revisões vazia; escolhido pelo Search Console (28 dias até 12/12): 5.035 impressões, 29 cliques, CTR 0,58%, posição 12,1. Sem pesquisa do SerpApi antes.
+
+Evidência: `docs/seo/serp/treino-upper-lower-superior-inferior-2026-12-14.json` (SerpApi, celular, São Paulo, busca "treino upper lower" e autocompletar; 2 da cota).
+
+- Formato: texto e fichas (Smart Fit, Treino Mestre, Hipertrofia.org de 2014, Netshoes, este site em 6º, Scribd), um reel e vídeos. Concorrência média; o Hipertrofia.org é página antiga.
+- Autocompletar: ✅ 4 dias, 5 dias, 3 dias, masculino, feminino, 5 dias masculino/feminino, é bom para hipertrofia, é bom, push pull legs, ficha (já cobertos); ✅ avançado e masculino avançado (seção e FAQ novas); ❌ pdf (o site não publica PDF); ❌ reddit (fórum).
+- PAA: ✅ "O que é um treino upper lower?", "Como funciona upper lower?", "Qual é a tabela de treino para upper e lower?", "Qual o melhor treino para upper e lower?" (já cobertos pelo lead, pelas fichas e pela tabela de dias).
+- Outras pesquisas: ✅ masculino, feminino, 4 dias, 3 dias, 3x, completo, é bom (já cobertos); ✅ avançado, 5x5, calistenia (seções novas); ❌ pdf; ❌ "Pacholok" (pessoa).
+- Visão de IA: explicação de uma frase, semana de 4 dias em lista (segunda a sexta), alternativa de 3 e 2 dias, ficha básica; cita Smart Fit, Netshoes, YouTube, Instagram e Hipertrofia.org. O artigo já responde nesse formato (lead e tabela de dias).
+- Quem ranqueia: Smart Fit, Treino Mestre, Hipertrofia.org (2014), Netshoes, Instagram, este site, Scribd.
+
+**Mudou no texto (e por quê):** seções novas "Treino Upper Lower Avançado", "Upper Lower 5x5" e "Upper Lower em Casa ou na Calistenia"; 3 FAQs novas (full body, avançado, calistenia). Correções: a seção de hipertrofia dizia que treinar 2x por semana é "uma das estratégias mais consistentes", contra a revisão de 2019 que o próprio artigo cita (frequência não muda a hipertrofia com o mesmo volume); "12–18 séries por grupo" contradizia o FAQ de 10 séries, agora as duas partes dizem o mesmo. updatedAt 14/12.
+
+**Título e descrição:** sem proposta. O título atual já usa os termos do autocompletar (2, 3, 4 e 5 dias, masculino e feminino).
+
+**Ficou de fora e vale pauta:** nada. "pdf" não cabe (o site não publica PDF); "Pacholok" é pessoa; "reddit" é fórum.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.
