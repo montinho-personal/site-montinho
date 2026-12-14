@@ -47051,7 +47051,7 @@ Corpo completamente horizontal. 5×5s já é considerado avançado.</p>
     readTime: "13 min",
     author: "Montinho",
     date: "2026-06-28",
-    updatedAt: "2026-10-16",
+    updatedAt: "2026-12-14",
     faq: [
       { question: "O que é treino upper lower?", answer: "O treino upper/lower (superior/inferior) é uma divisão em que você separa o corpo em membros superiores e inferiores, treinando cada parte 2 vezes por semana em 4 sessões semanais." },
       { question: "Upper lower é bom para iniciantes?", answer: "O upper/lower funciona bem para iniciantes a intermediários. Para iniciantes absolutos, um full body 3x/semana pode ser mais eficiente nos primeiros 3–6 meses. A partir daí, o upper/lower é uma progressão natural excelente." },
@@ -47063,6 +47063,9 @@ Corpo completamente horizontal. 5×5s já é considerado avançado.</p>
       { question: "Existe treino upper lower feminino?", answer: "A estrutura é a mesma; para priorizar glúteos e posterior, coloque mais volume nos dias de Lower, especialmente no Lower B." },
       { question: "Qual a diferença entre upper lower e push pull legs?", answer: "O push/pull/legs treina cada músculo 2x/semana mas exige 6 dias. O upper/lower atinge a mesma frequência com apenas 4 dias, sendo mais sustentável para quem tem agenda limitada." },
       { question: "O que é o treino PPL upper lower (ULPPL)?", answer: "É a junção das duas divisões em 5 dias: Upper e Lower no começo da semana, depois Push (empurrar: peito, ombro, tríceps), Pull (puxar: costas, bíceps) e Legs (pernas). Cada músculo é treinado 2 vezes na semana, como no upper lower de 4 dias, com um dia a mais para volume. Serve para quem já treina há algum tempo e consegue ir à academia 5 vezes por semana; para quem tem 4 dias, o upper lower clássico entrega a mesma frequência." },
+      { question: "Qual a diferença entre o treino upper lower e o full body?", answer: "No full body, cada treino trabalha o corpo inteiro, em geral 3 vezes por semana. No upper lower, cada treino trabalha metade do corpo, em 4 dias. O full body treina cada músculo 3 vezes por semana; o upper lower, 2, com sessões mais curtas e mais séries por músculo em cada uma." },
+      { question: "Treino upper lower avançado: o que muda?", answer: "A estrutura é a mesma. Muda o detalhe: mais séries só no grupo que está atrasado, dias A e B com ênfases bem separadas (um mais pesado, outro de volume), um quinto dia ou o ULPPL quando há tempo e recuperação, e anotação de carga e repetições em todo treino." },
+      { question: "Dá para fazer upper lower em casa, na calistenia?", answer: "Dá. No Upper, flexões, barra fixa ou remada invertida e mergulho; no Lower, agachamento, afundo, búlgaro, ponte de glúteo com uma perna e panturrilha no degrau. Sem carga para subir, a progressão vem de mais repetições e de versões mais difíceis de cada exercício." },
       { question: "Quantas séries fazer no upper lower?", answer: "A referência dos estudos é de cerca de 10 séries por músculo por semana. No upper lower de 4 dias, como cada músculo aparece em dois treinos, isso dá algo como 4 a 6 séries por músculo em cada sessão. Quem está começando pode ficar perto do mínimo; o que decide subir é conseguir recuperar de um treino para o outro." },
       { question: "Upper lower ou ABC: qual é melhor?", answer: "Depende de quantos dias você treina. No ABC feito uma vez por semana, cada músculo é treinado só 1 vez; para chegar a 2 vezes, o ABC precisa de 6 dias. O upper lower chega às 2 vezes em 4 dias. Para quem tem 4 dias na semana, o upper lower costuma encaixar melhor; para quem tem 3, um full body ou o upper lower de 3 dias alternado." },
     ],
@@ -47172,7 +47175,27 @@ Corpo completamente horizontal. 5×5s já é considerado avançado.</p>
 <p>A estrutura é a mesma para homens e mulheres; o que muda é onde colocar mais volume, conforme o objetivo de cada pessoa. Quem quer priorizar glúteos e posterior costuma dar mais séries ao Lower B (elevação de quadril, stiff, cadeira abdutora); quem quer priorizar peito, costas e ombros põe mais volume nos dias de Upper. As fichas abaixo servem para os dois — ajuste o volume do grupo que você quer destacar.</p>
 
 <h2>O Treino Upper Lower É Bom para Hipertrofia?</h2>
-<p>Sim. Treinar cada grupo muscular cerca de duas vezes por semana, com volume semanal suficiente, é uma das estratégias mais consistentes para ganhar massa — e o upper/lower entrega isso com apenas quatro dias. Mais importante que a divisão, porém, é a progressão de carga ao longo das semanas e a constância para seguir o plano.</p>
+<p>É bom, mas não por mágica da divisão. Com o mesmo volume semanal, treinar o músculo 1 ou 2 vezes por semana dá resultado parecido (a revisão de 2019 citada acima). O que o upper/lower faz bem é facilitar chegar ao volume: cada músculo aparece em dois treinos, as sessões ficam mais curtas e as últimas séries saem com mais qualidade. O que decide o ganho de massa é a progressão de carga ao longo das semanas e a constância para seguir o plano.</p>
+
+<h2>Treino Upper Lower Avançado</h2>
+<p>Para quem já treina há alguns anos, a estrutura continua a mesma; o que muda é o detalhe:</p>
+<ul>
+<li><strong>Mais séries no que está atrasado</strong>, e não em tudo. Se as costas estão atrás, elas ganham séries nos dois dias de Upper; o resto fica onde está.</li>
+<li><strong>Ênfases mais separadas</strong> entre os dias A e B: um dia mais pesado (poucas repetições, descanso longo) e outro de volume.</li>
+<li><strong>Um quinto dia</strong> para o ponto fraco, ou o formato ULPPL (Upper, Lower, Push, Pull, Legs), quando há tempo e recuperação para 5 treinos.</li>
+<li><strong>Anotar carga e repetições</strong> em todo treino. No avançado, o progresso é lento e só aparece no caderno.</li>
+</ul>
+
+<h2>Upper Lower 5x5</h2>
+<p>É o upper/lower em que o exercício principal de cada dia (supino, remada, agachamento, terra) é feito em 5 séries de 5 repetições, com carga alta e descanso longo, e o resto do treino segue em repetições moderadas. Funciona bem nos dias de ênfase em força (Upper A e Lower A das fichas acima). Para quem está começando, é melhor aprender bem o movimento antes de usar cargas para 5 repetições.</p>
+
+<h2>Upper Lower em Casa ou na Calistenia</h2>
+<p>A divisão não depende de aparelho. Com o próprio peso, uma barra e algum apoio, dá para montar os dois dias:</p>
+<ul>
+<li><strong>Upper:</strong> flexão de braço (com os pés elevados para dificultar), barra fixa ou remada invertida numa mesa firme, mergulho entre bancos ou paralelas, flexão com as mãos mais afastadas para o ombro.</li>
+<li><strong>Lower:</strong> agachamento, afundo ou agachamento búlgaro, ponte de glúteo com uma perna só, levantamento terra romeno com mochila, panturrilha em um degrau.</li>
+</ul>
+<p>Sem carga para subir, a progressão vem de outro jeito: mais repetições, versões mais difíceis do exercício e descida mais lenta.</p>
 
 <h2>Planejamento Semanal</h2>
 <table>
@@ -47190,7 +47213,7 @@ Corpo completamente horizontal. 5×5s já é considerado avançado.</p>
 <ul>
 <li><strong>Tratar os dois dias superior como iguais:</strong> Upper A e B devem ter ênfases diferentes para evitar repetição e maximizar volume efetivo.</li>
 <li><strong>Negligenciar o Lower:</strong> Dias de inferior com pouco volume desequilibram a divisão. Quadríceps, posterior, glúteos e panturrilha merecem o mesmo cuidado que os dias de superior.</li>
-<li><strong>Volume excessivo no Upper:</strong> Com 2 sessões semanais, o volume por sessão precisa ser controlado. 12–18 séries por grupo/semana é o alvo.</li>
+<li><strong>Volume excessivo no Upper:</strong> Com 2 sessões semanais, o volume por sessão precisa ser controlado. A referência dos estudos é de cerca de 10 séries por músculo por semana; subir disso só faz sentido se você recupera de um treino para o outro.</li>
 <li><strong>Ignorar a recuperação:</strong> <a href="/blog/sono-e-crescimento-muscular">Sono de qualidade</a> e <a href="/blog/descanso-entre-series">descanso adequado</a> são ainda mais críticos com alta frequência.</li>
 </ul>
 

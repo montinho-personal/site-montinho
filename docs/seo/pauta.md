@@ -164,6 +164,7 @@ que ficou de fora.
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`uva-passa-engorda`~~ revisado em 10/12 (fila vazia; escolhido pelo Search Console: 4.980 impressões, 1 clique, posição 10,1; sem pesquisa anterior).
+- ~~`treino-upper-lower-superior-inferior`~~ revisado em 14/12 (fila vazia; escolhido pelo Search Console: 5.035 impressões, 29 cliques, posição 12,1; sem pesquisa anterior do SerpApi).
 - ~~`crossover-vs-crucifixo`~~ revisado em 13/12 (fila vazia; escolhido pelo Search Console: 5.100 impressões, 10 cliques, posição 16,7; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`quantas-calorias-tem-1kg-de-gordura`~~ revisado em 12/12 (fila vazia; escolhido pelo Search Console: 5.318 impressões, 3 cliques, posição 15,1; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`whey-protein-para-quem-usa-mounjaro`~~ revisado em 11/12 (fila vazia; escolhido pelo Search Console: 5.494 impressões, 10 cliques, posição 9,3; sem pesquisa anterior).
