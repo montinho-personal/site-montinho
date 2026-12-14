@@ -206,7 +206,9 @@ export function impactos12(p: Perfil12, c: Cenario12): Impacto12[] {
   const cam = caminho(p);
   const base = projeta12(p, c);
   const testes: { alavanca: Impacto12["alavanca"]; descricao: string; c: Cenario12 }[] = [];
-  if (c.treinos < 6) testes.push({ alavanca: "treino", descricao: `treinar ${c.treinos + 1}x por semana em vez de ${c.treinos}x`, c: { ...c, treinos: c.treinos + 1 } });
+  /* 6+ treinos com sono curto ou irregular: o gargalo é recuperação; nunca sugerir "treine mais". */
+  const recuperacao = p.treinos >= 6 && (p.sono === "lt5" || p.sono === "5a6" || p.sono === "varia");
+  if (c.treinos < 6 && !recuperacao) testes.push({ alavanca: "treino", descricao: `treinar ${c.treinos + 1}x por semana em vez de ${c.treinos}x`, c: { ...c, treinos: c.treinos + 1 } });
   if (cam !== "massa" && c.passos < 12500) testes.push({ alavanca: "passos", descricao: "andar cerca de 2.500 passos a mais por dia", c: { ...c, passos: c.passos + 2500 } });
   if (c.consistencia < 1) { const n = Math.min(1, Math.round((c.consistencia + 0.15) * 100) / 100); testes.push({ alavanca: "consistencia", descricao: `fazer ${Math.round(n * 100)}% dos treinos planejados em vez de ${Math.round(c.consistencia * 100)}%`, c: { ...c, consistencia: n } }); }
   return testes.map((t) => {
@@ -236,7 +238,8 @@ export function diagnostico12(p: Perfil12): Diag12 {
   const cam = caminho(p);
   const sonoCurto = p.sono === "lt5" || p.sono === "5a6";
   const consistBaixa = CONSIST_HIST[p.consistHist] < 0.75 || p.experiencia === "para-e-volta";
-  const semProgressao = p.acompanha === "nao" || p.acompanha === "nao-sei" || p.estruturado === "lembro" || p.esforco === "muitas";
+  /* "nao-sei" é também o padrão de quem pulou a pergunta: não afirma que a pessoa não anota. */
+  const semProgressao = p.acompanha === "nao" || p.estruturado === "lembro" || p.esforco === "muitas";
   if (p.historicoPeso === "sem-querer")
     return { gargalo: "saude", titulo: "Antes do plano, uma conversa", texto: "Você contou que perdeu peso sem querer. Não é diagnóstico de nada — mas vale conversar com um profissional de saúde antes de mexer em comida. O treino pode começar leve enquanto isso.", primeiro: "Eu começaria entendendo por que o peso caiu. As 12 semanas podem esperar essa resposta.", cta: "Quero organizar meu treino" };
   if (p.treinos >= 6 && (sonoCurto || p.sono === "varia"))

@@ -91,6 +91,7 @@ const btnSec = "inline-flex items-center justify-center border border-white/25 t
 const PROTEINA_MIN = 20, PROTEINA_MAX = 500;
 const fmtN = (n: number) => Math.round(n).toLocaleString("pt-BR");
 /** Arredonda a 0,5 kg simétrico (−0,75 → −1,0) e tira o sinal do zero (−0,2 → 0,0). */
+const r05 = (n: number) => Math.sign(n) * Math.round(Math.abs(n) * 2) / 2;
 const sinal = (n: number) => { const r = Math.sign(n) * Math.round(Math.abs(n) * 2) / 2; return `${r > 0 ? "+" : r < 0 ? "−" : ""}${fmtKg(Math.abs(r))}`; };
 
 export default function SimuladorShape12({ placement }: { placement: string }) {
@@ -386,7 +387,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
       </div>
 
       {/* R2 — gráfico */}
-      <div className="border border-white/15 p-4 sm:p-6" data-testid="grafico">
+      <div className="border border-white/15 p-4 sm:p-6 scroll-mt-24" data-testid="grafico" id="shape12-grafico">
         <div role="radiogroup" aria-label="O que o gráfico mostra" className="flex gap-1.5 mb-4">
           {(["peso", "treinos"] as const).map((m) => (
             <button key={m} type="button" role="radio" aria-checked={metrica === m} onClick={() => { setMetrica(m); trackEvent("shape12_scenario_change", { placement, control: `metric_${m}` }); }}
@@ -417,7 +418,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
           <div className="border border-white/15 p-3"><p className="text-gray-400 text-xs uppercase tracking-wide">Oportunidades de treino</p><p className="text-white text-2xl font-bold tabular-nums">{pr.planejados}</p><p className="text-gray-500 text-xs">{cen.treinos} por semana × 12</p></div>
           <div className="border border-[#BA9E50] p-3"><p className="text-xs uppercase tracking-wide" style={{ color: DOURADO }}>Treinos feitos</p><p className="text-white text-2xl font-bold tabular-nums">{pr.realizados}</p><p className="text-gray-500 text-xs">com {Math.round(cen.consistencia * 100)}% de consistência</p></div>
         </div>
-        {cen.consistencia < 0.9 && <p className="text-gray-300 text-sm mt-3">Com 90%, seriam <strong className="text-white">{Math.round(pr.planejados * 0.9)}</strong> — <strong className="text-white">+{Math.round(pr.planejados * 0.9) - pr.realizados} estímulos de treino</strong> nas mesmas 12 semanas.</p>}
+        {cen.consistencia < 0.9 && pr.planejados > 0 && <p className="text-gray-300 text-sm mt-3">Com 90%, seriam <strong className="text-white">{Math.round(pr.planejados * 0.9)}</strong> — <strong className="text-white">+{Math.round(pr.planejados * 0.9) - pr.realizados} estímulos de treino</strong> nas mesmas 12 semanas.</p>}
       </div>
 
       {/* R5 — gargalo */}
@@ -440,7 +441,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
           {cam !== "massa" && <ScenarioSelector rotulo="Andasse por dia" opcoes={[...new Set([3000, 5000, 7500, 10000, 12500, a0.passos])].sort((x, y) => x - y).map((n) => ({ valor: n, rotulo: fmtN(n) }))} valor={cen.passos} atual={a0.passos} onChange={(v) => mexe("steps", { passos: v })} />}
           <ScenarioSelector rotulo="Fizesse dos treinos planejados" opcoes={[...new Set([0.5, 0.6, 0.7, 0.8, 0.9, 1, a0.consistencia])].sort((x, y) => x - y).map((n) => ({ valor: n, rotulo: `${Math.round(n * 100)}%` }))} valor={cen.consistencia} atual={a0.consistencia} onChange={(v) => mexe("consistency", { consistencia: v })} />
         </div>
-        {!igual && <p className="text-gray-300 text-sm mt-5">Comparado a como está: semana 12 <strong className="text-white">{sinal(pr.variacao12.centro - prAtual.variacao12.centro)}</strong> no peso e <strong className="text-white">{pr.realizados - prAtual.realizados >= 0 ? "+" : ""}{pr.realizados - prAtual.realizados} treinos</strong>. Diferenças pequenas ficam dentro da margem de erro.</p>}
+        {!igual && <p className="text-gray-300 text-sm mt-5">Comparado a como está: semana 12 <strong className="text-white">{sinal(r05(pr.variacao12.centro) - r05(prAtual.variacao12.centro))}</strong> no peso e <strong className="text-white">{pr.realizados - prAtual.realizados >= 0 ? "+" : ""}{pr.realizados - prAtual.realizados} treinos</strong>. Diferenças pequenas ficam dentro da margem de erro.</p>}
         <button type="button" onClick={() => { setCen(a0); trackEvent("shape12_scenario_change", { placement, control: "reset" }); }} className="text-gray-400 text-sm underline underline-offset-4 mt-4 min-h-[44px]">Voltar a como está hoje</button>
       </div>
 
@@ -452,7 +453,6 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
         const hoje = prAtual ?? projeta12(perfil, a0);
         const top = projeta12(perfil, max);
         /* Diferença entre os números arredondados que aparecem na tela (−1,0 e −5,5 → −4,5). */
-        const r05 = (n: number) => Math.sign(n) * Math.round(Math.abs(n) * 2) / 2;
         const dPeso = r05(top.variacao12.centro) - r05(hoje.variacao12.centro);
         const dTreinos = top.realizados - hoje.realizados;
         const pesoConta = Math.abs(dPeso) >= 0.5;
@@ -481,7 +481,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
               A diferença: {dTreinos > 0 && <strong style={{ color: DOURADO }}>+{dTreinos} treinos</strong>}{dTreinos > 0 && pesoConta && " e "}{pesoConta && <><strong style={{ color: DOURADO }}>{sinal(dPeso)}</strong> na balança</>} nas mesmas 12 semanas.
             </p>
             <p className="text-gray-300 mt-3">São os mesmos 3 meses. Genética e rotina mudam de pessoa para pessoa; o que está na sua mão é quantas vezes você aparece. Cada treino que você pula é um estímulo que não volta. Você não precisa virar outra pessoa amanhã: aumente um degrau por vez até chegar aos 100%.</p>
-            <button type="button" onClick={() => { setCen(max); trackEvent("shape12_scenario_change", { placement, control: "max" }); }} className="mt-4 px-5 py-3 font-semibold text-black min-h-[44px]" style={{ background: DOURADO }}>Ver meu gráfico com tudo em 100%</button>
+            <button type="button" onClick={() => { setCen(max); trackEvent("shape12_scenario_change", { placement, control: "max" }); requestAnimationFrame(() => document.getElementById("shape12-grafico")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} className="mt-4 px-5 py-3 font-semibold text-black min-h-[44px]" style={{ background: DOURADO }}>Ver meu gráfico com tudo em 100%</button>
             <p className="text-gray-500 text-xs mt-3">Estimativa do mesmo modelo, com a mesma margem de erro. Não é promessa: é o tamanho da diferença que a constância faz.</p>
           </div>
         );
@@ -489,11 +489,13 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
 
       <InsightCard titulo="O que mais pode mudar suas 12 semanas">
         {ins ? <p>Dentro deste modelo, a variável de maior impacto foi <strong>{ins.descricao}</strong> — {ins.unidade === "kg" ? <>cerca de {fmtKgProj(ins.ganho)} a menos na balança na semana 12.</> : <>+{Math.round(ins.ganho)} treinos feitos.</>}{ins.alavanca === "consistencia" && imp.some((i) => i.alavanca === "treino") && <span className="text-gray-300"> Treinar um dia a mais teve menos impacto do que realizar melhor os treinos que você já planeja.</span>}{ins.alavanca === "passos" && <span className="text-gray-300"> Seu principal limitador não parece ser falta de treino.</span>}</p>
+          : imp.length === 1 ? <p>O ajuste testado — {imp[0].descricao} — muda pouco neste cenário. Agora é sustentar o que você já faz.</p>
           : imp.length ? <p>Os ajustes testados — {imp.map((i) => i.descricao).join(", ")} — produzem efeitos parecidos. Escolha o que for mais fácil de sustentar.</p> : <p>Seu cenário já está no máximo dos ajustes testados. Agora é sustentar.</p>}
         <p className="text-gray-400 text-xs mt-2">Comparação feita pelo modelo com mudanças pequenas; não é prescrição.</p>
       </InsightCard>
 
       {/* R7 — recomeçar rápido */}
+      {pr.planejados > 0 && (
       <div className="border border-white/15 p-5 sm:p-6" data-testid="recomecar">
         <h3 className="text-xl font-bold text-white mb-1" style={h}>Perdeu um treino? O que importa é o próximo.</h3>
         <p className="text-gray-400 text-sm mb-4">Duas pessoas com o mesmo plano ({cen.treinos}x por semana) e a mesma chance de faltar a um treino.</p>
@@ -508,6 +510,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
         ))}
         <p className="text-white text-sm mt-3">O principal não é nunca errar. É reduzir o tempo entre sair da rotina e voltar.</p>
       </div>
+      )}
 
       {/* R8 — fases e checkpoints */}
       <div className="border border-white/15 p-5 sm:p-6" data-testid="checkpoints">
