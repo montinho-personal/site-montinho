@@ -106,5 +106,31 @@ ok("registro de simuladores, catálogo, sitemap, blog, cobertura", SIMULADORES.s
 ok("artigos do convite existem", X.ARTIGOS_COM_LINK_SHAPE12.every((s) => blogPosts.some((p) => p.slug === s)));
 ok("eventos shape12_* registrados", ["shape12_view", "shape12_start", "shape12_complete", "shape12_whatsapp_click"].every((e) => readFileSync("lib/analytics.ts", "utf8").includes(`"${e}"`)));
 
+console.log("\nAUDITORIA DE 14/12/2026");
+{
+  const B: X.Perfil12 = { objetivo: "emagrecer", espelho: [], idade: 35, sexo: "m", alturaCm: 175, pesoKg: 90, gorduraPct: null, medidas: {}, experiencia: "lt6m", treinos: 3, tempo: "45a60", estruturado: "mais-ou-menos", acompanha: "mais-ou-menos", esforco: "algumas", consistHist: "75", rotina: "sentado", passos: "5a75", cardio: "nao", comida: "nao-sei", kcalDia: null, proteinaG: null, sono: null, fimSemana: null, medicacao: null, hormonio: null, historicoPeso: null };
+  const d = (p: X.Perfil12) => X.projeta12(p, X.cenarioAtual12(p)).variacao12.centro;
+  const p10 = { ...B, passos: "10a15" as const }, p16 = { ...B, passos: "gt15" as const }, p11 = { ...B, passos: "75a10" as const };
+  ok("'como está' com 10 a 15 mil passos não ganha passos fantasmas (igual ao motor em 11 mil)", Math.abs(d(p10) - d(p16)) < 1e-9, `${d(p10)} ${d(p16)}`);
+  ok("andar mais que hoje continua ajudando", X.projeta12(p10, { ...X.cenarioAtual12(p10), passos: 16000 }).variacao12.centro < d(p10));
+  ok("e 10 a 15 mil passos não fica pior que 7,5 a 10 mil", d(p10) <= d(p11));
+  const g = X.diagnostico12({ ...B, experiencia: "para-e-volta", consistHist: "100", sono: "7a8" as X.Perfil12["sono"] });
+  ok("para-e-volta com 100%: sem '36 sessões em vez de 36'", g.gargalo !== "consistencia" || !/em vez de/.test(g.texto));
+  const z = X.diagnostico12({ ...B, treinos: 0, consistHist: "60" });
+  ok("0 treinos: sem número de sessões inventado", !/sessões em vez de/.test(z.texto));
+  const m = X.diagnostico12({ ...B, objetivo: "massa", pesoKg: 70, comida: "emagrecer", experiencia: "1a2", consistHist: "100", acompanha: "sim", estruturado: "sim" as X.Perfil12["estruturado"], esforco: "poucas" as X.Perfil12["esforco"], passos: "75a10", rotina: "em-pe" });
+  ok("massa comendo para emagrecer: texto avisa que a projeção supõe comida de ganho", m.gargalo !== "comida" || /A projeção acima supõe/.test(m.texto));
+  const comp = readFileSync("components/simulador/SimuladorShape12.tsx", "utf8");
+  ok("sinal() simétrico e sem '−0,0'", /Math\.sign\(n\) \* Math\.round\(Math\.abs\(n\) \* 2\) \/ 2/.test(comp));
+  ok("choque de realidade nunca abaixo do que a pessoa faz", /treinos: Math\.max\(5, a0\.treinos\)/.test(comp) && /dTreinos <= 0 && !pesoConta/.test(comp));
+  ok("seletor de treinos inclui o valor de hoje", /new Set\(\[2, 3, 4, 5, a0\.treinos\]\)/.test(comp));
+  ok("passos escondidos no caminho de massa", /cam !== "massa" && <ScenarioSelector rotulo="Andasse por dia"/.test(comp));
+  ok("proteína validada (20 a 500 g)", /PROTEINA_MIN = 20, PROTEINA_MAX = 500/.test(comp) && /e\.proteina =/.test(comp));
+  ok("aria-live só na resposta", /data-testid="resposta" aria-live="polite"/.test(comp) && !/relative" aria-live="polite"/.test(comp));
+  ok("impacto diz 'a menos na balança'", /a menos na balança na semana 12/.test(comp));
+  const pag = readFileSync("app/ferramentas/meu-shape-12-semanas/page.tsx", "utf8");
+  ok("tabela de músculo: 12 semanas e teto para baixo", /MESES_12 = 84 \/ 30\.4/.test(pag) && /kTeto\(l\.max\)/.test(pag) && !/n\.taxa\.max \* 3 /.test(pag));
+}
+
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);
