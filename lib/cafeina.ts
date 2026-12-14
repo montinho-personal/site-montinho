@@ -32,7 +32,7 @@ export interface Fonte { id: string; nome: string; porcao: string; mg: number }
 export const BEBIDAS: Fonte[] = [
   { id: "coado", nome: "Café coado / filtrado", porcao: "xícara de 200 ml", mg: 90 },
   { id: "expresso", nome: "Café expresso", porcao: "60 ml", mg: 80 },
-  { id: "cha", nome: "Chá preto ou mate", porcao: "copo de 220 ml", mg: 50 },
+  { id: "cha", nome: "Chá preto", porcao: "copo de 220 ml", mg: 50 },
   { id: "cola", nome: "Refrigerante de cola", porcao: "lata de 350 ml", mg: 40 },
   { id: "energetico", nome: "Energético", porcao: "lata de 250 ml", mg: 80 },
   { id: "chocolate", nome: "Chocolate amargo", porcao: "barra de 50 g", mg: 25 },
@@ -70,9 +70,17 @@ export function horarioLimite(dormir: string, horasAntes: number): string | null
 
 /** Arredonda para baixo, em múltiplos de 5 mg, para nunca exibir uma meta acima do limite. */
 export const arred5 = (mg: number) => Math.floor(mg / 5) * 5;
+/** Arredonda para cima, em múltiplos de 5 mg: ponta de baixo de uma faixa ("a partir de"). */
+export const arred5Cima = (mg: number) => Math.ceil(mg / 5 - 1e-9) * 5;
+/** O limite do dia como aparece na tela (múltiplo de 5 para baixo). Status e barra comparam com ele. */
+export const limiteExibido = (perfil: Perfil, pesoKg: number) => arred5(limiteDiario(perfil, pesoKg));
+/** Quantas porções cabem no limite do dia, sem passar dele. */
+export const porcoesNoLimite = (mg: number, limite = LIMITE_DIA_ADULTO) => Math.floor(limite / mg);
+export type Status = "dentro" | "perto" | "acima";
+export function status(total: number, limite: number): Status {
+  return total > limite ? "acima" : total > limite * 0.75 ? "perto" : "dentro";
+}
 export const fmtInt = (n: number) => Math.round(n).toLocaleString("pt-BR");
 export const fmt1 = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-export const parseNumero = (s: string): number | null => {
-  const n = Number(s.replace(",", ".").trim());
-  return s.trim() && Number.isFinite(n) ? n : null;
-};
+/* "1.000" é mil, não 1; "0x40" e "1e3" não passam. O mesmo leitor das outras calculadoras. */
+export { parseNumero } from "./polichinelo";
