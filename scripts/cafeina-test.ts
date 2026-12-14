@@ -49,7 +49,7 @@ ok("porções no limite, para baixo", porcoesNoLimite(90) === 4 && porcoesNoLimi
 const comp = readFileSync("components/cafeina/CalculadoraCafeina.tsx", "utf8");
 const pag = readFileSync("app/ferramentas/calculadora-cafeina/page.tsx", "utf8");
 ok("status e barra pelo limite exibido", /limiteExibido\(res\.perfil, res\.peso\)/.test(comp) && !/limiteDiario\(/.test(comp));
-ok("'mais um café passa' só quando passa", /res\.total \+ 90 > lim/.test(comp));
+ok("'mais um café passa' só quando passa", /totalTela \+ 90 > lim/.test(comp));
 ok("aviso de dose única para suplemento acima de 200 mg", /res\.extra > LIMITE_DOSE_UNICA/.test(comp) && /data-testid="aviso-dose-unica"/.test(comp));
 ok("aviso da ponta de baixo pelo número da tela", /arred5Cima\(dose\.de\) > LIMITE_DOSE_UNICA/.test(comp));
 ok("aviso quando a ponta de cima passa dos 400 do dia", /arred5\(dose\.ate\) > LIMITE_DIA_ADULTO/.test(comp));
