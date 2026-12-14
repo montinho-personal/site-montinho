@@ -83,6 +83,13 @@ function rotinaMotor(p: Perfil12): S.Rotina {
   return base;
 }
 const faixaPassosMotor = (p: Passos12): S.FaixaPassos => (p === "10a15" || p === "gt15" ? "gt10" : p);
+/**
+ * Os motores irmãos param em "mais de 10 mil" (11.000). Quem anda 12.500 ou
+ * 16.000 entraria no "como está" com passos que o motor já conta como
+ * movimento extra. O cenário é passado como diferença sobre o que a pessoa
+ * já anda (auditoria de 14/12/2026).
+ */
+const passosParaMotor = (p: Perfil12, passosCenario: number) => passosCenario - (PASSOS12[p.passos] - S.PASSOS_FAIXA[faixaPassosMotor(p.passos)]);
 
 function experienciaMassa(e: Experiencia12): { experiencia: M.Experiencia; continuidade: M.Continuidade } {
   return e === "para-e-volta" ? { experiencia: "1a2", continuidade: "para-e-volta" } : { experiencia: e, continuidade: "continuo" };
@@ -154,7 +161,7 @@ export function projeta12(p: Perfil12, c: Cenario12): Projecao12 {
   } else {
     const pe = perfilEmag(p);
     const comida: S.NivelComida = cam === "recomp" ? "leve" : p.kcalDia !== null && p.comida === "emagrecer" ? "hoje" : "moderado";
-    const pr = S.projeta(pe, { treinos: c.treinos, passos: c.passos, consistencia: c.consistencia, comida });
+    const pr = S.projeta(pe, { treinos: c.treinos, passos: passosParaMotor(p, c.passos), consistencia: c.consistencia, comida });
     pontos = pr.pontos.slice(0, SEMANAS + 1).map((x) => ({ semana: x.semana, peso: x.peso, min: x.min, max: x.max }));
   }
   const f = pontos[SEMANAS];
@@ -229,7 +236,11 @@ export function diagnostico12(p: Perfil12): Diag12 {
   if (sonoCurto && cam !== "massa")
     return { gargalo: "sono", titulo: "O sono pode estar decidindo o que você perde", texto: "Com a mesma dieta, dormir 5,5 h em vez de 8,5 h fez as pessoas perderem o mesmo peso — mas com 55% menos gordura e 60% mais massa magra no pacote (Nedeltcheva, 2010). Em 12 semanas de déficit, isso pesa.", primeiro: "Antes de mexer em treino ou comida, eu tentaria ganhar 30 a 60 minutos de sono na maioria das noites.", cta: "Quero começar minhas 12 semanas" };
   if (consistBaixa)
-    return { gargalo: "consistencia", titulo: "O plano existe; ele só não acontece o bastante", texto: `Com ${Math.round(CONSIST_HIST[p.consistHist] * 100)}% dos treinos feitos, 12 semanas de ${p.treinos || 3}x viram ${Math.round((p.treinos || 3) * 12 * CONSIST_HIST[p.consistHist])} sessões em vez de ${(p.treinos || 3) * 12}. O corpo responde às feitas.`, primeiro: "Seu maior problema talvez não seja saber o que fazer — é conseguir fazer por tempo suficiente. Eu reduziria o plano até ele caber, e mediria só uma coisa: treinos feitos.", cta: "Quero conseguir manter" };
+    return { gargalo: "consistencia", titulo: "O plano existe; ele só não acontece o bastante", texto: p.treinos === 0
+      ? "Hoje os treinos não estão acontecendo. Antes de pensar no plano ideal, o que decide as 12 semanas é conseguir começar e manter uma rotina pequena."
+      : CONSIST_HIST[p.consistHist] < 0.75
+        ? `Com ${Math.round(CONSIST_HIST[p.consistHist] * 100)}% dos treinos feitos, 12 semanas de ${p.treinos}x viram ${Math.round(p.treinos * 12 * CONSIST_HIST[p.consistHist])} sessões em vez de ${p.treinos * 12}. O corpo responde às feitas.`
+        : "Você contou que costuma parar e voltar. Cada recomeço gasta semanas para recuperar o ritmo; o corpo responde aos treinos feitos em sequência.", primeiro: "Seu maior problema talvez não seja saber o que fazer — é conseguir fazer por tempo suficiente. Eu reduziria o plano até ele caber, e mediria só uma coisa: treinos feitos.", cta: "Quero conseguir manter" };
   if (p.experiencia === "nunca" || p.estruturado === "nao-treino")
     return { gargalo: "treino", titulo: "O primeiro passo é ter um treino — e só depois um treino perfeito", texto: "Nas primeiras semanas de musculação, o corpo responde a quase qualquer estímulo bem feito: técnica, força e coordenação sobem rápido. O que decide as 12 semanas não é o programa ideal, é começar com um que caiba na sua rotina e ir anotando.", primeiro: "Eu começaria com 2 a 3 treinos de corpo inteiro por semana, poucos exercícios, e anotaria carga e repetições desde o primeiro dia.", cta: "Quero começar minhas 12 semanas" };
   if (semProgressao)
@@ -237,7 +248,7 @@ export function diagnostico12(p: Perfil12): Diag12 {
   if ((p.passos === "lt3" || (p.rotina === "sentado" && p.passos !== "75a10" && p.passos !== "10a15" && p.passos !== "gt15")) && cam !== "massa")
     return { gargalo: "movimento", titulo: "O limitador não parece ser falta de treino", texto: "Sua atividade diária está baixa. Treino acontece 3 ou 4 vezes por semana; o movimento do dia acontece sete — e, somado, costuma pesar mais que um treino extra.", primeiro: "Eu somaria 2.000 passos ao que você faz hoje antes de pensar em outro dia de academia.", cta: "Quero começar minhas 12 semanas" };
   if ((cam === "emagrecer" && p.comida === "ganhar") || (cam === "massa" && p.comida === "emagrecer"))
-    return { gargalo: "comida", titulo: "A comida está puxando para o outro lado", texto: cam === "massa" ? "Você quer ganhar massa e está comendo para emagrecer. Dá para melhorar o shape assim (recomposição), mas o peso não vai subir." : "Você quer emagrecer e está comendo para ganhar peso. O treino sozinho não compensa essa direção.", primeiro: "Eu alinharia primeiro a direção da comida com o objetivo — depois o resto.", cta: cam === "massa" ? "Quero um treino para hipertrofia" : "Quero começar minhas 12 semanas" };
+    return { gargalo: "comida", titulo: "A comida está puxando para o outro lado", texto: cam === "massa" ? "Você quer ganhar massa e está comendo para emagrecer. A projeção acima supõe a comida de quem quer ganhar massa; comendo para emagrecer, como hoje, o peso não deve subir desse jeito. Dá para melhorar o shape assim (recomposição), mas mais devagar." : "Você quer emagrecer e está comendo para ganhar peso. O treino sozinho não compensa essa direção.", primeiro: "Eu alinharia primeiro a direção da comida com o objetivo — depois o resto.", cta: cam === "massa" ? "Quero um treino para hipertrofia" : "Quero começar minhas 12 semanas" };
   if (p.fimSemana === "bastante")
     return { gargalo: "fim-de-semana", titulo: "O fim de semana desfaz parte da semana", texto: "Num estudo que pesou adultos em semanas seguidas ao longo de um ano, o peso subia nos fins de semana, e quem fazia dieta parava de perder justamente ali (Racette, 2008). Não é moral; é conta.", primeiro: "Eu não cortaria o fim de semana: tornaria ele “meio certo”. Uma refeição livre, não duas; um dia de movimento, não zero.", cta: "Quero começar minhas 12 semanas" };
   return { gargalo: "bem", titulo: "Pelas suas respostas, você já está indo bem", texto: "Consistência, treino com progressão e rotina razoável: esse é o cenário em que 12 semanas rendem. O erro mais comum aqui é apertar tudo por ansiedade.", primeiro: "Eu não mudaria nada agora. Mediria: peso em média semanal, cintura a cada duas semanas, cargas em todo treino — e olharia os dados na semana 4.", cta: cam === "massa" ? "Quero um treino para hipertrofia" : "Quero começar minhas 12 semanas" };

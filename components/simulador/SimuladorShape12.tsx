@@ -87,8 +87,11 @@ const NOME_CAMINHO = { emagrecer: "Emagrecer", recomp: "Recomposição", massa: 
 const ln = "underline underline-offset-4 decoration-1 decoration-white/30 hover:text-white transition-colors";
 const btnPrim = "inline-flex items-center justify-center bg-white text-black px-6 py-3.5 text-sm font-semibold min-h-[52px] hover:bg-gray-100 transition-colors";
 const btnSec = "inline-flex items-center justify-center border border-white/25 text-white px-5 py-3.5 text-sm min-h-[52px] hover:border-white/60 transition-colors";
+/** Proteína por dia, em gramas: o que fica fora disso é erro de digitação. */
+const PROTEINA_MIN = 20, PROTEINA_MAX = 500;
 const fmtN = (n: number) => Math.round(n).toLocaleString("pt-BR");
-const sinal = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${fmtKg(Math.abs(Math.round(n * 2) / 2))}`;
+/** Arredonda a 0,5 kg simétrico (−0,75 → −1,0) e tira o sinal do zero (−0,2 → 0,0). */
+const sinal = (n: number) => { const r = Math.sign(n) * Math.round(Math.abs(n) * 2) / 2; return `${r > 0 ? "+" : r < 0 ? "−" : ""}${fmtKg(Math.abs(r))}`; };
 
 export default function SimuladorShape12({ placement }: { placement: string }) {
   const [r, setR] = useState<R>(VAZIO);
@@ -136,7 +139,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
       objetivo: r.objetivo, espelho: r.espelho, idade, sexo: r.sexo, alturaCm: altura, pesoKg: peso, gorduraPct: gordura !== null && gordura >= 3 && gordura <= 60 ? gordura : null, medidas,
       experiencia: r.experiencia, treinos: r.treinos, tempo: r.tempo ?? "45a60", estruturado: r.estruturado ?? "mais-ou-menos", acompanha: r.acompanha ?? "nao-sei", esforco: r.esforco ?? "nao-sei", consistHist: r.consistHist,
       rotina: r.rotina, passos: r.passos ?? "nao-sei", cardio: r.cardio ?? "nao", comida: r.comida ?? "nao-sei", kcalDia: kcal !== null && kcal >= KCAL_MIN && kcal <= KCAL_MAX ? kcal : null,
-      proteinaG: proteina, sono: r.sono, fimSemana: r.fimSemana, medicacao: r.medicacao, hormonio: r.hormonio, historicoPeso: r.historicoPeso,
+      proteinaG: proteina !== null && proteina >= PROTEINA_MIN && proteina <= PROTEINA_MAX ? proteina : null, sono: r.sono, fimSemana: r.fimSemana, medicacao: r.medicacao, hormonio: r.hormonio, historicoPeso: r.historicoPeso,
     };
   }, [idade, altura, peso, gordura, kcal, proteina, medidas, r]);
 
@@ -156,6 +159,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
       if (passo === 5) { if (!r.consistHist) e.consistHist = "Escolha a opção mais próxima — é a variável mais importante do simulador."; }
       if (passo === 6) { if (!r.rotina) e.rotina = "Escolha a opção mais parecida com seu dia."; }
       if (passo === 7 && r.sabeKcal && (kcal === null || kcal < KCAL_MIN || kcal > KCAL_MAX)) e.kcal = `Informe um número entre ${fmtN(KCAL_MIN)} e ${fmtN(KCAL_MAX)}, ou marque “Não”.`;
+      if (passo === 7 && r.sabeProteina && (proteina === null || proteina < PROTEINA_MIN || proteina > PROTEINA_MAX)) e.proteina = `Informe a proteína em gramas por dia, entre ${PROTEINA_MIN} e ${PROTEINA_MAX}, ou marque “Não”.`;
     }
     if (Object.keys(e).length) { setErros(e); return; }
     trackEvent("shape12_step_complete", { placement, step: passo });
@@ -271,7 +275,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
               {r.sabeKcal && <div className="mt-3"><NumericInput rotulo="Calorias por dia" sufixo="kcal" valor={r.kcal} onChange={(v) => set("kcal", v)} erro={erros.kcal} placeholder="2200" /></div>}
               <p className="text-white text-sm font-semibold mt-6 mb-1.5">E proteína?</p>
               <OptionCards nome="Sabe a proteína" colunas={2} opcoes={[{ valor: "sim", rotulo: "Sim" }, { valor: "nao", rotulo: "Não" }]} valor={r.sabeProteina === null ? null : r.sabeProteina ? "sim" : "nao"} onChange={(v) => set("sabeProteina", v === "sim")} />
-              {r.sabeProteina && <div className="mt-3"><NumericInput rotulo="Proteína por dia" sufixo="g" valor={r.proteina} onChange={(v) => set("proteina", v)} placeholder="100" /></div>}
+              {r.sabeProteina && <div className="mt-3"><NumericInput rotulo="Proteína por dia" sufixo="g" valor={r.proteina} onChange={(v) => set("proteina", v)} erro={erros.proteina} placeholder="100" /></div>}
               <p className="text-white text-sm font-semibold mt-6 mb-1.5">Quantas horas costuma dormir?</p>
               <OptionCards nome="Sono" colunas={3} opcoes={SON} valor={r.sono} onChange={(v) => set("sono", v)} />
               <p className="text-white text-sm font-semibold mt-6 mb-1.5">Seu fim de semana costuma ser muito diferente dos outros dias?</p>
@@ -363,7 +367,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
   return (
     <div ref={raiz} className="scroll-mt-24 space-y-8" data-testid="simulador-resultado">
       {/* R1 — resposta */}
-      <div className="border border-white/15 bg-gradient-to-b from-white/[0.06] to-transparent p-5 sm:p-8 relative" aria-live="polite">
+      <div className="border border-white/15 bg-gradient-to-b from-white/[0.06] to-transparent p-5 sm:p-8 relative">
         <div className="absolute top-0 left-0 h-[2px] w-16" style={{ background: DOURADO }} aria-hidden="true" />
         <h2 ref={tituloRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-white mb-4 outline-none" style={h}>Seu cenário para as próximas 12 semanas</h2>
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
@@ -372,7 +376,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
           <div><dt className="text-gray-400 text-xs uppercase tracking-wide">Passos</dt><dd className="text-white font-semibold">~{fmtN(cen.passos)}/dia</dd></div>
           <div><dt className="text-gray-400 text-xs uppercase tracking-wide">Consistência</dt><dd className="text-white font-semibold">{Math.round(cen.consistencia * 100)}%</dd></div>
         </dl>
-        <p className="text-lg text-white leading-relaxed" data-testid="resposta">
+        <p className="text-lg text-white leading-relaxed" data-testid="resposta" aria-live="polite">
           Na semana 12, o peso ficaria perto de <strong style={{ color: DOURADO }}>{faixa12}</strong> ({sinal(pr.variacao12.centro)}) — e você teria feito <strong style={{ color: DOURADO }}>{pr.realizados} treinos</strong>.
         </p>
         {cam === "recomp" && <p className="text-gray-300 text-sm mt-3">Na recomposição, o peso é o sinal <strong className="text-white">menos</strong> importante: ele pode cair pouco, ficar estável ou até subir com o shape melhorando. Cintura, força e fotos contam mais. {pr.recomp === "provavel" ? "Pelo seu perfil, a recomposição tende a ser provável." : pr.recomp === "possivel" ? "Pelo seu perfil, ela é possível, mas mais lenta." : "Com anos de treino, ela costuma ser lenta — o que não quer dizer impossível."}</p>}
@@ -432,8 +436,8 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
         <h3 className="text-xl font-bold text-white mb-1" style={h}>E se você…</h3>
         <p className="text-gray-400 text-sm mb-5">Toque para comparar. O gráfico e os números acima mudam na hora.</p>
         <div className="space-y-5">
-          <ScenarioSelector rotulo="Treinasse por semana" opcoes={[2, 3, 4, 5].map((n) => ({ valor: n, rotulo: `${n}x` }))} valor={cen.treinos} atual={a0.treinos} onChange={(v) => mexe("training", { treinos: v })} />
-          <ScenarioSelector rotulo="Andasse por dia" opcoes={[...new Set([3000, 5000, 7500, 10000, 12500, a0.passos])].sort((x, y) => x - y).map((n) => ({ valor: n, rotulo: fmtN(n) }))} valor={cen.passos} atual={a0.passos} onChange={(v) => mexe("steps", { passos: v })} />
+          <ScenarioSelector rotulo="Treinasse por semana" opcoes={[...new Set([2, 3, 4, 5, a0.treinos])].sort((x, y) => x - y).map((n) => ({ valor: n, rotulo: `${n}x` }))} valor={cen.treinos} atual={a0.treinos} onChange={(v) => mexe("training", { treinos: v })} />
+          {cam !== "massa" && <ScenarioSelector rotulo="Andasse por dia" opcoes={[...new Set([3000, 5000, 7500, 10000, 12500, a0.passos])].sort((x, y) => x - y).map((n) => ({ valor: n, rotulo: fmtN(n) }))} valor={cen.passos} atual={a0.passos} onChange={(v) => mexe("steps", { passos: v })} />}
           <ScenarioSelector rotulo="Fizesse dos treinos planejados" opcoes={[...new Set([0.5, 0.6, 0.7, 0.8, 0.9, 1, a0.consistencia])].sort((x, y) => x - y).map((n) => ({ valor: n, rotulo: `${Math.round(n * 100)}%` }))} valor={cen.consistencia} atual={a0.consistencia} onChange={(v) => mexe("consistency", { consistencia: v })} />
         </div>
         {!igual && <p className="text-gray-300 text-sm mt-5">Comparado a como está: semana 12 <strong className="text-white">{sinal(pr.variacao12.centro - prAtual.variacao12.centro)}</strong> no peso e <strong className="text-white">{pr.realizados - prAtual.realizados >= 0 ? "+" : ""}{pr.realizados - prAtual.realizados} treinos</strong>. Diferenças pequenas ficam dentro da margem de erro.</p>}
@@ -442,18 +446,21 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
 
       {/* R6b — choque de realidade: o que ele preencheu × tudo em 100% */}
       {(() => {
-        const max: Cenario12 = { ...a0, treinos: 5, passos: 12500, consistencia: 1 };
-        if (a0.treinos >= 5 && a0.passos >= 12500 && a0.consistencia >= 1) return null;
+        /* Nunca menos do que a pessoa já faz (6x a 100% não vira "5x"). */
+        const max: Cenario12 = { ...a0, treinos: Math.max(5, a0.treinos), passos: cam === "massa" ? a0.passos : Math.max(12500, a0.passos), consistencia: 1 };
+        if (max.treinos === a0.treinos && max.passos === a0.passos && a0.consistencia >= 1) return null;
         const hoje = prAtual ?? projeta12(perfil, a0);
         const top = projeta12(perfil, max);
         const dPeso = top.variacao12.centro - hoje.variacao12.centro;
         const dTreinos = top.realizados - hoje.realizados;
         const pesoConta = Math.abs(dPeso) >= 0.5;
+        if (dTreinos <= 0 && !pesoConta) return null;
+        const descMax = `${max.treinos} treinos por semana${cam === "massa" ? "" : `, ${fmtN(max.passos)} passos por dia`} e nenhum treino perdido`;
         return (
           <div className="border-2 p-5 sm:p-6" style={{ borderColor: DOURADO, background: "rgba(186,158,80,0.07)" }} data-testid="choque">
             <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-2" style={{ color: DOURADO }}>Choque de realidade</p>
             <h3 className="text-2xl font-bold text-white leading-tight" style={h}>E se você fizesse tudo em 100%?</h3>
-            <p className="text-gray-300 text-sm mt-2">5 treinos por semana, 12.500 passos por dia e nenhum treino perdido, contra o que você preencheu.</p>
+            <p className="text-gray-300 text-sm mt-2">{descMax[0].toUpperCase() + descMax.slice(1)}, contra o que você preencheu.</p>
             <div className="grid grid-cols-2 gap-3 mt-5">
               <div className="border border-white/15 p-3">
                 <p className="text-gray-400 text-xs uppercase tracking-wide">Como você está</p>
@@ -465,11 +472,11 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
                 <p className="text-xs uppercase tracking-wide" style={{ color: DOURADO }}>Tudo em 100%</p>
                 <p className="text-white text-2xl font-bold tabular-nums">{top.realizados} <span className="text-base font-semibold">treinos</span></p>
                 <p className="text-gray-300 text-sm">peso na semana 12: {sinal(top.variacao12.centro)}</p>
-                <p className="text-gray-500 text-xs mt-1">5x/semana · 12.500 passos · 100%</p>
+                <p className="text-gray-500 text-xs mt-1">{max.treinos}x/semana{cam === "massa" ? "" : ` · ${fmtN(max.passos)} passos`} · 100%</p>
               </div>
             </div>
             <p className="text-white text-lg leading-snug mt-5">
-              A diferença: <strong style={{ color: DOURADO }}>+{dTreinos} treinos</strong>{pesoConta && <> e <strong style={{ color: DOURADO }}>{sinal(dPeso)}</strong> na balança</>} nas mesmas 12 semanas.
+              A diferença: <strong style={{ color: DOURADO }}>{dTreinos >= 0 ? "+" : ""}{dTreinos} treinos</strong>{pesoConta && <> e <strong style={{ color: DOURADO }}>{sinal(dPeso)}</strong> na balança</>} nas mesmas 12 semanas.
             </p>
             <p className="text-gray-300 mt-3">São os mesmos 3 meses. O que muda não é genética nem sorte — é quantas vezes você aparece. Cada treino que você pula é um estímulo que não volta. Você não precisa virar outra pessoa amanhã: aumente um degrau por vez até chegar aos 100%.</p>
             <button type="button" onClick={() => { setCen(max); trackEvent("shape12_scenario_change", { placement, control: "max" }); }} className="mt-4 px-5 py-3 font-semibold text-black min-h-[44px]" style={{ background: DOURADO }}>Ver meu gráfico com tudo em 100%</button>
@@ -479,7 +486,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
       })()}
 
       <InsightCard titulo="O que mais pode mudar suas 12 semanas">
-        {ins ? <p>Dentro deste modelo, a variável de maior impacto foi <strong>{ins.descricao}</strong> — {ins.unidade === "kg" ? <>cerca de {fmtKg(ins.ganho)} a mais na semana 12.</> : <>+{Math.round(ins.ganho)} treinos feitos.</>}{ins.alavanca === "consistencia" && imp.some((i) => i.alavanca === "treino") && <span className="text-gray-300"> Treinar um dia a mais teve menos impacto do que realizar melhor os treinos que você já planeja.</span>}{ins.alavanca === "passos" && <span className="text-gray-300"> Seu principal limitador não parece ser falta de treino.</span>}</p>
+        {ins ? <p>Dentro deste modelo, a variável de maior impacto foi <strong>{ins.descricao}</strong> — {ins.unidade === "kg" ? <>cerca de {fmtKgProj(ins.ganho)} a menos na balança na semana 12.</> : <>+{Math.round(ins.ganho)} treinos feitos.</>}{ins.alavanca === "consistencia" && imp.some((i) => i.alavanca === "treino") && <span className="text-gray-300"> Treinar um dia a mais teve menos impacto do que realizar melhor os treinos que você já planeja.</span>}{ins.alavanca === "passos" && <span className="text-gray-300"> Seu principal limitador não parece ser falta de treino.</span>}</p>
           : imp.length ? <p>Os ajustes testados — {imp.map((i) => i.descricao).join(", ")} — produzem efeitos parecidos. Escolha o que for mais fácil de sustentar.</p> : <p>Seu cenário já está no máximo dos ajustes testados. Agora é sustentar.</p>}
         <p className="text-gray-400 text-xs mt-2">Comparação feita pelo modelo com mudanças pequenas; não é prescrição.</p>
       </InsightCard>
@@ -509,7 +516,7 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
               <Dobra titulo={f.titulo}>
                 <p className="text-gray-300 text-sm mb-2">{f.foco}</p>
                 <p className="text-gray-400 text-sm mb-2"><span className="text-gray-500 uppercase text-xs tracking-wide">Força:</span> {f.forca}</p>
-                <p className="text-white text-sm"><span className="text-gray-500 uppercase text-xs tracking-wide">No checkpoint:</span> quantos treinos completou · peso em média da semana · cintura{Object.keys(perfil.medidas).length > 1 ? " e as medidas que você informou" : ""} · cargas dos exercícios principais · fotos na mesma luz e postura.</p>
+                <p className="text-white text-sm"><span className="text-gray-500 uppercase text-xs tracking-wide">No checkpoint:</span> quantos treinos completou · peso em média da semana · cintura{Object.keys(perfil.medidas).length > (perfil.medidas.cintura !== undefined ? 1 : 0) ? " e as medidas que você informou" : ""} · cargas dos exercícios principais · fotos na mesma luz e postura.</p>
               </Dobra>
             </li>
           ))}

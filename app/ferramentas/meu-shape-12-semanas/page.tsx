@@ -58,7 +58,10 @@ const BASE: Perfil12 = { objetivo: "emagrecer", espelho: [], idade: 35, sexo: "m
 const emag = (peso: number, c: number) => { const p = { ...BASE, pesoKg: peso }; const r = projeta12(p, { treinos: 3, passos: 6250, consistencia: c }); return -r.variacao12.centro; };
 const TAB_EMAG = [70, 90, 110].map((peso) => ({ peso, c75: emag(peso, 0.75), c90: emag(peso, 0.9) }));
 const k = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-const TAB_MUSC = NIVEIS.map((n) => ({ nome: n.nome, min: 70 * n.taxa.min * 3, max: 70 * n.taxa.max * 3 }));
+/* As 12 semanas do simulador, em meses (84 dias), e teto arredondado para baixo: "no máximo" nunca passa da conta. */
+const MESES_12 = 84 / 30.4;
+const kTeto = (n: number) => (Math.floor(n * 10 + 1e-9) / 10).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+const TAB_MUSC = NIVEIS.map((n) => ({ nome: n.nome, min: 70 * n.taxa.min * MESES_12, max: 70 * n.taxa.max * MESES_12 }));
 const A3 = Math.round(12 * sessoesLargando(3, 0.75)), B3 = Math.round(36 * 0.75);
 
 const faq: ItemFAQ[] = [
@@ -68,7 +71,7 @@ const faq: ItemFAQ[] = [
   { question: "Como ter um shape bom em 3 meses?", answer: "Musculação 3 a 4 vezes por semana com carga subindo, proteína suficiente, sono em dia e alimentação ajustada ao objetivo. Medir peso, cintura e fotos nas semanas 0, 4, 8 e 12 mostra se o plano está funcionando antes de os 3 meses acabarem." },
   { question: "3 meses de academia dão resultado?", answer: "Dão, e o primeiro resultado costuma ser força e disposição, não espelho. Nas primeiras 4 semanas a força sobe principalmente por adaptação do sistema nervoso; a partir das semanas 6 a 8 o crescimento muscular passa a pesar mais. Quem mede cintura, cargas e fotos vê o resultado dos 3 meses; quem olha só a balança costuma achar que não funcionou." },
   { question: "Quanto dá para emagrecer em 3 meses?", answer: `Depende do peso de partida e, principalmente, de quantos dias o plano acontece. No exemplo de referência, 12 semanas rendem cerca de ${k(TAB_EMAG[0].c75)} kg para quem pesa 70 kg e ${k(TAB_EMAG[2].c75)} kg para quem pesa 110 kg, com 75% de consistência — e mais com 90%. O simulador faz a conta com os seus dados.` },
-  { question: "Quanto músculo dá para ganhar em 3 meses?", answer: `Pelo modelo de Aragon, que o simulador usa como teto, alguém de 70 kg no primeiro ano de treino ganha no máximo ${k(TAB_MUSC[0].min)} a ${k(TAB_MUSC[0].max)} kg de massa magra em 3 meses — e isso cai para ${k(TAB_MUSC[2].min)} a ${k(TAB_MUSC[2].max)} kg em quem treina há anos. Massa magra não é só músculo, e ninguém consegue prever o seu número exato; por isso o simulador mostra tendência, não quilos.` },
+  { question: "Quanto músculo dá para ganhar em 3 meses?", answer: `Pelo modelo de Aragon, que o simulador usa como teto, alguém de 70 kg no primeiro ano de treino ganha no máximo ${kTeto(TAB_MUSC[0].min)} a ${kTeto(TAB_MUSC[0].max)} kg de massa magra em 12 semanas — e isso cai para ${kTeto(TAB_MUSC[2].min)} a ${kTeto(TAB_MUSC[2].max)} kg em quem treina há anos. Massa magra não é só músculo, e ninguém consegue prever o seu número exato; por isso o simulador mostra tendência, não quilos.` },
   { question: "Dá para emagrecer e ganhar músculo ao mesmo tempo em 12 semanas?", answer: "Dá, e isso se chama recomposição. Ela acontece com mais facilidade em iniciantes, em quem volta a treinar depois de parar e em quem tem mais gordura; em quem treina há anos é mais lenta (Barakat, 2020). O peso pode cair pouco, ficar estável ou até subir enquanto o shape melhora — por isso, na recomposição, cintura, força e fotos contam mais que a balança." },
   { question: "Por que o peso não muda se meu shape está melhorando?", answer: "Porque a balança soma gordura, músculo, água, glicogênio e conteúdo intestinal. Quem começa a treinar retém água nos músculos e pode ganhar um pouco de músculo enquanto perde gordura: a cintura desce e o peso fica. É o sinal mais comum de recomposição — e o motivo de o simulador mostrar mais do que peso." },
   { question: "Quantas vezes por semana devo treinar para mudar o shape em 3 meses?", answer: "As que acontecem. Cerca de 10 séries por músculo por semana é a referência de volume, e cabe em 3 ou 4 treinos. No simulador, treinar um dia a mais costuma pesar menos do que fazer de verdade os treinos que você já planeja: 4x com 60% de consistência dá menos sessões que 3x com 90%." },
@@ -155,9 +158,9 @@ export default function MeuShape12Page() {
             <p className="text-gray-300 leading-relaxed mb-4"><strong className="text-white">Menos do que os “antes e depois” sugerem, e cada vez menos com os anos de treino.</strong> A tabela mostra o <em>teto</em> de massa magra do modelo de Aragon para alguém de 70 kg — o simulador usa esse teto e não passa dele. Massa magra inclui água e glicogênio, não só músculo.</p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
-                <caption className="sr-only">Teto de ganho de massa magra em 3 meses por tempo de treino, para 70 kg</caption>
-                <thead><tr className="border-b border-white/20"><th scope="col" className={th}>Tempo de treino</th><th scope="col" className="text-left text-gray-400 font-medium py-2.5">Teto em 3 meses (70 kg)</th></tr></thead>
-                <tbody>{TAB_MUSC.map((l) => <tr key={l.nome} className="border-b border-white/10"><td className="text-white py-2.5 pr-4 font-medium">{l.nome}</td><td className="text-gray-300 py-2.5 tabular-nums">{k(l.min)} a {k(l.max)} kg</td></tr>)}</tbody>
+                <caption className="sr-only">Teto de ganho de massa magra em 12 semanas por tempo de treino, para 70 kg</caption>
+                <thead><tr className="border-b border-white/20"><th scope="col" className={th}>Tempo de treino</th><th scope="col" className="text-left text-gray-400 font-medium py-2.5">Teto em 12 semanas (70 kg)</th></tr></thead>
+                <tbody>{TAB_MUSC.map((l) => <tr key={l.nome} className="border-b border-white/10"><td className="text-white py-2.5 pr-4 font-medium">{l.nome}</td><td className="text-gray-300 py-2.5 tabular-nums">{kTeto(l.min)} a {kTeto(l.max)} kg</td></tr>)}</tbody>
               </table>
             </div>
             <p className="text-gray-500 text-xs mt-3">As taxas de Aragon foram observadas em homens. Quanto ainda cabe no longo prazo: <Link href="/ferramentas/potencial-natural" className={ln}>Calculadora de Potencial Natural</Link>. Peso em ganho sem prazo fixo: <Link href="/ferramentas/simulador-ganho-massa-muscular" className={ln}>Simulador de Ganho de Massa</Link>.</p>
