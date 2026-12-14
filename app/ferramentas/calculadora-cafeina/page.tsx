@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/blog";
 import { aplicativoSchema } from "@/lib/ferramentas/schema";
 import FAQ, { type ItemFAQ } from "@/components/ui/FAQ";
 import CalculadoraCafeina from "@/components/cafeina/CalculadoraCafeina";
-import { BEBIDAS, FONTES_CAFEINA, fmtInt } from "@/lib/cafeina";
+import { BEBIDAS, FONTES_CAFEINA, fmtInt, porcoesNoLimite } from "@/lib/cafeina";
 
 /**
  * Calculadora de Cafeína.
@@ -109,7 +109,7 @@ export default function CalculadoraCafeinaPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm border border-white/15">
                 <thead><tr className="text-left text-white bg-white/5"><th className="p-3">Bebida</th><th className="p-3">Porção</th><th className="p-3">Cafeína</th><th className="p-3">Para 400 mg</th></tr></thead>
-                <tbody>{BEBIDAS.map((b) => <tr key={b.id} className="border-t border-white/10"><td className="p-3">{b.nome}</td><td className="p-3">{b.porcao}</td><td className="p-3 whitespace-nowrap">~{b.mg} mg</td><td className="p-3 whitespace-nowrap">{fmtInt(400 / b.mg)} porções</td></tr>)}</tbody>
+                <tbody>{BEBIDAS.map((b) => <tr key={b.id} className="border-t border-white/10"><td className="p-3">{b.nome}</td><td className="p-3">{b.porcao}</td><td className="p-3 whitespace-nowrap">~{b.mg} mg</td><td className="p-3 whitespace-nowrap">{porcoesNoLimite(b.mg)} porções</td></tr>)}</tbody>
               </table>
             </div>
             <p className="text-sm text-gray-400 mt-3">Médias da EFSA. O café real varia bastante com o tipo de grão, a quantidade de pó e o preparo; suplementos trazem a dose no rótulo.</p>
