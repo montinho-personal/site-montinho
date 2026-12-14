@@ -37,8 +37,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 26 | `/ferramentas/calculadora-calorias-muay-thai` | 2018 | 33 | 12/12/2026 | Contas certas (19 casos à mão e mais de 30 na tela; as duas tabelas e o FAQ; METs 5,3/10,3/1,3 conferidos no Compêndio 2011 e 2024). 11 correções: partes sem o descanso (190 + 265 contra 460), "0,0 kg", minutos decimais, "ritmo de luta" (é "ritmo moderado"), boxe 5,8 atribuído a 2011 (é 2024), "passa de 595" (dá 594), "o dobro de rounds", 8,6 METs da corrida sem a equação do ACSM, "round a mais" que não cabe ou que reduz o gasto, FAQ que se contradizia, aria-live. |
 | 27 | `/ferramentas/calculadora-calorias-boxe` | 1881 | 23 | 13/12/2026 | Contas certas (25 casos à mão e mais de 40 na tela; as três tabelas e o FAQ; METs 5,8/7,8/7,0/8,5/10,8 conferidos no Compêndio 2024). 15 correções: partes que não somavam o total (375 + 18 contra 390), "— de descanso", "1.000 kcal" na tela com o cartão de "quanto falta", número do relógio arredondado (803 → 805), "15% acima" contra "dentro de 15%", "no máximo 0,6 kg" (é 0,59), sombra 5,5 atribuída ao Compêndio 2024 (não existe o código; é o saco de 2011), "o Compêndio mediu com as pausas" sem fonte, rola "um pouco acima" (é um terço), 53 → 52 min, minutos e contagem decimais, "1 socos", aria-live; pendente de decisão: o valor da sombra. |
 | 28 | `/ferramentas/calculadora-calorias-artes-marciais` | 1346 | 11 | 13/12/2026 | Contas certas (22 casos à mão e 30 na tela; tabelas e FAQ). 13 correções: partes que não somavam o total (63 + 355 contra 420), "0 na técnica", "— de luta" no WhatsApp e no compartilhar, "no luta" no taekwondo, "mma" minúsculo, "ritmo de luta" (é ritmo moderado), "o Compêndio não ranqueia os estilos" (o de 2024 tem judô, taekwondo e kickboxing), kung fu, tai chi e wrestling "sem valor" (têm), gordura pelo gasto bruto (188 g → 158 g, líquido), minutos decimais, "entre X a Y", aria-live; pendente de decisão: usar os valores próprios de 2024. |
-| 29 | `/ferramentas/meu-shape-12-semanas` | 931 | 11 |  |  |
-| 30 | `/ferramentas/calculadora-cafeina` | 882 | 4 |  |  |
+| 29 | `/ferramentas/meu-shape-12-semanas` | 931 | 11 | 14/12/2026 | Contas certas para adultos comuns (8 casos à mão e 17 na tela; Hall 2011, Forbes, Aragon, Nedeltcheva, Racette e os ensaios de medicação conferidos). 20 correções; a mais séria: sem piso de IMC, uma mulher de 49 kg e 1,60 m era projetada a 42,5 kg (IMC 16,6) e a recomposição oferecida a quem tem IMC 17,8 projetava perda; agora nunca abaixo de IMC 18,5. Também: passos fantasmas no "como está" (10 a 15 mil), "+-12 treinos" no choque de realidade, "−0,0 kg", diferenças que não batiam com os números da tela, Seynnes citado ao contrário, FAQ de 10 kg sem fonte, proteína sem validação, teto de músculo arredondado para cima e em 3 meses, "treine mais" para quem precisa de recuperação, aria-live; pendente de decisão: consistência que mexe também na comida. |
+| 30 | `/ferramentas/calculadora-cafeina` | 882 | 4 | 14/12/2026 | Contas certas (17 casos à mão e 30 na tela; limites EFSA 2015, ISSN 2021 e Gardiner 2023 conferidos; teor das bebidas da EFSA). 15 correções: "1.000" mg lido como 1, status contra o limite sem arredondar ("acima em 0 mg"), "qualquer café a mais passa" falso, aviso de 200 mg pela conta e não pela tela, suplemento acima de 200 mg sem aviso de dose única, "mate" sem fonte, texto com tom de prescrição de suplemento, pré-treino para gestante, "maioria dos órgãos de saúde", resultado atrás do cabeçalho, botões pequenos, aria-live; teste novo (scripts/cafeina-test.ts). |
 | 31 | `/ferramentas/calculadora-1rm` | 830 | 7 |  |  |
 | 32 | `/ferramentas/calculadora-macros` | 697 | 2 |  |  |
 | 33 | `/ferramentas/calculadora-superavit-calorico` | 692 | 5 |  |  |
@@ -75,6 +75,37 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 14/12/2026: Meu Shape em 12 Semanas e Calculadora de Cafeína
+
+Especialistas: QA no navegador (computador e iPhone 13), avaliador físico e fisiologista (Meu Shape) e nutricionista esportiva (cafeína), sem ver o código, e revisor de código para cada uma.
+
+**Meu Shape em 12 Semanas.** Fontes: Hall et al. 2011 (adaptação 0,14; 9.440 e 1.816 kcal/kg; Forbes 10,4), Aragon (teto de massa magra), Nedeltcheva 2010, Racette 2008, Seynnes 2007, Barakat 2020, ensaios SURMOUNT-1, STEP 1, SCALE e retatrutida fase 2.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Homem, 35, 1,75, 90 kg, 3x, 75% | 27 treinos (90%: 32); Pessoa A 21; −3,2 a −3,9 kg | 27 / 32 / 21; −3,5 kg |
+| Mulher, 30, 1,65, 68 kg, 4x, 90% | 43 treinos; Pessoa A 37; −3,3 a −3,6 kg | 43 / 37; −3,0 kg (dentro da faixa) |
+| Homem, 25, 1,80, 70 kg, massa, 4x, 90% | +3,3 kg | +3,5 kg |
+| Mulher, 25, 1,60, 49 kg, 6x, 100% | nunca abaixo de 47,4 kg (IMC 18,5) | 42,5 kg, IMC 16,6 (corrigido: 47,5) |
+| Mulher, 18, 1,50, 40 kg, recomposição | sem perda de peso | 37,5 kg (corrigido: 40) |
+| 70 kg, primeiro ano, teto de músculo em 12 semanas | 1,9 a 2,9 kg | 2,1 a 3,2 kg em 3 meses, arredondado para cima (corrigido) |
+
+Corrigido (com teste que trava): piso de IMC 18,5; passos do "como está" iguais aos do motor; choque de realidade nunca abaixo do que a pessoa faz, sem "+-", sem passos no caminho de massa e com a diferença dos números da tela; "sinal" simétrico e sem "−0,0"; seletor de treinos com o valor de hoje; seletor de passos escondido na massa; texto do gargalo sem "36 em vez de 36" e sem sessões inventadas para 0 treinos; aviso de que a projeção de massa supõe comida de ganho; proteína validada (20 a 500 g); "a menos na balança"; Seynnes citado pelo que encontrou; FAQ de 10 kg pela regra de 0,5 a 1% do peso; sem "semanas 6 a 8" e "1 a 3 anos" sem fonte; teto de músculo em 12 semanas, arredondado para baixo; nada de "treine mais" para 6+ treinos com sono curto; "acompanha" pulado não vira diagnóstico; 0 treinos sem blocos sem sentido; botão do choque leva ao gráfico; aria-live só na resposta.
+
+Pendente de decisão do Montinho: no motor, a consistência ("fizesse dos treinos planejados") também define os dias em que a comida segue o plano. Separar treino de alimentação é mudança de modelo.
+
+**Calculadora de Cafeína.** Fontes: EFSA 2015 (400 mg/dia; 200 mg por dose; 200 mg na gestação; 3 mg/kg para menores; teor das bebidas), ISSN 2021 (Guest et al., 3 a 6 mg/kg), Gardiner et al. 2023 (8,8 h e 13,2 h).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 2 coados + 1 expresso | 260 mg; 3,7 mg/kg; 210 a 420 mg; 14:12 e 09:48 | igual |
+| 70 kg, 4 coados + 1 cola | 400 mg, no limite | 400, "perto" |
+| 80 kg, 3 coados + 2 energéticos | 430; acima em 30 | igual |
+| Menor, 49,9 kg, suplemento 150 | limite na tela 145; acima em 5 | "acima em 0 mg" (corrigido) |
+| 70 kg, suplemento "1.000" | 1.000 mg; acima em 600; aviso de dose única | 1 mg, "dentro" (corrigido) |
+
+Corrigido (com teste novo, scripts/cafeina-test.ts): leitor de números das outras calculadoras; status, barra e diferença pelo limite e pelo total da tela; "mais um café passa" só quando passa; aviso de dose única para suplemento acima de 200 mg; ponta de baixo arredondada para cima e aviso de 200 mg pelo número da tela; aviso quando a ponta de cima passa dos 400 do dia; "Chá preto" (sem mate); tabela de porções pelo limite, para baixo; texto do treino como informação dos estudos, com "decisão com médico ou nutricionista"; pré-treino só para adulto; FDA e Health Canada no lugar de "maioria dos órgãos"; CTA de treino; resultado não fica sob o cabeçalho; botões de 44 px; aria-live só no status.
 
 ### 13/12/2026: calculadora de calorias no boxe e calculadora de calorias nas artes marciais
 
