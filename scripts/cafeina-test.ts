@@ -62,5 +62,8 @@ ok("aria-live fora do bloco inteiro", !/tabIndex=\{-1\} aria-live/.test(comp) &&
 ok("tabela usa porcoesNoLimite", /porcoesNoLimite\(b\.mg\)/.test(pag) && !/400 \/ b\.mg/.test(pag));
 ok("FAQ cita 400 mg, 8,8 e 13,2", /400 mg/.test(pag) && /8,8/.test(pag) && /13,2/.test(pag));
 
+ok("status e diferença pelo total da tela (sem 'acima em 0 mg')", /status\(totalTela, lim\)/.test(comp) && /totalTela - lim/.test(comp));
+ok("resultado não fica sob o cabeçalho (scroll-mt)", /scroll-mt-24 mt-6/.test(comp) && /preventScroll: true/.test(comp));
+ok("botões de 44 px, desativados nos limites", /w-11 h-11/.test(comp) && /disabled=\{\(qtd\[b\.id\] \?\? 0\) === 0\}/.test(comp));
 if (falhas) { console.error(`${falhas} falha(s)`); process.exit(1); }
 console.log("TUDO OK");

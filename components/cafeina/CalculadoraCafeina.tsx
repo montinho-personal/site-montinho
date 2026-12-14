@@ -47,12 +47,14 @@ export default function CalculadoraCafeina() {
     const total = BEBIDAS.reduce((s, b) => s + (qtd[b.id] ?? 0) * b.mg, 0) + ex;
     setRes({ total, extra: ex, peso: kg, perfil, dormir });
     trackEvent("caffeine_completed", { perfil, faixa: status(total, limiteExibido(perfil, kg)) });
-    setTimeout(() => resRef.current?.focus(), 50);
+    setTimeout(() => { resRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); resRef.current?.focus({ preventScroll: true }); }, 50);
   }
 
   /* Tudo compara com o limite que aparece na tela (49,9 kg: 149,7 → 145). */
   const lim = res ? limiteExibido(res.perfil, res.peso) : 0;
-  const st = res ? status(res.total, lim) : "dentro";
+  /* O total aparece inteiro; status e diferença usam o mesmo número (nunca "acima em 0 mg"). */
+  const totalTela = res ? Math.round(res.total) : 0;
+  const st = res ? status(totalTela, lim) : "dentro";
   const pct = res ? Math.min(100, (res.total / lim) * 100) : 0;
   const cor = res ? (st === "acima" ? "#ef4444" : st === "perto" ? "#eab308" : "#22c55e") : "";
   const dose = res ? doseTreino(res.peso) : null;
@@ -85,9 +87,9 @@ export default function CalculadoraCafeina() {
               <li key={b.id} className="flex items-center justify-between gap-2 px-3 py-2">
                 <span className="text-sm text-gray-200 min-w-0">{b.nome}<span className="block text-[11px] text-gray-500">{b.porcao} · ~{b.mg} mg</span></span>
                 <span className="flex items-center gap-2 shrink-0">
-                  <button type="button" aria-label={`Menos ${b.nome}`} onClick={() => muda(b.id, -1)} className={`w-10 h-10 border border-white/25 text-white ${foco}`}>−</button>
+                  <button type="button" aria-label={`Menos ${b.nome}`} disabled={(qtd[b.id] ?? 0) === 0} onClick={() => muda(b.id, -1)} className={`w-11 h-11 disabled:opacity-40 border border-white/25 text-white ${foco}`}>−</button>
                   <span className="w-6 text-center text-white font-bold" aria-live="polite">{qtd[b.id] ?? 0}</span>
-                  <button type="button" aria-label={`Mais ${b.nome}`} onClick={() => muda(b.id, 1)} className={`w-10 h-10 border border-white/25 text-white ${foco}`}>+</button>
+                  <button type="button" aria-label={`Mais ${b.nome}`} disabled={(qtd[b.id] ?? 0) >= 20} onClick={() => muda(b.id, 1)} className={`w-11 h-11 disabled:opacity-40 border border-white/25 text-white ${foco}`}>+</button>
                 </span>
               </li>
             ))}
@@ -102,14 +104,14 @@ export default function CalculadoraCafeina() {
       </form>
 
       {res && dose && (
-        <div ref={resRef} tabIndex={-1} className="mt-6 border-t border-white/10 pt-6 outline-none space-y-5">
+        <div ref={resRef} tabIndex={-1} className="scroll-mt-24 mt-6 border-t border-white/10 pt-6 outline-none space-y-5">
           <div>
             <p className="text-sm text-gray-400">Sua cafeína num dia comum</p>
             <p className="text-5xl font-bold text-white my-1" style={h}>{fmtInt(res.total)} mg</p>
             <p className="text-gray-300">{fmt1(res.total / res.peso)} mg por kg · limite para o seu perfil: <strong className="text-white">{fmtInt(lim)} mg por dia</strong></p>
             <div className="h-3 bg-white/10 mt-3" aria-hidden="true"><div className="h-3" style={{ width: `${pct}%`, background: cor }} /></div>
             <p className="mt-3" style={{ color: cor }} aria-live="polite" data-testid="status-cafeina">
-              {st === "acima" ? `Acima do limite em ${fmtInt(res.total - lim)} mg.` : st === "perto" ? (res.total + 90 > lim ? "Perto do limite. Mais um café coado passa dele." : "Perto do limite.") : "Dentro do limite."}
+              {st === "acima" ? `Acima do limite em ${fmtInt(totalTela - lim)} mg.` : st === "perto" ? (totalTela + 90 > lim ? "Perto do limite. Mais um café coado passa dele." : "Perto do limite.") : "Dentro do limite."}
             </p>
             {res.extra > LIMITE_DOSE_UNICA && res.perfil !== "menor" && (
               <p className="text-sm text-gray-400 mt-2" data-testid="aviso-dose-unica">
