@@ -162,7 +162,15 @@ export function projeta12(p: Perfil12, c: Cenario12): Projecao12 {
     const pe = perfilEmag(p);
     const comida: S.NivelComida = cam === "recomp" ? "leve" : p.kcalDia !== null && p.comida === "emagrecer" ? "hoje" : "moderado";
     const pr = S.projeta(pe, { treinos: c.treinos, passos: passosParaMotor(p, c.passos), consistencia: c.consistencia, comida });
-    pontos = pr.pontos.slice(0, SEMANAS + 1).map((x) => ({ semana: x.semana, peso: x.peso, min: x.min, max: x.max }));
+    /*
+     * Piso de segurança (auditoria de 14/12/2026): a projeção nunca desce
+     * abaixo de IMC 18,5, a mesma regra do Simulador de Emagrecimento. Quem
+     * já está abaixo disso (a recomposição oferecida no lugar de emagrecer)
+     * não tem perda de peso projetada.
+     */
+    const piso = Math.min(p.pesoKg, Math.round(S.pesoNoImc(S.IMC_MIN_META, p.alturaCm) * 2) / 2);
+    const pisa = (v: number) => Math.max(v, piso);
+    pontos = pr.pontos.slice(0, SEMANAS + 1).map((x) => ({ semana: x.semana, peso: pisa(x.peso), min: pisa(x.min), max: pisa(x.max) }));
   }
   const f = pontos[SEMANAS];
   const planejados = c.treinos * SEMANAS;
@@ -276,13 +284,13 @@ export const fmtData = (d: Date) => d.toLocaleDateString("pt-BR", { day: "numeri
 
 export const FASES = [
   { id: 1, titulo: "Semanas 1–4 · Construir o ritmo", foco: "Consistência, técnica e começar a coletar dados.", forca: "A força costuma subir rápido — mas é principalmente o sistema nervoso aprendendo o movimento, não músculo novo ainda." },
-  { id: 2, titulo: "Semanas 5–8 · Consolidar", foco: "Agora há dados, não impressão: planejado × realizado, peso médio, cintura, cargas.", forca: "Por volta das semanas 6 a 8, o crescimento muscular passa a pesar mais que a adaptação neural no ganho de força." },
+  { id: 2, titulo: "Semanas 5–8 · Consolidar", foco: "Agora há dados, não impressão: planejado × realizado, peso médio, cintura, cargas.", forca: "Com as semanas, o crescimento muscular passa a pesar cada vez mais no ganho de força, junto com a adaptação neural." },
   { id: 3, titulo: "Semanas 9–12 · Refinar", foco: "Ajustar pelo que os seus dados mostram — não simplesmente “fazer mais”.", forca: "Força subindo com cintura estável ou caindo é um dos sinais mais claros de que o shape está mudando." },
 ] as const;
 
 export const FONTES_12 = [
   { rotulo: "Barakat C, Pearson J, Escalante G, Campbell B, De Souza EO. Body Recomposition: Can Trained Individuals Build Muscle and Lose Fat at the Same Time? Strength & Conditioning Journal, 2020;42(5):7-21", url: "https://journals.lww.com/nsca-scj/Fulltext/2020/10000/Body_Recomposition__Can_Trained_Individuals_Build.3.aspx", resumo: "recomposição acontece com mais facilidade em iniciantes, em quem volta a treinar e em quem tem mais gordura; é mais lenta em avançados." },
-  { rotulo: "Seynnes OR, de Boer M, Narici MV. Early skeletal muscle hypertrophy and architectural changes in response to high-intensity resistance training. Journal of Applied Physiology, 2007;102:368-373", url: "https://journals.physiology.org/doi/full/10.1152/japplphysiol.00789.2006", resumo: "hipertrofia mensurável já nas primeiras semanas; a força inicial vem principalmente de adaptação neural." },
+  { rotulo: "Seynnes OR, de Boer M, Narici MV. Early skeletal muscle hypertrophy and architectural changes in response to high-intensity resistance training. Journal of Applied Physiology, 2007;102:368-373", url: "https://journals.physiology.org/doi/full/10.1152/japplphysiol.00789.2006", resumo: "hipertrofia mensurável já por volta da 3ª semana de treino intenso; os autores concluem que o músculo contribui para a força mais cedo do que se pensava." },
   { rotulo: "Nedeltcheva AV et al. Insufficient Sleep Undermines Dietary Efforts to Reduce Adiposity. Annals of Internal Medicine, 2010;153:435-441", url: "https://www.acpjournals.org/doi/abs/10.7326/0003-4819-153-7-201010050-00006", resumo: "com o mesmo déficit, 5,5 h de sono levaram a 55% menos gordura e 60% mais massa magra perdidas que 8,5 h." },
   { rotulo: "Racette SB et al. Influence of Weekend Lifestyle Patterns on Body Weight. Obesity, 2008;16:1826-1830", url: "https://onlinelibrary.wiley.com/doi/10.1038/oby.2008.320", resumo: "o peso sobe de sexta a domingo e cai de segunda a quinta." },
   { rotulo: "World Health Organization. Waist Circumference and Waist–Hip Ratio: Report of a WHO Expert Consultation, 2008", url: "https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content", resumo: "o protocolo de medida da cintura usado nos checkpoints." },

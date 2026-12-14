@@ -451,7 +451,9 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
         if (max.treinos === a0.treinos && max.passos === a0.passos && a0.consistencia >= 1) return null;
         const hoje = prAtual ?? projeta12(perfil, a0);
         const top = projeta12(perfil, max);
-        const dPeso = top.variacao12.centro - hoje.variacao12.centro;
+        /* Diferença entre os números arredondados que aparecem na tela (−1,0 e −5,5 → −4,5). */
+        const r05 = (n: number) => Math.sign(n) * Math.round(Math.abs(n) * 2) / 2;
+        const dPeso = r05(top.variacao12.centro) - r05(hoje.variacao12.centro);
         const dTreinos = top.realizados - hoje.realizados;
         const pesoConta = Math.abs(dPeso) >= 0.5;
         if (dTreinos <= 0 && !pesoConta) return null;
@@ -476,9 +478,9 @@ export default function SimuladorShape12({ placement }: { placement: string }) {
               </div>
             </div>
             <p className="text-white text-lg leading-snug mt-5">
-              A diferença: <strong style={{ color: DOURADO }}>{dTreinos >= 0 ? "+" : ""}{dTreinos} treinos</strong>{pesoConta && <> e <strong style={{ color: DOURADO }}>{sinal(dPeso)}</strong> na balança</>} nas mesmas 12 semanas.
+              A diferença: {dTreinos > 0 && <strong style={{ color: DOURADO }}>+{dTreinos} treinos</strong>}{dTreinos > 0 && pesoConta && " e "}{pesoConta && <><strong style={{ color: DOURADO }}>{sinal(dPeso)}</strong> na balança</>} nas mesmas 12 semanas.
             </p>
-            <p className="text-gray-300 mt-3">São os mesmos 3 meses. O que muda não é genética nem sorte — é quantas vezes você aparece. Cada treino que você pula é um estímulo que não volta. Você não precisa virar outra pessoa amanhã: aumente um degrau por vez até chegar aos 100%.</p>
+            <p className="text-gray-300 mt-3">São os mesmos 3 meses. Genética e rotina mudam de pessoa para pessoa; o que está na sua mão é quantas vezes você aparece. Cada treino que você pula é um estímulo que não volta. Você não precisa virar outra pessoa amanhã: aumente um degrau por vez até chegar aos 100%.</p>
             <button type="button" onClick={() => { setCen(max); trackEvent("shape12_scenario_change", { placement, control: "max" }); }} className="mt-4 px-5 py-3 font-semibold text-black min-h-[44px]" style={{ background: DOURADO }}>Ver meu gráfico com tudo em 100%</button>
             <p className="text-gray-500 text-xs mt-3">Estimativa do mesmo modelo, com a mesma margem de erro. Não é promessa: é o tamanho da diferença que a constância faz.</p>
           </div>

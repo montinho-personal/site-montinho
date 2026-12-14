@@ -128,7 +128,17 @@ console.log("\nAUDITORIA DE 14/12/2026");
   ok("proteína validada (20 a 500 g)", /PROTEINA_MIN = 20, PROTEINA_MAX = 500/.test(comp) && /e\.proteina =/.test(comp));
   ok("aria-live só na resposta", /data-testid="resposta" aria-live="polite"/.test(comp) && !/relative" aria-live="polite"/.test(comp));
   ok("impacto diz 'a menos na balança'", /a menos na balança na semana 12/.test(comp));
+  const magra = { ...B, sexo: "f" as const, idade: 25, alturaCm: 160, pesoKg: 49, treinos: 6, consistHist: "100" as const, rotina: "fisico" as const, passos: "gt15" as const, cardio: "5+" as const };
+  const pm = X.projeta12(magra, X.cenarioAtual12(magra)).pontos[12];
+  ok("nunca projeta abaixo de IMC 18,5 (49 kg, 1,60 m: era 42,5 kg)", pm.min >= 18.5 * 1.6 ** 2 - 0.25 && pm.peso >= 47, JSON.stringify(pm));
+  const abaixo = { ...B, objetivo: "recomp" as const, sexo: "f" as const, idade: 18, alturaCm: 150, pesoKg: 40 };
+  const pa = X.projeta12(abaixo, { ...X.cenarioAtual12(abaixo), treinos: 5, consistencia: 1, passos: 12500 }).pontos[12];
+  ok("IMC 17,8 na recomposição: sem perda de peso projetada (era 37,5 kg)", pa.peso >= 40 && pa.min >= 40, JSON.stringify(pa));
+  ok("choque: diferença entre números da tela e sem '+0 treinos'", /const dPeso = r05\(top/.test(comp) && /dTreinos > 0 && <strong/.test(comp));
+  ok("Seynnes citado pelo que encontrou (hipertrofia na 3ª semana)", /3ª semana/.test(X.FONTES_12.map((f) => f.resumo).join(" ")) && !/semanas 6 a 8/.test(JSON.stringify(X.FASES)));
   const pag = readFileSync("app/ferramentas/meu-shape-12-semanas/page.tsx", "utf8");
+  ok("FAQ de 10 kg pela regra de 0,5 a 1% do peso, sem '6 a 12 kg'", !/6 a 12 kg/.test(pag) && /0,5 a 1% do peso/.test(pag));
+  ok("sem 'semanas 6 a 8' nem '1 a 3 anos' sem fonte", !/semanas 6 a 8|1 a 3 anos/.test(pag));
   ok("tabela de músculo: 12 semanas e teto para baixo", /MESES_12 = 84 \/ 30\.4/.test(pag) && /kTeto\(l\.max\)/.test(pag) && !/n\.taxa\.max \* 3 /.test(pag));
 }
 
