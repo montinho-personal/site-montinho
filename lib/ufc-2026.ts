@@ -847,12 +847,12 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-10-03",
-    updatedAt: "2026-11-04",
+    updatedAt: "2026-12-14",
     readTime: "5 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Vegas 124", "Gabriel Bonfim", "Marretinha", "Sean Brady"],
     content: `<img src="/blog-images/ufc-vegas-124-gabriel-bonfim-sean-brady-capa.webp" alt="Capa: UFC Vegas 124 — Gabriel Bonfim x Sean Brady, sábado 7/11, card principal às 22h" width="1800" height="1013" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<blockquote><p><strong>Luta cancelada.</strong> Sean Brady se machucou (uma infecção no joelho, segundo ele) e saiu do UFC Vegas 124. Gabriel Bonfim também saiu do evento, sem substituto, e o UFC ainda não anunciou a nova luta dele. A luta principal do dia 7/11 passou a ser <a href="/blog/ufc-vegas-124-johnny-walker-cortes-acosta">Johnny Walker x Waldo Cortes Acosta</a>. Verificado na página oficial do evento em 2 de novembro de 2026.</p></blockquote>
+<blockquote><p><strong>Luta cancelada.</strong> Sean Brady se machucou (uma infecção no joelho, segundo ele) e saiu do UFC Vegas 124. Gabriel Bonfim também saiu do evento, sem substituto, e o UFC ainda não anunciou a nova luta dele. A luta principal do dia 7/11 passou a ser <a href="/blog/ufc-vegas-124-johnny-walker-cortes-acosta">Johnny Walker x Waldo Cortes Acosta</a>. Verificado na página oficial do evento em 2 de novembro de 2026.</p><p><strong>Luta remarcada:</strong> o UFC voltou a marcar Sean Brady x Gabriel Bonfim, agora como luta principal do evento de <strong>sábado, 23 de janeiro de 2027</strong>, no Meta Apex, em Las Vegas, no peso meio-médio. Pela página oficial, o card principal começa às 22h de Brasília. Verificado em 14 de dezembro de 2026.</p></blockquote>
 <p>A próxima luta de <strong>Gabriel Bonfim</strong>, o "Marretinha", seria a principal do <strong>UFC Vegas 124</strong>, no <strong>sábado, 7 de novembro de 2026</strong>, no Meta Apex, em Las Vegas, contra o norte-americano <strong>Sean Brady</strong>, no peso meio-médio (até 77,1 kg). A luta foi cancelada.</p>
 
 <h2>Gabriel Bonfim ainda luta no dia 7?</h2>
@@ -920,7 +920,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <li>Veículos consultados: MMA Sucka, Yahoo Sports, Mais Goiás, Wikipédia.</li>
 </ul>`,
     faq: [
-      { question: "Quando é a próxima luta de Gabriel Bonfim?", answer: "Ainda sem data. A luta contra Sean Brady, marcada para 7 de novembro de 2026 no UFC Vegas 124, foi cancelada depois que Brady se machucou, e Bonfim saiu do evento. O UFC não tinha anunciado a nova luta até 2 de novembro." },
+      { question: "Quando é a próxima luta de Gabriel Bonfim?", answer: "No sábado, 23 de janeiro de 2027, contra Sean Brady, na luta principal do UFC em Las Vegas (Meta Apex), com card principal às 22h de Brasília, segundo a página oficial. A luta estava marcada para 7 de novembro de 2026, no UFC Vegas 124, e foi cancelada depois que Brady se machucou." },
       { question: "Por que Bonfim x Brady foi cancelada?", answer: "Sean Brady se machucou: segundo ele, uma infecção no joelho esquerdo. Bonfim ficou sem adversário e também saiu do card." },
       { question: "Qual é a luta principal do UFC Vegas 124 agora?", answer: "Waldo Cortes Acosta x Johnny Walker, no peso-pesado, no sábado, 7 de novembro, com card principal às 22h (Brasília)." },
       { question: "Qual é o próximo UFC?", answer: "Depois do UFC Vegas 124, em 7 de novembro, vem o UFC 334, em 14 de novembro, no Madison Square Garden, com Ciryl Gane x Josh Hokit." },
@@ -1020,7 +1020,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-10-03",
-    updatedAt: "2026-11-08",
+    updatedAt: "2026-12-14",
     readTime: "3 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "UFC Vegas 124", "resultado UFC", "Johnny Walker", "Gabriel Bonfim"],
@@ -1068,7 +1068,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <li>Saída de Brady (infecção no joelho, segundo ele) e de Bonfim do evento: Cageside Press, MMA News e Yahoo Sports, de 29/10 a 01/11/2026.</li>
 </ul>`,
     faq: [
-      { question: "Quem ganhou Gabriel Bonfim x Sean Brady?", answer: "A luta não vai acontecer: foi cancelada depois que Brady se machucou, e Bonfim saiu do UFC Vegas 124." },
+      { question: "Quem ganhou Gabriel Bonfim x Sean Brady?", answer: "A luta não aconteceu no UFC Vegas 124: foi cancelada depois que Brady se machucou. O UFC a remarcou para 23 de janeiro de 2027, como luta principal do evento em Las Vegas." },
       { question: "Quem ganhou Johnny Walker x Cortes Acosta?", answer: "Johnny Walker venceu Waldo Cortes Acosta por nocaute técnico aos 2min27 do terceiro round, na luta principal do UFC Vegas 124, em 7 de novembro de 2026." },
       { question: "Quem ganhou Virna Jandiroba x Tatiana Suarez?", answer: "Tatiana Suarez venceu por decisão unânime (30-27, 30-27 e 29-28)." },
       { question: "Quais brasileiros venceram no UFC Vegas 124?", answer: "Johnny Walker, Lucas Fernando, Karine Silva e José Souza. Perderam Virna Jandiroba, Priscila Cachoeira, Marcos Degli, Gabriel Lorenco, José Delano e Wellington Turman; Gabriella Fernandes perdeu para Karine no duelo brasileiro." },
