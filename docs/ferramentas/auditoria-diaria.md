@@ -39,8 +39,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 28 | `/ferramentas/calculadora-calorias-artes-marciais` | 1346 | 11 | 13/12/2026 | Contas certas (22 casos à mão e 30 na tela; tabelas e FAQ). 13 correções: partes que não somavam o total (63 + 355 contra 420), "0 na técnica", "— de luta" no WhatsApp e no compartilhar, "no luta" no taekwondo, "mma" minúsculo, "ritmo de luta" (é ritmo moderado), "o Compêndio não ranqueia os estilos" (o de 2024 tem judô, taekwondo e kickboxing), kung fu, tai chi e wrestling "sem valor" (têm), gordura pelo gasto bruto (188 g → 158 g, líquido), minutos decimais, "entre X a Y", aria-live; pendente de decisão: usar os valores próprios de 2024. |
 | 29 | `/ferramentas/meu-shape-12-semanas` | 931 | 11 | 14/12/2026 | Contas certas para adultos comuns (8 casos à mão e 17 na tela; Hall 2011, Forbes, Aragon, Nedeltcheva, Racette e os ensaios de medicação conferidos). 20 correções; a mais séria: sem piso de IMC, uma mulher de 49 kg e 1,60 m era projetada a 42,5 kg (IMC 16,6) e a recomposição oferecida a quem tem IMC 17,8 projetava perda; agora nunca abaixo de IMC 18,5. Também: passos fantasmas no "como está" (10 a 15 mil), "+-12 treinos" no choque de realidade, "−0,0 kg", diferenças que não batiam com os números da tela, Seynnes citado ao contrário, FAQ de 10 kg sem fonte, proteína sem validação, teto de músculo arredondado para cima e em 3 meses, "treine mais" para quem precisa de recuperação, aria-live; pendente de decisão: consistência que mexe também na comida. |
 | 30 | `/ferramentas/calculadora-cafeina` | 882 | 4 | 14/12/2026 | Contas certas (17 casos à mão e 30 na tela; limites EFSA 2015, ISSN 2021 e Gardiner 2023 conferidos; teor das bebidas da EFSA). 15 correções: "1.000" mg lido como 1, status contra o limite sem arredondar ("acima em 0 mg"), "qualquer café a mais passa" falso, aviso de 200 mg pela conta e não pela tela, suplemento acima de 200 mg sem aviso de dose única, "mate" sem fonte, texto com tom de prescrição de suplemento, pré-treino para gestante, "maioria dos órgãos de saúde", resultado atrás do cabeçalho, botões pequenos, aria-live; teste novo (scripts/cafeina-test.ts). |
-| 31 | `/ferramentas/calculadora-1rm` | 830 | 7 |  |  |
-| 32 | `/ferramentas/calculadora-macros` | 697 | 2 |  |  |
+| 31 | `/ferramentas/calculadora-1rm` | 830 | 7 | 15/12/2026 | Contas certas (11 casos à mão e mais de 30 na tela; Epley e Brzycki conferidos; tabelas e FAQ). 13 correções: montagem de anilhas limitada a 8 por lado em vez de 8 por tamanho (297,5 kg sem anilha de 25 "não montava"), "Cada lado:" vazio quando o alvo é a barra, "1.000" lido como 1 kg, carga-alvo "0 kg", conta de Epley errada na tela com 1 repetição, faixa de 10 repetições atribuída à concordância das fórmulas (é recomendação de Brzycki), "média não é melhor" sem fonte, nota do terra (LeSuer), texto de máquina em "Não importa", erros sem os limites, aria-live, teste de schema desatualizado. |
+| 32 | `/ferramentas/calculadora-macros` | 697 | 2 | 15/12/2026 | Contas certas (11 casos à mão e 33 na tela; 4/4/9, faixas do IOM 2005 e Morton 2018 conferidos). 15 correções: % somando 101, kcal de cada macro sem bater com os gramas (73 g = 657, não 660), "passa em 0 kcal", aviso "fora da faixa" com 45% na tela, peso do déficit lido como 72 mil, divisão por refeição com gramas sem arredondar, aviso de carboidrato abaixo de 130 g (IOM), rótulos de proteína e gordura sem fonte, textos do WhatsApp e do cardápio que soavam como o Montinho revisando dieta, "profissional habilitado" → nutricionista, aria-live, teste de schema desatualizado; pendente de decisão: piso de 800 kcal sem fonte e a trilha "O caminho da dieta". |
 | 33 | `/ferramentas/calculadora-superavit-calorico` | 692 | 5 |  |  |
 | 34 | `/ferramentas/meta-de-peso` | 630 | 6 |  |  |
 | 35 | `/ferramentas/composicao-corporal` | 507 | 0 |  |  |
@@ -75,6 +75,37 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 15/12/2026: Calculadora de 1RM e Calculadora de Macros
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista (1RM) e nutricionista esportiva (macros), sem ver o código, e revisor de código para cada uma.
+
+**1RM.** Fontes: Epley 1985 (1RM = carga × (1 + reps/30)), Brzycki 1993 (carga × 36/(37 − reps), até 10 repetições), LeSuer et al. 1997.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 80 kg × 8 | 101,3 → 101; tabela 51/61/…/101 | igual |
+| 100 kg × 10 | 133,3 → 133 | 133 |
+| 250 kg × 3 | 275 | 275 |
+| 80 kg × 1, "como calculamos" | a própria carga, 80 kg | "80 × (1 + 1 ÷ 30) = 80" (corrigido) |
+| 297,5 kg, barra 20, sem anilha de 25 | 6×20 + 15 + 2,5 + 1,25 por lado | "não monta" (corrigido) |
+| "1.000" kg × 5 | recusar | 1 kg (corrigido) |
+
+Corrigido (com teste que trava): limite de 8 anilhas por tamanho; "Só a barra"; "1.000" recusado; carga-alvo nunca 0 kg; método com 1 repetição; textos (Brzycki, média, nota do terra, "Não importa"); erros com os limites; aria-live só no resumo; teste de schema aceita o FAQPage do FAQ visível.
+
+**Macros.** Fontes: Atwater (4/4/9), Institute of Medicine 2005 (faixas e RDA de 130 g de carboidrato), Morton et al. 2018.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 2.200 kcal, 80 kg, 2 g/kg, 30% | 160 / 225 / 73 g; 640 / 900 / 657 kcal | gordura "≈ 660 kcal" (corrigido: 657) |
+| 2.600 kcal, 85 kg, 2 g/kg, 30% | 170 / 285 / 87 g; total 2.603 | igual |
+| 800 kcal, 31,5 kg, 2 g/kg, 20% | % somando 100 | 32 + 49 + 20 = 101 (corrigido) |
+| 1.990 kcal, 75 kg, 2 g/kg, 25% | 45% de carboidrato na tela, sem aviso | aviso "fora da faixa" (corrigido) |
+| 1.200 kcal, 100 kg, 2,2 g/kg, 35% | não fecha, passa em 100 kcal | igual |
+
+Corrigido (com teste que trava): cartões com gramas, kcal e % que fecham com a tela (maior resto); "passa em 0 kcal"; aviso de faixa pela % da tela; peso do déficit com vírgula; aviso de carboidrato abaixo de 130 g; rótulos de proteína e gordura sem afirmação sem fonte; textos do WhatsApp, do cardápio e do FAQ apontando a alimentação para o nutricionista; erros com os limites; aria-live só no resumo; divisão por refeição com os gramas da tela.
+
+Pendente de decisão do Montinho: o piso de 800 kcal (sem fonte; 800 a 1.199 kcal entram sem aviso) e a trilha "O caminho da dieta · Cardápio" nas ferramentas de alimentação.
 
 ### 14/12/2026: Meu Shape em 12 Semanas e Calculadora de Cafeína
 

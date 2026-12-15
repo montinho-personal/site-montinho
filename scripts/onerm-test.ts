@@ -250,7 +250,7 @@ ok("campos de entrada ainda maiores no mobile", /min-h-\[56px\]/.test(componente
 ok("seleção não depende só de cor", /✓/.test(componente));
 ok(
   "erro amigável, sem grito",
-  /Confira a carga informada|Informe quantas repetições/.test(componente) && !/ERRO|INVÁLIDO!|422/.test(componente)
+  /Informe uma carga entre/.test(componente) && /Use um número inteiro de repetições/.test(componente) && !/ERRO|INVÁLIDO!|422/.test(componente)
 );
 ok("zero state não mostra 1RM = 0", /Informe uma carga e o número/.test(componente) && !/1RM = 0/.test(componente));
 ok("o input do peso de barra personalizado tem rótulo acessível", /sr-only[^>]*>\s*Peso da barra/.test(componente));
@@ -314,8 +314,8 @@ ok("declara openGraph", /openGraph:/.test(pagina));
 ok("tem H1", /<h1/.test(pagina));
 ok("tem conteúdo indexável em volta", (pagina.match(/<h2/g) ?? []).length >= 4 && pagina.length > 5000);
 ok(
-  "BreadcrumbList, sem schema inventado",
-  /BreadcrumbList/.test(semComentarios) && !/AggregateRating|"Review"|FAQPage/.test(semComentarios)
+  "BreadcrumbList; FAQPage só do FAQ visível; sem nota inventada",
+  /BreadcrumbList/.test(semComentarios) && !/AggregateRating|"Review"/.test(semComentarios) && (!/FAQPage/.test(semComentarios) || (/mainEntity: PERGUNTAS\.map/.test(semComentarios) && /\{PERGUNTAS\.map\(\(p\) => \(/.test(semComentarios)))
 );
 ok("está no sitemap", fs.readFileSync("app/sitemap.ts", "utf8").includes("/ferramentas/calculadora-1rm"));
 ok("está na central /ferramentas", fs.readFileSync("lib/ferramentas/catalogo.ts", "utf8").includes("/ferramentas/calculadora-1rm"));
@@ -324,6 +324,27 @@ ok("está na central /ferramentas", fs.readFileSync("lib/ferramentas/catalogo.ts
 const internos = [...pagina.matchAll(/href="\/blog\/([a-z0-9-]+)"/g)].map((m) => m[1]);
 ok("a página linka pelo menos 3 artigos", internos.length >= 3, internos.join(", "));
 for (const s of internos) ok(`link interno aponta para artigo real: ${s}`, slugs.has(s));
+
+console.log("\nAuditoria de 15/12/2026");
+{
+  const O = require("../lib/onerm") as typeof import("../lib/onerm");
+  const a = O.calculaMontagem(297.5, 20, [20, 15, 10, 5, 2.5, 1.25]).exata;
+  ok("297,5 kg sem anilha de 25: 6×20 + 15 + 2,5 + 1,25 por lado (o limite de 8 é por tamanho, não por lado)", a !== null && a.total === 297.5 && a.anilhas.some((x) => x.peso === 20 && x.quantidade === 6));
+  const b = O.calculaMontagem(425, 20, [25, 2.5]).exata;
+  ok("425 kg com 25 e 2,5: 8×25 + 2,5 por lado", b !== null && b.total === 425);
+  const c = O.calculaMontagem(20, 20, []);
+  ok("alvo igual à barra: só a barra (mesmo sem anilhas marcadas)", c.exata !== null && c.exata.anilhas.length === 0 && c.exata.total === 20);
+  ok("'1.000' e '1,000' não viram 1 kg", O.normalizaCarga("1.000") === null && O.normalizaCarga("1,000") === null && O.normalizaCarga("80,5") === 80.5 && O.normalizaCarga("100") === 100);
+  const comp = fs.readFileSync("components/onerm/CalculadoraOneRM.tsx", "utf8");
+  ok("1 repetição: método mostra a própria carga, não a conta de Epley", /Com 1 repetição, o 1RM é a própria carga/.test(comp));
+  ok("carga-alvo nunca '0 kg'", /arredondaParaIncremento\(alvo, incremento\) > 0 \?/.test(comp));
+  ok("'Só a barra' no cartão de montagem", /"Só a barra"/.test(comp));
+  ok("aria-live só no resumo", !/<div aria-live="polite">/.test(comp) && /data-testid="resumo-1rm"/.test(comp));
+  ok("nota do terra (LeSuer 1997) quando o exercício é terra", /data-testid="nota-terra"/.test(comp));
+  ok("sem 'média de estimativas não é melhor' (opinião sem fonte)", !/média de estimativas não é uma estimativa melhor/.test(comp));
+  ok("faixa de 10 repetições atribuída a Brzycki, sem 'concordam em séries curtas'", !/concordam bastante em séries curtas/.test(fs.readFileSync("app/ferramentas/calculadora-1rm/page.tsx", "utf8")));
+  ok("erro da carga diz os limites", /Informe uma carga entre \$\{CARGA_MIN\} e \$\{CARGA_MAX\} kg/.test(comp));
+}
 
 console.log(falhas === 0 ? "\nTODOS OS TESTES PASSARAM\n" : `\n${falhas} TESTE(S) FALHARAM\n`);
 process.exit(falhas === 0 ? 0 : 1);

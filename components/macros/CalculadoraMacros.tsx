@@ -38,6 +38,7 @@ import {
   guardaPesoParaProteina,
   normalizaNumero,
   porRefeicao,
+  cartoesNaTela,
 } from "@/lib/macros";
 
 /**
@@ -63,6 +64,8 @@ const h = { fontFamily: "var(--font-titulo), Georgia, serif" } as const;
  * escuro — e nunca sozinhas: cada segmento tem rótulo e número em texto, e a
  * lista abaixo repete tudo. Quem não distingue as cores não perde nada.
  */
+/** IOM 2005: RDA de carboidrato para adultos. */
+const CARBO_RDA_G = 130;
 const COR = {
   proteina: "#BA9E50",
   carboidrato: "#E8E4DA",
@@ -87,6 +90,7 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
    * calorias — que era o comportamento anterior — obrigava quem tinha acabado
    * de informar o peso na tela anterior a digitá-lo de novo.
    */
+  /* Só as calorias acendem o aviso "calorias trazidas" (o peso sozinho, não). */
   const [veioDoDeficit, setVeioDoDeficit] = useState(false);
   useEffect(() => {
     const kcal = consomeKcalDeDeficit();
@@ -96,8 +100,8 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
       setVeioDoDeficit(true);
     }
     if (p !== null) {
-      setPesoTexto(String(p));
-      setVeioDoDeficit(true);
+      /* "72.125" viraria 72 mil no leitor brasileiro: vai com vírgula. */
+      setPesoTexto(String(p).replace(".", ","));
     }
   }, []);
 
@@ -112,6 +116,7 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
     () => (kcalOk && pesoOk && kcal && peso ? calculaMacros(kcal, peso, gPorKg, pctGordura) : null),
     [kcalOk, pesoOk, kcal, peso, gPorKg, pctGordura]
   );
+  const cartoes = r && !r.impossivel ? cartoesNaTela(r) : null;
 
   useEffect(() => {
     const el = raiz.current;
@@ -178,9 +183,11 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
   const foraDoAMDR =
     r !== null &&
     !r.impossivel &&
-    (!dentroDoAMDR("proteina", r.proteina.percentual) ||
-      !dentroDoAMDR("carboidrato", r.carboidrato.percentual) ||
-      !dentroDoAMDR("gordura", r.gordura.percentual));
+    /* Pela porcentagem que aparece na tela: 44,9% aparece "45%" e não pode avisar "fora da faixa". */
+    cartoes !== null &&
+    (!dentroDoAMDR("proteina", cartoes.proteina.pct) ||
+      !dentroDoAMDR("carboidrato", cartoes.carboidrato.pct) ||
+      !dentroDoAMDR("gordura", cartoes.gordura.pct));
 
   return (
     <div
@@ -223,7 +230,7 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
             className={campo}
           />
           <p id={`kcal-erro-${placement}`} className="text-[#E8B4B4] text-sm mt-1.5 min-h-[20px]">
-            {kcalTexto.trim() !== "" && !kcalOk && !kcalBaixa ? "Confira as calorias informadas." : ""}
+            {kcalTexto.trim() !== "" && !kcalOk && !kcalBaixa ? "Confira as calorias informadas: até 8.000 kcal por dia." : ""}
           </p>
         </div>
         <div>
@@ -243,7 +250,7 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
             className={campo}
           />
           <p id={`peso-erro-${placement}`} className="text-[#E8B4B4] text-sm mt-1.5 min-h-[20px]">
-            {pesoTexto.trim() !== "" && !pesoOk ? "Confira o peso informado." : ""}
+            {pesoTexto.trim() !== "" && !pesoOk ? "Confira o peso informado: entre 30 e 300 kg." : ""}
           </p>
         </div>
       </div>
@@ -349,7 +356,10 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
       </fieldset>
 
       {/* ── Resultado ─────────────────────────────────────────────────── */}
-      <div aria-live="polite">
+      <p className="sr-only" aria-live="polite" aria-atomic="true" data-testid="resumo-macros">
+        {kcalBaixa ? META_MUITO_BAIXA : r && r.impossivel ? "Essa combinação não fecha." : r && cartoes ? `${cartoes.proteina.g} g de proteína, ${cartoes.carboidrato.g} g de carboidrato e ${cartoes.gordura.g} g de gordura.` : ""}
+      </p>
+      <div>
         {kcalBaixa ? (
           <div className="border border-white/20 p-6">
             <p className="text-gray-200 leading-relaxed">{META_MUITO_BAIXA}</p>
@@ -379,8 +389,8 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
             </p>
             <p className="text-gray-300 leading-relaxed mb-3">{COMBINACAO_IMPOSSIVEL}</p>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Proteína e gordura somam {formataNumero(r.proteina.kcal + r.gordura.kcal)} kcal, o que passa
-              em {formataNumero(r.excedenteKcal)} kcal a sua meta de {formataNumero(r.metaKcal)} kcal.
+              Proteína e gordura somam {formataNumero(r.proteina.kcal + r.gordura.kcal)} kcal e ultrapassam
+              a sua meta de {formataNumero(r.metaKcal)} kcal em {formataNumero(r.excedenteKcal)} kcal.
               Reduzir a referência de proteína, baixar o percentual de gordura ou revisar a meta calórica
               resolve — a escolha é sua.
             </p>
@@ -406,9 +416,9 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
 
               <ul className="grid gap-3 sm:grid-cols-3 mb-4">
                 {[
-                  { nome: "Proteína", m: r.proteina, cor: COR.proteina, chave: "proteina" as const },
-                  { nome: "Carboidratos", m: r.carboidrato, cor: COR.carboidrato, chave: "carboidrato" as const },
-                  { nome: "Gorduras", m: r.gordura, cor: COR.gordura, chave: "gordura" as const },
+                  { nome: "Proteína", m: cartoes!.proteina, cor: COR.proteina, chave: "proteina" as const },
+                  { nome: "Carboidratos", m: cartoes!.carboidrato, cor: COR.carboidrato, chave: "carboidrato" as const },
+                  { nome: "Gorduras", m: cartoes!.gordura, cor: COR.gordura, chave: "gordura" as const },
                 ].map((item) => (
                   <li key={item.nome} className="border border-white/15 p-5">
                     <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase mb-2 text-gray-400">
@@ -420,11 +430,11 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
                       {item.nome}
                     </p>
                     <p className="text-white font-bold text-4xl leading-none mb-1" style={h}>
-                      {formataNumero(item.m.gramas)}
+                      {formataNumero(item.m.g)}
                       <span className="text-lg font-normal text-gray-300"> g</span>
                     </p>
                     <p className="text-gray-400 text-sm">
-                      ≈ {formataNumero(item.m.kcal)} kcal · {Math.round(item.m.percentual)}%
+                      {formataNumero(item.m.kcal)} kcal · {item.m.pct}%
                     </p>
                   </li>
                 ))}
@@ -443,6 +453,13 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
                 <p className="text-gray-500 text-sm mt-1.5 leading-relaxed">{NOTA_ARREDONDAMENTO}</p>
               )}
             </div>
+
+            {cartoes && cartoes.carboidrato.g < CARBO_RDA_G && (
+              <p className="text-gray-300 text-sm leading-relaxed border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="aviso-carbo-baixo">
+                O carboidrato ficou em {cartoes.carboidrato.g} g, abaixo dos {CARBO_RDA_G} g por dia que o Institute of Medicine (2005)
+                usa como referência para adultos. Uma meta assim pede acompanhamento de um nutricionista.
+              </p>
+            )}
 
             <p className="text-gray-300 text-sm leading-relaxed border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>
               {NOTA_ORCAMENTO} Experimente trocar a proteína ou a gordura acima e veja o carboidrato mudar.
@@ -474,9 +491,9 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
                   <p className="text-gray-200 mb-2">Se dividisse igualmente, cada refeição teria:</p>
                   <ul className="flex flex-wrap gap-x-6 gap-y-1 mb-2">
                     {[
-                      ["Proteína", r.proteina.gramas],
-                      ["Carboidratos", r.carboidrato.gramas],
-                      ["Gorduras", r.gordura.gramas],
+                      ["Proteína", cartoes ? cartoes.proteina.g : r.proteina.gramas],
+                      ["Carboidratos", cartoes ? cartoes.carboidrato.g : r.carboidrato.gramas],
+                      ["Gorduras", cartoes ? cartoes.gordura.g : r.gordura.gramas],
                     ].map(([nome, g]) => (
                       <li key={nome as string} className="text-gray-300">
                         {nome as string}:{" "}
@@ -502,9 +519,9 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
                 Próximo passo
               </p>
               <p className="text-gray-200 text-sm leading-relaxed mb-3">
-                Seus macros estão calculados. Agora transforme os números em
-                comida de verdade: o Montinho FitChef monta um cardápio com
-                porções caseiras usando exatamente esta meta.
+                Seus macros estão calculados. Para ver como esses números ficam em
+                comida, a ferramenta FitChef do site sugere um cardápio de exemplo
+                com porções caseiras. É referência; o seu plano alimentar é com o nutricionista.
               </p>
               <Link
                 href="/ferramentas/monte-seu-cardapio"

@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** Só BreadcrumbList — nada de FAQ ou nota inventada para rich result. */
+/** BreadcrumbList e o FAQPage do FAQ visível na página; nada de nota inventada para rich result. */
 const appSchema = aplicativoSchema({
   nome: "Calculadora de 1RM",
   descricao:
@@ -246,8 +246,8 @@ export default function CalculadoraOneRMPage() {
             </h2>
             <p className="text-gray-300 leading-relaxed mb-3">
               As equações de estimativa vieram da prática de treinamento de força:{" "}
-              {FONTE_EPLEY.rotulo}, e {FONTE_BRZYCKI.rotulo}. Elas concordam bastante em séries curtas e
-              divergem conforme as repetições aumentam — por isso a faixa preferencial é até 10 repetições,
+              {FONTE_EPLEY.rotulo}, e {FONTE_BRZYCKI.rotulo}. Até 10 repetições as duas ficam próximas
+              (no máximo uns 4% de diferença) e, acima disso, se afastam. A faixa preferencial de até 10 repetições é a que o próprio Brzycki recomendou,
               e acima de 15 a ferramenta prefere orientar a usar uma carga maior a devolver um número frágil.
             </p>
             <p className="text-gray-300 leading-relaxed">

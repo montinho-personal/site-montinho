@@ -238,7 +238,7 @@ ok("zero state não mostra zeros", /Informe suas calorias e seu peso/.test(compo
  * carrega aparece em texto logo abaixo. Assim quem não distingue as cores
  * (ou usa leitor de tela) não perde nada.
  */
-ok("a barra é aria-hidden e a informação existe em texto", /aria-hidden="true"/.test(componente) && /formataNumero\(item\.m\.gramas\)/.test(componente));
+ok("a barra é aria-hidden e a informação existe em texto", /aria-hidden="true"/.test(componente) && /formataNumero\(item\.m\.g\)/.test(componente));
 ok("cada macro tem nome escrito, não só cor", /Carboidratos/.test(componente) && /Gorduras/.test(componente));
 
 console.log("\n" + "=".repeat(64) + "\nO QUE A FERRAMENTA NÃO PODE FAZER\n" + "=".repeat(64));
@@ -278,7 +278,7 @@ ok("canonical para ela mesma", /canonical: `\$\{SITE_URL\}\/ferramentas\/calcula
 ok("declara openGraph", /openGraph:/.test(pagina));
 ok("tem H1", /<h1/.test(pagina));
 ok("tem conteúdo indexável em volta", (pagina.match(/<h2/g) ?? []).length >= 5 && pagina.length > 5000);
-ok("BreadcrumbList, sem schema inventado", /BreadcrumbList/.test(paginaSemComentarios) && !/AggregateRating|"Review"|FAQPage/.test(paginaSemComentarios));
+ok("BreadcrumbList; FAQPage só do FAQ visível; sem nota inventada", /BreadcrumbList/.test(paginaSemComentarios) && !/AggregateRating|"Review"/.test(paginaSemComentarios) && (!/FAQPage/.test(paginaSemComentarios) || (/mainEntity: PERGUNTAS\.map/.test(paginaSemComentarios) && /\{PERGUNTAS\.map\(\(p\) => \(/.test(paginaSemComentarios))));
 ok("está no sitemap", fs.readFileSync("app/sitemap.ts", "utf8").includes("/ferramentas/calculadora-macros"));
 ok("está na central /ferramentas", fs.readFileSync("lib/ferramentas/catalogo.ts", "utf8").includes("/ferramentas/calculadora-macros"));
 
@@ -292,6 +292,36 @@ ok("os macros levam para a calculadora de proteína", componente.includes("/ferr
 /** Todo link interno da página precisa existir. */
 const internos = [...pagina.matchAll(/href="\/blog\/([a-z0-9-]+)"/g)].map((m) => m[1]);
 for (const s of internos) ok(`link interno aponta para artigo real: ${s}`, slugs.has(s));
+
+console.log("\nAuditoria de 15/12/2026");
+{
+  const M = require("../lib/macros") as typeof import("../lib/macros");
+  let soma100 = true, kcalBate = true;
+  for (const k of [800, 1000, 1300, 1700, 1990, 2200, 2600, 3200, 6000]) for (const kg of [31.5, 45, 62, 80, 100, 150]) for (const gp of [1.6, 2.0, 2.2]) for (const f of [20, 25, 30, 35]) {
+    const r = M.calculaMacros(k, kg, gp, f); if (r.impossivel) continue;
+    const c = M.cartoesNaTela(r);
+    if (c.proteina.pct + c.carboidrato.pct + c.gordura.pct !== 100) soma100 = false;
+    if (c.proteina.kcal !== c.proteina.g * 4 || c.gordura.kcal !== c.gordura.g * 9 || c.carboidrato.kcal !== c.carboidrato.g * 4) kcalBate = false;
+  }
+  ok("percentuais da tela sempre somam 100 (era 32 + 49 + 20 = 101)", soma100);
+  ok("kcal de cada cartão = gramas da tela × 4/4/9 (73 g de gordura = 657, não 660)", kcalBate);
+  const c = M.cartoesNaTela(M.calculaMacros(2200, 80, 2.0, 30));
+  ok("80 kg, 2.200 kcal, 2 g/kg, 30%: 160 / 225 / 73 g; 640 / 900 / 657 kcal", c.proteina.g === 160 && c.carboidrato.g === 225 && c.gordura.g === 73 && c.gordura.kcal === 657);
+  const q = M.calculaMacros(1000, 87.525, 2.0, 30);
+  ok("0,2 kcal de sobra não é 'combinação impossível' ('passa em 0 kcal')", !q.impossivel);
+  const im = M.calculaMacros(1200, 100, 2.2, 35);
+  ok("impossível de verdade: passa em 100 kcal", im.impossivel && im.excedenteKcal === 100);
+  ok("rótulos de proteína sem afirmação sem fonte", !/corte é agressivo|treina há anos/.test(Object.values(M.PARA_QUEM_PROTEINA).join(" ")) && !/Segura mais a fome/.test(Object.values(M.PARA_QUEM_GORDURA).join(" ")));
+  const comp2 = fs.readFileSync("components/macros/CalculadoraMacros.tsx", "utf8");
+  ok("peso trazido do déficit vai com vírgula (72.125 não vira 72 mil)", /String\(p\)\.replace\("\.", ","\)/.test(comp2));
+  ok("aviso 'fora da faixa' pela porcentagem da tela", /dentroDoAMDR\("carboidrato", cartoes\.carboidrato\.pct\)/.test(comp2));
+  ok("aviso de carboidrato abaixo de 130 g (IOM 2005)", /CARBO_RDA_G = 130/.test(comp2) && /data-testid="aviso-carbo-baixo"/.test(comp2));
+  ok("aria-live só no resumo", !/<div aria-live="polite">/.test(comp2) && /data-testid="resumo-macros"/.test(comp2));
+  ok("FitChef não aparece como o Montinho montando cardápio", !/o Montinho FitChef monta um cardápio/.test(comp2) && /nutricionista/.test(comp2));
+  const pos = fs.readFileSync("lib/ferramentas/pos-resultado.ts", "utf8");
+  const blocoMacros = pos.slice(pos.indexOf("  macros: {\n    padrao"), pos.indexOf("  polichinelos: {\n    padrao"));
+  ok("pós-resultado dos macros fala de treino, não de rever dieta", /treino/.test(blocoMacros) && !/rever essa meta|essa estratégia é viável|veja se essa distribuição/.test(blocoMacros));
+}
 
 console.log(falhas === 0 ? "\nTODOS OS TESTES PASSARAM\n" : `\n${falhas} TESTE(S) FALHARAM\n`);
 process.exit(falhas === 0 ? 0 : 1);

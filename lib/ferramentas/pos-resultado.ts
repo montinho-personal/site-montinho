@@ -258,19 +258,19 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     padrao: {
       interpretacao:
         "Seus macros estão estimados. Agora a pergunta é outra: dá para sustentar isso na sua semana real — com trabalho, fome e treino?",
-      pedido: "Queria ajuda para saber se essa estratégia é viável na minha rotina.",
+      pedido: "Fiz a conta dos macros e queria ajuda com o treino que acompanha essa fase.",
     },
     fora_amdr: {
       interpretacao:
-        "A distribuição saiu da faixa de referência para algum macro. Não é erro — é sinal de que a proteína ou a gordura que você escolheu pesam muito na meta.",
-      pergunta: "Quer que eu veja se essa distribuição faz sentido?",
-      pedido: "A distribuição saiu da faixa de referência e queria entender se faz sentido para mim.",
+        "A distribuição saiu da faixa de referência para algum macro, para cima ou para baixo. Não é erro: é sinal de que a proteína ou a gordura escolhidas pesam muito, ou pouco, perto da meta.",
+      pergunta: "A distribuição é com o nutricionista; quer ajuda com o treino dessa fase?",
+      pedido: "Meus macros saíram da faixa de referência; vou ver com o nutricionista e queria ajuda com o treino.",
     },
     impossivel: {
       interpretacao:
         "Proteína e gordura somadas já passam da meta calórica. A conta não fecha — e isso costuma indicar que a meta está baixa demais, não que os macros estão errados.",
-      pergunta: "Quer que eu te ajude a rever essa meta?",
-      pedido: "A conta dos macros não fechou com a minha meta e queria ajuda para rever.",
+      pergunta: "A meta calórica é com o nutricionista; quer ajuda com o treino dessa fase?",
+      pedido: "A conta dos macros não fechou com a minha meta; vou rever com o nutricionista e queria ajuda com o treino.",
     },
   },
   polichinelos: {

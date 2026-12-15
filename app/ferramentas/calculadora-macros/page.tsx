@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** Só BreadcrumbList — nada de FAQ ou nota inventada para rich result. */
+/** BreadcrumbList e o FAQPage do FAQ visível na página; nada de nota inventada para rich result. */
 const appSchema = aplicativoSchema({
   nome: "Calculadora de Macros",
   descricao:
@@ -81,7 +81,7 @@ const PERGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "Como transformar os macros em alimentos?",
-    a: "Use a tabela de alimentos para ver proteína, carboidrato e gordura por porção, ou o Montinho FitChef para montar o cardápio do dia dentro da meta.",
+    a: "Use a tabela de alimentos para ver proteína, carboidrato e gordura por porção, ou a ferramenta FitChef do site para ver um cardápio de exemplo dentro da meta. O plano alimentar de verdade é com o nutricionista.",
   },
   {
     q: "A calculadora de macros é gratuita?",
