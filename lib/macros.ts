@@ -117,15 +117,15 @@ export const PERCENTUAIS_GORDURA = [20, 25, 30, 35] as const;
  */
 export const PARA_QUEM_PROTEINA: Record<string, string> = {
   eficaz: "Se você treina e quer o básico bem feito",
-  pratica: "Se você está emagrecendo ou quer margem de sobra",
-  superior: "Se o corte é agressivo ou você já treina há anos",
+  pratica: "Meio da faixa de Morton (2018); margem de sobra",
+  superior: "Ponta de cima da faixa de Morton (2018)",
 };
 
 export const PARA_QUEM_GORDURA: Record<number, string> = {
   20: "Sobra mais carboidrato para treinar pesado",
   25: "Meio-termo entre energia e saciedade",
   30: "Confortável para a maioria das pessoas",
-  35: "Segura mais a fome ao longo do dia",
+  35: "Mais espaço para alimentos com gordura, menos carboidrato",
 };
 
 /**
@@ -205,7 +205,8 @@ export function calculaMacros(
   const c = calculaCarboidrato(metaKcal, p.kcal, g.kcal);
 
   const pct = (kcal: number) => (metaKcal > 0 ? (kcal / metaKcal) * 100 : 0);
-  const impossivel = c.kcal < 0;
+  /* Meio kcal de sobra é arredondamento, não combinação impossível ("passa em 0 kcal"). */
+  const impossivel = c.kcal < -0.5;
 
   const proteina: Macro = { gramas: p.gramas, kcal: p.kcal, percentual: pct(p.kcal) };
   const gordura: Macro = { gramas: g.gramas, kcal: g.kcal, percentual: pct(g.kcal) };
@@ -232,7 +233,30 @@ export function calculaMacros(
     totalArredondado,
     metaKcal,
     impossivel,
-    excedenteKcal: impossivel ? -c.kcal : 0,
+    excedenteKcal: impossivel ? Math.max(1, Math.round(-c.kcal)) : 0,
+  };
+}
+
+/**
+ * O que cada cartão mostra, fechando com o que a pessoa vê: kcal = gramas
+ * arredondados × 4/4/9, e percentuais que somam 100 (maior resto).
+ * Auditoria de 15/12/2026: 73 g de gordura apareciam como 660 kcal (são 657)
+ * e 32% + 49% + 20% somavam 101%.
+ */
+export function cartoesNaTela(r: ResultadoMacros): { proteina: { g: number; kcal: number; pct: number }; carboidrato: { g: number; kcal: number; pct: number }; gordura: { g: number; kcal: number; pct: number } } {
+  const g = { proteina: Math.round(r.proteina.gramas), carboidrato: Math.max(0, Math.round(r.carboidrato.gramas)), gordura: Math.round(r.gordura.gramas) };
+  const kcal = { proteina: g.proteina * KCAL_POR_G_PROTEINA, carboidrato: g.carboidrato * KCAL_POR_G_CARBO, gordura: g.gordura * KCAL_POR_G_GORDURA };
+  const total = kcal.proteina + kcal.carboidrato + kcal.gordura;
+  const chaves = ["proteina", "carboidrato", "gordura"] as const;
+  const bruto = chaves.map((k) => (total > 0 ? (kcal[k] / total) * 100 : 0));
+  const base = bruto.map(Math.floor);
+  let falta = total > 0 ? 100 - base.reduce((a, b) => a + b, 0) : 0;
+  const ordem = bruto.map((v, i) => ({ i, resto: v - Math.floor(v) })).sort((a, b) => b.resto - a.resto);
+  for (const { i } of ordem) { if (falta <= 0) break; base[i]++; falta--; }
+  return {
+    proteina: { g: g.proteina, kcal: kcal.proteina, pct: base[0] },
+    carboidrato: { g: g.carboidrato, kcal: kcal.carboidrato, pct: base[1] },
+    gordura: { g: g.gordura, kcal: kcal.gordura, pct: base[2] },
   };
 }
 
@@ -311,7 +335,7 @@ export const DISCLAIMER =
   "Esta calculadora oferece referências educacionais e não substitui avaliação nutricional individual. Necessidades variam conforme saúde, objetivo, rotina, composição corporal e treinamento.";
 
 export const DISCLAIMER_ESPECIAL =
-  "Pessoas com condições de saúde específicas, gestantes, lactantes e menores de idade devem receber orientação individual de profissional habilitado.";
+  "Pessoas com condições de saúde específicas, gestantes, lactantes e menores de idade devem receber orientação individual de um nutricionista.";
 
 // ─── Onde a calculadora aparece ──────────────────────────────────────────────
 

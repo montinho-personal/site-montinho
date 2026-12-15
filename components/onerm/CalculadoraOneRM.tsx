@@ -116,7 +116,8 @@ export default function CalculadoraOneRM({
 
   /** Carga-alvo do percentual escolhido, e a versão que dá para carregar. */
   const alvo = umRM !== null && pctEscolhido !== null ? cargaDoPercentual(umRM, pctEscolhido) : null;
-  const alvoPratico = alvo !== null ? arredondaParaIncremento(alvo, incremento) : null;
+  /* Carga menor que o menor incremento (1 kg × 60% com passo de 2,5) virava "0 kg": mostra a exata. */
+  const alvoPratico = alvo !== null ? (arredondaParaIncremento(alvo, incremento) > 0 ? arredondaParaIncremento(alvo, incremento) : alvo) : null;
 
   const montagem = useMemo(() => {
     if (alvoPratico === null || barraFinal === null || equipamento !== "barra") return null;
@@ -227,7 +228,7 @@ export default function CalculadoraOneRM({
             className={campo}
           />
           <p id={`carga-erro-${placement}`} className="text-[#E8B4B4] text-sm mt-1.5 min-h-[20px]">
-            {cargaTexto.trim() !== "" && !cargaOk ? "Confira a carga informada." : ""}
+            {cargaTexto.trim() !== "" && !cargaOk ? `Informe uma carga entre ${CARGA_MIN} e ${CARGA_MAX} kg (sem ponto de milhar).` : ""}
           </p>
         </div>
         <div>
@@ -281,7 +282,8 @@ export default function CalculadoraOneRM({
       </div>
 
       {/* ── Resultado ─────────────────────────────────────────────────── */}
-      <div aria-live="polite">
+      <p className="sr-only" aria-live="polite" aria-atomic="true" data-testid="resumo-1rm">{umRM !== null && !repsDemais ? `1RM estimado: cerca de ${arredondaKg(umRM)} kg` : ""}</p>
+      <div>
         {repsDemais ? (
           <div className="border border-white/20 p-6">
             <p className="text-gray-200 leading-relaxed">{ORIENTACAO_REPS_DEMAIS}</p>
@@ -593,10 +595,14 @@ export default function CalculadoraOneRM({
                   </p>
                   <div className="border border-white/15 p-4 font-mono text-sm text-gray-300 space-y-1 overflow-x-auto">
                     <p>1RM = carga × (1 + reps ÷ 30)</p>
-                    <p>
-                      {formataKg(carga!)} × (1 + {reps} ÷ 30) ={" "}
-                      <span className="text-white">≈ {arredondaKg(umRM)} kg</span>
-                    </p>
+                    {reps === 1 ? (
+                      <p>Com 1 repetição, o 1RM é a própria carga: <span className="text-white">{formataKg(carga!)} kg</span></p>
+                    ) : (
+                      <p>
+                        {formataKg(carga!)} × (1 + {reps} ÷ 30) ={" "}
+                        <span className="text-white">≈ {arredondaKg(umRM)} kg</span>
+                      </p>
+                    )}
                   </div>
                   <p className="text-gray-300 text-sm leading-relaxed">
                     Existem outras equações, e elas discordam um pouco entre si. A de{" "}
@@ -711,8 +717,9 @@ function MontagemCard({
         {titulo}
       </p>
       <p className="text-gray-400 text-sm mb-1">Barra de {formataKg(barra)} kg</p>
-      <p className="text-gray-300 text-sm mb-2">Cada lado:</p>
+      <p className="text-gray-300 text-sm mb-2">{montagem.anilhas.length === 0 ? "Sem anilhas:" : "Cada lado:"}</p>
       <p className="text-white font-bold text-2xl leading-tight mb-3" style={h}>
+        {montagem.anilhas.length === 0 && "Só a barra"}
         {montagem.anilhas.map((a, i) => (
           <span key={a.peso}>
             {i > 0 && <span className="text-gray-500 font-normal"> + </span>}

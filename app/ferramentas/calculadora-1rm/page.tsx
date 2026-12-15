@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** Só BreadcrumbList — nada de FAQ ou nota inventada para rich result. */
+/** BreadcrumbList e o FAQPage do FAQ visível na página; nada de nota inventada para rich result. */
 const appSchema = aplicativoSchema({
   nome: "Calculadora de 1RM",
   descricao:

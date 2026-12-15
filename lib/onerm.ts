@@ -55,7 +55,10 @@ export const REPS_AVISO = 11;
 
 /** Normaliza a digitação brasileira: "80", "80,5" e "80.5". */
 export function normalizaCarga(texto: string): number | null {
-  const limpo = texto.trim().replace(",", ".");
+  const t = texto.trim();
+  /* "1.000" e "1,000": no Brasil é mil, não 1 kg. Ambíguo: recusa (auditoria de 15/12/2026). */
+  if (/^\d{1,3}[.,]\d{3}$/.test(t)) return null;
+  const limpo = t.replace(",", ".");
   if (!/^\d+(\.\d+)?$/.test(limpo)) return null;
   const n = Number(limpo);
   return Number.isFinite(n) && n > 0 ? n : null;
@@ -233,6 +236,8 @@ export function calculaMontagem(
   const vazio: ResultadoMontagem = { exata: null, abaixo: null, acima: null, abaixoDaBarra: false };
 
   if (cargaAlvo < pesoBarra) return { ...vazio, abaixoDaBarra: true };
+  /* Alvo igual à barra: a resposta é a barra sozinha, com ou sem anilhas marcadas. */
+  if (Math.round(((cargaAlvo - pesoBarra) / 2) * 4) === 0) return { ...vazio, exata: { anilhas: [], pesoLado: 0, total: pesoBarra } };
   if (anilhasDisponiveis.length === 0) return vazio;
 
   const U = 4; // unidades por kg (0,25 kg)
@@ -257,11 +262,12 @@ export function calculaMontagem(
      * MAX_POR_DENOMINACAO vezes por lado. Percorremos de trás para a frente
      * por cópia para não usar a mesma anilha mais vezes do que o permitido.
      */
+    /* Cada passada de trás para a frente acrescenta no máximo UMA anilha deste
+       tamanho; MAX_POR_DENOMINACAO passadas = até 8 dela. (Antes o limite de 8
+       valia para o lado inteiro: 6×20 + 15 + 2,5 + 1,25 = 9 anilhas não montava.) */
     for (let c = 0; c < MAX_POR_DENOMINACAO; c++) {
       for (let s = tetoU; s >= passo; s--) {
-        if (minPlates[s - passo] === c && minPlates[s] > c + 1) {
-          minPlates[s] = c + 1;
-        }
+        if (minPlates[s - passo] + 1 < minPlates[s]) minPlates[s] = minPlates[s - passo] + 1;
       }
     }
   }
