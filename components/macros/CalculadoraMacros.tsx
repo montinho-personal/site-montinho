@@ -491,9 +491,9 @@ export default function CalculadoraMacros({ placement }: { placement: string }) 
                   <p className="text-gray-200 mb-2">Se dividisse igualmente, cada refeição teria:</p>
                   <ul className="flex flex-wrap gap-x-6 gap-y-1 mb-2">
                     {[
-                      ["Proteína", r.proteina.gramas],
-                      ["Carboidratos", r.carboidrato.gramas],
-                      ["Gorduras", r.gordura.gramas],
+                      ["Proteína", cartoes ? cartoes.proteina.g : r.proteina.gramas],
+                      ["Carboidratos", cartoes ? cartoes.carboidrato.g : r.carboidrato.gramas],
+                      ["Gorduras", cartoes ? cartoes.gordura.g : r.gordura.gramas],
                     ].map(([nome, g]) => (
                       <li key={nome as string} className="text-gray-300">
                         {nome as string}:{" "}

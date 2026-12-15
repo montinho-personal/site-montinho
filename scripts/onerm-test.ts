@@ -250,7 +250,7 @@ ok("campos de entrada ainda maiores no mobile", /min-h-\[56px\]/.test(componente
 ok("seleção não depende só de cor", /✓/.test(componente));
 ok(
   "erro amigável, sem grito",
-  /Confira a carga informada|Informe quantas repetições/.test(componente) && !/ERRO|INVÁLIDO!|422/.test(componente)
+  /Informe uma carga entre/.test(componente) && /Use um número inteiro de repetições/.test(componente) && !/ERRO|INVÁLIDO!|422/.test(componente)
 );
 ok("zero state não mostra 1RM = 0", /Informe uma carga e o número/.test(componente) && !/1RM = 0/.test(componente));
 ok("o input do peso de barra personalizado tem rótulo acessível", /sr-only[^>]*>\s*Peso da barra/.test(componente));

@@ -323,7 +323,7 @@ export const NOTA_REFEICOES =
   "Você não precisa dividir os macros igualmente em todas as refeições. Essa visualização serve só para dar noção de quantidade.";
 
 export const NOTA_AMDR_FORA =
-  "Sua distribuição fica fora da faixa populacional de referência em pelo menos um macro. Isso é comum quando a proteína é definida em g/kg por quem treina, e não indica erro — é só um contexto a mais.";
+  "Sua distribuição fica fora da faixa populacional de referência em pelo menos um macro. Isso é comum quando a proteína é definida em g/kg (sobe muito com meta baixa ou cai abaixo de 10% com peso baixo), e não indica erro — é só um contexto a mais.";
 
 export const COMBINACAO_IMPOSSIVEL =
   "A quantidade de proteína e gordura selecionada já ultrapassa sua meta calórica. Ajuste uma das opções antes de continuar.";

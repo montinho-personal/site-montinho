@@ -262,7 +262,7 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     },
     fora_amdr: {
       interpretacao:
-        "A distribuição saiu da faixa de referência para algum macro. Não é erro — é sinal de que a proteína ou a gordura que você escolheu pesam muito na meta.",
+        "A distribuição saiu da faixa de referência para algum macro, para cima ou para baixo. Não é erro: é sinal de que a proteína ou a gordura escolhidas pesam muito, ou pouco, perto da meta.",
       pergunta: "A distribuição é com o nutricionista; quer ajuda com o treino dessa fase?",
       pedido: "Meus macros saíram da faixa de referência; vou ver com o nutricionista e queria ajuda com o treino.",
     },

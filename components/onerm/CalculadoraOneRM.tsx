@@ -30,6 +30,7 @@ import {
   PERCENTUAIS,
   PERCENTUAIS_RAPIDOS,
   REPS_AVISO,
+  REPS_MIN,
   REPS_MAX,
   type Equipamento,
   arredondaKg,
@@ -248,7 +249,7 @@ export default function CalculadoraOneRM({
             className={campo}
           />
           <p id={`reps-erro-${placement}`} className="text-[#E8B4B4] text-sm mt-1.5 min-h-[20px]">
-            {repsTexto.trim() !== "" && !repsPreenchido ? "Informe quantas repetições você realizou." : ""}
+            {repsTexto.trim() !== "" && !repsPreenchido ? `Use um número inteiro de repetições, de ${REPS_MIN} a ${REPS_MAX}.` : ""}
           </p>
         </div>
       </div>
@@ -571,7 +572,9 @@ export default function CalculadoraOneRM({
                     <p className="text-gray-400 text-sm leading-relaxed">
                       {equipamento === "halteres"
                         ? "Em halteres, a carga acima corresponde ao mesmo formato que você informou lá em cima — se você digitou o peso de um halter, o alvo também é por halter."
-                        : "Em máquina, use o valor mais próximo disponível na placa."}
+                        : equipamento === "maquina"
+                          ? "Em máquina, use o valor mais próximo disponível na placa."
+                          : "Use o valor mais próximo que der para montar no equipamento que você tiver."}
                     </p>
                   )}
                 </div>
