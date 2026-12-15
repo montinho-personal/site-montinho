@@ -320,6 +320,11 @@ export default function CalculadoraOneRM({
                   {AVISO_MUITAS_REPS}
                 </p>
               )}
+              {/terra/i.test(exercicio) && (
+                <p className="text-gray-300 text-sm leading-relaxed mt-3 border-l-2 border-[#BA9E50] pl-3" data-testid="nota-terra">
+                  No levantamento terra, LeSuer e colegas (1997) viram as equações de estimativa subestimarem o 1RM real. O seu pode estar um pouco acima deste número.
+                </p>
+              )}
             </div>
 
             <p className="text-gray-400 text-sm leading-relaxed">{NOTA_NAO_TENTE}</p>
@@ -608,8 +613,8 @@ export default function CalculadoraOneRM({
                     Existem outras equações, e elas discordam um pouco entre si. A de{" "}
                     {FONTE_BRZYCKI.rotuloCurto} daria{" "}
                     <strong className="text-white">≈ {arredondaKg(brzycki1RM(carga!, reps!))} kg</strong> para a
-                    mesma série. Mostramos uma só como resultado principal, e não fazemos média das duas —
-                    média de estimativas não é uma estimativa melhor.
+                    mesma série. Mostramos uma só como resultado principal, e não fazemos média das duas:
+                    preferimos uma equação só, para o número ser rastreável.
                   </p>
                   <p className="text-gray-400 text-sm leading-relaxed">{NOTA_PROXIMIDADE_FALHA}</p>
                   <p className="text-gray-400 text-sm leading-relaxed">

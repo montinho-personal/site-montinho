@@ -340,6 +340,9 @@ console.log("\nAuditoria de 15/12/2026");
   ok("carga-alvo nunca '0 kg'", /arredondaParaIncremento\(alvo, incremento\) > 0 \?/.test(comp));
   ok("'Só a barra' no cartão de montagem", /"Só a barra"/.test(comp));
   ok("aria-live só no resumo", !/<div aria-live="polite">/.test(comp) && /data-testid="resumo-1rm"/.test(comp));
+  ok("nota do terra (LeSuer 1997) quando o exercício é terra", /data-testid="nota-terra"/.test(comp));
+  ok("sem 'média de estimativas não é melhor' (opinião sem fonte)", !/média de estimativas não é uma estimativa melhor/.test(comp));
+  ok("faixa de 10 repetições atribuída a Brzycki, sem 'concordam em séries curtas'", !/concordam bastante em séries curtas/.test(fs.readFileSync("app/ferramentas/calculadora-1rm/page.tsx", "utf8")));
   ok("erro da carga diz os limites", /Informe uma carga entre \$\{CARGA_MIN\} e \$\{CARGA_MAX\} kg/.test(comp));
 }
 
