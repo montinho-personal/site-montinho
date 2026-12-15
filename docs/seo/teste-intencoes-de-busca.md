@@ -2713,3 +2713,24 @@ Evidência: `docs/seo/serp/treino-upper-lower-superior-inferior-2026-12-14.json`
 **Ficou de fora e vale pauta:** nada. "pdf" não cabe (o site não publica PDF); "Pacholok" é pessoa; "reddit" é fórum.
 
 **Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.
+
+## 2026-12-15 (rotina diária) — Revisão de `caminhada-na-esteira-inclinada` (escolhido pelo Search Console)
+
+Fila de revisões vazia; escolhido pelo Search Console (28 dias até 12/12): 4.308 impressões, 14 cliques, CTR 0,32%, posição 13,2. Sem pesquisa do SerpApi antes.
+
+Evidência: `docs/seo/serp/caminhada-na-esteira-inclinada-2026-12-15.json` (SerpApi, celular, São Paulo, busca "caminhada na esteira inclinada" e autocompletar; 2 da cota).
+
+- Formato: vídeos curtos e reels no topo; orgânicos de Instagram, TreinoAI, Veja Saúde, Vogue, UOL e Welltrainer. O site não aparece entre os 6 primeiros do celular. Texto concorre com vídeo.
+- Autocompletar: ✅ emagrece, fazer, calorias, benefícios, com inclinação (já cobertos); ✅ "corrida na esteira ou caminhada inclinada" (FAQ nova com a conta).
+- PAA: ✅ "Qual a vantagem de caminhar na esteira inclinada?" (seção existente); ✅ "Quantos minutos de esteira inclinada por dia?" (FAQ nova); ✅ "Qual a inclinação ideal para caminhada na esteira?" (FAQ nova); ✅ "O que emagrece mais, corrida ou caminhada inclinada?" (FAQ nova: 320 contra 315 kcal em 30 min para 70 kg).
+- Outras pesquisas: ✅ queima mais calorias, benefícios, glúteo, quanto tempo, 30 minutos queima quantas calorias, 12 3 30, ou escada, ou corrida (já cobertos ou FAQ nova); ✅ perder barriga, engrossar as pernas, pode correr (seção e FAQs novas); ❌ HIIT na esteira inclinada (cabe nos artigos de HIIT; vai para a seção 2 da pauta).
+- Visão de IA: um parágrafo (mais esforço e glúteos/posteriores sem o impacto do trote, cita o 12-3-30), lista de vantagens e "como fazer com segurança" (não segurar no apoio). Cita Veja Saúde, TreinoAI, Welltrainer, Instagram e YouTube. O artigo responde o mesmo, com o número da calculadora.
+- Quem ranqueia: Instagram, TreinoAI, Veja Saúde, Vogue, UOL, Welltrainer. Os dois primeiros citam um estudo de 2025 do International Journal of Exercise Science (caminhada inclinada x corrida); não achei o artigo no PubMed, então não entrou.
+
+**Mudou no texto (e por quê):** 6 FAQs novas (minutos por dia, inclinação ideal, corrida x inclinada, perder barriga, engrossar pernas, correr inclinado) e seção "Esteira inclinada perde barriga ou engrossa as pernas?". Correções: FAQ "12-3-30 funciona" duplicada (com e sem acento) e as FAQs antigas sem acento; "200 a 350 kcal" contradizia a conta do próprio artigo (275 a 415 kcal para 60 a 90 kg); o CTA prometia "estratégia alimentar realista" na consultoria (regra: o Montinho não passa dieta), agora diz treino e manda a alimentação para o nutricionista. updatedAt 15/12.
+
+**Título e descrição:** proposta enviada (a descrição atual está sem acento e o título não tem a busca principal).
+
+**Ficou de fora e vale pauta:** nada novo. HIIT na esteira inclinada vira seção ou FAQ de `hiit-funciona`.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.
