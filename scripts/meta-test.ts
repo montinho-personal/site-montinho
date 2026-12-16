@@ -143,12 +143,34 @@ ok("aria-live", /aria-live="polite"/.test(comp));
 ok("o evento leva o veredito, nunca o peso", /verdict: veredito \?\? "sem_meta"/.test(comp) && !/trackEvent\([^)]*peso/.test(comp));
 /* A data vem do cliente: no HTML estático, "hoje" seria a data do build. */
 ok("a data de hoje é calculada no cliente", /useEffect\([\s\S]{0,400}new Date\(\)/.test(comp));
-ok("a data do fim do ano já vem preenchida", /paraISO\(fimDoAno\(d\)\)/.test(comp));
+ok("a data padrão já vem preenchida (fim do ano, ou 12 semanas quando o ano acaba em menos de 2)", /paraISO\(dataPadrao\(d\)\)/.test(comp));
 const tool = readFileSync("app/ferramentas/meta-de-peso/page.tsx", "utf8");
 ok("um H1", (tool.match(/<h1[\s>]/g) ?? []).length === 1);
 ok("duas tabelas em HTML", (tool.match(/<table/g) ?? []).length >= 2);
 ok("manda para o déficit, que é o passo seguinte", /calculadora-deficit-calorico/.test(tool) && /calculadora-deficit-calorico/.test(comp));
 ok("diz que a projeção não é promessa", /projeção, não uma promessa/i.test(readFileSync("lib/meta.ts", "utf8")) && /NOTA_ESTIMATIVA/.test(tool + comp));
+
+console.log("\nAuditoria de 16/12/2026");
+{
+  const M = require("../lib/meta") as typeof import("../lib/meta");
+  ok("meta acima de 25% não ganha prazo ('caberia em 51 semanas')", M.semanasPara(100, 40) === null && M.semanasPara(100, 59) === null);
+  let consistente = true;
+  for (const p of [35, 60, 80, 100, 150, 300]) for (let m = 0.5; m <= p * 0.25; m += 0.5) { const s = M.semanasPara(p, m); if (s !== null && (s > M.SEMANAS_MAX || M.calcula(p, s).noTeto && M.calcula(p, s).perda.max < m)) consistente = false; }
+  ok("prazo sugerido sempre dentro de 52 semanas e da conta", consistente);
+  ok("meta válida: de 0,5 kg a 25% do peso", !M.metaValida(0.04, 80) && M.metaValida(0.5, 80) && M.metaValida(20, 80) && !M.metaValida(21, 80));
+  const h = new Date(2026, 11, 20);
+  ok("20/12: data padrão 12 semanas à frente (o fim do ano está a 11 dias)", M.semanasAte(h, M.dataPadrao(h)) === 12);
+  ok("10/12: data padrão no fim do ano", M.dataPadrao(new Date(2026, 11, 10)).getMonth() === 11 && M.dataPadrao(new Date(2026, 11, 10)).getDate() === 31);
+  ok("14 dias = 2 semanas (sem perder dia no horário de verão)", M.semanasAte(new Date(2026, 2, 1), new Date(2026, 2, 15)) === 2);
+  ok("texto do limite é 'mais de um ano' (52 semanas)", /Mais de um ano/.test(comp) && !/Mais de dois anos/.test(comp));
+  ok("no teto, some o cartão 'por semana' (média do número cortado)", /\{!resultado\.noTeto && <div className="border border-white\/15 p-5">/.test(comp));
+  ok("peso final baixo ganha aviso de IMC 18,5 (40 kg com meta de 20 não passa em silêncio)", /PESO_FINAL_ALERTA = 55/.test(comp) && /data-testid="aviso-peso-baixo"/.test(comp));
+  ok("sem 'Os 1,0 kg cabem' e sem 'sem pagar em músculo'", !/Os \{formataKg\(meta\)\}/.test(comp) && !/sem\s+pagar em músculo/.test(comp));
+  ok("data passada tem mensagem própria", /Essa data já passou/.test(comp));
+  const pag = readFileSync("app/ferramentas/meta-de-peso/page.tsx", "utf8");
+  ok("texto sem 'dezembro/outubro/setembro' que envelhece e sem conta falsa de 2% abandonado", !/descobrir em dezembro|em setembro|outubro e o réveillon|entrega mais que um de/.test(pag));
+  ok("aria-live só no resumo", /data-testid="resumo-meta"/.test(comp) && !/<div aria-live="polite">/.test(comp));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

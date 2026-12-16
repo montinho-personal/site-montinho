@@ -392,6 +392,11 @@ export const FAIXAS_SUPERAVIT: FaixaDeficit[] = [
 ];
 
 /** Ingestão estimada para um percentual de superávit sobre o gasto. */
+/** A meta de uma faixa inteira: ponta de baixo do percentual menor até a de cima do maior. */
+export function metaDaFaixa(tdee: { min: number; max: number }, f: { percentualMin: number; percentualMax: number }): { min: number; max: number } {
+  return { min: aplicaSuperavit(tdee, f.percentualMin).min, max: aplicaSuperavit(tdee, f.percentualMax).max };
+}
+
 export function aplicaSuperavit(tdee: Faixa, percentual: number): Faixa {
   const k = 1 + percentual / 100;
   return { min: tdee.min * k, max: tdee.max * k };

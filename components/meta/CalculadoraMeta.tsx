@@ -30,6 +30,8 @@ import {
   semanasAte,
   semanasPara,
   semanasValidas,
+  dataPadrao,
+  metaValida,
 } from "@/lib/meta";
 
 /**
@@ -60,6 +62,9 @@ const campo =
   "bg-black border border-white/25 focus:border-[#BA9E50] text-white text-2xl font-bold px-4 py-3 outline-none transition-colors";
 const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: d });
 
+/** Peso final abaixo disto ganha o aviso de IMC (sem altura, a calculadora não sabe). */
+const PESO_FINAL_ALERTA = 55;
+
 export default function CalculadoraMeta({ placement }: { placement: string }) {
   /* A data de hoje é do cliente: fixá-la no servidor faria o prazo envelhecer com o cache. */
   const [hoje, setHoje] = useState<Date | null>(null);
@@ -83,7 +88,7 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
       const d = new Date();
       d.setHours(0, 0, 0, 0);
       setHoje(d);
-      setDataTexto(paraISO(fimDoAno(d)));
+      setDataTexto(paraISO(dataPadrao(d)));
     });
     return () => cancelAnimationFrame(id);
   }, []);
@@ -94,7 +99,7 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
   const semanas = hoje && alvo ? semanasAte(hoje, alvo) : 0;
   const prazoOk = semanasValidas(semanas);
   const meta = parseNumero(metaTexto);
-  const metaOk = meta !== null && meta > 0 && pesoOk && meta < peso * 0.6;
+  const metaOk = pesoOk && metaValida(meta, peso);
 
   const resultado = pesoOk && prazoOk ? calcula(peso, semanas) : null;
   /* null quando a meta é grande demais para um horizonte que signifique algo. */
@@ -159,7 +164,7 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
         </div>
         <div>
           <label htmlFor={idc("data")} className="block text-gray-300 text-sm font-medium mb-2">Até quando?</label>
-          <input id={idc("data")} type="date" value={dataTexto} min={hoje ? paraISO(hoje) : undefined}
+          <input id={idc("data")} type="date" value={dataTexto} min={hoje ? paraISO(hoje) : undefined} max={hoje ? paraISO(new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + SEMANAS_MAX * 7)) : undefined}
             onChange={(e) => { setDataTexto(e.target.value); trackEvent("goal_date_changed", { placement }); }}
             className={`${campo} text-lg w-full sm:w-48`} aria-describedby={idc("data-ajuda")} />
           <p id={idc("data-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
@@ -168,9 +173,11 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
               : !alvo
                 ? "Escolha uma data."
                 : semanas < SEMANAS_MIN
-                  ? "Faltam menos de duas semanas — não há o que planejar nesse prazo."
+                  ? alvo.getTime() <= hoje.getTime()
+                    ? "Essa data já passou. Escolha uma data a partir de duas semanas para a frente."
+                    : "Faltam menos de duas semanas — não há o que planejar nesse prazo."
                   : semanas > SEMANAS_MAX
-                    ? "Mais de dois anos: para um prazo assim, a conta que ajuda é outra."
+                    ? "Mais de um ano: para um prazo assim, a conta que ajuda é outra."
                     : `${formataSemanas(semanas)} até ${formataData(alvo)}.`}
           </p>
         </div>
@@ -189,12 +196,15 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
           {metaTexto.trim() === ""
             ? "Se preencher, a calculadora diz se esse número cabe no prazo — e, se não couber, em quanto tempo caberia."
             : !metaOk && pesoOk
-              ? "Confira o número: a meta precisa ser positiva e menor que 60% do seu peso."
+              ? `Confira o número: a meta vai de 0,5 kg até ${Math.round(PERDA_MAX_FRACAO * 100)}% do seu peso.`
               : ""}
         </p>
       </div>
 
-      <div aria-live="polite">
+      <p className="sr-only" aria-live="polite" aria-atomic="true" data-testid="resumo-meta">
+        {resultado ? `Dá para perder ${formataFaixaKg(resultado.perda)} em ${formataSemanas(resultado.semanas)}.` : ""}
+      </p>
+      <div>
         {resultado && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Sua projeção</p>
@@ -212,13 +222,13 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
                 </p>
                 <p className="text-gray-400 text-sm mt-1">em {formataSemanas(resultado.semanas)}</p>
               </div>
-              <div className="border border-white/15 p-5">
+              {!resultado.noTeto && <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Por semana</p>
                 <p className="text-white font-bold text-2xl sm:text-3xl leading-none" style={h}>
                   {fmt(resultado.porSemana.min, 2)} a {fmt(resultado.porSemana.max, 2)} kg
                 </p>
                 <p className="text-gray-400 text-sm mt-1">déficit de {Math.round(resultado.deficitDiario.min)} a {Math.round(resultado.deficitDiario.max)} kcal/dia</p>
-              </div>
+              </div>}
             </div>
 
             {/* O veredito da meta: a parte que pode dizer não. */}
@@ -226,27 +236,27 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
               <div className="mb-5 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>
                 {veredito === "cabe" ? (
                   <p className="text-gray-300 leading-relaxed">
-                    <strong className="text-white">Os {formataKg(meta)} cabem no prazo.</strong> Eles ficam dentro da faixa
-                    segura, o que significa que dá para chegar lá sem apertar o ritmo além do que o corpo sustenta — e sem
-                    pagar em músculo.
+                    <strong className="text-white">A meta de {formataKg(meta)} cabe no prazo.</strong> Ela fica dentro da faixa
+                    segura, o que significa que dá para chegar lá sem apertar o ritmo além do que o corpo sustenta, com
+                    menos risco de perder músculo.
                   </p>
                 ) : veredito === "apertado" ? (
                   <>
                     <p className="text-gray-300 leading-relaxed mb-2">
-                      <strong className="text-white">Os {formataKg(meta)} ficam apertados.</strong> A faixa segura para{" "}
+                      <strong className="text-white">A meta de {formataKg(meta)} fica apertada.</strong> A faixa segura para{" "}
                       {formataSemanas(resultado.semanas)} vai até {formataKg(resultado.perda.max)}; a sua meta pede um ritmo
                       acima disso.
                     </p>
                     <p className="text-gray-300 leading-relaxed">
                       Dá para chegar perto
-                      {semanasNecessarias !== null ? ` — e com ${formataSemanas(semanasNecessarias)} o número caberia com folga` : ""}
+                      {semanasNecessarias !== null ? ` — e com ${formataSemanas(semanasNecessarias)}, no ritmo mais alto da faixa segura, o número caberia` : ""}
                       . {NOTA_MUSCULO}
                     </p>
                   </>
                 ) : (
                   <>
                     <p className="text-gray-300 leading-relaxed mb-2">
-                      <strong className="text-white">Os {formataKg(meta)} não cabem em {formataSemanas(resultado.semanas)}.</strong>{" "}
+                      <strong className="text-white">A meta de {formataKg(meta)} não cabe em {formataSemanas(resultado.semanas)}.</strong>{" "}
                       A faixa segura para esse prazo vai até {formataKg(resultado.perda.max)}, e forçar a diferença custaria
                       músculo e quase sempre termina em reganho.
                     </p>
@@ -261,6 +271,15 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
               </div>
             )}
 
+            {/* Sem altura não há IMC; peso final baixo ganha aviso (auditoria de 16/12/2026:
+                40 kg com meta de 20 kg recebia "caberia em 69 semanas"). */}
+            {(resultado.pesoFinal.min < PESO_FINAL_ALERTA || (metaOk && meta !== null && resultado.pesoAtual - meta < PESO_FINAL_ALERTA)) && (
+              <p className="text-white leading-relaxed mb-5 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="aviso-peso-baixo">
+                Sem a sua altura, a calculadora não sabe se esse peso final é saudável. Pela referência da OMS, o peso
+                saudável começa no IMC 18,5: cerca de 47 kg para quem tem 1,60 m e 53 kg para 1,70 m. Antes de mirar
+                um número abaixo disso, converse com um médico ou nutricionista.
+              </p>
+            )}
             {resultado.noTeto && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>
                 <strong className="text-white">O prazo é longo demais para uma projeção só.</strong> A conta foi cortada em{" "}
@@ -294,7 +313,7 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
                     mesmo percentual do começo superestimaria o resultado.
                   </p>
                   <p>
-                    O déficit diário vem da conta clássica de 7.700 kcal por quilo de gordura, dividida pelos dias do prazo.
+                    O déficit diário vem da conta clássica de 7.700 kcal por quilo de gordura, dividida pelas semanas do prazo × 7.
                     Ela dá ordem de grandeza: o corpo não responde de forma exatamente linear, e o número real costuma ficar
                     um pouco abaixo conforme o peso desce.
                   </p>

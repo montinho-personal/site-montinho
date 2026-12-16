@@ -99,7 +99,7 @@ const faq: ItemFAQ[] = [
   {
     question: "E se a minha meta não couber no prazo?",
     answer:
-      "A calculadora diz em quantas semanas ela caberia. Saber isso em setembro vale mais do que descobrir em dezembro: ou a data muda, ou a meta muda — e a meta que cabe costuma ser a que ainda está de pé em março.",
+      "A calculadora diz em quantas semanas ela caberia. Saber isso com antecedência vale mais do que descobrir em cima da data: ou a data muda, ou a meta muda — e a meta que cabe costuma ser a que ainda está de pé em março.",
   },
 ];
 
@@ -182,7 +182,7 @@ export default function MetaDePesoPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>E por peso, no mesmo prazo</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Em {formataSemanas(SEM_EX)} — perto do que sobra entre outubro e o réveillon:
+              Em {formataSemanas(SEM_EX)}, cerca de três meses:
             </p>
             <div className="overflow-x-auto mb-3">
               <table className="w-full text-sm border-collapse">
@@ -216,13 +216,13 @@ export default function MetaDePesoPage() {
             <p className="text-gray-300 leading-relaxed mb-4">{NOTA_MUSCULO}</p>
             <p className="text-gray-300 leading-relaxed mb-4">
               Há também a parte que ninguém conta: o plano agressivo costuma durar três semanas. O que decide o
-              resultado de dezembro não é o ritmo que você escolhe em outubro — é quantas das semanas você
-              cumpre. Um plano de {pctTaxa(TAXA_MIN)} por semana cumprido inteiro entrega mais que um de{" "}
-              {pctTaxa(TAXA_MAX * 2)} abandonado no meio.
+              resultado na data não é o ritmo que você escolhe no começo: é quantas das semanas você
+              cumpre, e se o peso fica lá depois. Um plano de {pctTaxa(TAXA_MIN)} por semana cumprido inteiro costuma
+              terminar melhor que um de {pctTaxa(TAXA_MAX * 2)} abandonado no meio, quando o peso volta.
             </p>
             <p className="text-gray-300 leading-relaxed">
               Se a sua meta não couber no prazo, a calculadora diz em quantas semanas ela caberia. Saber isso
-              agora vale mais que descobrir em dezembro.
+              agora vale mais que descobrir em cima da data.
             </p>
           </div>
 
@@ -245,7 +245,7 @@ export default function MetaDePesoPage() {
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
               O déficit diário sai da conta clássica de {KCAL_POR_KG_GORDURA.toLocaleString("pt-BR")} kcal por
-              quilo de gordura, dividida pelos dias do prazo. Serve para ordem de grandeza: o corpo não responde
+              quilo de gordura, dividida pelas semanas do prazo × 7. Serve para ordem de grandeza: o corpo não responde
               de forma exatamente linear, e o gasto diário cai conforme o peso desce — o que torna a ponta alta
               da faixa mais difícil no fim do que no começo.{" "}
               <Link href="/ferramentas/calculadora-deficit-calorico" className={ln}>

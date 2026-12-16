@@ -603,13 +603,13 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     padrao: {
       interpretacao:
         "Esse superávit é uma estimativa. Ele só vira músculo junto com treino de força com progressão, proteína suficiente e sono; sem isso, o que sobe é gordura.",
-      pedido: "Queria entender como aplicar esse superávit para ganhar músculo sem ganhar muita gordura.",
+      pedido: "Fiz a conta do superávit e queria ajuda com o treino para ganhar músculo nessa fase.",
     },
     leve: {
       interpretacao:
         "Superávit leve é o que menos traz gordura junto. O custo é o tempo: o ganho vem, mas devagar, e é fácil comer na manutenção sem perceber.",
-      pergunta: "Quer saber se dá para acelerar sem engordar demais?",
-      pedido: "Escolhi o superávit leve e queria saber se dá para acelerar sem ganhar muita gordura.",
+      pergunta: "Quer ajuda para montar o treino que aproveita esse superávit?",
+      pedido: "Escolhi o superávit leve e queria ajuda com o treino para aproveitar essa fase.",
     },
     moderado: {
       interpretacao:
@@ -620,8 +620,8 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     maior: {
       interpretacao:
         "Superávit maior faz a balança subir rápido, mas uma parte maior é gordura. Costuma pedir cintura medida toda semana e ajuste rápido.",
-      pergunta: "Quer que eu veja se esse ritmo faz sentido para você?",
-      pedido: "Escolhi o superávit maior e queria saber se esse ritmo faz sentido para o meu caso.",
+      pergunta: "Quer que eu veja se o seu treino está acompanhando esse ritmo?",
+      pedido: "Escolhi o superávit maior e queria ver se o meu treino está acompanhando esse ritmo.",
     },
   },
   tdee: {

@@ -28,6 +28,7 @@ import {
   REFERENCIA_TMB,
   type Sexo,
   aplicaSuperavit,
+  metaDaFaixa,
   arredondaKcal,
   calculaTDEE,
   calculaTMB,
@@ -314,7 +315,10 @@ export default function CalculadoraSuperavit({
         </div>
 
         {/* ── Resultado ──────────────────────────────────────────────── */}
-        <div aria-live="polite">
+        <p className="sr-only" aria-live="polite" aria-atomic="true" data-testid="resumo-superavit">
+          {resultado && !menorDeIdade ? `Gasto estimado: cerca de ${formataFaixa(resultado.tdee)} kcal por dia.` : ""}
+        </p>
+        <div>
           {menorDeIdade ? (
             <div className="border border-white/20 p-6 h-full flex items-center">
               <p className="text-gray-200 text-base leading-relaxed">{ORIENTACAO_MENOR_IDADE_GANHO}</p>
@@ -387,16 +391,17 @@ export default function CalculadoraSuperavit({
                     const metaBaixa = aplicaSuperavit(resultado.tdee, f.percentualMin);
                     const metaAlta = aplicaSuperavit(resultado.tdee, f.percentualMax);
                     const meta = { min: metaBaixa.min, max: metaAlta.max };
-                    const cortadoMin = metaBaixa.min - resultado.tdee.min;
-                    const cortadoMax = metaAlta.max - resultado.tdee.max;
+                    /* O "+ X" sai dos números já arredondados: gasto da tela + X = meta da tela. */
+                    const cortadoMin = arredondaKcal(metaBaixa.min) - arredondaKcal(resultado.tdee.min);
+                    const cortadoMax = arredondaKcal(metaAlta.max) - arredondaKcal(resultado.tdee.max);
                     const pct =
                       f.percentualMin === f.percentualMax
                         ? `${f.percentualMin}%`
                         : `${f.percentualMin}–${f.percentualMax}%`;
                     const corte =
-                      arredondaKcal(cortadoMin) === arredondaKcal(cortadoMax)
-                        ? `${arredondaKcal(cortadoMin).toLocaleString("pt-BR")}`
-                        : `${arredondaKcal(cortadoMin).toLocaleString("pt-BR")}–${arredondaKcal(cortadoMax).toLocaleString("pt-BR")}`;
+                      cortadoMin === cortadoMax
+                        ? `${cortadoMin.toLocaleString("pt-BR")}`
+                        : `${cortadoMin.toLocaleString("pt-BR")}–${cortadoMax.toLocaleString("pt-BR")}`;
 
                     const escolhida = faixaSel === f.id;
                     return (
@@ -459,14 +464,14 @@ export default function CalculadoraSuperavit({
                     Próximo passo
                   </p>
                   <p className="text-gray-200 text-sm leading-relaxed mb-3">
-                    Sua meta está definida{(() => {
+                    Sua estimativa{(() => {
                       const f = FAIXAS_SUPERAVIT.find((x) => x.id === faixaSel);
                       if (!f) return "";
-                      const m = aplicaSuperavit(resultado.tdee, f.percentualMin);
-                      return ` — ≈ ${formataFaixa(m)} kcal/dia, com o ${f.titulo.toLowerCase()}`;
-                    })()}. Agora distribua essas calorias em proteína,
-                    carboidrato e gordura — é o passo 3 do caminho da dieta, e
-                    sua meta já vai preenchida.
+                      const m = metaDaFaixa(resultado.tdee, f);
+                      return `: ≈ ${formataFaixa(m)} kcal/dia, com o ${f.titulo.toLowerCase()}`;
+                    })()}. Para distribuir essas calorias em proteína,
+                    carboidrato e gordura, a calculadora de macros já abre com a ponta de baixo da faixa.
+                    O plano alimentar é com o nutricionista.
                   </p>
                   <Link
                     href="/ferramentas/calculadora-macros"
@@ -546,10 +551,12 @@ export default function CalculadoraSuperavit({
                         <span className="text-white">{formataFaixa(resultado.tdee)} kcal/dia</span>
                       </p>
                       <p className="pt-2">
-                        Superávit de 10%: × 1,10 ={" "}
-                        <span className="text-white">
-                          {formataFaixa(aplicaSuperavit(resultado.tdee, 10))} kcal/dia
-                        </span>
+                        {(() => {
+                          const f = FAIXAS_SUPERAVIT.find((x) => x.id === faixaSel) ?? FAIXAS_SUPERAVIT[0];
+                          const pct = f.percentualMin;
+                          return <>Superávit de {pct}%: × {(1 + pct / 100).toFixed(2).replace(".", ",")} ={" "}
+                            <span className="text-white">{formataFaixa(aplicaSuperavit(resultado.tdee, pct))} kcal/dia</span></>;
+                        })()}
                       </p>
                     </div>
 
