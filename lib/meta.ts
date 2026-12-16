@@ -78,7 +78,9 @@ export const pesoValido = (p: number | null): p is number => p !== null && p >= 
 
 /** Semanas cheias entre hoje e a data, arredondadas para baixo. */
 export function semanasAte(hoje: Date, alvo: Date): number {
-  const dias = Math.floor((alvo.getTime() - hoje.getTime()) / 86400000);
+  /* Conta dias de calendário em UTC: um dia de 23 h (horário de verão) não perde um dia. */
+  const utc = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const dias = Math.round((utc(alvo) - utc(hoje)) / 86400000);
   return Math.floor(dias / 7);
 }
 
@@ -153,8 +155,10 @@ export type Veredito = "cabe" | "apertado" | "nao-cabe";
  * cumpre.
  */
 export function avalia(r: Resultado, metaKg: number): Veredito {
-  if (metaKg <= r.perda.max) return "cabe";
-  if (metaKg <= r.perda.max * 1.5) return "apertado";
+  /* Compara com o teto como aparece na tela (1 casa): "vai até 1,8" e a meta de 1,8 cabe. */
+  const teto = Math.max(r.perda.max, Math.round(r.perda.max * 10) / 10);
+  if (metaKg <= teto) return "cabe";
+  if (metaKg <= teto * 1.5) return "apertado";
   return "nao-cabe";
 }
 
@@ -165,9 +169,12 @@ export function avalia(r: Resultado, metaKg: number): Veredito {
  * semanas" seria dar precisão a um palpite de três anos e meio.
  */
 export function semanasPara(pesoAtual: number, metaKg: number): number | null {
+  /* Acima do teto de 25% a calculadora não projeta prazo (auditoria de 15/12/2026:
+     "caberia em 51 semanas" num prazo que a própria conta tinha cortado no teto). */
+  if (metaKg > pesoAtual * PERDA_MAX_FRACAO) return null;
   let p = pesoAtual;
   let s = 0;
-  const limite = SEMANAS_MAX * 2;
+  const limite = SEMANAS_MAX;
   while (pesoAtual - p < metaKg) {
     if (s >= limite) return null;
     p -= p * TAXA_MAX;
@@ -192,6 +199,21 @@ export function abaixoDaRegraFixa(r: Resultado): boolean {
 export function fimDoAno(hoje: Date): Date {
   return new Date(hoje.getFullYear(), 11, 31);
 }
+
+/**
+ * A data que já vem preenchida: o fim do ano, quando ainda cabe um plano.
+ * Na segunda quinzena de dezembro (pico da busca) o fim do ano está a menos
+ * de duas semanas; aí vem 12 semanas à frente.
+ */
+export function dataPadrao(hoje: Date): Date {
+  const fim = fimDoAno(hoje);
+  if (semanasAte(hoje, fim) >= SEMANAS_MIN) return fim;
+  return new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 12 * 7);
+}
+
+/** A meta que a tela aceita: de meio quilo até o teto de perda que a projeção usa. */
+export const metaValida = (meta: number | null, peso: number | null): meta is number =>
+  meta !== null && peso !== null && meta >= 0.5 && meta <= peso * PERDA_MAX_FRACAO;
 
 export function formataData(d: Date): string {
   return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });

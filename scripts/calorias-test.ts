@@ -366,9 +366,10 @@ ok(
  */
 const paginaSemComentarios = pagina.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 ok(
-  "a página usa BreadcrumbList, sem schema inventado",
+  "BreadcrumbList; FAQPage só do FAQ visível; sem nota inventada",
   /BreadcrumbList/.test(paginaSemComentarios) &&
-    !/AggregateRating|"Review"|FAQPage|MedicalWebPage/.test(paginaSemComentarios)
+    !/AggregateRating|"Review"|MedicalWebPage/.test(paginaSemComentarios) &&
+    (!/FAQPage/.test(paginaSemComentarios) || (/mainEntity: PERGUNTAS\.map/.test(paginaSemComentarios) && /\{PERGUNTAS\.map\(\(p\) => \(/.test(paginaSemComentarios)))
 );
 
 /** A ferramenta entrou no sitemap e na central. */

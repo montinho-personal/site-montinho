@@ -96,7 +96,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "O que é superávit calórico limpo, leve ou controlado?",
-    answer: "São nomes para o mesmo ajuste: um excedente pequeno, de cerca de 5% a 15% acima do gasto, com o peso subindo devagar. É o que muita gente chama de 'lean bulk'. 'Limpo' às vezes se refere também à qualidade da comida, mas o que define o resultado é o tamanho do excedente e a constância.",
+    answer: "São nomes para o mesmo ajuste: um excedente pequeno, de cerca de 5% a 10% acima do gasto (a faixa leve da calculadora), com o peso subindo devagar. É o que muita gente chama de 'lean bulk'. 'Limpo' às vezes se refere também à qualidade da comida, mas o que define o resultado é o tamanho do excedente e a constância.",
   },
   {
     question: "Qual a diferença entre déficit e superávit calórico?",
@@ -108,7 +108,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Qual o superávit ideal para ganhar massa sem engordar?",
-    answer: "Não existe superávit sem nenhum ganho de gordura, mas superávits menores trazem menos. Para iniciantes e intermediários, cerca de 10% a 20% acima da manutenção (Iraki et al., 2019); quanto mais avançado, menor. Acima de 20%, a parte de gordura no ganho costuma subir sem acelerar o músculo.",
+    answer: "Não existe superávit sem nenhum ganho de gordura, mas superávits menores trazem menos. Para iniciantes e intermediários, cerca de 10% a 20% acima da manutenção (Iraki et al., 2019); quanto mais avançado, menor. Acima de 20%, a parte de gordura no ganho tende a crescer, e a calculadora para nos 20%.",
   },
   {
     question: "Superávit de 300 ou 500 calorias: qual usar?",
@@ -120,11 +120,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Superávit calórico sem treino ganha músculo?",
-    answer: "Quase nada. Sem musculação com carga subindo ao longo das semanas, o excedente vira gordura. O superávit dá a energia; o treino de força é o que manda o corpo construir músculo, e a proteína fornece o material.",
+    answer: "Pouco. Sem musculação com carga subindo ao longo das semanas, o excedente vira principalmente gordura. O superávit dá a energia; o treino de força é o que manda o corpo construir músculo, e a proteína fornece o material.",
   },
   {
     question: "Preciso de muita proteína no superávit?",
-    answer: "A referência é 1,6 a 2,2 g de proteína por kg de peso por dia, a mesma faixa do resto do ano. A calculadora de proteína faz a conta, e a de macros distribui o resto das calorias.",
+    answer: "A referência é 1,6 a 2,2 g de proteína por kg de peso por dia (Morton et al., 2018; Iraki et al., 2019), a mesma faixa do resto do ano. A alimentação do dia a dia é com o nutricionista. A calculadora de proteína faz a conta, e a de macros distribui o resto das calorias.",
   },
   {
     question: "A calculadora de superávit calórico é gratuita?",
@@ -235,10 +235,10 @@ export default function CalculadoraSuperavitPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-white mb-4" style={h}>Superávit sem treino é só gordura</h2>
+            <h2 className="text-2xl font-bold text-white mb-4" style={h}>Superávit sem treino vira principalmente gordura</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Comer acima do gasto dá energia; quem decide para onde ela vai é o treino. Sem musculação com a carga subindo
-              semana a semana, o excedente vira gordura. Com treino e proteína suficiente, uma parte maior vira músculo.
+              semana a semana, o excedente vira principalmente gordura. Com treino e proteína suficiente, uma parte maior vira músculo.
             </p>
             <p className="text-gray-300 leading-relaxed">
               Para acompanhar, olhe a <strong className="text-white">média semanal do peso</strong> e a{" "}
@@ -254,8 +254,8 @@ export default function CalculadoraSuperavitPage() {
               Com a meta de calorias em mãos, o próximo passo é a{" "}
               <Link href="/ferramentas/calculadora-de-proteina" className={ln}>calculadora de proteína</Link> e, para distribuir o
               resto, a <Link href="/ferramentas/calculadora-macros" className={ln}>calculadora de macros</Link>. Para transformar em
-              comida, o <Link href="/ferramentas/monte-seu-cardapio" className={ln}>Montinho FitChef</Link> monta um cardápio de
-              exemplo. Quem quer o caminho contrário, para emagrecer, usa a{" "}
+              comida, a ferramenta <Link href="/ferramentas/monte-seu-cardapio" className={ln}>FitChef</Link> do site sugere um cardápio de
+              exemplo; o plano alimentar de verdade é com o nutricionista. Quem quer o caminho contrário, para emagrecer, usa a{" "}
               <Link href="/ferramentas/calculadora-deficit-calorico" className={ln}>calculadora de déficit calórico</Link>.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed mt-4">
