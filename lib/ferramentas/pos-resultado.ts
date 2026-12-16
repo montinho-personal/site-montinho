@@ -403,7 +403,7 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     },
     "nao-cabe": {
       interpretacao:
-        "A sua meta não cabe nesse prazo, e saber disso agora vale mais que descobrir em dezembro. O que cabe já é bastante — e é o que costuma se sustentar depois.",
+        "A sua meta não cabe nesse prazo, e saber disso agora vale mais que descobrir em cima da data. O que cabe já é bastante — e é o que costuma se sustentar depois.",
       pergunta: "Quer que eu te ajude a montar a meta que cabe?",
       pedido: "Minha meta não cabe no prazo e queria ajuda para montar uma que caiba.",
     },

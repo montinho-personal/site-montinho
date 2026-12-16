@@ -169,6 +169,9 @@ console.log("\nAuditoria de 16/12/2026");
   ok("data passada tem mensagem própria", /Essa data já passou/.test(comp));
   const pag = readFileSync("app/ferramentas/meta-de-peso/page.tsx", "utf8");
   ok("texto sem 'dezembro/outubro/setembro' que envelhece e sem conta falsa de 2% abandonado", !/descobrir em dezembro|em setembro|outubro e o réveillon|entrega mais que um de/.test(pag));
+  ok("1,8 kg com teto de 1,79 na tela ('vai até 1,8') cabe", M.avalia(M.calcula(90, 2), 1.8) === "cabe");
+  ok("nota da regra fixa não aparece quando o número foi cortado no teto", /abaixoDaRegraFixa\(resultado\) && !resultado\.noTeto/.test(comp));
+  ok("pós-resultado sem 'descobrir em dezembro'", !/descobrir em dezembro/.test(readFileSync("lib/ferramentas/pos-resultado.ts", "utf8")));
   ok("aria-live só no resumo", /data-testid="resumo-meta"/.test(comp) && !/<div aria-live="polite">/.test(comp));
 }
 

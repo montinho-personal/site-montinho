@@ -289,7 +289,7 @@ export default function CalculadoraMeta({ placement }: { placement: string }) {
                 quando chegar lá.
               </p>
             )}
-            {abaixoDaRegraFixa(resultado) && (
+            {abaixoDaRegraFixa(resultado) && !resultado.noTeto && (
               <p className="text-gray-400 text-sm leading-relaxed mb-4 max-w-2xl">
                 Você deve encontrar por aí a regra de &ldquo;0,5 a 1 kg por semana&rdquo;. Ela é uma média pensada para
                 quem pesa mais: para o seu peso, a faixa percentual fica abaixo disso, e é ela que preserva músculo.
