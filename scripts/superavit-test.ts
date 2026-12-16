@@ -48,5 +48,9 @@ const pos = readFileSync("lib/ferramentas/pos-resultado.ts", "utf8");
 const bloco = pos.slice(pos.indexOf("  superavit: {\n    padrao"), pos.indexOf("\n  },\n", pos.indexOf("  superavit: {\n    padrao")));
 ok("WhatsApp do superávit fala de treino, nunca de dieta ou ritmo de comida", (bloco.match(/treino/g) ?? []).length >= 4 && !/dieta|cardápio|acelerar sem engordar|faz sentido para o meu caso/.test(bloco));
 
+const pag = readFileSync("app/ferramentas/calculadora-superavit-calorico/page.tsx", "utf8");
+ok("sem 'é só gordura' (parte do ganho sem treino também é massa magra)", !/é só gordura/.test(pag) && /vira principalmente gordura/.test(pag));
+ok("lean bulk igual à faixa leve (5% a 10%)", !/5% a 15%/.test(pag));
+ok("proteína com fonte e cardápio sem o Montinho montando", /Morton et al\., 2018/.test(pag) && !/Montinho FitChef<\/Link> monta/.test(pag) && /nutricionista/.test(pag));
 if (falhas) { console.error(`${falhas} falha(s)`); process.exit(1); }
 console.log("TUDO OK");

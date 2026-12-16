@@ -218,7 +218,7 @@ export default function CalculadoraSuperavit({
                 className={campo}
               />
               <p id={`idade-erro-${placement}`} className={erro}>
-                {idadeTexto.trim() !== "" && !idadeOk ? "Informe sua idade." : ""}
+                {idadeTexto.trim() !== "" && !idadeOk ? "Informe a idade em anos inteiros." : ""}
               </p>
             </div>
           </div>
@@ -503,7 +503,7 @@ export default function CalculadoraSuperavit({
                       }}
                       className="text-gray-300 underline underline-offset-2 decoration-1 hover:text-white transition-colors"
                     >
-                      pule direto para o cardápio
+                      veja um cardápio de exemplo
                     </Link>{" "}
                     — ele calcula os macros por dentro, sozinho.
                   </p>
