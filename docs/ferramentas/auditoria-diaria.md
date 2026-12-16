@@ -41,8 +41,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 30 | `/ferramentas/calculadora-cafeina` | 882 | 4 | 14/12/2026 | Contas certas (17 casos à mão e 30 na tela; limites EFSA 2015, ISSN 2021 e Gardiner 2023 conferidos; teor das bebidas da EFSA). 15 correções: "1.000" mg lido como 1, status contra o limite sem arredondar ("acima em 0 mg"), "qualquer café a mais passa" falso, aviso de 200 mg pela conta e não pela tela, suplemento acima de 200 mg sem aviso de dose única, "mate" sem fonte, texto com tom de prescrição de suplemento, pré-treino para gestante, "maioria dos órgãos de saúde", resultado atrás do cabeçalho, botões pequenos, aria-live; teste novo (scripts/cafeina-test.ts). |
 | 31 | `/ferramentas/calculadora-1rm` | 830 | 7 | 15/12/2026 | Contas certas (11 casos à mão e mais de 30 na tela; Epley e Brzycki conferidos; tabelas e FAQ). 13 correções: montagem de anilhas limitada a 8 por lado em vez de 8 por tamanho (297,5 kg sem anilha de 25 "não montava"), "Cada lado:" vazio quando o alvo é a barra, "1.000" lido como 1 kg, carga-alvo "0 kg", conta de Epley errada na tela com 1 repetição, faixa de 10 repetições atribuída à concordância das fórmulas (é recomendação de Brzycki), "média não é melhor" sem fonte, nota do terra (LeSuer), texto de máquina em "Não importa", erros sem os limites, aria-live, teste de schema desatualizado. |
 | 32 | `/ferramentas/calculadora-macros` | 697 | 2 | 15/12/2026 | Contas certas (11 casos à mão e 33 na tela; 4/4/9, faixas do IOM 2005 e Morton 2018 conferidos). 15 correções: % somando 101, kcal de cada macro sem bater com os gramas (73 g = 657, não 660), "passa em 0 kcal", aviso "fora da faixa" com 45% na tela, peso do déficit lido como 72 mil, divisão por refeição com gramas sem arredondar, aviso de carboidrato abaixo de 130 g (IOM), rótulos de proteína e gordura sem fonte, textos do WhatsApp e do cardápio que soavam como o Montinho revisando dieta, "profissional habilitado" → nutricionista, aria-live, teste de schema desatualizado; pendente de decisão: piso de 800 kcal sem fonte e a trilha "O caminho da dieta". |
-| 33 | `/ferramentas/calculadora-superavit-calorico` | 692 | 5 |  |  |
-| 34 | `/ferramentas/meta-de-peso` | 630 | 6 |  |  |
+| 33 | `/ferramentas/calculadora-superavit-calorico` | 692 | 5 | 16/12/2026 | Contas certas (8 casos à mão e 20 na tela; Mifflin-St Jeor, fatores de atividade e Iraki 2019 conferidos; tabela e FAQ). 14 correções: gasto + superávit ≠ meta na tela (2.250 + 340 = 2.580, em 25% das contas), "próximo passo" com meta diferente do cartão, método sempre mostrando 10%, kcal levadas para os macros sem arredondar, "Sua meta está definida… caminho da dieta", "Montinho FitChef monta um cardápio", WhatsApp pedindo ajuste de comida, "é só gordura", lean bulk 5–15% contra a faixa de 5–10%, proteína sem fonte, mensagem de idade, aria-live; teste novo (scripts/superavit-test.ts); pendente de decisão: alerta para meta muito baixa ou combinação implausível de peso e altura. |
+| 34 | `/ferramentas/meta-de-peso` | 630 | 6 | 16/12/2026 | Contas certas (8 casos à mão e 24 na tela; 0,5–1% por semana composto, teto de 25%; as duas tabelas e o FAQ). 15 correções; a mais séria: sem altura, metas que terminavam em 20, 38 ou 42 kg recebiam "caberia em N semanas" sem aviso; agora entra o aviso de IMC 18,5 e a meta vai só até 25% do peso. Também: prazo sugerido acima do teto e das 52 semanas, "Mais de dois anos" com limite de um ano, data padrão inútil na segunda quinzena de dezembro, "com folga" no limite, "vai até 1,8" e 1,8 "apertado", data passada, "Os 1,0 kg", textos de setembro/outubro/dezembro, conta falsa do plano de 2% abandonado, cartão "por semana" no teto, horário de verão, aria-live; pendente de decisão: campo opcional de altura e as fontes da faixa de 0,5–1% e das 7.700 kcal. |
 | 35 | `/ferramentas/composicao-corporal` | 507 | 0 |  |  |
 | 36 | `/ferramentas/calculadora-tempo-hyrox` | 490 | 11 |  |  |
 | 37 | `/ferramentas/calculadora-descanso-entre-series` | 278 | 2 |  |  |
@@ -75,6 +75,39 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 16/12/2026: Calculadora de Superávit Calórico e Meta de Peso
+
+Especialistas: QA no navegador (computador e iPhone 13), nutricionista esportiva (superávit) e avaliador físico (meta de peso), sem ver o código, e revisor de código para cada uma.
+
+**Superávit.** Fontes: Mifflin-St Jeor 1990, fatores de atividade clássicos (1,2 a 1,9), Iraki et al. 2019, Morton et al. 2018.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Homem 70/175/25, moderado | gasto 2.594,3 → 2.590; moderado 2.850–2.980 | igual |
+| Mulher 60/163/30, leve | gasto 1.798,2 → 1.800; moderado 1.980–2.070 | igual |
+| Sexo não informado 70/175/25 | gasto 2.340–2.590 | igual |
+| Homem 50/175/30, moderado | 2.250 + 340 = 2.590 | "+ 340" e meta 2.580 (corrigido) |
+| Máximo 300/230/18, extremo | gasto 8.270; maior 9.920 | igual |
+
+Corrigido (com teste novo): "+ X" calculado dos números da tela; "próximo passo" com a mesma faixa do cartão e sem "meta definida"; método com o percentual escolhido; kcal levadas aos macros arredondadas; WhatsApp falando de treino; textos sem "é só gordura", lean bulk igual à faixa leve, proteína com fonte, cardápio de exemplo com o nutricionista; mensagem de idade com os limites; aria-live só no resumo; teste de schema do déficit aceita o FAQPage visível.
+
+Pendente de decisão do Montinho: aviso para meta muito baixa (30 kg, 80 anos: "meta" de 810 kcal) e para combinações implausíveis de peso e altura.
+
+**Meta de peso.** Modelo: 0,5% a 1% do peso por semana, composto, teto de 25% e 52 semanas, 7.700 kcal por quilo.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 90 kg, 12 semanas | 5,25–10,23 kg; 482–937 kcal/dia | 5,3–10,2; 482–937 |
+| 150 kg, 26 semanas | 18,33–34,49 kg | 18,3–34,5 |
+| 52,7 kg, 11 semanas | 2,83–5,52 kg | 2,8–5,5 |
+| 40 kg, meta de 20 kg | recusar e avisar | "caberia em 69 semanas" (corrigido) |
+| 90 kg, meta de 30 kg em 41 semanas | acima do teto de 25%: sem prazo | "com 41 semanas caberia com folga" (corrigido) |
+| 90 kg, 2 semanas, meta 1,8 | cabe (a tela diz "vai até 1,8") | "apertado" (corrigido) |
+
+Corrigido (com teste que trava): aviso de peso final baixo (IMC 18,5); meta de 0,5 kg a 25% do peso; prazo sugerido dentro do teto e de 52 semanas; "mais de um ano"; data padrão 12 semanas à frente quando o ano acaba em menos de 2; data passada; "no ritmo mais alto da faixa" no lugar de "com folga"; veredito pelo número da tela; "A meta de X kg"; textos sem mês do ano e sem a conta falsa do plano de 2%; cartão "por semana" e nota da regra fixa escondidos no teto; semanas contadas sem perder dia no horário de verão; aria-live só no resumo.
+
+Pendente de decisão do Montinho: campo opcional de altura (para o aviso virar conta de IMC) e as fontes da faixa de 0,5–1% por semana (Helms 2014, Garthe 2011) e das 7.700 kcal (Hall 2011).
 
 ### 15/12/2026: Calculadora de 1RM e Calculadora de Macros
 
