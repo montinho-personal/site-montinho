@@ -156,7 +156,7 @@ export type Veredito = "cabe" | "apertado" | "nao-cabe";
  */
 export function avalia(r: Resultado, metaKg: number): Veredito {
   /* Compara com o teto como aparece na tela (1 casa): "vai até 1,8" e a meta de 1,8 cabe. */
-  const teto = Math.round(r.perda.max * 10) / 10;
+  const teto = Math.max(r.perda.max, Math.round(r.perda.max * 10) / 10);
   if (metaKg <= teto) return "cabe";
   if (metaKg <= teto * 1.5) return "apertado";
   return "nao-cabe";
