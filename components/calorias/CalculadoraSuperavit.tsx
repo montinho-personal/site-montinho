@@ -218,7 +218,7 @@ export default function CalculadoraSuperavit({
                 className={campo}
               />
               <p id={`idade-erro-${placement}`} className={erro}>
-                {idadeTexto.trim() !== "" && !idadeOk ? "Informe a idade em anos inteiros." : ""}
+                {idadeTexto.trim() !== "" && !idadeOk ? `Confira a idade: anos inteiros, de ${IDADE_MIN} a ${IDADE_MAX}.` : ""}
               </p>
             </div>
           </div>
@@ -479,7 +479,7 @@ export default function CalculadoraSuperavit({
                       const f = FAIXAS_SUPERAVIT.find((x) => x.id === faixaSel);
                       if (f) {
                         const m = aplicaSuperavit(resultado.tdee, f.percentualMin);
-                        guardaKcalParaMacros(m.min);
+                        guardaKcalParaMacros(arredondaKcal(m.min));
                       }
                       trackEvent("surplus_macros_click", { placement });
                     }}
@@ -496,7 +496,7 @@ export default function CalculadoraSuperavit({
                         const f = FAIXAS_SUPERAVIT.find((x) => x.id === faixaSel);
                         if (f) {
                           const m = aplicaSuperavit(resultado.tdee, f.percentualMin);
-                          guardaKcalParaMacros(m.min);
+                          guardaKcalParaMacros(arredondaKcal(m.min));
                         }
                         if (peso !== null) guardaPesoParaProteina(peso);
                         trackEvent("surplus_macros_click", { placement: `${placement}-cardapio` });
