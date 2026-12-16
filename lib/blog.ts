@@ -63713,6 +63713,12 @@ Quem tem doença renal precisa de orientação médica antes de aumentar a prote
 **30 g de proteína equivalem a quantos ovos?**
 Cerca de 4 a 5 ovos. Pela TACO, o ovo cozido tem 13,3 g de proteína por 100 g, o que dá uns 6,5 g num ovo médio de 50 g. Para comparar, 30 g de proteína também estão em uns 95 g de peito de frango grelhado ou em uns 85 g de patinho grelhado.
 
+**Quantos ovos para ter 20 g de proteína?**
+Cerca de 3 ovos cozidos: são uns 6,5 g cada (13,3 g por 100 g na TACO, num ovo médio de 50 g), o que dá perto de 19,5 g. A mesma quantidade está em uns 65 g de peito de frango grelhado ou em uns 5 claras.
+
+**O que comer para dar 100 g de proteína por dia?**
+Somando alimentos da tabela, 100 g aparecem com, por exemplo, 2 ovos e 200 g de iogurte grego (30 g), 100 g de frango grelhado e 100 g de feijão (37 g) e 100 g de patinho grelhado (36 g), como na seção "Como 100 g e 150 g de proteína se somam num dia". É uma conta, não um cardápio: o que comer no seu caso é com o nutricionista.
+
 **Quais carnes são ricas em proteína?**
 Na tabela acima, o patinho grelhado lidera (36 g em 100 g), seguido do peito de frango grelhado (32 g), do atum em água (29 g) e da alcatra grelhada (27 g). Cortes mais gordos, como a carne moída com 15% de gordura, têm menos proteína e mais calorias por 100 g.
 
@@ -63744,12 +63750,14 @@ Não se compare com quem come o dobro de proteína ou treina mais que você. A m
 `,
     category: "Hipertrofia",
     date: "2026-06-28",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-16",
     readTime: "9 min",
     author: "Montinho Personal Trainer",
     tags: ["proteína em alimentos", "tabela de proteínas", "alimentos proteicos", "nutrição musculação", "meta de proteína"],
     faq: [
       { question: "Qual alimento tem mais proteína por 100 g?", answer: "Entre os alimentos da tabela, o patinho grelhado (cerca de 36 g), o peito de frango grelhado (32 g) e o atum em água (29 g). A clara de ovo tem a maior proporção de proteína por caloria." },
+      { question: "Quantos ovos para ter 20 g de proteína?", answer: "Cerca de 3 ovos cozidos: uns 6,5 g cada pela TACO (13,3 g por 100 g, ovo de 50 g), perto de 19,5 g no total." },
+      { question: "O que comer para dar 100 g de proteína por dia?", answer: "Por exemplo, 2 ovos e 200 g de iogurte grego (30 g), 100 g de frango grelhado e 100 g de feijão (37 g) e 100 g de patinho grelhado (36 g) somam cerca de 103 g. É uma conta com a tabela, não um cardápio: o que comer no seu caso é com o nutricionista." },
       { question: "30 g de proteína equivalem a quantos ovos?", answer: "Cerca de 4 a 5 ovos: pela TACO, o ovo cozido tem 13,3 g de proteína por 100 g, uns 6,5 g num ovo de 50 g." },
       { question: "Quantas refeições com proteína por dia?", answer: "Para quem quer ganhar músculo, a revisão de Schoenfeld e Aragon (2018) sugere pelo menos quatro refeições com cerca de 0,4 g de proteína por kg cada. O total do dia continua sendo o mais importante." },
       { question: "Whey protein é necessário para ganhar músculo?", answer: "Não. É conveniente, não obrigatório. Com alimentação bem planejada, você atinge a meta de proteína sem suplementos." },
@@ -89832,7 +89840,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
     excerpt: "Bicicleta emagrece, sim — desde que exista déficit calórico. Compare ergométrica, spinning e pedal na rua e descubra qual combina com você.",
     category: "Emagrecimento",
     date: "2026-07-11",
-    updatedAt: "2026-11-18",
+    updatedAt: "2026-12-16",
     readTime: "9 min",
     author: "Montinho",
     tags: ["bicicleta","emagrecimento","spinning","ergométrica","cardio"],
@@ -89841,6 +89849,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       { question: "Quanto tempo de bicicleta ergométrica por dia para emagrecer?", answer: "De 30 a 45 minutos em intensidade moderada, 4 a 5 vezes por semana, é uma boa referência. Ajuste a carga para que pedalar exija esforço real: pedal leve demais gasta pouco." },
       { question: "Spinning emagrece mais que bicicleta ergométrica?", answer: "Por minuto, sim: a aula de spinning alterna picos intensos e costuma gastar mais que um pedal moderado. Mas o que decide o resultado é o gasto semanal total somado ao déficit calórico." },
       { question: "Pedalar 30 minutos por dia emagrece?", answer: "Ajuda, se a semana fechar em déficit. Para 70 kg, 30 minutos de ergométrica gastam cerca de 180 kcal no leve, 250 no moderado e 320 no forte, pelo Compêndio de Atividades Físicas. Em ritmo moderado todos os dias, o teto fica perto de 0,8 kg de gordura por mês só pela bike." },
+      { question: "Quanto pedalar para perder 1 kg?", answer: "Pela conta clássica de 7.700 kcal por quilo de gordura, uma pessoa de 70 kg em ritmo moderado precisa de cerca de 18 horas de pedal (uns 36 treinos de 30 minutos), descontando o que gastaria parado, e sem comer a mais por causa do treino. É uma aproximação: o corpo se adapta, e o resultado depende do déficit da semana inteira." },
       { question: "Quantos minutos de bicicleta para perder barriga?", answer: "Não existe um número de minutos para a barriga: nenhum exercício escolhe de onde sai a gordura. Ela diminui junto com o resto quando o déficit se mantém por semanas, e somar a bike à musculação rende mais do que só aumentar o tempo de pedal." },
       { question: "Bicicleta emagrece barriga?", answer: "A bicicleta ajuda a criar déficit calórico, e o déficit reduz gordura do corpo todo, incluindo a barriga. Não existe queima localizada: nenhum exercício elimina gordura de um ponto específico." },
       { question: "Bicicleta é boa para quem tem sobrepeso ou dor no joelho?", answer: "Sim. O pedal é de baixo impacto: o peso do corpo fica apoiado no banco, poupando joelhos e coluna. Por isso é uma das melhores opções de cardio para quem está acima do peso." },
@@ -89887,6 +89896,9 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <h3>Quantos minutos de bike para perder barriga?</h3>
 <p>Não existe um número de minutos para a barriga, porque nenhum exercício escolhe de onde o corpo tira a gordura. A barriga diminui junto com o resto quando o déficit se mantém por semanas. O que acelera é somar a bike à musculação e manter a rotina, mais do que aumentar o tempo de pedal.</p>
 
+<h3>Quanto pedalar para perder 1 kg?</h3>
+<p>Na mesma conta, cada 30 minutos de ergométrica moderada somam perto de 215 kcal acima do que você gastaria parado (70 kg). Para chegar aos 7.700 kcal de 1 kg de gordura, são uns <strong>36 treinos de 30 minutos, cerca de 18 horas de pedal</strong>, sem compensar comendo mais. Os 7.700 kcal são uma aproximação (Hall e colegas, 2011): na vida real, o resultado depende do déficit da semana inteira. Para o seu peso e ritmo, use a <a href="/ferramentas/calculadora-calorias-bicicleta">calculadora de calorias na bicicleta</a>.</p>
+
 <h2>Bicicleta para quem tem sobrepeso ou joelho sensível</h2>
 <p>Se correr dói, pedalar acolhe. Sem o impacto repetido da passada, o joelho trabalha em movimento contínuo e controlado — muitas vezes até como parte da reabilitação. Ajuste a altura do banco (joelho quase estendido no ponto mais baixo do pedal) para proteger a articulação.</p>
 <p>Se você já sente incômodo em exercícios de perna, vale ler <a href="/blog/dor-no-joelho-no-agachamento">dor no joelho no agachamento: causas e soluções</a> antes de intensificar qualquer treino.</p>
@@ -89920,6 +89932,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       { question: "Bicicleta emagrece mesmo?", answer: "Sim, desde que combinada com déficit calórico. O pedal queima de 200 a 500 kcal por sessão e, por ser de baixo impacto, é fácil de manter com constância." },
       { question: "Qual emagrece mais: ergométrica, spinning ou pedal na rua?", answer: "O spinning gasta mais por minuto, mas o melhor é a modalidade que você mantém toda semana. Constância vence intensidade isolada." },
       { question: "Bicicleta é boa para quem tem dor no joelho?", answer: "Sim, é uma das melhores opções: o peso fica apoiado no banco, poupando as articulações. Ajuste a altura do banco corretamente para proteger o joelho." },
+      { question: "Quanto pedalar para perder 1 kg?", answer: "Pela conta clássica de 7.700 kcal por quilo de gordura, uma pessoa de 70 kg em ritmo moderado precisa de cerca de 18 horas de pedal (uns 36 treinos de 30 minutos), descontando o que gastaria parado, e sem comer a mais por causa do treino. É uma aproximação: o corpo se adapta, e o resultado depende do déficit da semana inteira." },
       { question: "Preciso fazer musculação além de pedalar?", answer: "Para um bom resultado, sim. A musculação preserva massa magra durante o emagrecimento, mantém o metabolismo ativo e evita o corpo flácido." },
     ],
   },

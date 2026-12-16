@@ -2734,3 +2734,49 @@ Evidência: `docs/seo/serp/caminhada-na-esteira-inclinada-2026-12-15.json` (Serp
 **Ficou de fora e vale pauta:** nada novo. HIIT na esteira inclinada vira seção ou FAQ de `hiit-funciona`.
 
 **Viram seção (2 por dia):** nenhum aplicado; os 3 itens que sobram continuam travados por falta de fonte.
+
+## 2026-12-16 (rotina diária): revisão de `corte-de-peso-ufc` (escolhido pelo Search Console)
+
+A fila de revisões estava vazia, então o artigo saiu do Search Console (28 dias até 16/12): 7.911 impressões, 9 cliques, CTR 0,11%, posição 7,0. Não tinha pesquisa do SerpApi antes. As buscas do GSC são quase todas "o que é corte de peso no ufc" e "como funciona" (882 + 812 + 248 impressões nas três maiores).
+
+Evidência: `docs/seo/serp/corte-de-peso-ufc-2026-12-16.json`. SerpApi, celular, São Paulo, busca "o que é corte de peso no ufc" e autocompletar de "corte de peso"; 2 da cota.
+
+- **Formato:** vídeos e reels no topo. Os orgânicos são UFC.com.br (1º e 5º), Instagram (2º e 8º), BBC (3º), Reddit (4º), Wikipedia (6º) e ESPN (7º). O site não aparece entre os 8 do celular. Concorrentes fracos: 2 posts de Instagram e um fórum.
+- **Autocompletar:**
+  - ✅ lutador, mma, ufc, como fazer, para lutadores, charles do bronx (todos no texto).
+  - ❌ jiu jitsu (outra regra de pesagem; vira item na pauta).
+  - ❌ kayla harrison, michael morales, chimaev, topuria (pessoas).
+  - ❌ pluma (categoria do boxe e do judô).
+- **PAA:**
+  - ✅ "Qual o peso de um lutador de 70 kg no UFC?" (FAQ).
+  - ✅ "Qual peso o Charles do Bronx luta?" (FAQ).
+  - ✅ "Como fazer corte de peso?" (FAQ existente, sem ensinar).
+  - ❌ "Qual o peso mais difícil do UFC?" (opinião, sem fonte).
+- **Outras pesquisas:**
+  - ✅ "Corte de peso como fazer".
+  - ✅ "Categorias de peso UFC" (tabelas existentes).
+- **Visão de IA:**
+  - A resposta abre com a definição em uma frase. Seguem a pesagem na véspera e a tolerância de 1 libra, uma lista de 3 fases (camp, semana da luta, reidratação), "por que fazem" e uma lista de riscos e punições.
+  - Cita UFC.com.br (2 páginas), TikTok, BBC, Instagram (2), ESPN e Reddit.
+  - O lead e as duas primeiras seções foram reescritos para responder do mesmo jeito, com fonte oficial.
+
+**O que mudou no texto** (`updatedAt` 16/12):
+- Lead com a definição e o número médio do MMA (Matthews 2019: 7,4 kg perdidos e recuperados).
+- H2 "O que é corte de peso no UFC".
+- Fases do processo com o estudo de caso de Kasper 2019 (80,2 para 65,7 kg).
+- H2 "Pesagem do UFC: quando é e o que acontece se não bater o peso" (UFC 2022: 9h às 11h na véspera, 1 libra, uma hora a mais, bolsa, peso casado, cancelamento, o caso do Charles Oliveira).
+- H2 "Quanto peso um lutador perde e recupera" (Matthews 2019 e o caso do Tibau, do UFC 2014).
+- H2 "Para que serve" (até três categorias acima).
+- Riscos com fonte: Kasper 2019 (lesão aguda nos rins) e Murugappan 2019 (caso fatal).
+- Nota da conversão de libras para quilos.
+- 5 FAQs novas.
+- Fontes com endereço.
+- Ficou de fora: a BBC (o ambiente não abre) e os casos de morte citados de memória (Yang Jian Bing, Leandro Souza), porque não deu para conferir a fonte.
+
+**Título e descrição:** proposta enviada ao Montinho; nada foi trocado.
+
+**Ficou de fora e vale pauta:** "corte de peso jiu jitsu" vira item na seção 2 (só com a regra oficial da IBJJF).
+
+**Viram seção (2 por dia), sem busca nova:**
+- `proteina-em-alimentos-tabela-completa`: FAQs "Quantos ovos para ter 20 g de proteína?" (TACO, 3 ovos dão uns 19,5 g) e "O que comer para dar 100 g de proteína por dia?" (aponta a seção de somas, sem cardápio). `updatedAt` 16/12. Origem: PAA da visão de IA de 16/12.
+- `bicicleta-emagrece`: H3 e FAQ "Quanto pedalar para perder 1 kg?" (Compêndio de Atividades Físicas: 250 kcal em 30 minutos para 70 kg, 215 kcal acima do repouso; 7.700 kcal com a ressalva de Hall 2011, cerca de 36 treinos ou 18 horas). `updatedAt` 16/12. Origem: PAA da visão de IA de 16/12.

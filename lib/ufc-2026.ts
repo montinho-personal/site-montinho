@@ -1268,22 +1268,44 @@ export const UFC_2026_POSTS: BlogPost[] = [
       "O que os lutadores fazem na semana da pesagem, as categorias de peso do UFC e por que corte de peso não é emagrecimento.",
     category: "Treinamento",
     date: "2026-09-29",
-    readTime: "6 min",
+    updatedAt: "2026-12-16",
+    readTime: "8 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "corte de peso", "categorias de peso", "MMA", "desidratação"],
-    content: `<p><strong>Corte de peso</strong> é o que o lutador faz nos dias antes da pesagem para bater o limite da categoria — e depois recuperar o peso até a luta, normalmente no dia seguinte. A maior parte do que sai é <strong>água</strong>, não gordura. É por isso que um atleta que luta no peso-leve (até 70,3 kg) pode andar com bem mais que isso fora da semana de luta.</p>
+    content: `<p><strong>Corte de peso</strong> é a perda rápida de peso que o lutador faz nos dias antes da pesagem oficial para bater o limite da categoria, e que ele recupera logo depois, antes da luta. No UFC, a pesagem é na véspera, e o que sai na última semana é principalmente <strong>água</strong>, não gordura. Uma revisão de estudos com atletas de luta encontrou, no MMA, perda média de <strong>7,4 kg (cerca de 10% do peso)</strong> antes da balança e a mesma quantidade recuperada depois (Matthews e colegas, 2019).</p>
+
+<h2>O que é corte de peso no UFC</h2>
+<p>Cada categoria do UFC tem um peso máximo. O lutador não precisa ter esse peso no dia da luta: precisa ter esse peso <strong>na balança, na véspera</strong>. Por isso a maioria treina acima do limite e só desce até ele na semana da luta. Depois de pesar, bebe e come para chegar à luta mais pesado. Na prática, o corte de peso é a diferença entre o peso de treino e o peso da pesagem.</p>
 
 <h2>Como funciona o corte de peso no UFC</h2>
 <ol>
-<li><strong>Semanas antes:</strong> dieta controlada para chegar perto do limite com gordura baixa.</li>
-<li><strong>Semana da luta:</strong> menos carboidrato e sal, e manipulação da água — o corpo guarda menos líquido.</li>
-<li><strong>Últimas horas:</strong> sauna, banho quente e roupas que fazem suar, para tirar o restante.</li>
-<li><strong>Depois da pesagem:</strong> hidratação e comida para recuperar peso e energia antes da luta.</li>
+<li><strong>Semanas antes (o camp):</strong> dieta com menos calorias para chegar perto do limite com gordura baixa.</li>
+<li><strong>Semana da luta:</strong> menos carboidrato e sal, e manipulação da água (beber muito e depois cortar), para o corpo eliminar mais líquido.</li>
+<li><strong>Últimas horas:</strong> jejum e suor (sauna, banho quente, roupas que fazem suar) para tirar o restante.</li>
+<li><strong>Depois da pesagem:</strong> líquido, sal e comida para recuperar peso e energia antes da luta.</li>
 </ol>
+<p>Um estudo de caso acompanhou um lutador profissional de MMA por 8 semanas seguindo exatamente essas fases. Ele foi de 80,2 kg para 65,7 kg (18,1% do peso): 4,4 kg nas 7 semanas de dieta, 2,8 kg nos 5 dias de manipulação da água e <strong>7,3 kg nas últimas 20 horas</strong>, de jejum e desidratação. Depois teve 32 horas para se reidratar até a luta (Kasper e colegas, 2019).</p>
 
 <!--PALPITE:ufc332-->
+<h2>Pesagem do UFC: quando é e o que acontece se não bater o peso</h2>
+<ul>
+<li><strong>Quando:</strong> no dia anterior às lutas, entre 9h e 11h no horário local (UFC, 2022).</li>
+<li><strong>Tolerância:</strong> em luta sem cinturão, até 1 libra (cerca de 450 g) acima do limite. Em disputa de título, não há tolerância.</li>
+<li><strong>Se passar do peso:</strong> dependendo da comissão e do excesso, o atleta pode ganhar uma hora a mais para perder a diferença e pesar de novo. Se não bater, parte da bolsa pode ir para o adversário, a luta pode virar <strong>peso casado</strong> (um peso combinado entre os dois) ou ser cancelada.</li>
+<li><strong>Exemplo:</strong> Charles Oliveira ficou meia libra acima do limite antes da defesa de cinturão contra Justin Gaethje e perdeu o título na balança (UFC, 2022).</li>
+<li><strong>Médicos:</strong> se a equipe médica avaliar que o atleta não tem condições de lutar, a luta é cancelada (UFC, 2014).</li>
+</ul>
+
+<h2>Quanto peso um lutador perde e recupera</h2>
+<p>A revisão de Matthews e colegas (2019) reuniu 16 estudos com mais de 4 mil atletas de boxe, judô, MMA, taekwondo e luta olímpica. As maiores variações foram no MMA: <strong>7,4 kg perdidos</strong> antes da pesagem (cerca de 10%) e <strong>7,4 kg recuperados</strong> depois (11,7%). O tempo de recuperação nos estudos variou de 3 a 32 horas, e é por isso que o MMA, com pesagem na véspera, tem os maiores cortes.</p>
+<p>Há casos bem acima da média. O próprio UFC contou que o brasileiro Gleison Tibau chegou a perder 21 kg na semana da luta e a recuperar 15 kg entre a pesagem e o octógono (UFC, 2014).</p>
+
+<h2>Para que serve o corte de peso</h2>
+<p>A ideia é lutar contra adversários menores. Quem pesa 80 kg no dia a dia e bate 70,3 kg na balança entra no octógono, no dia seguinte, bem mais pesado que o limite da categoria. Segundo a mesma revisão, com a recuperação depois da pesagem os atletas conseguem competir com o peso de <strong>até três categorias acima</strong> daquela em que pesaram. O problema é que, se todo mundo corta, a vantagem some e sobra só o risco.</p>
+
 <h2>Os riscos</h2>
-<p>Desidratação forte afeta rins, coração, pressão e cérebro, e já causou problemas graves no esporte. Por isso os atletas fazem com equipe médica e nutricionistas, e organizações vêm mudando regras para reduzir cortes extremos. <strong>Não é método de emagrecimento</strong>: a água volta assim que você bebe e come, e fazer isso sem acompanhamento é perigoso.</p>
+<p>No estudo de caso de 2019, o lutador teve sinais de deficiência de energia (metabolismo de repouso 331 kcal mais baixo, testosterona abaixo de 3 nmol/L e colesterol alto) e não conseguiu completar os testes de desempenho. A desidratação das últimas 24 horas tirou 9,3% do peso e causou <strong>sódio alto no sangue e lesão aguda nos rins</strong> (Kasper e colegas, 2019). Os médicos de um hospital de Boston também descreveram o caso de um lutador de MMA que morreu de rabdomiólise (destruição de músculo), possivelmente ligada a um corte drástico de peso (Murugappan e colegas, 2019).</p>
+<p><strong>Não é método de emagrecimento.</strong> A água volta assim que você bebe e come, e desidratar de propósito sem equipe médica é perigoso.</p>
 
 <h2>Categorias de peso do UFC (masculino)</h2>
 <table><thead><tr><th>Categoria</th><th>Limite</th></tr></thead><tbody>
@@ -1303,24 +1325,32 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <tr><td>Peso-mosca</td><td>56,7 kg (125 lb)</td></tr>
 <tr><td>Peso-galo</td><td>61,2 kg (135 lb)</td></tr>
 </tbody></table>
-<p>Em lutas que não valem cinturão, a regra permite 1 libra (cerca de 0,45 kg) a mais.</p>
+<p>Os limites oficiais são em libras; os quilos acima são a conversão. Em luta sem cinturão, vale 1 libra (cerca de 0,45 kg) a mais. Um lutador de "70 kg" luta no peso-leve, cujo limite é 70,3 kg. Na prática, quem pesa 70,3 kg na balança costuma andar com vários quilos a mais fora da semana de luta.</p>
 
 <h2>Se você quer emagrecer de verdade</h2>
-<p>O que funciona é o oposto do corte de peso: pequeno déficit calórico, musculação para manter músculo e tempo. Perder gordura leva semanas e meses; perder água leva horas e volta no dia seguinte. Veja <a href="/blog/deficit-calorico-como-calcular">como calcular o déficit calórico</a>.</p>
+<p>O que funciona é o oposto do corte de peso: pequeno déficit calórico, musculação para manter músculo e tempo. Perder gordura leva semanas e meses; perder água leva horas e volta no dia seguinte. Veja <a href="/blog/deficit-calorico-como-calcular">como calcular o déficit calórico</a> e <a href="/blog/quantos-quilos-da-para-perder-por-mes">quantos quilos dá para perder por mês</a>.</p>
 
 <h2>Não se compare</h2>
-<p>Lutador profissional tem equipe, calendário e motivo para fazer o que faz. Você tem a sua rotina, a sua genética e a sua história. O que dá resultado é um plano que você consiga seguir por anos. Se quiser montar o seu comigo, <a href="/consultoria-online">conheça o acompanhamento</a> ou fale comigo pelo WhatsApp no fim da página.</p>
+<p>Lutador profissional tem equipe, calendário e motivo para fazer o que faz. Você tem a sua rotina, a sua genética e a sua história. O que dá resultado é um treino que você consiga seguir por anos. Se quiser montar o seu comigo, <a href="/consultoria-online">conheça o acompanhamento</a> ou fale comigo pelo WhatsApp no fim da página.</p>
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.ufc.com.br/" target="_blank" rel="noopener noreferrer">UFC — categorias de peso e pesagem (oficial)</a></li>
-<li>Veículos consultados: UFC.com.br, BBC Brasil.</li>
+<li><a href="https://www.ufc.com.br/news/entendendo-categorias-peso-pesagem-ufc" target="_blank" rel="noopener noreferrer">UFC (2022). Entendendo as categorias de peso e a pesagem do UFC</a></li>
+<li><a href="https://www.ufc.com.br/news/confira-como-funciona-o-corte-de-peso-de-um-lutador-do-ufc" target="_blank" rel="noopener noreferrer">UFC (2014). Confira como funciona o corte de peso de um lutador do UFC</a></li>
+<li><a href="https://doi.org/10.1123/ijsnem.2018-0165" target="_blank" rel="noopener noreferrer">Matthews JJ et al. (2019). The Magnitude of Rapid Weight Loss and Rapid Weight Gain in Combat Sport Athletes Preparing for Competition: A Systematic Review. Int J Sport Nutr Exerc Metab.</a></li>
+<li><a href="https://doi.org/10.1123/ijsnem.2018-0029" target="_blank" rel="noopener noreferrer">Kasper AM et al. (2019). Case Study: Extreme Weight Making Causes Relative Energy Deficiency, Dehydration, and Acute Kidney Injury in a Male Mixed Martial Arts Athlete. Int J Sport Nutr Exerc Metab.</a></li>
+<li><a href="https://doi.org/10.1123/ijsnem.2018-0087" target="_blank" rel="noopener noreferrer">Murugappan KR et al. (2019). Case Study: Fatal Exertional Rhabdomyolysis Possibly Related to Drastic Weight Cutting. Int J Sport Nutr Exerc Metab.</a></li>
 </ul>`,
     faq: [
-      { question: "Como funciona o corte de peso do UFC?", answer: "O lutador reduz carboidrato, sal e água na semana da luta e sua nas últimas horas para bater o limite na pesagem; depois se reidrata e come para recuperar o peso até a luta." },
+      { question: "O que é corte de peso no UFC?", answer: "É a perda rápida de peso, quase toda de água, que o lutador faz nos dias antes da pesagem para bater o limite da categoria. Depois da pesagem, na véspera da luta, ele bebe e come para recuperar o peso. No MMA, a média estudada é de 7,4 kg perdidos e recuperados (Matthews e colegas, 2019)." },
+      { question: "Como funciona o corte de peso do UFC?", answer: "Dieta nas semanas do camp, menos carboidrato e sal e manipulação da água na semana da luta, jejum e suor nas últimas horas, e reidratação e comida depois da pesagem, que é na véspera, entre 9h e 11h." },
+      { question: "Para que serve o corte de peso?", answer: "Para lutar contra adversários menores: o atleta pesa o limite da categoria na véspera e entra no octógono mais pesado. Com a recuperação, dá para competir com o peso de até três categorias acima." },
+      { question: "O que acontece se o lutador não bater o peso?", answer: "Em luta sem cinturão há tolerância de 1 libra (cerca de 450 g). Acima disso, ele pode ganhar uma hora a mais para tentar de novo; se não bater, pode perder parte da bolsa para o adversário, a luta pode virar peso casado ou ser cancelada. Em disputa de título, quem não bate o peso não pode ganhar o cinturão." },
+      { question: "Qual o peso de um lutador de 70 kg no UFC?", answer: "Peso-leve, com limite de 155 libras (70,3 kg) na pesagem. Fora da semana de luta, esses atletas costumam pesar vários quilos a mais." },
+      { question: "Qual peso o Charles do Bronx luta?", answer: "Peso-leve (até 70,3 kg). Foi nessa categoria que ele enfrentou Diego Lopes no UFC 335, em dezembro de 2026." },
       { question: "Quais são as categorias de peso do UFC?", answer: "Masculino: mosca (56,7 kg), galo (61,2), pena (65,8), leve (70,3), meio-médio (77,1), médio (83,9), meio-pesado (93) e pesado (120,2). Feminino: palha (52,2), mosca (56,7) e galo (61,2)." },
-      { question: "Corte de peso emagrece?", answer: "Não. O que sai é principalmente água, que volta assim que a pessoa bebe e come. Fazer sem acompanhamento é perigoso." },
-      { question: "Como fazer corte de peso?", answer: "É uma prática de atleta profissional, com equipe médica e nutricionista. Para emagrecer, o caminho é déficit calórico moderado, musculação e tempo." },
+      { question: "Corte de peso emagrece?", answer: "Não. O que sai é principalmente água, que volta assim que a pessoa bebe e come. Fazer sem acompanhamento é perigoso: há casos descritos de lesão nos rins e até de morte." },
+      { question: "Como fazer corte de peso?", answer: "É uma prática de atleta profissional, com equipe médica e nutricionista, e mesmo assim tem risco. Para emagrecer, o caminho é déficit calórico moderado, musculação e tempo." },
     ],
   },
   {
