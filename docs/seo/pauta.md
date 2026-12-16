@@ -81,7 +81,7 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | X1 | Cansaço depois do treino: quando é normal (e cansaço nas pernas) | a consultar | pauta do Personal por Perto (publicado lá em 17/11 como `cansaco-depois-do-treino`, PAA "É normal ficar muito cansado depois do treino?") | Aqui só existe `cansaco-e-falta-de-disposicao` (cansaço do dia a dia, outra intenção). Pesquisa própria no SerpApi; texto escrito do zero, sem copiar o de lá |
 | X2 | Quando trocar de personal trainer | a consultar | pauta do Personal por Perto (`guias/trocar-de-personal-trainer`, 20/11) | Sem página aqui. Busca de quem já contrata e está insatisfeito, e cai no WhatsApp |
 | X3 | Coach de academia ou personal trainer: a diferença | a consultar | pauta do Personal por Perto (`guias/coach-de-academia`, 20/11) | Sem página aqui. Mostrar o que o personal faz depois da ficha (posicionamento do site) |
-| X4 | Treinar duas vezes por dia vale a pena? | a consultar | pauta do Personal por Perto (`musculacao/treinar-duas-vezes-por-dia`, 20/11) | Nada no acervo com "duas vezes por dia" |
+| X4 | Treinar duas vezes por dia vale a pena? | a consultar | pauta do Personal por Perto (`musculacao/treinar-duas-vezes-por-dia`, 20/11) | Nada no acervo com "duas vezes por dia". Reforço em 16/12: PAA "Pode ir 2x por dia na academia?" na busca local `personal trainer alphaville` (visão de IA mensal) |
 | X5 | Academia lotada: como treinar no horário de pico | a consultar | pauta do Personal por Perto (`musculacao/academia-lotada-como-treinar`, 20/11) | Aqui só existe o guia local `academias-menos-lotadas-alphaville`; o "como treinar" liga nele |
 | X6 | Princípios do treinamento | a consultar | pauta do Personal por Perto (item 7 lá, PAA "Quais são os 7 princípios básicos do treinamento?") | Nada no acervo; liga em progressão de carga. Baixa prioridade nos dois sites |
 | ~~X7~~ | ~~Treinar no calor: cuidados para o verão~~ já existe `como-treinar-no-calor` (28/06): a varredura de 20/11 errou o termo. Movido para "Revisões pendentes" com prioridade (25/11) | — | pauta do Personal por Perto (20/11) | — |
@@ -90,6 +90,18 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | Y3 | O que não fazer depois do treino (e o que fazer) | a consultar | PAA de "como treinar no calor" ("O que não se deve fazer depois do treino?"), 25/11 | Nada no acervo com essa intenção (só `alongamento-antes-ou-depois-do-treino` e proteína). Pergunta ampla de iniciante; liga em recuperação, alongamento e hidratação. Pesquisa própria antes de escrever |
 | M21 | Fruta mais calórica: ranking das frutas por caloria (TACO), fresca e seca | — | PAA de "uva passa engorda" (10/12/2026) | O acervo não tem ranking de frutas por caloria; a TACO dá o dado. Linkar `uva-passa-engorda` e `melhores-frutas-para-emagrecer`. |
 | M22 | Suplementos para quem usa Mounjaro: o que tem evidência (whey, creatina) e o que não tem | — | PAA de "qual melhor whey para quem toma mounjaro" (11/12/2026) | O acervo tem whey e creatina separados, sem a visão geral que a PAA pede. Sem prescrição: o que cada um faz, com fonte, e o médico e o nutricionista decidem. |
+
+### Visão de IA de 16/12/2026 (rotina mensal)
+
+Perguntas das 8 buscas da rotina (`docs/seo/visao-de-ia.md`). O acervo foi conferido com hífen e acento normalizados.
+
+- **Vale artigo:** nenhum tema novo. "Pode ir 2x por dia na academia?" reforça o X4 acima.
+- **Cabe em página existente** (seção 2): proteína (20 g e 100 g por dia, sem cardápio) e "quanto pedalar para perder 1 kg".
+- **Não recomendo:**
+  - "O que comer para murchar a barriga?" pede dieta.
+  - "Quem tem 70 kg tem que comer quanto de proteína?" já é a calculadora de proteína.
+  - As perguntas de preço por hora, por mês e 3x por semana já estão em `quanto-custa-personal-trainer-alphaville` e `quanto-custa-um-personal-trainer`.
+  - "Como fazer na máquina", "o que substitui" a puxada fechada e "arroz incha / colheres" já estão nos artigos.
 
 ## 2. Viram seção ou FAQ de um artigo que já existe
 
@@ -122,6 +134,8 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | ~~10 exercícios de mobilidade~~ aplicado em 25/11 (H2 com a lista e FAQ) | `mobilidade-articular-pre-treino` | PAA de "exercícios para quem dirige muito" (25/11) |
 | ~~É bom correr 30 minutos todos os dias?~~ aplicado em 26/11 (H2 com OMS 2020 e Lee 2014, FAQ; entrou também "Não se compare") | FAQ em `corrida-de-rua-iniciante` (já tem "correr todos os dias sendo iniciante"; falta a de 30 minutos) | PAA de "corrida e musculação" (25/11) |
 | HIIT na esteira inclinada: como fazer (tiros de inclinação ou de velocidade), sem número sem fonte. | `hiit-funciona` | outras pesquisas de "caminhada na esteira inclinada" (15/12) |
+| Quantos ovos dão 20 g de proteína? Quanto de cada alimento soma 100 g de proteína no dia? Responder com a TACO, em quantidades, sem montar cardápio. | `proteina-em-alimentos-tabela-completa` (FAQ) | PAA de "tabela de proteína dos alimentos" (visão de IA, 16/12) |
+| Quanto pedalar para perder 1 kg? Usar 7.700 kcal (Hall 2011, com a ressalva do artigo de 1 kg de gordura) dividido pelo gasto da calculadora, sem promessa. | `bicicleta-emagrece` (FAQ) e a calculadora | PAA de "calculadora de calorias bicicleta" (visão de IA, 16/12) |
 | ~~Perder 1 kg por semana é saudável? Como perder 1 kg de gordura por semana.~~ Aplicado em 13/12 (2 FAQs). | `quantos-quilos-da-para-perder-por-mes` | outras pesquisas de "quantas calorias tem 1kg de gordura" (12/12) |
 | Sopa de macarrão engorda? (390/mês). 26/11: a base de alimentos não tem sopa (só "colher de sopa"); fica. | `sopa-emagrece` ou `macarrao-engorda`, quando houver dado de sopa na base | outras pesquisas de "macarrão engorda" (16/11) |
 | ~~Zona de queima de gordura ("fat burn", 1.000/mês)~~ aplicado em 18/11 (FAQ e menção na seção) | `zonas-de-frequencia-cardiaca` (já explica a "zona de queima" da esteira; falta o FAQ "o que é fat burn?") | PAA de "efeito afterburn" (16/11) |
