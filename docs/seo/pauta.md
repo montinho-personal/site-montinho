@@ -134,8 +134,9 @@ Perguntas das 8 buscas da rotina (`docs/seo/visao-de-ia.md`). O acervo foi confe
 | ~~10 exercícios de mobilidade~~ aplicado em 25/11 (H2 com a lista e FAQ) | `mobilidade-articular-pre-treino` | PAA de "exercícios para quem dirige muito" (25/11) |
 | ~~É bom correr 30 minutos todos os dias?~~ aplicado em 26/11 (H2 com OMS 2020 e Lee 2014, FAQ; entrou também "Não se compare") | FAQ em `corrida-de-rua-iniciante` (já tem "correr todos os dias sendo iniciante"; falta a de 30 minutos) | PAA de "corrida e musculação" (25/11) |
 | HIIT na esteira inclinada: como fazer (tiros de inclinação ou de velocidade), sem número sem fonte. | `hiit-funciona` | outras pesquisas de "caminhada na esteira inclinada" (15/12) |
-| Quantos ovos dão 20 g de proteína? Quanto de cada alimento soma 100 g de proteína no dia? Responder com a TACO, em quantidades, sem montar cardápio. | `proteina-em-alimentos-tabela-completa` (FAQ) | PAA de "tabela de proteína dos alimentos" (visão de IA, 16/12) |
-| Quanto pedalar para perder 1 kg? Usar 7.700 kcal (Hall 2011, com a ressalva do artigo de 1 kg de gordura) dividido pelo gasto da calculadora, sem promessa. | `bicicleta-emagrece` (FAQ) e a calculadora | PAA de "calculadora de calorias bicicleta" (visão de IA, 16/12) |
+| ~~Quantos ovos dão 20 g de proteína? Quanto soma 100 g no dia?~~ aplicado em 16/12 (2 FAQs, TACO, sem cardápio) | `proteina-em-alimentos-tabela-completa` (FAQ) | PAA de "tabela de proteína dos alimentos" (visão de IA, 16/12) |
+| ~~Quanto pedalar para perder 1 kg?~~ aplicado em 16/12 (H3 e FAQ, Compêndio e Hall 2011) | `bicicleta-emagrece` (FAQ) e a calculadora | PAA de "calculadora de calorias bicicleta" (visão de IA, 16/12) |
+| Corte de peso no jiu-jitsu: como é a pesagem (com kimono, logo antes da luta) e por que o corte é diferente do MMA. Só com a regra oficial da IBJJF; sem fonte, não aplicar. | `corte-de-peso-ufc` (H2 e FAQ) | autocompletar de "corte de peso" (16/12) |
 | ~~Perder 1 kg por semana é saudável? Como perder 1 kg de gordura por semana.~~ Aplicado em 13/12 (2 FAQs). | `quantos-quilos-da-para-perder-por-mes` | outras pesquisas de "quantas calorias tem 1kg de gordura" (12/12) |
 | Sopa de macarrão engorda? (390/mês). 26/11: a base de alimentos não tem sopa (só "colher de sopa"); fica. | `sopa-emagrece` ou `macarrao-engorda`, quando houver dado de sopa na base | outras pesquisas de "macarrão engorda" (16/11) |
 | ~~Zona de queima de gordura ("fat burn", 1.000/mês)~~ aplicado em 18/11 (FAQ e menção na seção) | `zonas-de-frequencia-cardiaca` (já explica a "zona de queima" da esteira; falta o FAQ "o que é fat burn?") | PAA de "efeito afterburn" (16/11) |
@@ -179,6 +180,7 @@ que ficou de fora.
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`uva-passa-engorda`~~ revisado em 10/12 (fila vazia; escolhido pelo Search Console: 4.980 impressões, 1 clique, posição 10,1; sem pesquisa anterior).
+- ~~`corte-de-peso-ufc`~~ revisado em 16/12 (fila vazia; escolhido pelo Search Console: 7.911 impressões, 9 cliques, CTR 0,11%, posição 7,0; sem pesquisa anterior).
 - ~~`caminhada-na-esteira-inclinada`~~ revisado em 15/12 (fila vazia; escolhido pelo Search Console: 4.308 impressões, 14 cliques, posição 13,2; sem pesquisa anterior do SerpApi).
 - ~~`treino-upper-lower-superior-inferior`~~ revisado em 14/12 (fila vazia; escolhido pelo Search Console: 5.035 impressões, 29 cliques, posição 12,1; sem pesquisa anterior do SerpApi).
 - ~~`crossover-vs-crucifixo`~~ revisado em 13/12 (fila vazia; escolhido pelo Search Console: 5.100 impressões, 10 cliques, posição 16,7; a pesquisa anterior, de 14/10, era do Answer the Public).
