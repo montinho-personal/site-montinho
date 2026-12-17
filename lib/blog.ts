@@ -8336,6 +8336,17 @@ RIR 3 = parou com 3 reps sobrando.</p>
   <li>Monitore sinais de overtraining: fadiga persistente, queda de desempenho, irritabilidade</li>
 </ul>
 
+<h2>HIIT na esteira inclinada: como fazer</h2>
+
+<p>Na esteira, o intervalado pode ser feito de dois jeitos, e os dois seguem a mesma lógica: um trecho de esforço forte, um trecho de recuperação, repetidos.</p>
+
+<ul>
+  <li><strong>Tiros de inclinação:</strong> a velocidade fica numa caminhada firme, e o que muda é a rampa. No esforço, a inclinação sobe até a respiração ficar curta; na recuperação, desce até dar para falar de novo. É o jeito com menos impacto, bom para quem ainda não corre ou sente o joelho na corrida.</li>
+  <li><strong>Tiros de velocidade:</strong> a inclinação fica fixa, baixa, e o que muda é o ritmo: corrida forte no esforço e caminhada ou trote leve na recuperação. Pede mais da articulação e da técnica de corrida.</li>
+</ul>
+
+<p>Faça os tiros sem se apoiar no corrimão e espere a máquina chegar na velocidade ou na rampa antes de contar o tempo do tiro. Se a recuperação não devolve a respiração, o esforço está forte demais para aquela sessão. Para a caminhada inclinada sem tiros, veja <a href="/blog/caminhada-na-esteira-inclinada">caminhada na esteira inclinada</a>.</p>
+
 <p>Para um programa que equilibra musculação, HIIT e descanso de forma inteligente, conheça a <a href="/consultoria">consultoria personalizada</a>.</p>
 
 
@@ -8355,7 +8366,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 `,
     category: "Emagrecimento",
     date: "2026-06-26",
-    updatedAt: "2026-06-26",
+    updatedAt: "2026-12-17",
     readTime: "9 min",
     author: "Montinho Personal Trainer",
     tags: ["HIIT", "emagrecimento", "cardio", "treino intervalado", "queima de gordura"],
@@ -8367,6 +8378,10 @@ RIR 3 = parou com 3 reps sobrando.</p>
       {
         question: "Quantas vezes por semana devo fazer HIIT?",
         answer: "No máximo 2 a 3 vezes por semana, com pelo menos 48 horas entre as sessões. O HIIT é exigente para o sistema nervoso e muscular — fazer em excesso leva ao overtraining e prejudica a recuperação da musculação."
+      },
+      {
+        question: "Como fazer HIIT na esteira inclinada?",
+        answer: "De dois jeitos: tiros de inclinação (velocidade de caminhada firme, a rampa sobe no esforço e desce na recuperação) ou tiros de velocidade (rampa baixa e fixa, corrida forte e caminhada se alternando). Os tiros de inclinação têm menos impacto e servem para quem ainda não corre.",
       },
       {
         question: "Iniciante pode fazer HIIT?",
@@ -117077,8 +117092,8 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "100 polichinelos queimam menos do que um pão francês. Aqui está a conta inteira, por quantidade, por minuto e pelo seu peso, sem promessa de desafio de internet.",
     category: "Emagrecimento",
     date: "2026-09-02",
-    updatedAt: "2026-10-05",
-    readTime: "6 min",
+    updatedAt: "2026-12-17",
+    readTime: "7 min",
     author: "Montinho",
     tags: ["polichinelo", "calorias", "gasto calórico", "cardio", "emagrecimento"],
     faq: [
@@ -117087,12 +117102,19 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       { question: "500 polichinelos queimam quantas calorias?", answer: "Por volta de 90 calorias para 70 kg, em cerca de 9 a 10 minutos de salto contínuo. É menos do que um copo de suco de laranja, e é por isso que o desafio dos 500 por dia não seca barriga sozinho." },
       { question: "Quantos polichinelos equivalem a 30 minutos de caminhada?", answer: "Por volta de 700 polichinelos contínuos, uns 13 minutos, para uma pessoa de 70 kg. A caminhada moderada gasta cerca de 130 calorias em meia hora; o polichinelo é mais intenso por minuto, mas ninguém sustenta meia hora dele." },
       { question: "Quantos polichinelos para perder 1 kg?", answer: "Cerca de 43 mil polichinelos, ou 13 horas de salto contínuo, porque 1 kg de gordura corporal guarda por volta de 7.700 calorias. O número serve para mostrar que nenhum exercício isolado emagrece: o que faz a balança descer é o balanço calórico do dia inteiro." },
-      { question: "300 polichinelos queimam quantas calorias?", answer: "Cerca de 55 calorias para 70 kg, em uns 5 a 6 minutos de salto contínuo. Para 60 kg, perto de 45; para 100 kg, perto de 75." },
+      { question: "300 polichinelos queimam quantas calorias?", answer: "Cerca de 53 calorias para 70 kg, em uns 5 a 6 minutos de salto contínuo. Para 60 kg, perto de 46; para 100 kg, perto de 76." },
+      { question: "O que acontece se fizer 100 polichinelos?", answer: "São uns 2 minutos de salto contínuo, que gastam de 15 a 25 calorias conforme o peso (18 para 70 kg). Funciona como aquecimento ou como um bloco de circuito; sozinho, não muda a balança." },
+      { question: "Quantos polichinelos para perder 200 calorias?", answer: "Perto de 1.100 polichinelos para 70 kg, uns 20 minutos de salto contínuo. Quem pesa mais chega lá com menos repetições." },
+      { question: "Quantos polichinelos para perder 500 calorias?", answer: "Perto de 2.800 polichinelos para 70 kg, uns 51 minutos de salto contínuo. Na prática ninguém sustenta isso: é a conta, não uma sugestão de treino." },
+      { question: "1 hora de polichinelo queima quantas calorias?", answer: "Na teoria, cerca de 590 calorias para 70 kg (de 500 a 840 entre 60 e 100 kg). Na prática ninguém salta uma hora sem parar, e com pausas o gasto real fica bem menor." },
+      { question: "1 polichinelo queima quantas calorias?", answer: "Cerca de 0,18 caloria para uma pessoa de 70 kg em ritmo contínuo. É por isso que a conta só faz sentido em centenas." },
       { question: "15 minutos de polichinelo queimam quantas calorias?", answer: "Cerca de 150 calorias para 70 kg em ritmo vigoroso, sem pausa. Na prática quase ninguém salta 15 minutos seguidos: com pausas, o gasto fica menor." },
       { question: "É possível emagrecer só com polichinelo?", answer: "É difícil: o gasto é pequeno perto do que a alimentação muda num dia, e o impacto repetido cansa joelho e tornozelo. O polichinelo funciona como parte de um circuito; quem emagrece é o déficit da semana, com musculação para preservar o músculo." },
       { question: "Quantos polichinelos para queimar 100 calorias?", answer: "Perto de 560 polichinelos para 70 kg, o que dá uns 10 minutos sem parar. Quem pesa mais chega lá com menos repetições; quem pesa menos precisa de mais." },
     ],
     content: `
+<p><strong>100 polichinelos queimam de 15 a 25 calorias, conforme o peso: cerca de 18 para quem pesa 70 kg.</strong> Um minuto de salto contínuo gasta perto de 10 calorias, e 1.000 polichinelos, perto de 180. A conta vem do Compêndio de Atividades Físicas (8 METs para calistenia vigorosa) e muda com o peso e com o ritmo. Para o seu caso, use a calculadora logo abaixo.</p>
+
 <h2>A resposta rápida, para quem pesa 70 kg</h2>
 <p>Números para <strong>70 kg</strong>, em ritmo contínuo de um polichinelo por segundo. A tabela pelo seu peso vem logo depois.</p>
 <ul>
@@ -117101,6 +117123,8 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   <li><strong>500 polichinelos:</strong> cerca de 90 calorias, em 9 a 10 minutos</li>
   <li><strong>1.000 polichinelos:</strong> cerca de 180 calorias, em 18 a 20 minutos</li>
   <li><strong>Para queimar 100 calorias:</strong> perto de 560 polichinelos, uns 10 minutos</li>
+  <li><strong>Para queimar 200 calorias:</strong> perto de 1.100 polichinelos, uns 20 minutos</li>
+  <li><strong>Para queimar 500 calorias:</strong> perto de 2.800 polichinelos, uns 51 minutos</li>
   <li><strong>30 minutos de caminhada equivalem a:</strong> cerca de 700 polichinelos</li>
   <li><strong>Para "perder 1 kg":</strong> cerca de 43 mil polichinelos, ou 13 horas de salto</li>
 </ul>
@@ -117128,6 +117152,14 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   </thead>
   <tbody>
     <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>30</strong></td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">5</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">5</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">6</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">7</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">8</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>50</strong></td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">8</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">9</td>
@@ -117144,12 +117176,36 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">25</td>
     </tr>
     <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>150</strong></td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">23</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">27</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">31</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">34</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">38</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>200</strong></td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">31</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">36</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">41</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">46</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">51</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>300</strong></td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">46</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">53</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">61</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">69</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">76</td>
+    </tr>
+    <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>400</strong></td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">61</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">71</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">81</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">92</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">102</td>
     </tr>
     <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>500</strong></td>
@@ -117160,7 +117216,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">127</td>
     </tr>
     <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>1000</strong></td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>1.000</strong></td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">153</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">178</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">204</td>
@@ -117225,9 +117281,29 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">378</td>
       <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">420</td>
     </tr>
+    <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;"><strong>60 min</strong></td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">504</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">588</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">672</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">756</td>
+      <td style="padding: 0.6rem 0.8rem; color: #d1d5db;">840</td>
+    </tr>
   </tbody>
 </table>
-<p>A linha de 30 minutos existe para a conta fechar, não como sugestão. Em vinte anos de sala de musculação eu nunca vi ninguém fazer meia hora de polichinelo sem parar, e não é isso que eu recomendaria para o joelho de quem está começando.</p>
+<p>As linhas de 30 e 60 minutos existem para a conta fechar, não como sugestão. Em vinte anos de sala de musculação eu nunca vi ninguém fazer meia hora de polichinelo sem parar, e não é isso que eu recomendaria para o joelho de quem está começando.</p>
+
+<h2>O que acontece se fizer 100 polichinelos?</h2>
+<p>Em ritmo contínuo, 100 polichinelos levam uns 2 minutos e gastam de 15 a 25 calorias, conforme o peso. É um bom aquecimento antes do treino, um bloco curto dentro de um circuito ou uma pausa ativa para quem passa o dia sentado. O que 100 polichinelos não fazem é mudar a balança sozinhos: são menos calorias do que uma fatia de pão.</p>
+
+<h2>Quantos polichinelos para queimar 200 ou 500 calorias?</h2>
+<p>Para uma pessoa de 70 kg, em salto contínuo:</p>
+<ul>
+  <li><strong>100 calorias:</strong> perto de 560 polichinelos, uns 10 minutos</li>
+  <li><strong>200 calorias:</strong> perto de 1.100 polichinelos, uns 20 minutos</li>
+  <li><strong>500 calorias:</strong> perto de 2.800 polichinelos, uns 51 minutos</li>
+</ul>
+<p>Quem pesa mais chega lá com menos repetições, e quem pesa menos precisa de mais. A partir de uns 20 minutos a conta deixa de descrever um treino real: com o cansaço, o ritmo cai e as pausas aparecem. Para gastar 500 calorias, uma caminhada longa ou um treino em circuito são caminhos mais fáceis de repetir.</p>
 
 <h2>Quantos polichinelos equivalem a 30 minutos de caminhada?</h2>
 <p>A caminhada em ritmo moderado vale cerca de 3,5 METs. Para 70 kg, são 4,3 calorias por minuto, ou perto de <strong>130 calorias em meia hora</strong>. Dividindo pelas 0,18 do polichinelo, dá <strong>cerca de 700 polichinelos</strong>, uns 13 minutos de salto.</p>
@@ -117254,6 +117330,9 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   <li><a href="/blog/deficit-calorico-como-calcular">Déficit Calórico: O Que É e Como Calcular</a></li>
   <li><a href="/blog/quanto-tempo-de-caminhada-por-dia">Quanto Tempo de Caminhada por Dia</a></li>
 </ul>
+
+<h2>Não se compare</h2>
+<p>O número de outra pessoa (o do vídeo, o do relógio do amigo) foi feito com outro peso, outro ritmo e outra rotina. Use a tabela para se situar e a calculadora para o seu caso, e procure um jeito de se mexer que dê para repetir por anos. Se quiser ajuda para montar esse treino, <a href="/consultoria-online">conheça o acompanhamento</a>.</p>
 
 <h2>Referências</h2>
 <ul>
