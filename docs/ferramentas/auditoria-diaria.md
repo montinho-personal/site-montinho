@@ -43,8 +43,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 32 | `/ferramentas/calculadora-macros` | 697 | 2 | 15/12/2026 | Contas certas (11 casos à mão e 33 na tela; 4/4/9, faixas do IOM 2005 e Morton 2018 conferidos). 15 correções: % somando 101, kcal de cada macro sem bater com os gramas (73 g = 657, não 660), "passa em 0 kcal", aviso "fora da faixa" com 45% na tela, peso do déficit lido como 72 mil, divisão por refeição com gramas sem arredondar, aviso de carboidrato abaixo de 130 g (IOM), rótulos de proteína e gordura sem fonte, textos do WhatsApp e do cardápio que soavam como o Montinho revisando dieta, "profissional habilitado" → nutricionista, aria-live, teste de schema desatualizado; pendente de decisão: piso de 800 kcal sem fonte e a trilha "O caminho da dieta". |
 | 33 | `/ferramentas/calculadora-superavit-calorico` | 692 | 5 | 16/12/2026 | Contas certas (8 casos à mão e 20 na tela; Mifflin-St Jeor, fatores de atividade e Iraki 2019 conferidos; tabela e FAQ). 14 correções: gasto + superávit ≠ meta na tela (2.250 + 340 = 2.580, em 25% das contas), "próximo passo" com meta diferente do cartão, método sempre mostrando 10%, kcal levadas para os macros sem arredondar, "Sua meta está definida… caminho da dieta", "Montinho FitChef monta um cardápio", WhatsApp pedindo ajuste de comida, "é só gordura", lean bulk 5–15% contra a faixa de 5–10%, proteína sem fonte, mensagem de idade, aria-live; teste novo (scripts/superavit-test.ts); pendente de decisão: alerta para meta muito baixa ou combinação implausível de peso e altura. |
 | 34 | `/ferramentas/meta-de-peso` | 630 | 6 | 16/12/2026 | Contas certas (8 casos à mão e 24 na tela; 0,5–1% por semana composto, teto de 25%; as duas tabelas e o FAQ). 15 correções; a mais séria: sem altura, metas que terminavam em 20, 38 ou 42 kg recebiam "caberia em N semanas" sem aviso; agora entra o aviso de IMC 18,5 e a meta vai só até 25% do peso. Também: prazo sugerido acima do teto e das 52 semanas, "Mais de dois anos" com limite de um ano, data padrão inútil na segunda quinzena de dezembro, "com folga" no limite, "vai até 1,8" e 1,8 "apertado", data passada, "Os 1,0 kg", textos de setembro/outubro/dezembro, conta falsa do plano de 2% abandonado, cartão "por semana" no teto, horário de verão, aria-live; pendente de decisão: campo opcional de altura e as fontes da faixa de 0,5–1% e das 7.700 kcal. |
-| 35 | `/ferramentas/composicao-corporal` | 507 | 0 |  |  |
-| 36 | `/ferramentas/calculadora-tempo-hyrox` | 490 | 11 |  |  |
+| 35 | `/ferramentas/composicao-corporal` | 507 | 0 | 17/12/2026 | Contas certas (5 casos à mão e mais de 20 na tela; massa magra ÷ (1 − alvo) e a regra de um quarto conferidas). 9 correções: partes que não somavam o peso na tela, 45,15 mostrado como 45,1, "perder 0,0 kg" com alvo colado, alvo de 5%/12% rotulado "abaixo do essencial", ajuda e caixa com motivos diferentes, "80.500" lido como 80 mil, "quase 5,7" (era 5,74), WhatsApp "foi estou", aria-live. Pendente: faixas de leitura e regra de um quarto sem fonte citada (proposta ao Montinho). |
+| 36 | `/ferramentas/calculadora-tempo-hyrox` | 490 | 11 | 17/12/2026 | Contas certas (5 casos à mão e mais de 25 na tela; formato oficial do HYROX conferido). 9 correções: pace da meta arredondado para o lado errado (1h15 pedia 3:43 e terminava em 1:15:03), meta com pace de caminhada, "5,5" lido como 5:05 sem aviso, faixa de 4:33 da Roxzone faltando, % somando 99, meta impossível sem dizer quanto passa, "1h" recusado, resultado abaixo da dobra no celular, aria-live. Pendente: conferir os números da Roxzone na fonte (site bloqueado aqui). |
 | 37 | `/ferramentas/calculadora-descanso-entre-series` | 278 | 2 |  |  |
 | 38 | `/ferramentas/teste-mobilidade` | 278 | 1 |  |  |
 | 39 | `/ferramentas/ciclo-de-carboidratos` | 254 | 4 |  |  |
@@ -75,6 +75,40 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 17/12/2026: Calculadora de Composição Corporal e Calculadora de Tempo do Hyrox
+
+Especialistas: QA no navegador (computador e iPhone 13), avaliadora física (composição) e fisiologista e treinador de Hyrox (tempo), sem ver o código, e revisor de código para cada uma.
+
+**Composição corporal.** Fórmula: massa gorda = peso × %; magra = peso − gorda; peso no alvo = magra ÷ (1 − alvo); sem treino, um quarto do peso perdido é massa magra.
+
+| Caso | Esperado (magra / gorda / peso no alvo / perder) | Mostrado |
+|---|---|---|
+| Homem 90 kg, 25% → 15% | 67,5 / 22,5 / 79,41 / 10,59 | 67,5 / 22,5 / 79,4 / −10,6 |
+| Mulher 70 kg, 32% → 25% | 47,6 / 22,4 / 63,47 / 6,53; sem treino magra 45,15 | igual; sem treino 45,1 (corrigido para 45,2) |
+| Homem 60 kg, 12% → 10% | 52,8 / 7,2 / 58,67 / 1,33 | 52,8 / 7,2 / 58,7 / −1,3 |
+| Mulher 55 kg, 20% → 18% | 44,0 / 11,0 / 53,66 / 1,34 | 44,0 / 11,0 / 53,7 / −1,3 |
+| Homem 120,5 kg, 35% → 20% | 78,33 / 42,18 / 97,91 / 22,59 | 78,3 / 42,2 / 97,9 / −22,6 |
+| Homem 90 kg, 28% → 27,96% | recusar (diferença menor que 0,1 kg) | "chegar a 28%", "−0,0 kg" (corrigido) |
+
+Corrigido (com teste que trava): números da tela derivados dos valores já arredondados (magra + gorda = peso, perda = peso − peso no alvo, "a mais" = diferença dos dois exibidos); arredondamento sem erro de ponto flutuante; alvo colado no atual recusado; piso essencial (5% e 12%) fora do rótulo "abaixo do essencial" e tabela com "abaixo de 5%"; ajuda e caixa com o mesmo motivo, e "use só números" para texto; peso e % sem leitura de milhar; "cerca de" no lugar de "quase"; WhatsApp sem "foi estou"; aria-live só no resumo.
+
+Pendente de decisão do Montinho: as faixas de leitura (5/10/15/20% e 12/18/23/28%) e a regra de um quarto não têm fonte citada; a avaliadora apontou que, pelo ACE e por Gallagher 2000, 5% (homem) e 10–13% (mulher) são a própria gordura essencial, e que a faixa saudável feminina da página (até 28%) é mais rígida que essas referências (até 31–33%, conforme a idade).
+
+**Tempo do Hyrox.** Fórmula: 8 × pace + 8 estações + Roxzone. Formato conferido em hyrox.com (8 × 1 km e 8 estações na mesma ordem).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Pace 5:00, estações 5:00, Roxzone 5:19 | 1:25:19 | 1:25:19 |
+| 6:30, 7:00, 6:58 | 1:54:58 | 1:54:58 |
+| 4:15, 3:30, 3:41 | 1:05:41 | 1:05:41 |
+| Meta 1:30:00, 6:00, 5:19 | 275,1 s → 4:35 (para baixo) | 4:35 |
+| Meta 1:15:00, 5:00, 5:19 | 222,6 s → 3:42 | 3:43, terminava em 1:15:03 (corrigido) |
+| Meta 1:00:00, 7:00, 6:58 | não fecha, 2:58 acima sem correr | "não fecha", sem o número (corrigido) |
+
+Corrigido (com teste que trava): pace da meta em segundos inteiros arredondado para baixo, com varredura que garante que nenhum pace estoura a meta; meta folgada (pace acima de 10:00) com mensagem; meta impossível com o excesso; "5,5" e "5.5" recusados com pedido de minutos e segundos; "1h" aceito; atalho de 4:33 (1h10 a 1h20) da mesma análise; porcentagens pelo maior resto (somam 100); a página usa as faixas por nome, não por posição; FAQ sem "a maioria entre 1 e 2 horas" sem fonte e com o resultado oficial de São Paulo 2026 ligado; "pode devolver parte deles" no lugar de "ganha de graça"; rolagem até o resultado ao tocar no atalho no celular; aria-live só no resumo. Os campos continuam com teclado de texto porque o tempo precisa de ":".
+
+Pendente: conferir 3:41, 4:33, 5:19 e 6:58 (825 resultados, Utrecht) no HyroxDataLab, que este ambiente não abre.
 
 ### 16/12/2026: Calculadora de Superávit Calórico e Meta de Peso
 

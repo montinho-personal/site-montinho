@@ -12,15 +12,18 @@ import {
   NOTA_TEMPO,
   ROXZONE,
   estacaoValida,
+  excessoSemCorrer,
+  fatiasPct,
   formataPace,
   formataTempo,
   ganhos,
   maisLenta,
+  metaFolgada,
   metaValida,
   paceParaMeta,
   paceValido,
   parseMinSeg,
-  parsePace,
+  parsePaceProva,
   parseTempoFinal,
   preve,
   roxValida,
@@ -48,7 +51,6 @@ const chip = (ativo: boolean) =>
   `px-4 py-2.5 border text-sm font-semibold transition-colors min-h-[44px] ${
     ativo ? "border-[#BA9E50] bg-[#BA9E50]/[0.08] text-white" : "border-white/20 text-gray-300 hover:border-white/40 hover:text-white"
   }`;
-const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`;
 
 type Modo = "prever" | "meta";
 
@@ -63,8 +65,15 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
 
   const raiz = useRef<HTMLDivElement>(null);
   const jaUsou = useRef(false);
+  const caixaResultado = useRef<HTMLDivElement>(null);
+  /* No celular o resultado nasce abaixo da dobra quando o último campo é o atalho da Roxzone. */
+  const mostraResultado = () =>
+    requestAnimationFrame(() => {
+      const el = caixaResultado.current;
+      if (el && el.getBoundingClientRect().top > window.innerHeight - 120) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
-  const pace = parsePace(paceTexto);
+  const pace = parsePaceProva(paceTexto);
   const paceOk = paceValido(pace);
   const meta = parseTempoFinal(metaTexto);
   const metaOk = metaValida(meta);
@@ -78,10 +87,15 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
 
   const prontoBase = estacoes !== null && roxOk;
   const resultado = modo === "prever" && prontoBase && paceOk ? preve(pace, estacoes, rox) : null;
-  const paceMeta = modo === "meta" && prontoBase && metaOk ? paceParaMeta(meta, estacoes, rox) : null;
-  const metaNaoFecha = modo === "meta" && prontoBase && metaOk && paceMeta === null;
+  const paceCalculado = modo === "meta" && prontoBase && metaOk ? paceParaMeta(meta, estacoes, rox) : null;
+  /* Acima de 10:00/km a meta fecha até caminhando: não vira pace para correr. */
+  const folgada = metaFolgada(paceCalculado);
+  const paceMeta = folgada ? null : paceCalculado;
+  const metaNaoFecha = modo === "meta" && prontoBase && metaOk && paceCalculado === null;
+  const excesso = metaNaoFecha && estacoes !== null && roxOk && metaOk ? excessoSemCorrer(meta, estacoes, rox) : 0;
   const resultadoMeta = paceMeta !== null && estacoes !== null && roxOk ? preve(paceMeta, estacoes, rox) : null;
   const r = resultado ?? resultadoMeta;
+  const fatias = r ? fatiasPct(r.corridaSeg, r.estacoesSeg, r.roxSeg) : null;
 
   useEffect(() => {
     const el = raiz.current;
@@ -144,7 +158,7 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
           <input id={idc("pace")} type="text" inputMode="text" autoComplete="off" placeholder="6:00" value={paceTexto}
             onChange={(e) => setPaceTexto(e.target.value)} className={`w-36 ${campo}`} />
           <p className="text-gray-400 text-sm mt-2 min-h-[20px]">
-            {ajuda(paceTexto, paceOk, "Use o pace entre 3:00 e 10:00 por km, como 6:00.") ||
+            {ajuda(paceTexto, paceOk, "Use o pace entre 3:00 e 10:00 por km, em minutos e segundos, como 6:00 ou 5:30.") ||
               "O ritmo que você aguenta correndo cansado, não o do seu melhor 5 km."}
           </p>
         </div>
@@ -171,7 +185,7 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
             <input id={idc("media")} type="text" inputMode="text" autoComplete="off" placeholder="5:00" value={mediaTexto}
               onChange={(e) => setMediaTexto(e.target.value)} className={`w-36 ${campo}`} />
             <p className="text-gray-400 text-sm mt-2 min-h-[20px]">
-              {ajuda(mediaTexto, mediaOk, "Use entre 1:00 e 15:00 por estação.") ||
+              {ajuda(mediaTexto, mediaOk, "Use entre 1:00 e 15:00 por estação, em minutos e segundos, como 5:30.") ||
                 "Quanto você leva, em média, em cada uma das 8 estações. Fez simulado? Use “uma a uma”."}
             </p>
           </>
@@ -185,7 +199,7 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
               </label>
             ))}
             <p className="text-gray-400 text-sm sm:col-span-2 mt-1 min-h-[20px]">
-              {detalhe.some((t, i) => t.trim() !== "" && !estacaoValida(detalheSeg[i])) ? "Cada estação entre 1:00 e 15:00." : "Minutos e segundos, como 4:30."}
+              {detalhe.some((t, i) => t.trim() !== "" && !estacaoValida(detalheSeg[i])) ? "Cada estação entre 1:00 e 15:00, em minutos e segundos, como 4:30." : "Minutos e segundos, como 4:30."}
             </p>
           </div>
         )}
@@ -196,7 +210,7 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
         <div className="flex flex-wrap gap-2 mb-3">
           {ROXZONE.map((f) => (
             <button key={f.id} type="button" aria-pressed={rox === f.seg} className={chip(rox === f.seg)}
-              onClick={() => { setRoxTexto(formataTempo(f.seg)); trackEvent("hyrox_time_roxzone", { placement, faixa: f.id }); }}>
+              onClick={() => { setRoxTexto(formataTempo(f.seg)); trackEvent("hyrox_time_roxzone", { placement, faixa: f.id }); mostraResultado(); }}>
               {f.nome}: {formataTempo(f.seg)}
             </button>
           ))}
@@ -205,16 +219,29 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
         <input id={idc("rox")} type="text" inputMode="text" autoComplete="off" placeholder="6:00" value={roxTexto}
           onChange={(e) => setRoxTexto(e.target.value)} className={`w-36 ${campo}`} />
         <p className="text-gray-400 text-sm mt-2 mb-7 min-h-[20px] max-w-xl">
-          {ajuda(roxTexto, roxOk, "Use a Roxzone total entre 1:00 e 20:00.") ||
+          {ajuda(roxTexto, roxOk, "Use a Roxzone total entre 1:00 e 20:00, em minutos e segundos, como 5:30.") ||
             "Sem ideia? Escolha a faixa do seu tempo: os valores são a média de 825 resultados de uma etapa do Hyrox."}
         </p>
       </div>
 
-      <div aria-live="polite">
+      <p className="sr-only" aria-live="polite" data-testid="resumo-hyrox-tempo">
+        {r ? (modo === "prever" ? `Tempo final previsto: ${formataTempo(r.totalSeg)}.` : `Pace que fecha a meta: ${formataPace(paceMeta!)} por km.`) : ""}
+        {metaNaoFecha ? " A meta não fecha com esses tempos." : ""}
+        {folgada ? " A meta fecha com folga." : ""}
+      </p>
+      <div ref={caixaResultado} className="scroll-mt-24">
         {metaNaoFecha && (
           <p className="border-l-2 pl-4 text-gray-200 leading-relaxed mb-4" style={{ borderColor: "#BA9E50" }} data-testid="meta-nao-fecha">
-            Com esse tempo de estação e de Roxzone, a meta não fecha: sobraria pouco ou nenhum tempo para os {KM_CORRIDA} km de corrida.
-            Para chegar nela, as estações precisam ficar mais curtas — ou a meta, mais longa.
+            {excesso > 0
+              ? <>Com esse tempo de estação e de Roxzone, a meta não fecha: só estações e Roxzone já somam {formataTempo(meta! + excesso)}, {formataTempo(excesso)} acima da meta, sem contar os {KM_CORRIDA} km de corrida.</>
+              : <>Com esse tempo de estação e de Roxzone, a meta pediria um pace mais rápido que 3:00 por km nos {KM_CORRIDA} km de corrida.</>}
+            {" "}Para chegar nela, as estações precisam ficar mais curtas — ou a meta, mais longa.
+          </p>
+        )}
+        {folgada && (
+          <p className="border-l-2 pl-4 text-gray-200 leading-relaxed mb-4" style={{ borderColor: "#BA9E50" }} data-testid="meta-folgada">
+            Com esses tempos de estação e de Roxzone, a meta fecha com folga: o pace necessário passa de 10:00 por km, ritmo de caminhada.
+            Se a ideia é um desafio, experimente uma meta menor.
           </p>
         )}
 
@@ -228,15 +255,19 @@ export default function CalculadoraTempoHyrox({ placement }: { placement: string
                   {modo === "prever" ? formataTempo(r.totalSeg) : <>{formataPace(paceMeta!)}<span className="text-lg font-normal text-gray-300"> /km</span></>}
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
-                  {modo === "prever" ? `com pace de ${formataPace(pace!)} por km` : `para terminar em ${formataTempo(r.totalSeg)}`}
+                  {modo === "prever"
+                    ? `com pace de ${formataPace(pace!)} por km`
+                    : r.totalSeg < meta!
+                      ? `termina em ${formataTempo(r.totalSeg)}, dentro da meta de ${formataTempo(meta!)}`
+                      : `para terminar em ${formataTempo(r.totalSeg)}`}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-2">Onde vai o tempo</p>
                 <ul className="text-white text-sm space-y-1 tabular-nums">
-                  <li><strong>{formataTempo(r.corridaSeg)}</strong> de corrida ({pct(r.corridaSeg, r.totalSeg)})</li>
-                  <li><strong>{formataTempo(r.estacoesSeg)}</strong> nas estações ({pct(r.estacoesSeg, r.totalSeg)})</li>
-                  <li><strong>{formataTempo(r.roxSeg)}</strong> na Roxzone ({pct(r.roxSeg, r.totalSeg)})</li>
+                  <li><strong>{formataTempo(r.corridaSeg)}</strong> de corrida ({fatias![0]}%)</li>
+                  <li><strong>{formataTempo(r.estacoesSeg)}</strong> nas estações ({fatias![1]}%)</li>
+                  <li><strong>{formataTempo(r.roxSeg)}</strong> na Roxzone ({fatias![2]}%)</li>
                 </ul>
               </div>
             </div>

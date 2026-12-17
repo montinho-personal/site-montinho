@@ -6,7 +6,6 @@ import Compartilhar from "@/components/share/Compartilhar";
 import PosResultado from "@/components/ferramentas/PosResultado";
 import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import {
-  GORDURA_ESSENCIAL,
   GORDURA_MAX,
   GORDURA_MIN,
   NOTA_BIOIMPEDANCIA,
@@ -16,7 +15,8 @@ import {
   NOTA_MESMO_APARELHO,
   PESO_MAX,
   PESO_MIN,
-  alvoValido,
+  ajudaDaRecusa,
+  naTela,
   recusaDoAlvo,
   textoDaRecusa,
   calcula,
@@ -71,15 +71,17 @@ export default function CalculadoraComposicao({ placement }: { placement: string
   const raiz = useRef<HTMLDivElement>(null);
   const jaUsou = useRef(false);
 
-  const peso = parseNumero(pesoTexto);
-  const gordura = parseNumero(gorduraTexto);
-  const alvo = parseNumero(alvoTexto);
+  /* Peso e percentual nunca chegam a milhar: "80.500" é 80,5 digitado com ponto, não 80 mil. */
+  const peso = parseNumero(pesoTexto, false);
+  const gordura = parseNumero(gorduraTexto, false);
+  const alvo = parseNumero(alvoTexto, false);
   const pesoOk = pesoValido(peso);
   const gorduraOk = gorduraValida(gordura);
-  const alvoOk = gorduraOk && alvoValido(alvo, gordura, sexo);
-  const recusa = gorduraOk ? recusaDoAlvo(alvo, gordura, sexo) : null;
+  const recusa = gorduraOk ? recusaDoAlvo(alvo, gordura, sexo, pesoOk ? peso : null, alvoTexto) : null;
+  const alvoOk = gorduraOk && alvo !== null && recusa === null;
 
   const resultado = pesoOk && gorduraOk ? calcula(peso, gordura, sexo, alvoOk ? alvo : null) : null;
+  const tela = resultado ? naTela(resultado) : null;
   const faixaId = resultado?.faixa.id;
 
   useEffect(() => {
@@ -107,11 +109,11 @@ export default function CalculadoraComposicao({ placement }: { placement: string
 
   const resumoWhats = resultado
     ? resultado.alvo
-      ? `estou com ${formataPct(resultado.gorduraPct)} de gordura e para chegar a ${formataPct(resultado.alvo.gorduraAlvoPct)} preciso perder ${formataKg(resultado.alvo.perda)}`
-      : `estou com ${formataPct(resultado.gorduraPct)} de gordura e ${formataKg(resultado.massaMagra)} de massa magra`
+      ? `${formataPct(resultado.gorduraPct)} de gordura, e para chegar a ${formataPct(resultado.alvo.gorduraAlvoPct)} preciso perder ${formataKg(tela!.alvo!.perda)}`
+      : `${formataPct(resultado.gorduraPct)} de gordura e ${formataKg(tela!.magra)} de massa magra`
     : null;
   const linhasShare = resultado
-    ? [`${formataPct(resultado.gorduraPct)} de gordura`, `Massa magra: ${formataKg(resultado.massaMagra)}`, resultado.faixa.nome]
+    ? [`${formataPct(resultado.gorduraPct)} de gordura`, `Massa magra: ${formataKg(tela!.magra)}`, resultado.faixa.nome]
     : [];
   const idc = (s: string) => `${s}-comp-${placement}`;
 
@@ -173,31 +175,30 @@ export default function CalculadoraComposicao({ placement }: { placement: string
             <span className="text-gray-300 text-lg">%</span>
           </div>
           <p id={idc("alvo-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-            {alvoTexto.trim() === "" || alvoOk
-              ? ""
-              : !gorduraOk
-                ? ""
-                : alvo !== null && alvo >= gordura
-                  ? "O alvo precisa ser menor que o percentual de hoje."
-                  : `Abaixo de ${GORDURA_ESSENCIAL[sexo]}% está a gordura essencial — a conta não vai até lá.`}
+            {recusa ? ajudaDaRecusa(recusa, sexo) : ""}
           </p>
         </div>
       </div>
 
-      <div aria-live="polite">
-        {resultado && (
+      <p className="sr-only" aria-live="polite" data-testid="resumo-composicao">
+        {resultado && tela
+          ? `Massa magra ${formataKg(tela.magra)}, massa gorda ${formataKg(tela.gorda)}: ${resultado.faixa.nome}.${tela.alvo ? ` Para chegar a ${formataPct(resultado.alvo!.gorduraAlvoPct)}, perder ${formataKg(tela.alvo.perda)} com a massa magra preservada.` : ""}`
+          : ""}
+      </p>
+      <div>
+        {resultado && tela && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
 
             <div className="grid gap-4 sm:grid-cols-3 mb-5">
               <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5">
                 <p className="text-gray-400 text-xs mb-1">Massa magra</p>
-                <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>{formataKg(resultado.massaMagra)}</p>
+                <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>{formataKg(tela.magra)}</p>
                 <p className="text-gray-400 text-sm mt-1">músculo, osso, órgãos e água</p>
               </div>
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Massa gorda</p>
-                <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>{formataKg(resultado.massaGorda)}</p>
+                <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>{formataKg(tela.gorda)}</p>
                 <p className="text-gray-400 text-sm mt-1">{formataPct(resultado.gorduraPct)} do seu peso</p>
               </div>
               <div className="border border-white/15 p-5">
@@ -210,7 +211,7 @@ export default function CalculadoraComposicao({ placement }: { placement: string
             <p className="text-gray-400 text-sm leading-relaxed mb-5 max-w-2xl">{NOTA_FAIXA_NAO_E_META}</p>
 
             {/* Os dois cenários: o argumento da musculação, em números. */}
-            {resultado.alvo && (
+            {resultado.alvo && tela.alvo && (
               <div className="mb-5 max-w-2xl">
                 <p className="text-gray-300 leading-relaxed mb-3">
                   Para chegar a <strong className="text-white">{formataPct(resultado.alvo.gorduraAlvoPct)}</strong>{" "}
@@ -220,10 +221,10 @@ export default function CalculadoraComposicao({ placement }: { placement: string
                   <div className="border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-4">
                     <p className="text-gray-400 text-xs mb-1">Com treino de força e proteína</p>
                     <p className="text-white font-bold text-2xl leading-none mb-1" style={h}>
-                      −{formataKg(resultado.alvo.perda)}
+                      −{formataKg(tela.alvo.perda)}
                     </p>
                     <p className="text-gray-300 text-sm">
-                      você chegaria a {formataKg(resultado.alvo.pesoNoAlvo)}, com a massa magra intacta
+                      você chegaria a {formataKg(tela.alvo.pesoNoAlvo)}, com a massa magra intacta
                     </p>
                   </div>
                   <div className="border border-white/15 p-4">
@@ -231,11 +232,11 @@ export default function CalculadoraComposicao({ placement }: { placement: string
                     {resultado.alvo.semTreino.viavel ? (
                       <>
                         <p className="text-white font-bold text-2xl leading-none mb-1" style={h}>
-                          −{formataKg(resultado.alvo.semTreino.perda)}
+                          −{formataKg(tela.alvo.semTreino.perda)}
                         </p>
                         <p className="text-gray-300 text-sm">
-                          precisaria descer até {formataKg(resultado.alvo.semTreino.pesoNoAlvo)}, com{" "}
-                          {formataKg(resultado.alvo.semTreino.massaMagraFinal)} de massa magra
+                          precisaria descer até {formataKg(tela.alvo.semTreino.pesoNoAlvo)}, com{" "}
+                          {formataKg(tela.alvo.semTreino.massaMagraFinal)} de massa magra
                         </p>
                       </>
                     ) : (
@@ -252,7 +253,7 @@ export default function CalculadoraComposicao({ placement }: { placement: string
                   <p className="text-gray-300 leading-relaxed">
                     É o mesmo percentual de gordura nos dois casos — e{" "}
                     <strong className="text-white">
-                      {formataKg(resultado.alvo.semTreino.perda - resultado.alvo.perda)} a mais
+                      {formataKg(tela.alvo.aMais)} a mais
                     </strong>{" "}
                     de balança no segundo, porque parte do que sai é músculo. Quem emagrece assim chega no número e
                     não reconhece o corpo no espelho.
@@ -284,16 +285,16 @@ export default function CalculadoraComposicao({ placement }: { placement: string
               {mostrarMetodo && (
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
-                    Massa gorda é peso × percentual: {formataKg(resultado.pesoAtual)} × {formataPct(resultado.gorduraPct)} ={" "}
-                    <span className="text-white">{formataKg(resultado.massaGorda)}</span>. O que sobra é a massa magra.
+                    Massa gorda é peso × percentual: {formataKg(tela.peso)} × {formataPct(resultado.gorduraPct)} ={" "}
+                    <span className="text-white">{formataKg(tela.gorda)}</span>. O que sobra é a massa magra: {formataKg(tela.magra)}.
                   </p>
                   {resultado.alvo && (
                     <>
                       <p>
                         Com a massa magra de pé, o peso no alvo é{" "}
                         <span className="text-white">massa magra ÷ (1 − alvo)</span>:{" "}
-                        {formataKg(resultado.massaMagra)} ÷ {(1 - resultado.alvo.gorduraAlvoPct / 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} ={" "}
-                        {formataKg(resultado.alvo.pesoNoAlvo)}.
+                        {formataKg(tela.magra)} ÷ {(1 - resultado.alvo.gorduraAlvoPct / 100).toLocaleString("pt-BR", { maximumFractionDigits: 3 })} ={" "}
+                        {formataKg(tela.alvo!.pesoNoAlvo)}.
                       </p>
                       <p>
                         O cenário sem treino usa a regra clássica de que cerca de um quarto do peso perdido é massa

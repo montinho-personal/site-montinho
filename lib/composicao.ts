@@ -56,7 +56,10 @@ export const GORDURA_ESSENCIAL: Record<Sexo, number> = { homem: 5, mulher: 12 };
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
 export const gorduraValida = (g: number | null): g is number => g !== null && g >= GORDURA_MIN && g <= GORDURA_MAX;
 
-export type AlvoRecusa = "abaixo-do-essencial" | "nao-e-reducao";
+export type AlvoRecusa = "abaixo-do-essencial" | "nao-e-reducao" | "muito-perto" | "invalido";
+
+/** Arredonda para 1 casa sem o tropeço do ponto flutuante (45,15 → 45,2, não 45,1). */
+export const r1 = (x: number) => Math.round(x * 10 + 1e-9 * Math.sign(x)) / 10;
 
 /**
  * Por que um alvo digitado não vira conta.
@@ -65,10 +68,20 @@ export type AlvoRecusa = "abaixo-do-essencial" | "nao-e-reducao";
  * Esta função existe para que a calculadora consiga dizer o motivo em vez
  * de simplesmente não responder.
  */
-export function recusaDoAlvo(alvo: number | null, atual: number, sexo: Sexo): AlvoRecusa | null {
-  if (alvo === null) return null;
-  if (alvo < GORDURA_ESSENCIAL[sexo]) return "abaixo-do-essencial";
+export function recusaDoAlvo(alvo: number | null, atual: number, sexo: Sexo, peso?: number | null, texto?: string): AlvoRecusa | null {
+  if (alvo === null) return texto !== undefined && texto.trim() !== "" ? "invalido" : null;
   if (alvo >= atual) return "nao-e-reducao";
+  if (alvo < GORDURA_ESSENCIAL[sexo]) return "abaixo-do-essencial";
+  /*
+   * Alvo colado no atual ("28" e "27,96"): a tela mostrava "chegar a 28%"
+   * e "perder 0,0 kg". Se o alvo aparece igual ao atual, ou se a perda
+   * não chega a 0,1 kg na tela, não há caminho para mostrar.
+   */
+  if (r1(alvo) >= r1(atual)) return "muito-perto";
+  if (peso != null) {
+    const magra = peso * (1 - atual / 100);
+    if (r1(peso) - r1(magra / (1 - alvo / 100)) < 0.1) return "muito-perto";
+  }
   return null;
 }
 
@@ -76,12 +89,24 @@ export function textoDaRecusa(motivo: AlvoRecusa, sexo: Sexo): string {
   if (motivo === "abaixo-do-essencial") {
     return `Abaixo de ${GORDURA_ESSENCIAL[sexo]}% está a gordura essencial — a que reveste órgãos e nervos, e que o corpo não dispensa. Não é um alvo: é o piso fisiológico, e a conta não desce até lá.`;
   }
+  if (motivo === "muito-perto") {
+    return "Esse alvo está colado no percentual de hoje: a diferença não chega a 0,1 kg na balança. Para ver o caminho, digite um alvo um pouco mais baixo.";
+  }
+  if (motivo === "invalido") return "Digite o alvo só com números, como 15 ou 15,5.";
   return "Esse alvo não é menor que o percentual que você informou. Para ver o caminho até uma faixa, digite um percentual abaixo do atual.";
 }
 
+/** A frase curta embaixo do campo, a partir do mesmo motivo da caixa. */
+export function ajudaDaRecusa(motivo: AlvoRecusa, sexo: Sexo): string {
+  if (motivo === "abaixo-do-essencial") return `Abaixo de ${GORDURA_ESSENCIAL[sexo]}% está a gordura essencial — a conta não vai até lá.`;
+  if (motivo === "nao-e-reducao") return "O alvo precisa ser menor que o percentual de hoje.";
+  if (motivo === "muito-perto") return "Alvo colado no de hoje: escolha um pouco mais baixo.";
+  return "Use só números, como 15 ou 15,5.";
+}
+
 /** O alvo precisa ser menor que o atual e acima do essencial. */
-export function alvoValido(alvo: number | null, atual: number, sexo: Sexo): alvo is number {
-  return alvo !== null && alvo >= GORDURA_ESSENCIAL[sexo] && alvo < atual;
+export function alvoValido(alvo: number | null, atual: number, sexo: Sexo, peso?: number | null): alvo is number {
+  return alvo !== null && recusaDoAlvo(alvo, atual, sexo, peso) === null;
 }
 
 /* ───────────────────────── Faixas ───────────────────────── */
@@ -139,7 +164,52 @@ export const FAIXAS: Faixa[] = [
 ];
 
 export function faixaDe(gorduraPct: number, sexo: Sexo): Faixa {
-  return FAIXAS.find((f) => gorduraPct <= f.ate[sexo]) ?? FAIXAS[FAIXAS.length - 1];
+  /*
+   * A primeira faixa é "abaixo" do essencial, então o limite dela é
+   * exclusivo: 5% em homem e 12% em mulher são o próprio piso, que a
+   * calculadora aceita como alvo, e não podem ganhar o rótulo "abaixo".
+   */
+  if (gorduraPct < GORDURA_ESSENCIAL[sexo]) return FAIXAS[0];
+  return FAIXAS.slice(1).find((f) => gorduraPct <= f.ate[sexo]) ?? FAIXAS[FAIXAS.length - 1];
+}
+
+/**
+ * Os números como a tela mostra, com 1 casa, e as partes derivadas dos
+ * valores já arredondados: magra + gorda = peso, peso − peso no alvo =
+ * perda, e a diferença entre os cenários é a dos dois números exibidos.
+ */
+export interface NaTela {
+  peso: number;
+  gorda: number;
+  magra: number;
+  alvo: null | {
+    pesoNoAlvo: number;
+    perda: number;
+    semTreino: { pesoNoAlvo: number; perda: number; massaMagraFinal: number };
+    aMais: number;
+  };
+}
+
+export function naTela(res: Resultado): NaTela {
+  const peso = r1(res.pesoAtual);
+  const gorda = r1(res.massaGorda);
+  const magra = r1(peso - gorda);
+  if (!res.alvo) return { peso, gorda, magra, alvo: null };
+  const pesoNoAlvo = r1(res.alvo.pesoNoAlvo);
+  const perda = r1(peso - pesoNoAlvo);
+  const semPeso = r1(res.alvo.semTreino.pesoNoAlvo);
+  const semPerda = r1(peso - semPeso);
+  return {
+    peso,
+    gorda,
+    magra,
+    alvo: {
+      pesoNoAlvo,
+      perda,
+      semTreino: { pesoNoAlvo: semPeso, perda: semPerda, massaMagraFinal: r1(res.alvo.semTreino.massaMagraFinal) },
+      aMais: r1(semPerda - perda),
+    },
+  };
 }
 
 /* ───────────────────────── O cálculo ───────────────────────── */
@@ -254,14 +324,15 @@ export function tabelaDeAlvos(pesoAtual: number, gorduraPct: number, sexo: Sexo)
     .filter((a) => a < gorduraPct)
     .map((alvo) => {
       const peso = magra / (1 - alvo / 100);
-      return { alvo, pesoNoAlvo: peso, perda: pesoAtual - peso, faixa: faixaDe(alvo, sexo) };
+      /* A perda sai dos números exibidos, para a linha fechar a conta na tela. */
+      return { alvo, pesoNoAlvo: peso, perda: r1(r1(pesoAtual) - r1(peso)), faixa: faixaDe(alvo, sexo) };
     });
 }
 
 /* ───────────────────────── Formatação ───────────────────────── */
 
 export const formataKg = (kg: number) =>
-  `${kg.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg`;
+  `${r1(kg).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg`;
 
 export const formataPct = (v: number) =>
   `${v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;

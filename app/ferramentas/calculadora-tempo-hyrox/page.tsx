@@ -52,7 +52,10 @@ const breadcrumbSchema = {
 
 /** Exemplos: estações em média de 5:00 e a Roxzone da faixa de 1h20 a 1h30. */
 const ESTACAO = 300;
-const ROX = ROXZONE[1].seg;
+const rox = (id: string) => ROXZONE.find((f) => f.id === id)!.seg;
+const ROX = rox("media");
+const ROX_RAPIDA = rox("rapida");
+const ROX_ESTREIA = rox("estreia");
 const METAS = [75, 90, 105, 120].map((min) => ({ min, pace: paceParaMeta(min * 60, ESTACAO, ROX) }));
 const EX = preve(360, ESTACAO, ROX);
 const P90 = paceParaMeta(90 * 60, ESTACAO, ROX)!;
@@ -64,7 +67,7 @@ const th = "text-left text-gray-400 font-medium py-2.5 pr-4";
 const faq: ItemFAQ[] = [
   {
     question: "Quanto tempo dura uma prova de Hyrox?",
-    answer: `Para a maioria das pessoas, entre 1 hora e 2 horas. Com pace de ${formataPace(360)} por km, estações de 5 minutos em média e ${formataTempo(ROX)} de Roxzone, a prova dá ${formataTempo(EX.totalSeg)}. O vencedor do Pro masculino em São Paulo 2026 fez 58:41.`,
+    answer: `Depende do seu pace, das estações e da Roxzone. Com pace de ${formataPace(360)} por km, estações de 5 minutos em média e ${formataTempo(ROX)} de Roxzone, a prova dá ${formataTempo(EX.totalSeg)}. Para comparar, o vencedor do Pro masculino no HYROX São Paulo 2026 fez 58:41, pelo resultado oficial da etapa.`,
   },
   {
     question: "Qual pace preciso para fazer o Hyrox em 1h30?",
@@ -72,11 +75,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "O que é a Roxzone no Hyrox?",
-    answer: `É a área de transição entre a pista de corrida e as estações. O cronômetro não para ali. Numa análise de 825 resultados de uma etapa, a Roxzone total foi de ${formataTempo(ROXZONE[0].seg)} para quem terminou abaixo de 1h10 e de ${formataTempo(ROXZONE[2].seg)} para quem passou de 1h30.`,
+    answer: `É a área de transição entre a pista de corrida e as estações. O cronômetro não para ali. Numa análise de 825 resultados de uma etapa, a Roxzone total foi de ${formataTempo(ROX_RAPIDA)} para quem terminou abaixo de 1h10 e de ${formataTempo(ROX_ESTREIA)} para quem passou de 1h30.`,
   },
   {
     question: "O que pesa mais no tempo do Hyrox: corrida ou estações?",
-    answer: `As duas pesam perto da metade cada uma. No exemplo de ${formataTempo(EX.totalSeg)}, a corrida leva ${formataTempo(EX.corridaSeg)} e as estações, ${formataTempo(EX.estacoesSeg)}. Ganhar 10 segundos por km tira 1:20 da prova; tirar 20 segundos de cada estação tira 2:40.`,
+    answer: `As duas pesam perto da metade cada uma. No exemplo de ${formataTempo(EX.totalSeg)}, a corrida leva ${formataTempo(EX.corridaSeg)} e as estações, ${formataTempo(EX.estacoesSeg)}. Ganhar 10 segundos por km tira ${formataTempo(KM_CORRIDA * 10)} da prova; tirar 20 segundos de cada estação tira ${formataTempo(8 * 20)}.`,
   },
   {
     question: "Como calcular o pace de corrida no Hyrox?",
@@ -162,8 +165,8 @@ export default function CalculadoraTempoHyroxPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>A Roxzone também conta</h2>
             <p className="text-gray-300 leading-relaxed">
               A Roxzone é o caminho entre a pista e cada estação, e o cronômetro corre ali. Na {FONTE_ROXZONE.rotuloCurto}, com 825 resultados,
-              ela somou de {formataTempo(ROXZONE[0].seg)} (abaixo de 1h10) a {formataTempo(ROXZONE[2].seg)} (acima de 1h30). Quem anda na
-              Roxzone perde minutos sem perceber; quem treina a transição em simulado ganha esses minutos de graça.
+              ela somou de {formataTempo(ROX_RAPIDA)} (abaixo de 1h10) a {formataTempo(ROX_ESTREIA)} (acima de 1h30). Quem anda na
+              Roxzone perde minutos sem perceber; treinar a transição em simulado pode devolver parte deles sem correr mais rápido.
             </p>
           </div>
 
@@ -210,6 +213,7 @@ export default function CalculadoraTempoHyroxPage() {
               <li><Link href="/blog/treino-de-hyrox" className={ln}>Treino de Hyrox: planilha de 8 semanas</Link></li>
               <li><Link href="/blog/estacoes-do-hyrox" className={ln}>Estações do Hyrox: ordem, pesos e técnica</Link></li>
               <li><Link href="/blog/hyrox-o-que-e" className={ln}>Hyrox: o que é e como funciona</Link></li>
+              <li><Link href="/blog/resultado-hyrox-sao-paulo-2026" className={ln}>Resultado do HYROX São Paulo 2026: os tempos dos vencedores</Link></li>
               <li><Link href="/ferramentas/calculadora-calorias-hyrox" className={ln}>Calculadora de Calorias no Hyrox</Link></li>
               <li><Link href="/ferramentas/calculadora-corrida" className={ln}>Calculadora de Corrida — pace e tempo</Link></li>
             </ul>

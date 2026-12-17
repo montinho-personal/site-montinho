@@ -14,7 +14,7 @@ import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_COMPOSICAO, FAIXAS, FRACAO_MAGRA_SEM_TREINO, GORDURA_ESSENCIAL,
   PERDA_MAGRA_MAX_FRACAO, alvoValido, calcula, faixaDe, formataKg, formataPct, gorduraValida,
-  pesoValido, recusaDoAlvo, tabelaDeAlvos, textoDaRecusa,
+  pesoValido, recusaDoAlvo, tabelaDeAlvos, textoDaRecusa, naTela, r1, ajudaDaRecusa, parseNumero,
 } from "../lib/composicao";
 import { ARTIGOS_COM_CALCULADORA_POTENCIAL } from "../lib/potencial";
 import { ARTIGOS_COM_CALCULADORA_META } from "../lib/meta";
@@ -134,6 +134,42 @@ bloco("8. REGISTROS E PÁGINA");
   ok("cada motivo tem texto", textoDaRecusa("abaixo-do-essencial", "homem").includes("5%") && textoDaRecusa("nao-e-reducao", "homem").length > 40);
   ok("a calculadora mostra o motivo", /textoDaRecusa\(recusa, sexo\)/.test(comp));
   ok("a calculadora não imprime o cenário inviável", /semTreino\.viavel \?/.test(comp));
+}
+
+/* Auditoria de 17/12: a tela fecha a conta e não contradiz a validação. */
+{
+  // Casos refeitos à mão pela avaliadora física (sem ver o código).
+  const casos: [number, number, "homem" | "mulher", number, number, number, number, number][] = [
+    // peso, %, sexo, alvo, magra, gorda, peso no alvo, perda
+    [90, 25, "homem", 15, 67.5, 22.5, 79.4, 10.6],
+    [70, 32, "mulher", 25, 47.6, 22.4, 63.5, 6.5],
+    [60, 12, "homem", 10, 52.8, 7.2, 58.7, 1.3],
+    [55, 20, "mulher", 18, 44.0, 11.0, 53.7, 1.3],
+    [120.5, 35, "homem", 20, 78.3, 42.2, 97.9, 22.6],
+  ];
+  for (const [p, g, s, a, magra, gorda, pa, perda] of casos) {
+    const t = naTela(calcula(p, g, s, a));
+    ok(`${p} kg ${g}% → ${a}%: ${magra} / ${gorda} / ${pa} / −${perda}`,
+      t.magra === magra && t.gorda === gorda && t.alvo!.pesoNoAlvo === pa && t.alvo!.perda === perda);
+  }
+  ok("45,15 arredonda para 45,2", r1(45.15) === 45.2 && naTela(calcula(70, 32, "mulher", 25)).alvo!.semTreino.massaMagraFinal === 45.2);
+  let naoFecha = 0;
+  for (let p = 35; p <= 300; p += 0.35) for (let g = 3; g <= 65; g += 0.7) {
+    const t = naTela(calcula(p, g, "homem", null));
+    if (r1(t.magra + t.gorda) !== t.peso) naoFecha++;
+  }
+  ok("magra + gorda = peso na tela (varredura)", naoFecha === 0);
+  const t17 = naTela(calcula(90, 28, "homem", 17));
+  ok("a diferença dos cenários é a dos números mostrados", t17.alvo!.aMais === r1(t17.alvo!.semTreino.perda - t17.alvo!.perda));
+  ok("alvo no piso essencial não ganha o rótulo 'abaixo'", faixaDe(5, "homem").id !== "essencial" && faixaDe(12, "mulher").id !== "essencial" && faixaDe(4.9, "homem").id === "essencial");
+  ok("alvo colado no atual é recusado", recusaDoAlvo(27.96, 28, "homem", 90) === "muito-perto" && recusaDoAlvo(9.9, 10, "homem", 35) === "muito-perto");
+  ok("alvo inválido diz que é inválido", recusaDoAlvo(null, 28, "homem", 90, "abc") === "invalido" && ajudaDaRecusa("invalido", "homem").includes("números"));
+  ok("mulher 10% com alvo 11: a recusa é 'não é redução' (ajuda e caixa iguais)", recusaDoAlvo(11, 10, "mulher") === "nao-e-reducao");
+  ok("ajuda embaixo do campo vem do mesmo motivo", /ajudaDaRecusa\(recusa, sexo\)/.test(comp));
+  ok("80.500 não vira 80 mil no peso", parseNumero("80.500", false) === 80.5 && /parseNumero\(pesoTexto, false\)/.test(comp));
+  ok("aria-live só no resumo curto", (comp.match(/aria-live=/g) ?? []).length === 1 && /sr-only" aria-live="polite"/.test(comp));
+  ok("a página não diz 'quase' de uma diferença maior", !/quase\{/.test(tool));
+  ok("a tabela de faixas não sobrepõe o piso", /abaixo de \$\{f\.ate\.homem\}%/.test(tool));
 }
 
 const slugs = new Set(blogPosts.map((p) => p.slug));

@@ -15,8 +15,8 @@
  * Quase ninguém sabe quanto tempo passa na Roxzone, a área de transição
  * entre a corrida e cada estação. Os três atalhos usam a análise do
  * HyroxDataLab com 825 resultados da etapa de Utrecht: 3:41 no total para
- * quem terminou abaixo de 1h10, 5:19 entre 1h20 e 1h30 e 6:58 acima de
- * 1h30. O tamanho da Roxzone muda de um pavilhão para outro, então o
+ * quem terminou abaixo de 1h10, 4:33 entre 1h10 e 1h20, 5:19 entre 1h20 e
+ * 1h30 e 6:58 acima de 1h30. O tamanho da Roxzone muda de um pavilhão para outro, então o
  * campo aceita o valor da própria pessoa.
  */
 
@@ -56,6 +56,7 @@ export interface FaixaRoxzone {
 
 export const ROXZONE: FaixaRoxzone[] = [
   { id: "rapida", nome: "Prova abaixo de 1h10", seg: 221 },
+  { id: "intermediaria", nome: "Entre 1h10 e 1h20", seg: 273 },
   { id: "media", nome: "Entre 1h20 e 1h30", seg: 319 },
   { id: "estreia", nome: "Acima de 1h30", seg: 418 },
 ];
@@ -82,7 +83,19 @@ export const metaValida = (s: number | null): s is number => s !== null && s >= 
 /* ───────────────────────── Leitura e escrita ───────────────────────── */
 
 /** "4:30" ou "4" (minutos) → segundos. Mesma regra do pace. */
-export const parseMinSeg = parsePace;
+export function parseMinSeg(texto: string): number | null {
+  /*
+   * "5,5" ou "5.5" é ambíguo: 5:05 (separador) ou cinco minutos e meio?
+   * O pace da corrida lê como 5:05, e foi isso que a calculadora fazia sem
+   * avisar. Aqui um dígito só depois da vírgula ou do ponto não vira conta:
+   * o campo pede minutos e segundos ("5:30").
+   */
+  if (/^\s*\d{1,2}[.,]\d\s*$/.test(texto)) return null;
+  return parsePace(texto);
+}
+
+/** O pace da prova segue a mesma regra dos tempos de estação. */
+export const parsePaceProva = parseMinSeg;
 
 /** "1h30", "1:30", "1:30:00" ou "90" → segundos. */
 export function parseTempoFinal(texto: string): number | null {
@@ -98,6 +111,8 @@ export function parseTempoFinal(texto: string): number | null {
     const m = Number(hm[2]);
     return m < 60 ? Number(hm[1]) * 3600 + m * 60 : null;
   }
+  const soHora = t.match(/^(\d)h$/);
+  if (soHora) return Number(soHora[1]) * 3600;
   const so = t.match(/^(\d{1,3})(?:min|m)?$/);
   return so ? Number(so[1]) * 60 : null;
 }
@@ -141,15 +156,48 @@ export function preve(paceSeg: number, estacoes: number | number[], roxSeg: numb
 }
 
 /**
- * O pace que fecha a meta. Devolve null quando estações e Roxzone sozinhas
- * já passam da meta, ou quando o pace necessário é mais rápido que 3:00.
+ * O pace que fecha a meta, em segundos inteiros e arredondado PARA BAIXO:
+ * quem corre no pace mostrado termina dentro da meta. Arredondar para o
+ * mais próximo fazia 1h15 pedir 3:43, que termina em 1:15:03.
+ *
+ * Devolve null quando estações e Roxzone sozinhas já passam da meta, ou
+ * quando o pace necessário é mais rápido que 3:00.
  */
 export function paceParaMeta(metaSeg: number, estacoes: number | number[], roxSeg: number): number | null {
-  const est = typeof estacoes === "number" ? estacoes * ESTACOES.length : estacoes.reduce((s, x) => s + x, 0);
-  const sobra = metaSeg - est - roxSeg;
+  const sobra = metaSeg - somaEstacoes(estacoes) - roxSeg;
   if (sobra <= 0) return null;
-  const pace = sobra / KM_CORRIDA;
+  const pace = Math.floor(sobra / KM_CORRIDA);
   return pace >= PACE_MIN_SEG ? pace : null;
+}
+
+export function somaEstacoes(estacoes: number | number[]): number {
+  return typeof estacoes === "number" ? estacoes * ESTACOES.length : estacoes.reduce((s, x) => s + x, 0);
+}
+
+/** Quanto estações e Roxzone, sozinhas, já passam da meta (0 se não passam). */
+export function excessoSemCorrer(metaSeg: number, estacoes: number | number[], roxSeg: number): number {
+  return Math.max(0, somaEstacoes(estacoes) + roxSeg - metaSeg);
+}
+
+/** Pace acima de 10:00/km: a meta fecha com folga, até em ritmo de caminhada. */
+export const metaFolgada = (pace: number | null) => pace !== null && pace > PACE_MAX_SEG;
+
+/**
+ * As três fatias em porcentagem, somando 100 (maior resto). Arredondar
+ * cada uma sozinha chegava a 99% ou 101%.
+ */
+export function fatiasPct(corrida: number, estacoes: number, rox: number): [number, number, number] {
+  const total = corrida + estacoes + rox;
+  const exatos = [corrida, estacoes, rox].map((x) => (x / total) * 100);
+  const base = exatos.map(Math.floor);
+  let falta = 100 - base.reduce((s, x) => s + x, 0);
+  const ordem = exatos.map((x, i) => ({ i, resto: x - Math.floor(x) })).sort((a, b) => b.resto - a.resto);
+  for (const { i } of ordem) {
+    if (falta <= 0) break;
+    base[i] += 1;
+    falta -= 1;
+  }
+  return base as [number, number, number];
 }
 
 /* ───────────────────────── Onde estão os minutos ───────────────────────── */
