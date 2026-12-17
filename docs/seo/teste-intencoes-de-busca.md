@@ -2780,3 +2780,50 @@ Evidência: `docs/seo/serp/corte-de-peso-ufc-2026-12-16.json`. SerpApi, celular,
 **Viram seção (2 por dia), sem busca nova:**
 - `proteina-em-alimentos-tabela-completa`: FAQs "Quantos ovos para ter 20 g de proteína?" (TACO, 3 ovos dão uns 19,5 g) e "O que comer para dar 100 g de proteína por dia?" (aponta a seção de somas, sem cardápio). `updatedAt` 16/12. Origem: PAA da visão de IA de 16/12.
 - `bicicleta-emagrece`: H3 e FAQ "Quanto pedalar para perder 1 kg?" (Compêndio de Atividades Físicas: 250 kcal em 30 minutos para 70 kg, 215 kcal acima do repouso; 7.700 kcal com a ressalva de Hall 2011, cerca de 36 treinos ou 18 horas). `updatedAt` 16/12. Origem: PAA da visão de IA de 16/12.
+
+## 2026-12-17 (rotina diária): revisão de `polichinelo-queima-quantas-calorias` (escolhido pelo Search Console)
+
+A fila de revisões estava vazia, então o artigo saiu do Search Console (28 dias até 16/12): 7.059 impressões, 18 cliques, CTR 0,25%, posição 6,8. Não tinha pesquisa do SerpApi antes. As buscas do GSC são quase todas por quantidade, como "100 / 200 / 500 / 1000 polichinelos queima quantas calorias", "1 minuto" e "quantos para perder 100 calorias".
+
+Evidência: `docs/seo/serp/polichinelo-queima-quantas-calorias-2026-12-17.json`. SerpApi, celular, São Paulo, busca "100 polichinelos queima quantas calorias" e autocompletar de "polichinelo queima quantas calorias"; 2 da cota.
+
+- **Formato:** os primeiros orgânicos são 2 posts de Instagram, depois a **calculadora de polichinelos do site (3º)**, Reddit, FatSecret, Instagram, Hipertrofia.org, Facebook e Instagram. O artigo não aparece entre os 9: quem responde a busca é a ferramenta. Concorrência fraca (rede social e fórum).
+- **Autocompletar:**
+  - ✅ por minuto, 50, 100, 200, 300, 500, 1000, "fazer", 60 e "queima calorias" (lista e tabelas).
+  - ✅ 1 polichinelo (FAQ nova).
+  - ✅ 30, 150 e 400 (linhas novas na tabela).
+  - ✅ 20 (sai da linha de 30 e da conta por unidade; sem linha própria).
+- **PAA:**
+  - ✅ "O que acontece se fizer 100 polichinelos?" (H2 e FAQ).
+  - ✅ "Quantos polichinelos preciso fazer para perder 1 kg?" (já tinha).
+  - ✅ "Quantos polichinelos para perder 500 calorias?" e "...200 calorias?" (H2 e 2 FAQs).
+- **Outras pesquisas:**
+  - ✅ 1 minuto, 500, 1000, 300, 200, perder 1 kg, 5 e 10 minutos, 150, 30 minutos (já cobertos ou linhas novas).
+  - ✅ "1 hora de polichinelo" (linha de 60 min e FAQ, com a ressalva de que ninguém salta uma hora).
+  - ❌ "100 agachamentos queima quantas calorias" (outro exercício; o acervo tem `quantos-agachamentos-por-dia`).
+- **Visão de IA:**
+  - "100 polichinelos queimam cerca de 15 a 40 calorias (15 a 20 em ritmo moderado para 70 kg)", seguido de uma lista de fatores (peso, velocidade, condicionamento).
+  - Termina indicando a **Calculadora de Polichinelos do Montinho**, citada como fonte ao lado de um reel do Instagram.
+  - O lead novo responde do mesmo jeito: número primeiro, faixa por peso, fonte (Compêndio) e a calculadora.
+
+**O que mudou no texto** (`updatedAt` 17/12):
+- Lead com a resposta direta.
+- Linhas de 30, 150, 300 e 400 polichinelos e de 60 minutos nas tabelas, calculadas com a mesma fórmula da página.
+- H2 "O que acontece se fizer 100 polichinelos?" e H2 "Quantos polichinelos para queimar 200 ou 500 calorias?".
+- 5 FAQs novas.
+- FAQ de 300 polichinelos acertada com a tabela: 53 kcal, não 55.
+- "Não se compare" com o link do acompanhamento.
+
+**Achado que vai como proposta:**
+- O artigo usa 8 METs e 55 polichinelos por minuto (Compêndio 2011).
+- A calculadora usa 7,5 METs no ritmo intenso e 5,5 no moderado (Compêndio 2024, auditoria de 03/12).
+- Para 100 polichinelos e 70 kg, isso dá 18 kcal no artigo e 15 na calculadora.
+- Alinhar o artigo à calculadora é troca de referência, então não foi feito.
+
+**Título e descrição:** sem proposta. O título já tem a busca ("queima quantas calorias", 100, 500, por minuto).
+
+**Ficou de fora e vale pauta:** nada novo.
+
+**Viram seção (2 por dia), sem busca nova:**
+- `hiit-funciona`: H2 "HIIT na esteira inclinada: como fazer" (tiros de inclinação ou de velocidade, sem número sem fonte) e FAQ. `updatedAt` 17/12. Origem: outras pesquisas de "caminhada na esteira inclinada" (15/12).
+- O segundo item não foi aplicado: "corte de peso no jiu-jitsu" precisa da regra oficial da IBJJF, e ibjjf.com e cbjj.com.br não abrem neste ambiente. Os outros itens abertos continuam travados por falta de fonte.
