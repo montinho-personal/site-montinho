@@ -5,7 +5,7 @@ import { readFileSync } from "fs";
  */
 import {
   ARTIGOS_COM_CALCULADORA_TEMPO_HYROX, ESTACOES, KM_CORRIDA, ROXZONE, formataTempo, ganhos, maisLenta, paceParaMeta,
-  parseMinSeg, parseTempoFinal, preve,
+  parseMinSeg, parseTempoFinal, preve, fatiasPct, excessoSemCorrer, metaFolgada, parsePaceProva,
 } from "../lib/hyrox-tempo";
 import { ARTIGOS_COM_CALCULADORA_HYROX } from "../lib/hyrox";
 import { CANONICA } from "../lib/ferramentas/canonica";
@@ -27,7 +27,22 @@ ok("a mais lenta é o wall ball", maisLenta(det).estacao.id === "wallball");
 
 bloco("2. A CONTA AO CONTRÁRIO");
 const p = paceParaMeta(5400, 300, 319)!;
-ok("pace da meta fecha a meta", Math.abs(preve(p, 300, 319).totalSeg - 5400) < 0.001);
+ok("pace da meta fecha a meta (sem passar)", preve(p, 300, 319).totalSeg <= 5400 && 5400 - preve(p, 300, 319).totalSeg < 8);
+ok("pace da meta é inteiro", Number.isInteger(p));
+// 1h15 com 5:00 e 5:19: exato 222,6 s. Arredondar para o mais próximo dava 3:43, que termina em 1:15:03.
+const p75 = paceParaMeta(4500, 300, 319)!;
+ok("1h15 pede 3:42 (arredonda para baixo)", p75 === 222 && preve(p75, 300, 319).totalSeg <= 4500);
+const p105 = paceParaMeta(6300, 300, 319)!;
+ok("1h45 pede 7:27, não 7:28", p105 === 447 && preve(p105, 300, 319).totalSeg <= 6300);
+// Varredura: o pace mostrado nunca estoura a meta.
+let estoura = 0;
+for (let m = 4500; m <= 9000; m += 37) for (let e = 120; e <= 600; e += 41) for (const x of [221, 273, 319, 418]) {
+  const q = paceParaMeta(m, e, x);
+  if (q !== null && preve(q, e, x).totalSeg > m) estoura++;
+}
+ok("varredura: nenhum pace estoura a meta", estoura === 0);
+ok("meta folgada: pace acima de 10:00", metaFolgada(paceParaMeta(4 * 3600, 60, 60)) && !metaFolgada(p));
+ok("excesso: 1h com 7:00 e 6:58 passa 2:58", excessoSemCorrer(3600, 420, 418) === 178);
 ok("meta impossível devolve null", paceParaMeta(2700, 300, 319) === null);
 ok("pace mais rápido que 3:00 devolve null", paceParaMeta(2400 + 319 + 8 * 170, 300, 319) === null);
 
@@ -37,13 +52,23 @@ ok("1:30:00", parseTempoFinal("1:30:00") === 5400);
 ok("90", parseTempoFinal("90") === 5400);
 ok("1:75 recusado", parseTempoFinal("1:75") === null);
 ok("4:30", parseMinSeg("4:30") === 270);
+ok("1h vira 3600", parseTempoFinal("1h") === 3600 && parseTempoFinal("2h") === 7200);
+ok("5,5 não vira 5:05 calado", parseMinSeg("5,5") === null && parseMinSeg("5.5") === null && parsePaceProva("5,5") === null);
+ok("5,30 e 5.30 continuam 5:30", parseMinSeg("5,30") === 330 && parseMinSeg("5.30") === 330);
+ok("5 continua 5:00", parseMinSeg("5") === 300);
 
 bloco("4. GANHOS E ROXZONE");
 const g = ganhos(r);
 ok("10 s/km = 1:20", g.find((x) => x.id === "pace")!.seg === KM_CORRIDA * 10);
 ok("20 s por estação = 2:40", g.find((x) => x.id === "estacoes")!.seg === ESTACOES.length * 20);
 ok("ordenado do maior para o menor", g.every((x, i) => i === 0 || g[i - 1].seg >= x.seg));
-ok("Roxzone da análise: 3:41, 5:19, 6:58", ROXZONE.map((f) => f.seg).join(",") === "221,319,418");
+ok("Roxzone da análise: 3:41, 4:33, 5:19, 6:58", ROXZONE.map((f) => f.seg).join(",") === "221,273,319,418");
+let fora = 0;
+for (let c = 1440; c <= 4800; c += 7) for (let e = 480; e <= 7200; e += 53) for (const x of [60, 221, 273, 319, 418, 1200]) {
+  const f = fatiasPct(c, e, x);
+  if (f[0] + f[1] + f[2] !== 100) fora++;
+}
+ok("fatias somam 100%", fora === 0 && fatiasPct(1440, 480, 221).reduce((s, x) => s + x, 0) === 100);
 
 bloco("5. LIGAÇÕES");
 const comp = readFileSync("components/hyrox/CalculadoraTempoHyrox.tsx", "utf8");
@@ -60,6 +85,10 @@ ok("os eventos nunca levam pace, meta ou tempo", !/trackEvent\([^)]*(paceTexto|m
 ok("fechamento antes do CTA", comp.indexOf("FECHAMENTO_COMPARACAO.paragrafos") < comp.indexOf("getWhatsAppUrl(pedidoWhats)"));
 ok("meta que não fecha tem mensagem", /metaNaoFecha/.test(comp));
 ok("um H1", (pag.match(/<h1[\s>]/g) ?? []).length === 1);
+ok("aria-live só no resumo curto", (comp.match(/aria-live=/g) ?? []).length === 1 && /sr-only" aria-live="polite" data-testid="resumo-hyrox-tempo"/.test(comp));
+ok("percentuais pelo maior resto", /fatiasPct\(/.test(comp) && !/Math\.round\(\(a \/ b\)/.test(comp));
+ok("a página não usa ROXZONE por posição", !/ROXZONE\[\d\]/.test(pag));
+ok("58:41 com a página do resultado oficial", /58:41/.test(pag) ? /resultado-hyrox-sao-paulo-2026/.test(pag) : true);
 const titulo = pag.match(/title: "([^"]+)"/)![1];
 const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);

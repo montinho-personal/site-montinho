@@ -15,6 +15,7 @@ import {
   calcula,
   formataKg,
   formataPct,
+  naTela,
   tabelaDeAlvos,
 } from "@/lib/composicao";
 
@@ -64,6 +65,8 @@ const breadcrumbSchema = {
 };
 
 const EX = calcula(90, 28, "homem", 15);
+/** Os números do exemplo como a calculadora mostra: as partes somam o total exibido. */
+const TE = naTela(EX);
 const TAB = tabelaDeAlvos(90, 28, "homem");
 
 const faq: ItemFAQ[] = [
@@ -93,7 +96,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto preciso perder para chegar a 15% de gordura?",
-    answer: `Depende da sua massa magra, não do seu peso. Um homem de ${formataKg(EX.pesoAtual)} com ${formataPct(EX.gorduraPct)} de gordura tem ${formataKg(EX.massaMagra)} de massa magra — se ela ficar de pé, ele chega a 15% pesando ${formataKg(EX.alvo!.pesoNoAlvo)}, perdendo ${formataKg(EX.alvo!.perda)}. Sem treino de força, precisaria perder ${formataKg(EX.alvo!.semTreino.perda)} para o mesmo percentual, porque parte do que sai é músculo.`,
+    answer: `Depende da sua massa magra, não do seu peso. Um homem de ${formataKg(EX.pesoAtual)} com ${formataPct(EX.gorduraPct)} de gordura tem ${formataKg(TE.magra)} de massa magra — se ela ficar de pé, ele chega a 15% pesando ${formataKg(TE.alvo!.pesoNoAlvo)}, perdendo ${formataKg(TE.alvo!.perda)}. Sem treino de força, precisaria perder ${formataKg(TE.alvo!.semTreino.perda)} para o mesmo percentual, porque parte do que sai é músculo.`,
   },
   {
     question: "A bioimpedância é confiável?",
@@ -172,23 +175,23 @@ export default function ComposicaoCorporalPage() {
                 <tbody>
                   <tr className="border-b border-white/10">
                     <td className="text-gray-300 py-2.5 pr-4">Com treino de força e proteína</td>
-                    <td className="text-white py-2.5 pr-4 font-medium tabular-nums">{formataKg(EX.alvo!.perda)}</td>
-                    <td className="text-gray-300 py-2.5 pr-4 tabular-nums">{formataKg(EX.alvo!.pesoNoAlvo)}</td>
-                    <td className="text-gray-300 py-2.5 tabular-nums">{formataKg(EX.massaMagra)}</td>
+                    <td className="text-white py-2.5 pr-4 font-medium tabular-nums">{formataKg(TE.alvo!.perda)}</td>
+                    <td className="text-gray-300 py-2.5 pr-4 tabular-nums">{formataKg(TE.alvo!.pesoNoAlvo)}</td>
+                    <td className="text-gray-300 py-2.5 tabular-nums">{formataKg(TE.magra)}</td>
                   </tr>
                   <tr className="border-b border-white/10">
                     <td className="text-gray-300 py-2.5 pr-4">Sem treino de força</td>
-                    <td className="text-white py-2.5 pr-4 font-medium tabular-nums">{formataKg(EX.alvo!.semTreino.perda)}</td>
-                    <td className="text-gray-300 py-2.5 pr-4 tabular-nums">{formataKg(EX.alvo!.semTreino.pesoNoAlvo)}</td>
-                    <td className="text-gray-300 py-2.5 tabular-nums">{formataKg(EX.alvo!.semTreino.massaMagraFinal)}</td>
+                    <td className="text-white py-2.5 pr-4 font-medium tabular-nums">{formataKg(TE.alvo!.semTreino.perda)}</td>
+                    <td className="text-gray-300 py-2.5 pr-4 tabular-nums">{formataKg(TE.alvo!.semTreino.pesoNoAlvo)}</td>
+                    <td className="text-gray-300 py-2.5 tabular-nums">{formataKg(TE.alvo!.semTreino.massaMagraFinal)}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Os dois chegam a 15% de gordura. Um perde {formataKg(EX.alvo!.perda)} e mantém a musculatura; o
-              outro precisa perder {formataKg(EX.alvo!.semTreino.perda)} — quase{" "}
-              {formataKg(EX.alvo!.semTreino.perda - EX.alvo!.perda)} a mais — porque um quarto do que sai é massa
+              Os dois chegam a 15% de gordura. Um perde {formataKg(TE.alvo!.perda)} e mantém a musculatura; o
+              outro precisa perder {formataKg(TE.alvo!.semTreino.perda)} — cerca de{" "}
+              {formataKg(TE.alvo!.aMais)} a mais — porque um quarto do que sai é massa
               magra. É o mesmo número no relatório e dois corpos diferentes no espelho.
             </p>
           </div>
@@ -220,10 +223,10 @@ export default function ComposicaoCorporalPage() {
                           <span className="block text-gray-500 text-xs font-normal mt-0.5">{f.descricao}</span>
                         </td>
                         <td className="text-gray-300 py-2.5 pr-4 tabular-nums align-top">
-                          {ultimo ? `acima de ${deH}%` : `${deH}% a ${f.ate.homem}%`}
+                          {ultimo ? `acima de ${deH}%` : i === 0 ? `abaixo de ${f.ate.homem}%` : `${deH}% a ${f.ate.homem}%`}
                         </td>
                         <td className="text-gray-300 py-2.5 tabular-nums align-top">
-                          {ultimo ? `acima de ${deM}%` : `${deM}% a ${f.ate.mulher}%`}
+                          {ultimo ? `acima de ${deM}%` : i === 0 ? `abaixo de ${f.ate.mulher}%` : `${deM}% a ${f.ate.mulher}%`}
                         </td>
                       </tr>
                     );
