@@ -195,7 +195,7 @@ export function priorizar(mapa: Mapa, contexto: Contexto): Prioridade[] {
     score += (3 - facilidadeMin) * 2;
 
     const motivos: string[] = [];
-    if (m.estado === "prioridade") motivos.push("foi onde apareceu a maior limitação");
+    if (m.estado === "prioridade") motivos.push("apareceu como limitação no teste");
     else motivos.push("tem margem de ganho");
     if (relevantes.has(regiao)) motivos.push("e influencia o exercício que você quer melhorar");
     if (m.assimetria) motivos.push("com diferença marcada entre os lados");
@@ -262,6 +262,9 @@ function segundosDe(e: ExercicioMobilidade, momento: "pre" | "isolada"): number 
  * volume semanal que otimiza ganho sem colocar sustentação longa antes das
  * séries pesadas. Um único protocolo teria que escolher entre as duas coisas.
  */
+/** Exercícios no total (A + B): o que cabe na cabeça de quem vai fazer sozinho. */
+export const TETO_EXERCICIOS = 4;
+
 export function geraProtocolo(prioridades: Prioridade[], contexto: Contexto): Protocolo | null {
   if (prioridades.length === 0) return null;
 
@@ -290,10 +293,13 @@ export function geraProtocolo(prioridades: Prioridade[], contexto: Contexto): Pr
   });
 
   // O protocolo B só existe no cenário pré-treino, e carrega o volume estático.
+  // A e B somados respeitam o teto de exercícios da validação: com duas
+  // prioridades, o A de 3 e o B de 2 davam 5, e a tela mostrava os 5.
   if (preTreino) {
     for (const p of prioridades) {
       const estaticos = candidatos(p.regiao, "isolada").filter((e) => e.tipo === "estatico");
       for (const ex of estaticos.slice(0, prioridades.length === 1 ? 2 : 1)) {
+        if (itensA.length + itensB.length >= TETO_EXERCICIOS) break;
         itensB.push({ exercicio: ex, dose: ex.dose.isolada ?? "", momento: "isolada" });
         volume[p.regiao] = (volume[p.regiao] ?? 0) + segundosDe(ex, "isolada") * freqB;
       }
@@ -337,7 +343,7 @@ export function validaProtocolo(p: Protocolo): ValidacaoProtocolo {
   const problemas: string[] = [];
   const todos = [...p.a.itens, ...(p.b?.itens ?? [])];
 
-  if (todos.length > 4) problemas.push(`${todos.length} exercícios — o teto é 4`);
+  if (todos.length > TETO_EXERCICIOS) problemas.push(`${todos.length} exercícios — o teto é ${TETO_EXERCICIOS}`);
 
   for (const item of p.a.itens) {
     if (item.momento !== "pre") continue;
@@ -393,10 +399,19 @@ export function comparaRegiao(antes: EstadoRegiao, agora: EstadoRegiao): Compara
         frase: `${nome}: você mediu com réguas diferentes nas duas vezes, então não dá para comparar. Refaça usando a mesma medida da primeira vez.`,
       };
     }
-    const a = Math.max(antes.medida.D ?? 0, antes.medida.E ?? 0);
-    const b = Math.max(agora.medida.D ?? 0, agora.medida.E ?? 0);
+    /*
+     * O mapa classifica pelo lado PIOR, então o reteste compara o lado pior
+     * com o lado pior. Comparar o melhor escondia a evolução do lado que
+     * importa: D 5 → 9 cm com E em 12 aparecia como "12 nas duas vezes".
+     */
+    const pior = (m: { D?: number; E?: number }) => {
+      const v = [m.D, m.E].filter((x): x is number => typeof x === "number");
+      return v.length ? Math.min(...v) : 0;
+    };
+    const a = pior(antes.medida);
+    const b = pior(agora.medida);
     const u = agora.medida.unidade;
-    const rotulo = u === "cm" ? "cm" : "dedos";
+    const rotulo = u === "cm" ? "cm no lado mais curto" : "dedos no lado mais curto";
     if (b > a) {
       return { regiao: antes.regiao, direcao: "melhorou", antes: a, agora: b, unidade: u,
         frase: `${nome}: ${a} → ${b} ${rotulo}. Mudou para melhor.` };

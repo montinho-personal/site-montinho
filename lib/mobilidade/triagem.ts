@@ -73,7 +73,7 @@ export function temBandeira(marcados: string[]): boolean {
 export const BLOQUEIO = {
   titulo: "Aqui eu prefiro não chutar",
   corpo:
-    "Pelo que você marcou, um teste de mobilidade feito pela internet não é a ferramenta certa para o seu caso. Não porque seja grave — dor e desconforto quase nunca significam lesão séria —, mas porque investigar isso direito exige alguém olhando você, movendo a articulação e perguntando o que a tela não pergunta.",
+    "Pelo que você marcou, um teste de mobilidade feito pela internet não é a ferramenta certa para o seu caso. Não é para assustar: é que investigar o que você marcou exige alguém olhando você, movendo a articulação e perguntando o que a tela não pergunta.",
   encaminhamento:
     "O caminho mais curto é uma avaliação individual com um profissional de saúde. Depois disso, se fizer sentido, o teste continua aqui te esperando.",
   saida:

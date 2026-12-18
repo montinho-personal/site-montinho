@@ -162,6 +162,12 @@ check("cinco regiões em prioridade ainda devolvem 2", p5.length === 2, `${p5.le
 check("as outras 3 aparecem como adiadas, não somem",
   adiadas(tudoRuim, p5).length === 3);
 
+// Auditoria de 18/12: o padrão é pré-treino, e ali o A de 3 + o B de 2 davam 5.
+for (const momento of ["pre", "isolada"] as const) for (const min of [3, 6, 10] as const) {
+  const proto = geraProtocolo(p5, ctx({ minutos: min, momento }))!;
+  const tot = proto.a.itens.length + (proto.b?.itens.length ?? 0);
+  check(`${momento}, ${min} min: no máximo 4 exercícios (A + B)`, tot <= 4 && validaProtocolo(proto).ok, `${tot}`);
+}
 for (const min of [3, 6, 10] as const) {
   const proto = geraProtocolo(p5, ctx({ minutos: min }))!;
   const total = proto.a.itens.length + (proto.b?.itens.length ?? 0);
@@ -250,6 +256,13 @@ check("mesma régua, medida maior → melhorou",
 const agoraDedos: EstadoRegiao = { regiao: "tornozelo", estado: "boa", assimetria: false,
   medida: { D: 6, E: 6, unidade: "dedos" } };
 const cmp = comparaRegiao(antes, agoraDedos);
+{
+  // O mapa classifica pelo lado pior; o reteste também.
+  const a2: EstadoRegiao = { regiao: "tornozelo", estado: "prioridade", assimetria: true, medida: { D: 5, E: 12, unidade: "cm" } };
+  const b2: EstadoRegiao = { regiao: "tornozelo", estado: "prioridade", assimetria: true, medida: { D: 9, E: 12, unidade: "cm" } };
+  const c2 = comparaRegiao(a2, b2);
+  check("reteste compara o lado mais curto (5 → 9 com o outro em 12 é melhora)", c2.direcao === "melhorou" && c2.antes === 5 && c2.agora === 9, c2.frase);
+}
 check("réguas diferentes → INCOMPARÁVEL, nunca conversão",
   cmp.direcao === "incomparavel", cmp.direcao);
 check("e a frase manda usar a mesma medida da primeira vez",
@@ -317,8 +330,10 @@ check("marcar só 'nenhum' NÃO levanta bandeira", !temBandeira(["nenhum"]));
 // é isso que seria diagnóstico, e é isso que este teste procura.
 check("o bloqueio não nomeia nenhuma condição",
   !/ruptura|hérnia|tendinite|artrose|bursite|luxação|fratura/i.test(BLOQUEIO.corpo));
+// 18/12: desdramatiza sem afirmar que "quase nunca é sério" (sem fonte, e
+// errado de dizer a quem marcou dormência, fraqueza ou trauma).
 check("o bloqueio desdramatiza em vez de assustar",
-  /quase nunca significam lesão séria/.test(BLOQUEIO.corpo));
+  /Não é para assustar/.test(BLOQUEIO.corpo));
 check("e encaminha para avaliação individual",
   /avaliação individual/.test(BLOQUEIO.encaminhamento));
 check("a dor de treino é excluída explicitamente do item de dor",
@@ -481,8 +496,24 @@ check("estado atual documentado: a ferramenta está " + (MOBILIDADE_NO_AR ? "NO 
   true);
 // Sem descontar comentários, este teste reprova a própria linha que explica
 // por que FAQPage não é usado. O schema real é o que sobra depois deles.
-check("só BreadcrumbList no schema — nada de FAQPage nem AggregateRating",
-  /BreadcrumbList/.test(pagina) && !/FAQPage|AggregateRating/.test(semComentarios(pagina)));
+check("schema: BreadcrumbList e FAQPage só do FAQ visível; nada de AggregateRating",
+  /BreadcrumbList/.test(pagina) && !/AggregateRating/.test(semComentarios(pagina)) &&
+  (!/FAQPage/.test(semComentarios(pagina)) || /mainEntity: faq\.map/.test(pagina)));
+check("FAQ sem causa nem 'diferença entre lados é o principal sinal'",
+  !/principal sinal/.test(pagina) && !/estão limitando/.test(pagina));
+check("FAQ do tornozelo descreve o teste ajoelhado, como a ferramenta", /ajoelhado de frente para a parede/.test(pagina));
+check("a página não promete 'dois ou três exercícios' (o protocolo vai até 4)", !/dois ou três exercícios/.test(pagina) && !/dois ou três exercícios/.test(comp));
+check("tudo 'não consigo avaliar' tem mensagem própria, não vira mobilidade boa", /nadaAvaliado/.test(comp) && /data-testid="nada-avaliado"/.test(comp));
+check("o mapa usa só as respostas dos testes selecionados", /respostas\.filter\(\(r\) => selecionados\.includes\(r\.testeId\)\)/.test(comp));
+check("trocar a régua apaga as medidas digitadas", /medidaD: undefined, medidaE: undefined, unidade: u/.test(comp));
+check("medida fora de 0 a 30 cm / 12 dedos não avança", /medidaOk\(respostaAtual\?\.medidaD\)/.test(comp));
+check("sem o botão 'Versão de 2 minutos' que não fazia nada", !/Versão de 2 minutos/.test(comp));
+check("bloqueio sem tranquilizar quem marcou dormência, fraqueza ou trauma", !/quase nunca significam lesão séria/.test(BLOQUEIO.corpo));
+check("motivo da prioridade não diz 'a maior' (empata quando tudo é prioridade)", !/maior limitação/.test(readFileSync("lib/mobilidade/motor.ts", "utf8")));
+check("a comparação também aparece na tela do protocolo, onde fica o Salvar", (comp.match(/\{blocoComparacao\}/g) ?? []).length >= 2);
+check("lista de regiões com vírgula e 'e' no fim", /listaComE\(/.test(comp));
+check("rótulo de lado neutro nos testes de escolha", !/Girando \/ subindo/.test(comp));
+check("anúncio curto da etapa e do resultado para leitor de tela", /aria-live="polite" data-testid="anuncio-mobilidade"/.test(comp));
 check("tem H1", /<h1/.test(pagina));
 check("está no sitemap", /ferramentas\/teste-mobilidade/.test(sitemap));
 check("tem card em /ferramentas", /ferramentas\/teste-mobilidade/.test(hub));

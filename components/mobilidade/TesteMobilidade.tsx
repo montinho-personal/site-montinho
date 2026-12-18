@@ -180,7 +180,12 @@ export default function TesteMobilidade() {
     [dificuldades, momento, minutos, diasDeTreino],
   );
 
-  const mapa: Mapa = useMemo(() => montaMapa(respostas), [respostas]);
+  /* Só contam as respostas dos testes que continuam na seleção (voltar e mudar as observações tira testes). */
+  const mapa: Mapa = useMemo(
+    () => montaMapa(respostas.filter((r) => selecionados.includes(r.testeId))),
+    [respostas, selecionados],
+  );
+  const nadaAvaliado = REGIOES.every((r) => mapa[r].estado === "naoAvaliado");
   const prioridades = useMemo(() => priorizar(mapa, contexto), [mapa, contexto]);
   const adiar = useMemo(() => adiadas(mapa, prioridades), [mapa, prioridades]);
   const protocolo = useMemo(
@@ -193,7 +198,7 @@ export default function TesteMobilidade() {
     const ant = anterior();
     if (!ant) return [];
     return REGIOES.filter(
-      (r) => mapa[r].estado !== "naoAvaliado" && ant.mapa[r]?.estado !== "naoAvaliado",
+      (r) => mapa[r].estado !== "naoAvaliado" && !!ant.mapa[r] && ant.mapa[r].estado !== "naoAvaliado",
     ).map((r) => comparaRegiao(ant.mapa[r], mapa[r]));
   }, [salvo, mapa]);
 
@@ -222,10 +227,13 @@ export default function TesteMobilidade() {
   }
 
   const respostaAtual = respostas.find((r) => r.testeId === testeAtual?.id);
+  const medidaMax = unidade === "cm" ? 30 : 12;
+  const medidaOk = (v: number | undefined) => v !== undefined && Number.isFinite(v) && v >= 0 && v <= medidaMax;
+  const medidaForaDaFaixa = [respostaAtual?.medidaD, respostaAtual?.medidaE].some((v) => v !== undefined && !medidaOk(v));
   const completouTeste = testeAtual
     ? testeAtual.medivel
-      ? respostaAtual?.medidaD !== undefined &&
-        (!testeAtual.bilateral || respostaAtual?.medidaE !== undefined)
+      ? medidaOk(respostaAtual?.medidaD) &&
+        (!testeAtual.bilateral || medidaOk(respostaAtual?.medidaE))
       : respostaAtual?.D !== undefined &&
         (!testeAtual.bilateral || respostaAtual?.E !== undefined)
     : false;
@@ -250,6 +258,32 @@ export default function TesteMobilidade() {
     setTemHistorico(true);
     trackEvent("mobility_save");
   }
+
+  /*
+   * A comparação nasce do "Salvar", que fica na tela do protocolo: por isso
+   * ela aparece nas duas telas. Antes só a do mapa a mostrava, e ninguém
+   * voltava até lá depois de salvar.
+   */
+  const blocoComparacao = comparacoes.length > 0 ? (
+    <div className="border border-[#BA9E50]/40 bg-[#BA9E50]/[0.05] p-5 mb-6" data-testid="comparacao">
+      <h3 className="text-white font-bold mb-3" style={h}>Comparando com a última vez</h3>
+      <ul className="flex flex-col gap-2">
+        {comparacoes.map((c) => (
+          <li key={c.regiao} className="text-gray-300 text-sm">{c.frase}</li>
+        ))}
+      </ul>
+    </div>
+  ) : null;
+
+  const listaComE = (itens: string[]) =>
+    itens.length <= 1 ? itens.join("") : `${itens.slice(0, -1).join(", ")} e ${itens[itens.length - 1]}`;
+
+  const anuncio =
+    fase === "teste" && testeAtual ? `Teste ${indice + 1} de ${selecionados.length}: ${testeAtual.nome}.`
+    : fase === "resultado" ? (nadaAvaliado ? "Nenhum teste foi avaliado." : prioridades.length === 0 ? "Resultado: nenhuma região pediu prioridade." : `Resultado: sua prioridade é ${NOME_REGIAO[prioridades[0].regiao].toLowerCase()}.`)
+    : fase === "protocolo" ? "Seu protocolo está pronto."
+    : fase === "bloqueio" ? "Melhor conversar com um profissional antes do teste."
+    : "";
 
   const msgWhats = protocolo
     ? `Oi Montinho! Fiz o teste de mobilidade no seu site. Minha prioridade deu ${
@@ -283,6 +317,7 @@ export default function TesteMobilidade() {
           </div>
         )}
 
+        <p className="sr-only" aria-live="polite" data-testid="anuncio-mobilidade">{anuncio}</p>
         <div className="p-5 sm:p-7">
           {/* ── INÍCIO ──────────────────────────────────────────────── */}
           {fase === "inicio" && (
@@ -291,9 +326,9 @@ export default function TesteMobilidade() {
                 Vamos ver o que pode estar limitando os seus exercícios
               </h2>
               <p className="text-gray-300 leading-relaxed mb-4">
-                Cinco minutos, cinco testes simples. No fim você recebe um mapa
-                das suas regiões e um protocolo de dois ou três exercícios — não
-                doze. {NAO_PRECISA_DOER}
+                Alguns testes simples, em poucos minutos. No fim você recebe um mapa
+                das suas regiões e um protocolo curto, de até quatro exercícios —
+                não doze. {NAO_PRECISA_DOER}
               </p>
               <div className="border-l-2 border-[#BA9E50] pl-4 mb-6">
                 <p className="text-gray-400 text-sm leading-relaxed">
@@ -509,7 +544,11 @@ export default function TesteMobilidade() {
                 <div className="mb-6">
                   <div className="flex gap-2 mb-4" role="group" aria-label="Como você vai medir">
                     {(["cm", "dedos"] as const).map((u) => (
-                      <button key={u} onClick={() => setUnidade(u)} aria-pressed={unidade === u}
+                      <button key={u} onClick={() => {
+                        /* Trocar a régua apaga o que foi digitado na outra: 10 cm não vira 10 dedos. */
+                        if (u !== unidade) setRespostas((rs) => rs.map((x) => (x.testeId === testeAtual.id ? { ...x, medidaD: undefined, medidaE: undefined, unidade: u } : x)));
+                        setUnidade(u);
+                      }} aria-pressed={unidade === u}
                         className={`flex-1 px-4 py-3 min-h-[48px] border text-sm transition-colors ${
                           unidade === u ? btnOn : btnOff
                         }`}>
@@ -542,6 +581,11 @@ export default function TesteMobilidade() {
                       </label>
                     ))}
                   </div>
+                  {medidaForaDaFaixa && (
+                    <p className="text-[#BA9E50] text-[13px] mt-3">
+                      Use um número de 0 a {medidaMax} {unidade === "cm" ? "cm" : "dedos"}.
+                    </p>
+                  )}
                 </div>
               ) : (
                 <div className="flex flex-col gap-5 mb-6">
@@ -549,7 +593,7 @@ export default function TesteMobilidade() {
                     <div key={lado}>
                       {testeAtual.bilateral && (
                         <p className="text-gray-400 text-[13px] mb-2">
-                          {lado === "D" ? "Girando / subindo para a direita" : "Para a esquerda"}
+                          {lado === "D" ? "Lado direito" : "Lado esquerdo"}
                         </p>
                       )}
                       <div className="flex flex-col gap-2">
@@ -591,7 +635,9 @@ export default function TesteMobilidade() {
                 Seu mapa de mobilidade
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6" style={h}>
-                {prioridades.length === 0
+                {nadaAvaliado
+                  ? "Nenhum teste foi avaliado"
+                  : prioridades.length === 0
                   ? "Nenhuma região pediu prioridade"
                   : `Sua prioridade é ${NOME_REGIAO[prioridades[0].regiao].toLowerCase()}`}
               </h2>
@@ -617,7 +663,7 @@ export default function TesteMobilidade() {
               {REGIOES.some((r) => mapa[r].assimetria) && (
                 <p className="text-gray-400 text-sm leading-relaxed border-l-2 border-white/20 pl-4 mb-6">
                   Apareceu diferença marcada entre os lados em{" "}
-                  {REGIOES.filter((r) => mapa[r].assimetria).map((r) => NOME_REGIAO[r].toLowerCase()).join(" e ")}.
+                  {listaComE(REGIOES.filter((r) => mapa[r].assimetria).map((r) => NOME_REGIAO[r].toLowerCase()))}.
                   Pequenas diferenças entre os lados são comuns e não significam
                   problema — o protocolo simplesmente trabalha os dois.
                 </p>
@@ -648,16 +694,7 @@ export default function TesteMobilidade() {
                 </p>
               )}
 
-              {comparacoes.length > 0 && (
-                <div className="border border-[#BA9E50]/40 bg-[#BA9E50]/[0.05] p-5 mb-6">
-                  <h3 className="text-white font-bold mb-3" style={h}>Comparando com a última vez</h3>
-                  <ul className="flex flex-col gap-2">
-                    {comparacoes.map((c) => (
-                      <li key={c.regiao} className="text-gray-300 text-sm">{c.frase}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {blocoComparacao}
 
               <p className="text-gray-500 text-xs leading-relaxed mb-5">{NAO_PREVINE_LESAO}</p>
 
@@ -730,10 +767,6 @@ export default function TesteMobilidade() {
                       {protocolo.planoB.dose}. Melhor manter o hábito vivo do que
                       perder o dia inteiro.
                     </p>
-                    <button onClick={() => trackEvent("mobility_plan_b")}
-                      className="text-[#BA9E50] text-sm underline underline-offset-4 min-h-[44px]">
-                      Versão de 2 minutos
-                    </button>
                   </div>
 
                   <p className="text-gray-500 text-xs leading-relaxed mb-6">{NOTA_FOAM_ROLLER}</p>
@@ -750,6 +783,7 @@ export default function TesteMobilidade() {
                     </button>
                   </div>
                   <p className="text-gray-500 text-xs leading-relaxed mb-6">{AVISO_HISTORICO}</p>
+                  {blocoComparacao}
 
                   <div className="border-t border-white/10 pt-5">
                     <p className="text-gray-300 text-sm leading-relaxed mb-3">
@@ -763,7 +797,21 @@ export default function TesteMobilidade() {
                 </>
               )}
 
-              {!protocolo && (
+              {!protocolo && nadaAvaliado && (
+                <div data-testid="nada-avaliado">
+                  <p className="text-gray-300 leading-relaxed mb-5">
+                    Você marcou &quot;não consigo avaliar&quot; em todos os testes, então não há mapa para mostrar: isso não
+                    quer dizer que a mobilidade está boa. Se parou por dor, converse com um profissional de saúde antes de
+                    insistir. Se foi falta de espaço ou de jeito, refaça quando puder.
+                  </p>
+                  <button onClick={recomeca}
+                    className="text-gray-400 text-sm underline underline-offset-4 hover:text-white transition-colors min-h-[44px]">
+                    Refazer o teste do zero
+                  </button>
+                </div>
+              )}
+
+              {!protocolo && !nadaAvaliado && (
                 <div>
                   <p className="text-gray-300 leading-relaxed mb-3">
                     Nenhuma região apareceu como prioridade. Isso significa que,
