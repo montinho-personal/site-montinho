@@ -118949,8 +118949,8 @@ Não. "Stiff" quer dizer rígido, não travado. O joelho fica levemente flexiona
     excerpt: "Os dois treinam o posterior de coxa, mas não fazem a mesma coisa: o stiff trabalha o quadril, a mesa flexora trabalha o joelho. Por isso não são concorrentes — se complementam.",
     category: "Treinamento",
     date: "2026-10-06",
-    updatedAt: "2026-10-06",
-    readTime: "6 min",
+    updatedAt: "2026-12-18",
+    readTime: "7 min",
     author: "Montinho",
     tags: ["stiff", "mesa flexora", "cadeira flexora", "posterior de coxa", "glúteo", "musculação", "hipertrofia"],
     faq: [
@@ -118959,9 +118959,15 @@ Não. "Stiff" quer dizer rígido, não travado. O joelho fica levemente flexiona
       { question: "Devo fazer o stiff antes ou depois da mesa flexora?", answer: "O mais comum é o stiff antes: é mais técnico, usa mais carga e pede o corpo descansado. A mesa flexora depois funciona bem mesmo com o posterior já cansado, porque é guiada. A ordem pode inverter quando a prioridade for a flexora ou quando a lombar estiver cansada de outros exercícios." },
       { question: "O stiff substitui a cadeira flexora?", answer: "Não totalmente, pela mesma razão: a cadeira e a mesa flexora dobram o joelho, o stiff move o quadril. São funções diferentes do mesmo músculo." },
       { question: "É melhor cadeira ou mesa flexora?", answer: "As duas dobram o joelho. Na cadeira você fica sentado, com o quadril flexionado, o que deixa o posterior mais alongado durante o movimento; em um estudo de Maeo e colaboradores (2021), a flexora sentada gerou mais hipertrofia do posterior que a deitada. A mesa continua sendo uma boa opção, e vale mais a que encaixa no seu corpo e na sua academia." },
+      { question: "Mesa flexora e stiff são a mesma coisa?", answer: "Não. Os dois treinam o posterior de coxa, mas o stiff faz isso estendendo o quadril (o tronco desce e volta, com glúteo e lombar trabalhando junto) e a mesa flexora dobrando o joelho, deitado e com o corpo apoiado. São funções diferentes do mesmo músculo." },
+      { question: "O stiff aumenta o glúteo?", answer: "Ajuda: o glúteo máximo também estende o quadril e trabalha no stiff, junto com o posterior de coxa. Mas no stiff o posterior faz boa parte do serviço; se o glúteo é a prioridade, vale ter também um exercício em que ele é o foco, como a elevação pélvica." },
+      { question: "Dá para fazer mesa flexora e stiff juntos, em bi-set?", answer: "Dá. Nesse caso o mais comum é o stiff primeiro, com o corpo descansado para segurar a coluna, e a mesa flexora logo em seguida. Como o posterior chega cansado na flexora, a carga dela costuma ser menor do que quando é feita sozinha." },
       { question: "Stiff com barra ou com halteres?", answer: "Os dois funcionam. A barra permite mais carga e é mais fácil de progredir; os halteres ficam ao lado do corpo e costumam ser mais confortáveis para aprender o movimento ou treinar em casa." },
     ],
-    content: `<p>Stiff ou mesa flexora? A pergunta parece de "qual é melhor", mas a resposta começa em outro lugar: <strong>os dois treinam o posterior de coxa, só que fazendo movimentos diferentes</strong>. O stiff trabalha o músculo pelo quadril. A mesa flexora trabalha pelo joelho. Por isso, na maioria dos treinos, eles não competem — dividem o serviço.</p>
+    content: `<p>Stiff ou mesa flexora? A pergunta parece de "qual é melhor", mas a resposta começa em outro lugar: <strong>os dois treinam o posterior de coxa, só que fazendo movimentos diferentes</strong>. O stiff trabalha o músculo pelo quadril. A mesa flexora trabalha pelo joelho. Por isso, na maioria dos treinos, eles não competem — dividem o serviço. Se der para ter os dois, tenha; se precisar escolher só um, o stiff leva junto glúteo e lombar, e a mesa flexora isola o posterior sem cansar a coluna.</p>
+
+<h2>Mesa flexora e stiff são a mesma coisa?</h2>
+<p>Não. É a dúvida mais comum sobre os dois, e a resposta está no movimento: o stiff é uma dobradiça de quadril, em pé, com o tronco descendo e voltando; a mesa flexora é uma flexão de joelho, deitado de bruços, com o corpo apoiado. O músculo é o mesmo, o posterior de coxa, mas cada exercício usa uma das duas funções dele.</p>
 
 <h2>A diferença fundamental: quadril ou joelho</h2>
 <p>Os músculos posteriores da coxa (os isquiotibiais) cruzam duas articulações: o quadril e o joelho. Eles fazem duas coisas:</p>
@@ -119002,6 +119008,9 @@ Não. "Stiff" quer dizer rígido, não travado. O joelho fica levemente flexiona
 <p>O mais comum é o <strong>stiff antes</strong>: é o mais técnico, usa mais carga e depende do corpo descansado para a lombar segurar bem. A mesa flexora vem depois e funciona mesmo com o posterior já cansado, porque a máquina guia o movimento.</p>
 <p>A ordem pode inverter: quando a prioridade daquele ciclo é a flexora, ou quando a lombar já está cansada de outros exercícios do dia, como agachamento ou terra.</p>
 
+<h2>O stiff aumenta o glúteo?</h2>
+<p>Ajuda. O glúteo máximo também estende o quadril, então trabalha no stiff junto com o posterior de coxa. Só que no stiff o posterior faz boa parte do serviço. Se o glúteo é a prioridade do seu treino, vale somar um exercício em que ele é o foco, como a elevação pélvica. Veja como montar isso no <a href="/blog/treino-de-gluteos-feminino">treino de glúteos</a>.</p>
+
 <h2>Mesa flexora ou cadeira flexora?</h2>
 <p>As duas dobram o joelho. A diferença está no quadril: na cadeira você fica sentado, com o quadril dobrado, e isso deixa o posterior mais alongado durante o movimento. Em um estudo de Maeo e colaboradores (2021), a flexora sentada gerou mais hipertrofia do posterior de coxa que a deitada. A mesa continua sendo uma boa opção; na prática, vale a que encaixa melhor no seu corpo e na sua academia, ou alternar entre as duas.</p>
 
@@ -119010,11 +119019,15 @@ Não. "Stiff" quer dizer rígido, não travado. O joelho fica levemente flexiona
 <li><strong>Stiff</strong> como primeiro exercício de posterior, com carga que permita descer devagar e manter a coluna firme.</li>
 <li><strong>Mesa ou cadeira flexora</strong> em seguida, com séries perto da falha.</li>
 </ol>
+<p>Dá para fazer os dois em bi-set, um emendado no outro: o stiff primeiro, com o corpo descansado, e a flexora logo depois, com uma carga menor do que quando ela é feita sozinha.</p>
 <p>O total de séries da semana para o posterior conta mais do que a combinação exata. Para ver como isso fecha no seu treino, use a <a href="/ferramentas/calculadora-volume-treino">calculadora de volume</a>.</p>
 
 <h2>Conclusão</h2>
 <p>Stiff e mesa flexora não são concorrentes. O stiff trabalha o posterior pelo quadril, com glúteo e lombar junto; a mesa flexora trabalha pelo joelho, de forma isolada. Se der para ter os dois, tenha. Se precisar escolher, escolha pelo que falta no seu treino — e não pelo que "pega mais".</p>
 <p>Monto e acompanho treinos de perna para alunos em Alphaville, Barueri e Santana de Parnaíba, e para o Brasil inteiro pela <a href="/consultoria-online">consultoria online</a>. Se a carga do stiff parou de subir ou a flexora não está encaixando, <a href="/contato">fale comigo</a>.</p>
+
+<h2>Não se compare</h2>
+<p>O treino de perna que funciona para o influenciador do vídeo foi montado para o corpo, a rotina e a história dele. O seu posterior vai responder no seu ritmo. O que dá resultado é escolher exercícios que você consegue repetir com boa técnica, semana após semana, e ir subindo a carga aos poucos.</p>
 
 <h2>Leia também</h2>
 <ul>

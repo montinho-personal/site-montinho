@@ -180,6 +180,7 @@ que ficou de fora.
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`uva-passa-engorda`~~ revisado em 10/12 (fila vazia; escolhido pelo Search Console: 4.980 impressões, 1 clique, posição 10,1; sem pesquisa anterior).
+- ~~`stiff-vs-mesa-flexora`~~ revisado em 18/12 (fila vazia; escolhido pelo Search Console: 3.851 impressões, 7 cliques, CTR 0,18%, posição 5,7; sem pesquisa anterior).
 - ~~`polichinelo-queima-quantas-calorias`~~ revisado em 17/12 (fila vazia; escolhido pelo Search Console: 7.059 impressões, 18 cliques, CTR 0,25%, posição 6,8; sem pesquisa anterior).
 - ~~`corte-de-peso-ufc`~~ revisado em 16/12 (fila vazia; escolhido pelo Search Console: 7.911 impressões, 9 cliques, CTR 0,11%, posição 7,0; sem pesquisa anterior).
 - ~~`caminhada-na-esteira-inclinada`~~ revisado em 15/12 (fila vazia; escolhido pelo Search Console: 4.308 impressões, 14 cliques, posição 13,2; sem pesquisa anterior do SerpApi).
