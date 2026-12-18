@@ -2827,3 +2827,35 @@ Evidência: `docs/seo/serp/polichinelo-queima-quantas-calorias-2026-12-17.json`.
 **Viram seção (2 por dia), sem busca nova:**
 - `hiit-funciona`: H2 "HIIT na esteira inclinada: como fazer" (tiros de inclinação ou de velocidade, sem número sem fonte) e FAQ. `updatedAt` 17/12. Origem: outras pesquisas de "caminhada na esteira inclinada" (15/12).
 - O segundo item não foi aplicado: "corte de peso no jiu-jitsu" precisa da regra oficial da IBJJF, e ibjjf.com e cbjj.com.br não abrem neste ambiente. Os outros itens abertos continuam travados por falta de fonte.
+
+## 2026-12-18 (rotina diária): revisão de `stiff-vs-mesa-flexora` (escolhido pelo Search Console)
+
+A fila de revisões estava vazia, então o artigo saiu do Search Console (28 dias até 17/12): 3.851 impressões, 7 cliques, CTR 0,18%, posição 5,7. Não tinha pesquisa do SerpApi antes. Nas buscas do GSC aparecem muito "é a mesma coisa" (mesa ou cadeira flexora e stiff, cerca de 130 impressões somadas) e "mesa flexora + stiff".
+
+Evidência: `docs/seo/serp/stiff-vs-mesa-flexora-2026-12-18.json`. SerpApi, celular, São Paulo, busca "stiff ou mesa flexora" e autocompletar; 2 da cota.
+
+- **Formato:** imagens, vídeos e vídeos curtos no topo; os 6 orgânicos são todos posts e reels do Instagram. O texto concorre com vídeo, e os concorrentes são fracos (rede social).
+- **Autocompletar:**
+  - ✅ qual o melhor, primeiro, antes ou depois, qual é melhor para posterior, stiff ou flexora (já cobertos).
+  - ✅ com barra, com halteres (FAQ existente).
+- **PAA:**
+  - ✅ "É melhor fazer stiff ou mesa flexora primeiro?" e "O stiff pode substituir a mesa flexora?" (já tinha).
+  - ✅ "O stiff aumenta o glúteo?" (H2 e FAQ novos).
+  - ✅ "É melhor fazer mesa flexora ou cadeira flexora?" (já tinha, com Maeo 2021).
+- **Outras pesquisas:** não vieram.
+- **Busca do GSC:**
+  - ✅ "é a mesma coisa" (H2 e FAQ novos).
+  - ✅ "mesa flexora + stiff" (bi-set: parágrafo e FAQ).
+- **Visão de IA:**
+  - Responde "o ideal é usar os dois; se tiver que escolher, o stiff entrega mais pacote global", com listas de por que não se substituem, como escolher e qual fazer primeiro.
+  - **Cita este artigo** ("veja o guia Stiff ou Mesa Flexora do Montinho Personal"), ao lado do Einstein, de 2 vídeos do YouTube, do Reddit e de 6 posts do Instagram.
+  - O lead passou a responder do mesmo jeito, na primeira frase.
+  - Ficou de fora a afirmação da visão de IA de que o stiff enfatiza a parte de cima do posterior e a flexora a de baixo: não foi conferida na fonte.
+
+**O que mudou no texto** (`updatedAt` 18/12): resposta direta no lead; H2 "Mesa flexora e stiff são a mesma coisa?"; H2 "O stiff aumenta o glúteo?" (o glúteo máximo estende o quadril, com link para o treino de glúteos); bi-set no "Como usar os dois"; 3 FAQs novas; "Não se compare".
+
+**Título e descrição:** proposta enviada ao Montinho (ATUAL / PROPOSTA / MOTIVO). Linha de base: 3.851 impressões, 7 cliques, posição 5,7.
+
+**Ficou de fora e vale pauta:** nada.
+
+**Viram seção (2 por dia):** nenhum aplicado. Os 4 itens que sobram seguem travados por falta de fonte (mensalidades oficiais de Alphaville, diária da Gaviões e da Bluefit, regra da IBJJF e sopa na base de alimentos).
