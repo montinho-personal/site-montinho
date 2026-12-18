@@ -58,6 +58,23 @@ function Cronometro({ inicial, onEvento }: { inicial: number; onEvento: (nome: "
   const [acabou, setAcabou] = useState(false);
   const [som, setSom] = useState(false);
   const avisou = useRef(false);
+  const audio = useRef<AudioContext | null>(null);
+
+  /*
+   * O contexto de áudio nasce no toque da pessoa (marcar o bipe ou dar o
+   * play) e é reaproveitado: criado dentro do relógio, fora de um gesto, o
+   * iPhone e o Chrome o deixam mudo, e um novo a cada bipe se acumulava.
+   */
+  const preparaAudio = () => {
+    try {
+      if (!audio.current) {
+        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        audio.current = new Ctx();
+      }
+      void audio.current.resume?.();
+    } catch { /* sem áudio */ }
+  };
+  useEffect(() => () => { try { void audio.current?.close(); } catch { /* nada */ } }, []);
 
   // Só um resultado NOVO reinicia o cronômetro; o fim do descanso não pode
   // apagar o "Pronto para a próxima série?" nem os ajustes de ±30s.
@@ -72,8 +89,8 @@ function Cronometro({ inicial, onEvento }: { inicial: number; onEvento: (nome: "
     try { navigator.vibrate?.([200, 100, 200]); } catch { /* sem vibração */ }
     if (!som) return;
     try {
-      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const ctx = new Ctx();
+      const ctx = audio.current;
+      if (!ctx) return;
       const o = ctx.createOscillator(); const g = ctx.createGain();
       o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(ctx.destination);
       o.start(); o.stop(ctx.currentTime + 0.4);
@@ -93,10 +110,15 @@ function Cronometro({ inicial, onEvento }: { inicial: number; onEvento: (nome: "
     return () => { window.clearInterval(id); document.removeEventListener("visibilitychange", tick); };
   }, [fimEm, tocar, onEvento]);
 
-  const iniciar = (s = duracao) => { avisou.current = false; setAcabou(false); setDuracao(s); setRestante(s); setFimEm(Date.now() + s * 1000); onEvento("start", { segundos: s }); };
+  const iniciar = (s = duracao) => { if (som) preparaAudio(); avisou.current = false; setAcabou(false); setDuracao(s); setRestante(s); setFimEm(Date.now() + s * 1000); onEvento("start", { segundos: s }); };
   const ajustar = (d: number) => {
     onEvento("adjust", { delta: d });
-    if (fimEm) { const novo = Math.max(Date.now() + 1000, fimEm + d * 1000); setFimEm(novo); setDuracao((x) => Math.max(15, x + d)); }
+    if (fimEm) {
+      /* Mesmo teto de 10 minutos de quando está parado. */
+      const novo = Math.min(Date.now() + 600_000, Math.max(Date.now() + 1000, fimEm + d * 1000));
+      setFimEm(novo);
+      setDuracao((x) => Math.max(15, Math.min(600, x + d)));
+    }
     else { const s = Math.max(15, Math.min(600, duracao + d)); setDuracao(s); setRestante(s); }
   };
   const encerrar = () => { setFimEm(null); setRestante(duracao); setAcabou(false); };
@@ -133,7 +155,7 @@ function Cronometro({ inicial, onEvento }: { inicial: number; onEvento: (nome: "
         <button type="button" onClick={() => ajustar(30)} className={`border border-white/25 text-white min-h-[52px] text-base font-semibold ${foco}`} aria-label="Mais 30 segundos">+30s</button>
       </div>
       <label className="mt-3 flex items-center gap-2 text-xs text-gray-400 cursor-pointer min-h-[32px]">
-        <input type="checkbox" checked={som} onChange={(e) => setSom(e.target.checked)} className="accent-[#BA9E50] w-4 h-4" />
+        <input type="checkbox" checked={som} onChange={(e) => { setSom(e.target.checked); if (e.target.checked) preparaAudio(); }} className="accent-[#BA9E50] w-4 h-4" />
         Tocar um bipe no fim (a vibração já vem ligada, quando o celular permite)
       </label>
     </div>
@@ -184,6 +206,21 @@ export default function CalculadoraDescanso({ placement = "ferramenta" }: { plac
     try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify({ ex: exercicio?.nome ?? "", descanso: resultado.inicio })); } catch { /* sem storage */ }
   }); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /*
+   * No celular a faixa nasce abaixo da dobra depois do último toque (e o
+   * aviso de cookies cobre o fim da tela). Quando o resultado aparece pela
+   * primeira vez fora da vista, a página desce até ele.
+   */
+  const tinhaResultado = useRef(false);
+  useEffect(() => {
+    const tem = resultado !== null;
+    if (tem && !tinhaResultado.current) {
+      const el = resRef.current;
+      if (el && el.getBoundingClientRect().top > window.innerHeight - 160) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    tinhaResultado.current = tem;
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+
   const evTimer = useCallback((nome: "start" | "complete" | "adjust", extra?: Record<string, string | number>) => {
     const dados = { placement, ...(extra ?? {}) };
     if (nome === "start") trackEvent("rest_timer_start", dados);
@@ -192,10 +229,13 @@ export default function CalculadoraDescanso({ placement = "ferramenta" }: { plac
   }, [placement]);
 
   const texto = resultado && modo === "completo" && demandaFinal && rirFinal !== null
-    ? explica({ objetivo, demanda: demandaFinal, reps: faixaDeReps(nReps), rir: rirFinal }, exercicio?.nome)
+    ? explica({ objetivo, demanda: demandaFinal, reps: faixaDeReps(nReps), rir: rirFinal }, demanda === null ? exercicio?.nome : undefined)
     : resultado ? "Esse intervalo tende a permitir recuperação suficiente para manter boa parte do desempenho na próxima série, sem prolongar o treino à toa." : "";
 
-  const nSeries = Math.max(1, Math.min(60, parseInt(series, 10) || 0));
+  const nSeriesBruto = parseInt(series, 10) || 0;
+  const seriesInformadas = nSeriesBruto >= 1 && nSeriesBruto <= 60;
+  const nSeries = Math.max(1, Math.min(60, nSeriesBruto));
+  const minutosTreino = resultado ? Math.round(minutosDeDescanso(nSeries, resultado.inicio / 60)) : 0;
 
   return (
     <div className="border border-white/15 bg-[#0d0d0d] p-5 sm:p-6" data-testid="calculadora-descanso">
@@ -211,7 +251,7 @@ export default function CalculadoraDescanso({ placement = "ferramenta" }: { plac
         <div className="space-y-5">
           <Grupo legenda="Que tipo de exercício?">
             <div className="grid grid-cols-3 gap-2">
-              {([["isolador", "Isolador"], ["composto", "Composto"], ["composto_pesado", "Composto pesado"]] as const).map(([id, nome]) => (
+              {([["isolador", "Isolador"], ["composto", "Composto"], ["composto_pesado", "Composto muito exigente"]] as const).map(([id, nome]) => (
                 <button key={id} type="button" aria-pressed={tipoR === id} onClick={() => setTipoR(id)} className={chip(tipoR === id)}>{nome}</button>
               ))}
             </div>
@@ -309,10 +349,11 @@ export default function CalculadoraDescanso({ placement = "ferramenta" }: { plac
       )}
 
       {resultado && (
-        <div ref={resRef} aria-live="polite" className="mt-7 border-t border-white/10 pt-6 space-y-5">
+        <div ref={resRef} className="scroll-mt-24 mt-7 border-t border-white/10 pt-6 space-y-5">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] uppercase" style={{ color: DOURADO }}>Seu descanso</p>
             <p className="text-5xl sm:text-6xl font-bold text-white my-1 tabular-nums" style={h}>{fmtFaixa(resultado)}</p>
+            <p className="sr-only" aria-live="polite" data-testid="resumo-descanso">Descanso de {fmtFaixa(resultado)}; comece por {fmtTempo(resultado.inicio)}.</p>
             <p className="text-gray-300">Comece por <strong className="text-white">{fmtTempo(resultado.inicio)}</strong> e ajuste pela sua performance.</p>
             <p className="text-gray-300 text-sm leading-relaxed mt-3">{texto}</p>
             {metodo === "superset" && <p className="text-gray-400 text-sm mt-2">Em bi-set, o descanso pode ficar entre os exercícios ou só depois do par. Use a faixa como referência para o descanso depois do par.</p>}
@@ -327,7 +368,7 @@ export default function CalculadoraDescanso({ placement = "ferramenta" }: { plac
               <li><span className="text-white font-semibold">↑ Caiu muito?</span> <span className="text-gray-300">Perdeu várias repetições ou a técnica piorou: aumente o descanso (+30s).</span></li>
               <li><span className="text-white font-semibold">↓ Já estava inteiro há tempo?</span> <span className="text-gray-300">Pode testar um pouco menos (−30s).</span></li>
             </ul>
-            <p className="text-xs text-gray-500 mt-3">A frequência cardíaca volta antes do músculo e do sistema nervoso: não espere o coração baixar a um número para começar. O critério é o desempenho.</p>
+            <p className="text-xs text-gray-500 mt-3">Não espere o coração baixar a um número para começar: o critério é o desempenho na série seguinte.</p>
           </div>
 
           {modo === "completo" && objetivo === "forca" && (
@@ -341,9 +382,11 @@ export default function CalculadoraDescanso({ placement = "ferramenta" }: { plac
             <summary className="text-white font-semibold cursor-pointer min-h-[32px]">Quanto os descansos ocupam do seu treino?</summary>
             <label className="block mt-3 max-w-[200px]">
               <span className="block text-sm text-gray-300 mb-1">Séries no treino</span>
-              <input inputMode="numeric" className={campo} value={series} onChange={(e) => setSeries(e.target.value.replace(/\D/g, ""))} />
+              <input inputMode="numeric" maxLength={2} className={campo} value={series} onChange={(e) => setSeries(e.target.value.replace(/\D/g, "").slice(0, 2))} />
             </label>
-            <p className="text-gray-300 text-sm mt-3">Com {nSeries} séries e descanso médio de {fmtTempo(resultado.inicio)}, cerca de <strong className="text-white">{Math.round(minutosDeDescanso(nSeries, resultado.inicio / 60))} minutos</strong> do treino são intervalo.</p>
+            <p className="text-gray-300 text-sm mt-3">{seriesInformadas
+                ? <>Com {nSeries} {nSeries === 1 ? "série" : "séries"} e descanso médio de {fmtTempo(resultado.inicio)}, cerca de <strong className="text-white">{minutosTreino} {minutosTreino === 1 ? "minuto" : "minutos"}</strong> do treino {minutosTreino === 1 ? "é" : "são"} intervalo.</>
+                : "Digite quantas séries o treino tem, de 1 a 60."}</p>
             <table className="w-full text-sm mt-3 border border-white/10">
               <caption className="sr-only">Tempo de intervalo por descanso médio</caption>
               <thead><tr className="text-left text-gray-400"><th className="p-2 font-normal">Descanso médio</th><th className="p-2 font-normal">Intervalos no treino</th></tr></thead>

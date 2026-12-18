@@ -45,8 +45,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 34 | `/ferramentas/meta-de-peso` | 630 | 6 | 16/12/2026 | Contas certas (8 casos à mão e 24 na tela; 0,5–1% por semana composto, teto de 25%; as duas tabelas e o FAQ). 15 correções; a mais séria: sem altura, metas que terminavam em 20, 38 ou 42 kg recebiam "caberia em N semanas" sem aviso; agora entra o aviso de IMC 18,5 e a meta vai só até 25% do peso. Também: prazo sugerido acima do teto e das 52 semanas, "Mais de dois anos" com limite de um ano, data padrão inútil na segunda quinzena de dezembro, "com folga" no limite, "vai até 1,8" e 1,8 "apertado", data passada, "Os 1,0 kg", textos de setembro/outubro/dezembro, conta falsa do plano de 2% abandonado, cartão "por semana" no teto, horário de verão, aria-live; pendente de decisão: campo opcional de altura e as fontes da faixa de 0,5–1% e das 7.700 kcal. |
 | 35 | `/ferramentas/composicao-corporal` | 507 | 0 | 17/12/2026 | Contas certas (5 casos à mão e mais de 20 na tela; massa magra ÷ (1 − alvo) e a regra de um quarto conferidas). 9 correções: partes que não somavam o peso na tela, 45,15 mostrado como 45,1, "perder 0,0 kg" com alvo colado, alvo de 5%/12% rotulado "abaixo do essencial", ajuda e caixa com motivos diferentes, "80.500" lido como 80 mil, "quase 5,7" (era 5,74), WhatsApp "foi estou", aria-live. Pendente: faixas de leitura e regra de um quarto sem fonte citada (proposta ao Montinho). |
 | 36 | `/ferramentas/calculadora-tempo-hyrox` | 490 | 11 | 17/12/2026 | Contas certas (5 casos à mão e mais de 25 na tela; formato oficial do HYROX conferido). 9 correções: pace da meta arredondado para o lado errado (1h15 pedia 3:43 e terminava em 1:15:03), meta com pace de caminhada, "5,5" lido como 5:05 sem aviso, faixa de 4:33 da Roxzone faltando, % somando 99, meta impossível sem dizer quanto passa, "1h" recusado, resultado abaixo da dobra no celular, aria-live. Pendente: conferir os números da Roxzone na fonte (site bloqueado aqui). |
-| 37 | `/ferramentas/calculadora-descanso-entre-series` | 278 | 2 |  |  |
-| 38 | `/ferramentas/teste-mobilidade` | 278 | 1 |  |  |
+| 37 | `/ferramentas/calculadora-descanso-entre-series` | 278 | 2 | 18/12/2026 | Regras conferidas (9 casos do fisiologista e mais de 15 na tela, todos iguais ao motor; Singer 2024 e Grgic 2017/2018 conferidos). 12 correções: faixa de resistência acima do teto (2:00–2:30), "Muito difícil" com RIR diferente nos dois modos, "Composto pesado" do modo rápido era o muito exigente, explicação com o nome do exercício depois de trocar a categoria, isolador de força dizendo "mais curto" para 2:00, bipe mudo no iPhone e contexto de áudio acumulando, +30s sem teto rodando, "1 séries" e "1 minutos", frase da frequência cardíaca sem fonte, "descansar mais não atrapalha" (era "sem diferença clara"), resultado abaixo da dobra no celular, aria-live. Pendente: potência, resistência perto da falha e iniciante acima do ACSM 2009; regra do RIR sem fonte. |
+| 38 | `/ferramentas/teste-mobilidade` | 278 | 1 | 18/12/2026 | Classificação conferida (8 casos da fisioterapeuta e 6 do QA; cortes de 10 e 12 cm no limite certo). 16 correções: protocolo com 5 exercícios no pré-treino (teto 4), tudo "não consigo avaliar" lido como mobilidade boa, reteste comparando o lado melhor, troca de régua mantendo o número, respostas de testes descartados contando no mapa, medida negativa ou de 999 cm aceita, comparação que nunca aparecia, botão que não fazia nada, bloqueio dizendo "quase nunca é sério" a quem marcou dormência ou trauma, FAQ com causa, "principal sinal" e teste em pé, "dois ou três exercícios", lista de regiões, rótulo de lado, anúncio para leitor de tela, teste de schema velho. Pendente: posição ajoelhada x cortes do teste em pé, regra de assimetria, dose semanal abaixo de Ingram. |
 | 39 | `/ferramentas/ciclo-de-carboidratos` | 254 | 4 |  |  |
 | 40 | `/ferramentas/calculadora-deficit-calorico` | 211 | 0 |  |  |
 | 41 | `/ferramentas/calculadora-imc` | 182 | 0 |  |  |
@@ -75,6 +75,41 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 18/12/2026: Calculadora de Descanso Entre Séries e Teste de Mobilidade
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício (descanso) e fisioterapeuta e avaliadora física (mobilidade), sem ver o código, e revisor de código para cada uma.
+
+**Descanso entre séries.** O motor é por regras (base do objetivo + demanda + repetições + RIR + experiência, em blocos de 30 s), com as direções de Singer 2024 e Grgic 2017 e 2018.
+
+| Caso | Esperado (fonte) | Mostrado |
+|---|---|---|
+| Hipertrofia, muito exigente, 7–10, RIR 0 | 2 a 3+ min (ACSM; Singer) | 2:30–4:00 |
+| Hipertrofia, isolador, 11–15, RIR 2 | 1 a 2 min | 1:00–2:00 |
+| Força, muito exigente, 1–3, RIR 1 | 3 a 5 min (ACSM; Grgic 2018) | 3:00–5:00 |
+| Resistência, moderado, 16+, RIR 4+ | menos de 90 s (ACSM) | 0:30–1:00 |
+| Resistência, muito exigente, 16+, RIR 0 | teto do objetivo: 2:00 | 2:00–2:30 (corrigido para 1:30–2:00) |
+| Potência, pesado, 1–3, RIR 4+ | 3 a 5 min (ACSM) | 2:00–4:00 (proposta) |
+
+Corrigido (com teste que trava): faixa sempre dentro do piso e do teto do objetivo (varredura de todas as combinações); "Muito difícil" com o mesmo RIR nos dois modos e o terceiro chip do modo rápido chamado "Composto muito exigente"; explicação sem o nome do exercício quando a pessoa troca a categoria; isolador de força e potência com texto próprio; "composto pesado" sem "carga alta"; bipe com o contexto de áudio criado no toque e reaproveitado; +30s com teto de 10 minutos também rodando; plural de séries e minutos e campo de séries até 60; sem a frase da frequência cardíaca, que não tinha fonte; "sem diferença clara acima de 90 s" no lugar de "não atrapalha"; rolagem até a faixa quando ela nasce fora da tela; aria-live só no resumo.
+
+Pendente de decisão do Montinho: o fisiologista apontou que a potência (piso 2:00, início 2:30), a resistência perto da falha (até 2:00) e o iniciante (1:30–2:30) ficam acima do ACSM 2009 (3 a 5 min, menos de 90 s, 1 a 2 min), que não está nas referências; e que a regra "mais perto da falha, mais descanso" não tem fonte citada (Singer 2024 não achou efeito da falha). Mudar as bases é troca de referência.
+
+**Teste de mobilidade.** Cortes do joelho na parede: abaixo de 10 cm prioridade, 10 a 11,9 pode melhorar, 12 ou mais boa (em dedos: 5 e 6).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Tudo bom (13/13 cm) | nenhuma prioridade, aviso de lesão | igual |
+| Tudo ruim (5/5 cm) | tornozelo e ombro; até 4 exercícios | 5 exercícios no pré-treino (corrigido) |
+| Misto (9/9 cm) | tornozelo prioridade | igual |
+| Assimetria (13 x 8 cm; perna boa x ruim) | sinalizar sem dizer causa | igual |
+| Tudo "não consigo avaliar" | sem mapa, procurar profissional se doeu | "a amplitude já dá conta" (corrigido) |
+| Reteste D 5 → 9, E 12 cm | melhorou no lado mais curto | "12 cm nas duas vezes" (corrigido) |
+| 8 cm digitado e troca para dedos | apagar e pedir de novo | "8 dedos" classificado como 8 cm (corrigido) |
+
+Corrigido (com teste que trava): teto de 4 exercícios somando A e B; mensagem própria quando nada foi avaliado; reteste pelo lado mais curto; troca de régua apaga a medida; mapa só com os testes selecionados; medida de 0 a 30 cm ou 12 dedos; comparação também na tela do protocolo, onde fica o "Salvar"; sem o botão "Versão de 2 minutos", que não fazia nada; bloqueio sem "quase nunca significam lesão séria" (sem fonte, e errado para dormência, fraqueza ou trauma); motivo da prioridade sem "a maior"; FAQ do tornozelo ajoelhado como a ferramenta, do ombro sem causa e do quadril sem "principal sinal"; "até quatro exercícios" no lugar de "dois ou três"; lista de regiões com vírgula; rótulo "Lado direito/esquerdo"; anúncio curto para leitor de tela; teste de schema atualizado (aceita o FAQPage do FAQ visível).
+
+Pendente de decisão do Montinho: os cortes de 10 e 12 cm vêm do teste em pé, e a ferramenta usa a versão ajoelhada; a assimetria só aparece quando os lados caem em faixas diferentes (6 cm de diferença acima do corte não aparece); a dose estática do protocolo (cerca de 4 min por semana por região) fica abaixo dos 10 min de Ingram, que a página cita; a fonte do tornozelo é a Physio-pedia, secundária (Powden 2015 seria a primária).
 
 ### 17/12/2026: Calculadora de Composição Corporal e Calculadora de Tempo do Hyrox
 

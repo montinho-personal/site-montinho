@@ -33,8 +33,8 @@ import YoutubeShortEmbed from "@/components/ui/YoutubeShortEmbed";
  * entender a página, para quem quer conferir a metodologia antes de confiar, e
  * para linkar o acervo — mas nunca na frente de quem já decidiu agir.
  *
- * Só BreadcrumbList no schema. Nada de FAQPage: a página não é um FAQ, e
- * marcar como se fosse é o tipo de otimização que envelhece mal.
+ * Schema: BreadcrumbList, o aplicativo e o FAQPage feito do mesmo array do
+ * FAQ visível (nada de pergunta que a página não mostra). Sem AggregateRating.
  */
 export const metadata: Metadata = {
   title: "Teste de Mobilidade: Descubra Onde Você Pode Melhorar",
@@ -78,12 +78,12 @@ const ln =
   "underline underline-offset-4 decoration-1 decoration-white/30 hover:text-white transition-colors";
 
 const faq: ItemFAQ[] = [
-  { question: "Como fazer o teste de mobilidade de tornozelo?", answer: "Pelo teste do joelho na parede: de frente para a parede, com o pé a alguns centímetros dela, leve o joelho para a frente até encostar, sem tirar o calcanhar do chão. Afaste o pé aos poucos e meça a maior distância em que o joelho ainda encosta. Compare os dois lados. O teste desta página guia o passo a passo." },
-  { question: "Como fazer o teste de mobilidade de ombro?", answer: "De costas para a parede, com lombar, costas e cabeça encostadas, eleve os braços estendidos à frente até acima da cabeça. Se os braços não chegam à parede sem a lombar descolar, o ombro, a coluna torácica ou os dois estão limitando. O teste desta página tem essa etapa." },
-  { question: "Como fazer o teste de mobilidade de quadril?", answer: "Sentado, com joelho a 90 graus, deixe o pé ir para fora sem mexer a coxa: isso mostra a rotação interna do quadril. Deitado, eleve a perna estendida para ver o posterior da coxa. Diferença grande entre os lados é o principal sinal." },
+  { question: "Como fazer o teste de mobilidade de tornozelo?", answer: "Pelo teste do joelho na parede: ajoelhado de frente para a parede, com um pé à frente e o outro joelho apoiado no chão, leve o joelho da frente até encostar na parede, sem tirar o calcanhar do chão. Afaste o pé aos poucos e meça a maior distância em que o joelho ainda encosta. Compare os dois lados. O teste desta página guia o passo a passo." },
+  { question: "Como fazer o teste de mobilidade de ombro?", answer: "De costas para a parede, com lombar, costas e cabeça encostadas, eleve os braços estendidos à frente até acima da cabeça. Se os braços não chegam à parede sem a lombar descolar, a amplitude para levar os braços acima da cabeça é a que vale trabalhar. O teste não diz a causa; ele mostra por onde começar." },
+  { question: "Como fazer o teste de mobilidade de quadril?", answer: "Sentado, com joelho a 90 graus, deixe o pé ir para fora sem mexer a coxa: isso mostra a rotação interna do quadril. Deitado, eleve a perna estendida para ver o posterior da coxa. Compare os lados: alguma diferença entre eles é comum e, sozinha, não quer dizer problema." },
   { question: "Como é feito o teste de mobilidade da coluna?", answer: "Para a coluna torácica, o teste mais simples é o giro sentado: cruze os braços no peito e gire o tronco para cada lado, sem mexer o quadril. Dor, formigamento ou perda de força na coluna lombar ou cervical são caso de avaliação com fisioterapeuta ou médico, não de teste caseiro." },
   { question: "Como fazer o teste de flexibilidade?", answer: "O mais conhecido é sentar e alcançar: sentado com as pernas estendidas, leve as mãos em direção aos pés. Ele mede flexibilidade do posterior da coxa e da lombar. Mobilidade é outra coisa: é o quanto você controla a articulação na amplitude, que é o que este teste avalia." },
-  { question: "Quais são os testes de mobilidade articular?", answer: "Os mais usados para quem treina: agachamento livre, joelho na parede (tornozelo), braços na parede (ombro), giro sentado (coluna torácica), rotação do quadril sentado e elevação da perna estendida. São os que este teste reúne, em uns 10 minutos." },
+  { question: "Quais são os testes de mobilidade articular?", answer: "Os mais usados para quem treina: agachamento livre, joelho na parede (tornozelo), braços na parede (ombro), giro sentado (coluna torácica), rotação do quadril sentado e elevação da perna estendida. São os que este teste reúne; ele escolhe os que fazem sentido para o seu caso, em poucos minutos." },
   { question: "Quais são 10 exercícios de mobilidade?", answer: "Alguns dos mais úteis: agachamento profundo segurando em algo, joelho na parede para o tornozelo, rotação torácica de quatro apoios, gato e camelo, 90/90 do quadril, afundo com rotação, deslizamento de braços na parede, ponte de glúteo, rotação de quadril em pé e alongamento do flexor do quadril. O resultado do teste mostra por onde começar." },
 ];
 
@@ -119,8 +119,8 @@ export default function TesteMobilidadePage() {
             className="mb-5"
           />
           <p className="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
-            Cinco testes simples, cinco minutos. No fim você vê um mapa das suas
-            regiões e recebe um protocolo com dois ou três exercícios — não doze.
+            Alguns testes simples, em poucos minutos. No fim você vê um mapa das suas
+            regiões e recebe um protocolo curto, de até quatro exercícios — não doze.
           </p>
         </div>
       </section>

@@ -153,6 +153,14 @@ export function calcula(e: Entrada): Resultado {
   let min = bloco(Math.max(lo, b0 + d0 + r0 + f0));
   let max = bloco(Math.min(hi, b1 + d1 + r1 + f1 + x));
   if (max < min + 30) max = min + 30;
+  /*
+   * O "+30" acima podia furar o teto do objetivo (resistência chegava a
+   * 2:00–2:30 com teto de 2:00). Quando passa, a faixa desce para caber.
+   */
+  if (max > hi) {
+    max = hi;
+    min = Math.min(min, hi - 30);
+  }
   min = Math.max(lo, min);
   const inicio = Math.round((min + (max - min) / 3) / 30) * 30;
   return { min, max, inicio: Math.min(max, Math.max(min, inicio)) };
@@ -163,7 +171,8 @@ export type TipoRapido = "isolador" | "composto" | "composto_pesado";
 export type EsforcoRapido = "moderado" | "dificil" | "muito_dificil";
 export function calculaRapido(t: TipoRapido, esf: EsforcoRapido): Resultado {
   const demanda: Demanda = t === "isolador" ? "isolador" : t === "composto" ? "composto_moderado" : "muito_exigente";
-  const rir: Rir = esf === "moderado" ? 3 : esf === "dificil" ? 2 : 0;
+  /* Mesmos rótulos, mesmos RIR do modo completo: "Difícil" = 2, "Muito difícil" = 1. */
+  const rir: Rir = esf === "moderado" ? 3 : esf === "dificil" ? ESFORCO_PARA_RIR.dificil : ESFORCO_PARA_RIR.muito_dificil;
   return calcula({ objetivo: "hipertrofia", demanda, reps: "7-10", rir });
 }
 
@@ -171,7 +180,7 @@ export function calculaRapido(t: TipoRapido, esf: EsforcoRapido): Resultado {
 
 const NOME_DEMANDA: Record<Demanda, string> = {
   muito_exigente: "envolve muita massa muscular e cansa o corpo todo",
-  composto_pesado: "é um composto que costuma ser feito com carga alta",
+  composto_pesado: "é um composto que envolve bastante massa muscular",
   composto_moderado: "é um composto com demanda moderada",
   isolador: "é um isolador, que trabalha pouca massa muscular",
 };
@@ -182,6 +191,8 @@ export function explica(e: Entrada, nomeExercicio?: string): string {
   const longe = e.rir >= 3;
   if (e.demanda === "isolador" && perto)
     return `Apesar de ${nomeExercicio ? nomeExercicio.toLowerCase() + " ser" : "ser"} um isolador, a série terminou muito perto da falha. Um pouco mais de descanso ajuda a preservar as próximas séries.`;
+  if (e.demanda === "isolador" && (e.objetivo === "forca" || e.objetivo === "potencia"))
+    return `Mesmo sendo ${nomeExercicio ? nomeExercicio.toLowerCase() + ", um isolador" : "um isolador"}, no treino de ${e.objetivo === "forca" ? "força" : "potência"} o que importa é repetir a carga: por isso a faixa fica no piso do objetivo, mais curta que a de um composto pesado.`;
   if (e.demanda === "isolador")
     return `Como ${nomeExercicio ? nomeExercicio.toLowerCase() + " é" : "é"} um isolador e a série ${longe ? "terminou longe da falha" : "não foi até a falha"}, um descanso mais curto tende a ser suficiente.`;
   if (e.objetivo === "forca" || e.objetivo === "potencia")
@@ -189,7 +200,10 @@ export function explica(e: Entrada, nomeExercicio?: string): string {
   return `${ex} ${NOME_DEMANDA[e.demanda]}${perto ? ", e a sua série terminou muito perto da falha" : ""}. ${perto || e.demanda === "muito_exigente" ? "Mais descanso pode ajudar a preservar o desempenho na próxima série." : "Esse intervalo tende a permitir recuperação suficiente sem alongar o treino à toa."}`;
 }
 
-export const fmtTempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+export const fmtTempo = (seg: number) => {
+  const s = Math.round(seg);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
 export const fmtFaixa = (r: Resultado) => `${fmtTempo(r.min)}–${fmtTempo(r.max)}`;
 
 /* ───────────── Exercícios ───────────── */
