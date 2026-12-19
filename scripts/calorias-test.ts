@@ -22,6 +22,8 @@ import {
   NIVEIS,
   REFERENCIA_TMB,
   aplicaDeficit,
+  cartaoDeficit,
+  FAIXAS_DEFICIT as FAIXAS_DEF_AUD,
   arredondaKcal,
   calculaTDEE,
   calculaTMB,
@@ -377,6 +379,33 @@ const sitemap = fs.readFileSync("app/sitemap.ts", "utf8");
 ok("a página está no sitemap", sitemap.includes("/ferramentas/calculadora-deficit-calorico"));
 const central = fs.readFileSync("lib/ferramentas/catalogo.ts", "utf8");
 ok("a ferramenta está na central /ferramentas", central.includes("/ferramentas/calculadora-deficit-calorico"));
+
+// Auditoria de 19/12: gasto − corte = meta, nos números da tela.
+{
+  const { calculaTMB: tmbF, calculaTDEE: tdeeF } = require("../lib/calorias");
+  const c1 = cartaoDeficit(tdeeF(tmbF(75, 165, 30, "masculino"), 1.55), { percentualMin: 10, percentualMax: 10 });
+  ok("75 kg, 165 cm, 30 anos, 1,55, 10%: 2.540 − 260 = 2.280 (a tela mostrava − 250)", c1.gasto.max - c1.corte.max === c1.meta.max && c1.meta.max === 2280 && c1.corte.max === 260);
+  let furos = 0;
+  for (const sx of ["masculino", "feminino", "nao_informado"] as const)
+    for (let pk = 30; pk <= 300; pk += 7) for (let al = 120; al <= 230; al += 9) for (let id = 18; id <= 100; id += 11)
+      for (const fa of [1.2, 1.375, 1.55, 1.725, 1.9]) {
+        const td = tdeeF(tmbF(pk, al, id, sx), fa);
+        for (const f of FAIXAS_DEF_AUD) {
+          const c = cartaoDeficit(td, f);
+          // ponta alta do gasto − menor corte = ponta alta da meta; ponta baixa − maior corte = ponta baixa
+          if (c.gasto.min - c.corte.min !== Math.round(td.min * (1 - f.percentualMin / 100) / 10) * 10) furos++;
+          if (c.gasto.max - c.corte.max !== c.meta.max && f.percentualMin === f.percentualMax) furos++;
+        }
+      }
+  ok("varredura: o corte sai dos números arredondados", furos === 0, String(furos));
+  const comp = fs.readFileSync("components/calorias/CalculadoraDeficit.tsx", "utf8");
+  ok("aria-live só no resumo curto", (comp.match(/aria-live=/g) ?? []).length === 1 && /data-testid="resumo-deficit"/.test(comp));
+  ok("aviso de IMC abaixo de 18,5", /imcBaixo/.test(comp) && /18,5/.test(comp));
+  ok("próximo passo sem 'caminho da dieta' nem 'meta está definida'", !/passo 3 do caminho da dieta/.test(comp) && !/Sua meta está definida/.test(comp));
+  ok("a conta da metodologia segue a faixa escolhida, não 20% fixo", !/Déficit de 20%: × 0,80/.test(comp) && /data-testid="conta-deficit"/.test(comp));
+  ok("mensagens de peso e idade dizem a faixa aceita", /entre \$\{PESO_MIN\} e \$\{PESO_MAX\} kg/.test(comp) && /de \$\{IDADE_MIN\} a \$\{IDADE_MAX\}/.test(comp));
+  ok("macros recebem a mesma meta do cartão", (comp.match(/cartaoDeficit\(resultado\.tdee, f\)\.meta\.min/g) ?? []).length >= 3);
+}
 
 console.log(falhas === 0 ? "\nTODOS OS TESTES PASSARAM\n" : `\n${falhas} TESTE(S) FALHARAM\n`);
 process.exit(falhas === 0 ? 0 : 1);

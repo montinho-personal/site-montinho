@@ -91,7 +91,7 @@ const faqSchema = {
 const appSchema = aplicativoSchema({
   nome: "Calculadora de Déficit Calórico",
   descricao:
-    "Calcula o gasto energético diário e o déficit necessário para emagrecer no ritmo escolhido.",
+    "Calcula o gasto energético diário e três faixas de déficit, em porcentagem do gasto, como referência para emagrecer.",
   caminho: "/ferramentas/calculadora-deficit-calorico",
 });
 
@@ -276,8 +276,7 @@ export default function CalculadoraDeficitPage() {
               <a href={REFERENCIA_TMB.url} target="_blank" rel="noopener noreferrer" className={ln}>
                 {REFERENCIA_TMB.rotulo}
               </a>
-              . {REFERENCIA_TMB.detalhe} Ela é a equação preditiva mais usada em
-              prática clínica e nutricional — o que não a torna uma medição: é
+              . {REFERENCIA_TMB.detalhe} Ela é uma equação preditiva — o que não a torna uma medição: é
               uma estimativa populacional aplicada a um caso individual.
             </p>
             <p className="text-gray-300 leading-relaxed">

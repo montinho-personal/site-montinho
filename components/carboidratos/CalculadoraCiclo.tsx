@@ -5,8 +5,9 @@ import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
-import { NIVEIS, aplicaDeficit, aplicaSuperavit, calculaTDEE, calculaTMB, normalizaAltura, normalizaIdade, normalizaNumero, type Sexo } from "@/lib/calorias";
+import { ALTURA_MAX, ALTURA_MIN, IDADE_ADULTA, IDADE_MAX, NIVEIS, aplicaDeficit, aplicaSuperavit, calculaTDEE, calculaTMB, normalizaAltura, normalizaIdade, normalizaNumero, type Sexo } from "@/lib/calorias";
 import { PONTE, consomeNumero } from "@/lib/ferramentas/ponte";
+import { parseNumero } from "@/lib/polichinelo";
 import { guardaKcalParaMacros, guardaPesoParaProteina } from "@/lib/macros";
 import Compartilhar from "@/components/share/Compartilhar";
 import {
@@ -62,6 +63,8 @@ function estimaKcal(e: Estado, peso: number | null): number | null {
   const altura = normalizaAltura(e.alturaTexto);
   const nivel = NIVEIS.find((n) => n.id === e.nivelId);
   if (!peso || !idade || !altura || !e.sexo || !nivel || !e.objetivo) return null;
+  /* Mesmos limites da Calculadora de Déficit: fora deles a equação não vale. */
+  if (idade < IDADE_ADULTA || idade > IDADE_MAX || altura < ALTURA_MIN || altura > ALTURA_MAX) return null;
   const tdee = calculaTDEE(calculaTMB(peso, altura, idade, e.sexo), nivel.fator);
   const faixa = e.objetivo === "emagrecer" ? aplicaDeficit(tdee, 15) : e.objetivo === "ganhar" ? aplicaSuperavit(tdee, 10) : tdee;
   return Math.round((faixa.min + faixa.max) / 2 / 10) * 10;
@@ -80,7 +83,12 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
     let restaurado: Estado | null = null;
     try {
       const bruto = localStorage.getItem(CHAVE);
-      if (bruto) restaurado = { ...INICIAL, ...JSON.parse(bruto) };
+      if (bruto) {
+        const salvo = JSON.parse(bruto);
+        /* Estado salvo malformado (versão antiga, edição manual) começa do zero em vez de quebrar. */
+        if (salvo && (salvo.semana === undefined || (Array.isArray(salvo.semana) && salvo.semana.length === 7 && salvo.semana.every((d: unknown) => d && Array.isArray((d as { sessoes?: unknown }).sessoes)))))
+          restaurado = { ...INICIAL, ...salvo };
+      }
     } catch { /* storage bloqueado: começa do zero */ }
     const kcal = consomeNumero(PONTE.kcal, KCAL_MIN, KCAL_MAX);
     const peso = consomeNumero(PONTE.peso, PESO_MIN, PESO_MAX);
@@ -110,7 +118,8 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
 
   const peso = normalizaNumero(e.pesoTexto);
   const pesoOk = peso !== null && peso >= PESO_MIN && peso <= PESO_MAX;
-  const kcalInformada = normalizaNumero(e.kcalTexto);
+  /* "2.000" é dois mil, não 2: o campo de kcal aceita o ponto de milhar. */
+  const kcalInformada = parseNumero(e.kcalTexto);
   const kcalEstimada = e.sabeKcal === false ? estimaKcal(e, pesoOk ? peso : null) : null;
   const kcal = e.sabeKcal ? kcalInformada : kcalEstimada;
   const kcalOk = kcal !== null && kcal >= KCAL_MIN && kcal <= KCAL_MAX;
@@ -187,7 +196,7 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
               <label htmlFor={`${placement}-kcal`} className="block text-gray-300 text-sm font-medium mb-2">Calorias por dia (média)</label>
               <input id={`${placement}-kcal`} inputMode="numeric" autoComplete="off" placeholder="2000" value={e.kcalTexto}
                 onChange={(ev) => setE((a) => ({ ...a, kcalTexto: ev.target.value }))} className={`${campo} max-w-[10rem]`} />
-              {e.kcalTexto && !kcalOk && <p className="text-gray-400 text-sm mt-1">Use um valor entre {KCAL_MIN} e {KCAL_MAX} kcal.</p>}
+              {e.kcalTexto && !kcalOk && <p className="text-gray-400 text-sm mt-1">Use um valor entre {KCAL_MIN.toLocaleString("pt-BR")} e {KCAL_MAX.toLocaleString("pt-BR")} kcal.</p>}
             </div>
           )}
 
@@ -204,6 +213,14 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
                   <input id={`${placement}-altura`} inputMode="numeric" placeholder="170" value={e.alturaTexto} onChange={(ev) => setE((a) => ({ ...a, alturaTexto: ev.target.value }))} className={campo} />
                 </div>
               </div>
+              {(() => {
+                const id = normalizaIdade(e.idadeTexto);
+                const al = normalizaAltura(e.alturaTexto);
+                const msgs: string[] = [];
+                if (e.idadeTexto.trim() && (id === null || id < IDADE_ADULTA || id > IDADE_MAX)) msgs.push(`Idade de ${IDADE_ADULTA} a ${IDADE_MAX} anos: para menores de 18, a conta de calorias é com o pediatra ou nutricionista.`);
+                if (e.alturaTexto.trim() && (al === null || al < ALTURA_MIN || al > ALTURA_MAX)) msgs.push(`Altura de ${ALTURA_MIN} a ${ALTURA_MAX} cm.`);
+                return msgs.length ? <p className="text-gray-400 text-sm -mt-2" data-testid="ajuda-idade-altura">{msgs.join(" ")}</p> : null;
+              })()}
               <fieldset>
                 <legend className="text-gray-300 text-sm mb-1.5">Sexo usado pela equação</legend>
                 <div className="flex flex-wrap gap-2">
@@ -223,7 +240,13 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
                   ))}
                 </div>
               </fieldset>
-              {kcalEstimada !== null && (
+              {kcalEstimada !== null && !kcalOk && (
+                <p className="text-gray-300 text-sm" data-testid="kcal-estimada-fora">
+                  A estimativa deu ≈ {kcalEstimada.toLocaleString("pt-BR")} kcal/dia, fora da faixa que a calculadora usa ({KCAL_MIN.toLocaleString("pt-BR")} a {KCAL_MAX.toLocaleString("pt-BR")} kcal).
+                  Com tão poucas calorias, ciclar carboidrato não é o primeiro passo: converse com um nutricionista. Se você já tem um número dele, marque que sabe as calorias e digite.
+                </p>
+              )}
+              {kcalEstimada !== null && kcalOk && (
                 <p className="text-white">
                   Estimativa: <strong>≈ {kcalEstimada.toLocaleString("pt-BR")} kcal/dia</strong>
                   <span className="text-gray-400 text-sm">{e.objetivo === "emagrecer" ? " (gasto com déficit moderado de 15%)" : e.objetivo === "ganhar" ? " (gasto com superávit de 10%)" : " (gasto estimado)"}</span>
@@ -285,15 +308,18 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
 
       {/* ── 4. Resultado ── */}
       {e.etapa === "resultado" && resultado && peso && (
-        <div aria-live="polite">
+        <div>
+          <p className="sr-only" aria-live="polite" data-testid="resumo-ciclo">
+            {resultado.impossivel ? "" : `Média da semana: ${resultado.media.carb} g de carboidrato e ${resultado.media.kcal} kcal por dia.`}
+          </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2" style={h}>Seu ciclo de carboidratos</h2>
-          <p className="text-gray-400 text-sm mb-5">Toque no nível de um dia para mudar entre baixo, médio e alto. A média da semana se mantém.</p>
+          <p className="text-gray-400 text-sm mb-5">{resultado.semCiclo ? "Com essas calorias, os sete dias ficam iguais." : "Toque no nível de um dia para mudar entre baixo, médio e alto. A média da semana se mantém."}</p>
 
           {resultado.impossivel ? (
             <p className="text-gray-200">{resultado.avisos[0]}</p>
           ) : (
             <>
-              {resultado.homogenea && !resultado.semCiclo && (
+              {(resultado.homogenea || resultado.diasIguais) && !resultado.semCiclo && (
                 <p className="border-l-2 border-[#BA9E50] pl-3 text-gray-200 text-sm mb-5">
                   Sua semana tem treinos parecidos, então a demanda quase não muda de um dia para o outro. Nesse caso, ciclar faz pouca diferença:
                   o carboidrato ficou igual todos os dias. Se quiser concentrar mais em algum dia, toque no nível dele.
@@ -320,7 +346,7 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
                       </button>
                     </div>
                     <p className="text-white text-2xl font-bold mt-2" style={h}>
-                      {d.carb} g <span className="text-sm font-normal text-gray-400">de carboidrato · {gPorKg(d.carb, peso).toLocaleString("pt-BR")} g/kg · faixa {d.carbFaixa[0]}–{d.carbFaixa[1]} g</span>
+                      {d.carb} g <span className="text-sm font-normal text-gray-400">de carboidrato · {gPorKg(d.carb, peso).toLocaleString("pt-BR", { minimumFractionDigits: 1 })} g/kg · faixa {d.carbFaixa[0]}–{d.carbFaixa[1]} g</span>
                     </p>
                     <p className="text-gray-400 text-sm mt-1">{d.prot} g proteína · {d.gord} g gordura · ≈ {d.kcal.toLocaleString("pt-BR")} kcal</p>
                   </li>
@@ -330,15 +356,15 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
               <div className="border border-[#BA9E50]/50 bg-[#BA9E50]/[0.06] p-5 mt-5">
                 <p className="text-xs font-semibold tracking-[0.18em] uppercase mb-2" style={{ color: "#BA9E50" }}>Média da semana</p>
                 <p className="text-white">
-                  <strong>{resultado.media.carb} g</strong> de carboidrato/dia ({gPorKg(resultado.media.carb, peso).toLocaleString("pt-BR")} g/kg) · {resultado.media.prot} g proteína · {resultado.media.gord} g gordura · ≈ {resultado.media.kcal.toLocaleString("pt-BR")} kcal/dia
+                  <strong>{resultado.media.carb} g</strong> de carboidrato/dia ({gPorKg(resultado.media.carb, peso).toLocaleString("pt-BR", { minimumFractionDigits: 1 })} g/kg) · {resultado.media.prot} g proteína · {resultado.media.gord} g gordura · ≈ {resultado.media.kcal.toLocaleString("pt-BR")} kcal/dia
                 </p>
                 <p className="text-gray-400 text-sm mt-1">Na semana: {resultado.totalSemana.carb.toLocaleString("pt-BR")} g de carboidrato e ≈ {resultado.totalSemana.kcal.toLocaleString("pt-BR")} kcal.</p>
               </div>
 
               <ul className="text-gray-300 text-sm leading-relaxed mt-4 space-y-1.5 list-disc pl-5">
-                {!resultado.semCiclo && !resultado.homogenea && <li>Seus dias de maior demanda receberam mais carboidrato; os de descanso, menos.</li>}
+                {!resultado.semCiclo && !resultado.homogenea && !resultado.diasIguais && <li>Seus dias de maior demanda receberam mais carboidrato; os de descanso, menos.</li>}
                 <li>{NOTA_BALANCO}</li>
-                {resultado.limitado && <li>Algum limite de segurança segurou a diferença entre os dias (gordura entre 20% e 35% das calorias, dia baixo a partir de 130 g e dia alto até 1,6 vez o baixo).</li>}
+                {resultado.limitado && <li>Algum limite de segurança segurou a diferença entre os dias (gordura perto de 20% a 35% das calorias, dia baixo a partir de 130 g e dia alto até 1,6 vez o baixo).</li>}
                 {resultado.avisos.map((a) => <li key={a}>{a}</li>)}
               </ul>
 
@@ -363,7 +389,11 @@ export default function CalculadoraCiclo({ placement }: { placement: string }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-4 mt-5">
-                <Compartilhar contexto="tool-result" titulo="Calculadora de Ciclo de Carboidratos" caminho="/ferramentas/ciclo-de-carboidratos" local="tool_result" ferramenta="ciclo-carboidratos" aparencia="solido" />
+                <Compartilhar contexto="tool-result" titulo="Calculadora de Ciclo de Carboidratos" caminho="/ferramentas/ciclo-de-carboidratos" local="tool_result" ferramenta="ciclo-carboidratos" aparencia="solido"
+                  resultado={[
+                    `Média da semana: ${resultado.media.carb} g de carboidrato por dia (≈ ${resultado.media.kcal.toLocaleString("pt-BR")} kcal)`,
+                    ...(resultado.semCiclo || resultado.diasIguais ? [] : [`Dia mais alto: ${Math.max(...resultado.dias.map((d) => d.carb))} g · dia mais baixo: ${Math.min(...resultado.dias.map((d) => d.carb))} g`]),
+                  ]} gancho="Montei meu ciclo de carboidratos:" />
                 <Link href="/blog/ciclo-de-carboidratos-carb-cycling" onClick={() => trackEvent("carb_cycle_article_clicked", { placement })} className={`text-gray-300 text-sm ${ln}`} style={{ textDecorationColor: "#BA9E50" }}>
                   Entenda o que diz a ciência sobre o ciclo →
                 </Link>

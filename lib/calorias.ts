@@ -186,6 +186,24 @@ export function aplicaDeficit(tdee: Faixa, percentual: number): Faixa {
 }
 
 /**
+ * A faixa de déficit inteira, como o cartão mostra: a meta vai da ponta de
+ * baixo do percentual maior à de cima do menor, e o corte é calculado com os
+ * números JÁ arredondados, para "gasto − corte = meta" fechar na tela.
+ * Antes o corte saía da conta crua e a tela mostrava 2.540 − 250 = 2.280.
+ */
+export function cartaoDeficit(tdee: Faixa, f: { percentualMin: number; percentualMax: number }) {
+  const metaAlta = aplicaDeficit(tdee, f.percentualMin);
+  const metaBaixa = aplicaDeficit(tdee, f.percentualMax);
+  const meta = { min: arredondaKcal(metaBaixa.min), max: arredondaKcal(metaAlta.max) };
+  const gasto = { min: arredondaKcal(tdee.min), max: arredondaKcal(tdee.max) };
+  const corte = {
+    min: gasto.min - arredondaKcal(metaAlta.min),
+    max: gasto.max - arredondaKcal(metaBaixa.max),
+  };
+  return { meta, corte, gasto };
+}
+
+/**
  * Arredondamento de EXIBIÇÃO — dezena mais próxima.
  *
  * A conta roda em precisão total internamente; só a tela arredonda. A

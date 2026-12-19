@@ -180,7 +180,7 @@ export default function CicloDeCarboidratosPage() {
             <p>
               Depende da sua média, que vem das calorias. A calculadora reparte essa média conforme a demanda de cada dia, com limites para não criar
               extremos: o dia baixo não cai abaixo de {CARB_MIN_DIA} g quando a média permite, o alto não passa de {String(RAZAO_MAX_ALTO_BAIXO).replace(".", ",")} vez o baixo, e a
-              gordura fica entre 20% e 35% das calorias. Para comparar, as diretrizes esportivas vão de cerca de 3 a 10 g de carboidrato por kg por
+              gordura fica perto de 20% a 35% das calorias (o arredondamento em gramas pode passar meio ponto). Para comparar, as diretrizes esportivas vão de cerca de 3 a 10 g de carboidrato por kg por
               dia conforme a carga de treino; por isso o resultado mostra também os gramas por kg.
             </p>
           </div>
@@ -228,7 +228,7 @@ export default function CicloDeCarboidratosPage() {
               <li>Proteína e gordura média saem da mesma conta da <Link href="/ferramentas/calculadora-macros" className={ln}>Calculadora de Macros</Link>: proteína de 1,6 a 2,0 g/kg conforme o objetivo e gordura média de 30% das calorias. O carboidrato médio é o que sobra.</li>
               <li>Cada treino vira uma pontuação interna: minutos × peso do tipo (corrida e bike pesam mais por minuto que musculação, que é intermitente) × intensidade.</li>
               <li>O nível de cada dia é relativo à sua semana: o dia alto é o mais exigente para você. Se a semana é homogênea, o carboidrato fica igual.</li>
-              <li>As calorias do dia ficam estáveis; o carboidrato varia e a gordura compensa, entre 20% e 35% das calorias.</li>
+              <li>As calorias do dia ficam estáveis; o carboidrato varia e a gordura compensa, perto de 20% a 35% das calorias.</li>
               <li>Os pesos e faixas são estimativas de ordem de grandeza, não medições do seu corpo. Por isso cada dia mostra também uma faixa.</li>
             </ul>
             <p className="text-sm mt-3">
