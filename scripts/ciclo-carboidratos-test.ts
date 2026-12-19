@@ -92,5 +92,41 @@ for (const [nome, base, semana] of perfis) {
   ok("g/kg com uma casa", gPorKg(280, 80) === 3.5);
 }
 
+// Auditoria de 19/12.
+{
+  // Os dois limites ativos não podem mudar a média da semana (era 259 g em vez de 250).
+  const H = (min: number) => M(min, "pesado");
+  const casos: [number, number, Base["objetivo"]][] = [[2348, 80, "emagrecer"], [4303, 120, "ganhar"], [1800, 60, "manter"], [3200, 90, "performance"]];
+  for (const [kcal, peso, obj] of casos) {
+    const r = calculaCiclo({ kcal, pesoKg: peso, objetivo: obj }, [H(60), R, H(60), R, H(60), R, R]);
+    const alvo = calculaMacros(kcal, peso, PROTEINA_G_KG[obj], GORDURA_MEDIA_PCT).carboidrato.gramas;
+    ok(`${kcal} kcal, ${peso} kg, ${obj}: média de carboidrato preservada (${r.media.carb} x ${Math.round(alvo)})`, Math.abs(r.media.carb - alvo) <= 3);
+  }
+  {
+    const r = calculaCiclo({ kcal: 2348, pesoKg: 80, objetivo: "emagrecer" }, [H(60), R, H(60), R, H(60), R, R]);
+    ok("80 kg em déficit, 3 dias pesados: alto 290 g, baixo 220 g", r.dias[0].carb === 290 && r.dias[1].carb === 220, r.dias.map((d) => d.carb).join(" "));
+  }
+  for (const [nome, base, semana] of perfis) {
+    const r = calculaCiclo(base, semana);
+    if (r.impossivel || r.semCiclo) continue;
+    ok(`${nome}: faixa do dia nunca abaixo de ${CARB_MIN_DIA} g com ciclo`, r.dias.every((d) => d.carbFaixa[0] >= CARB_MIN_DIA));
+    ok(`${nome}: diasIguais bate com a tela`, r.diasIguais === r.dias.every((d) => d.carb === r.dias[0].carb));
+  }
+  const comp = require("fs").readFileSync("components/carboidratos/CalculadoraCiclo.tsx", "utf8");
+  ok("frase 'maior demanda recebeu mais' some quando os dias ficam iguais", /!resultado\.diasIguais && <li>Seus dias/.test(comp));
+  ok("aria-live só no resumo curto", (comp.match(/aria-live=/g) ?? []).length === 1 && /data-testid="resumo-ciclo"/.test(comp));
+  ok("estimativa fora de 1200–5000 explica por que o botão travou", /data-testid="kcal-estimada-fora"/.test(comp));
+  ok("kcal aceita ponto de milhar ('2.000' = 2000)", /parseNumero\(e\.kcalTexto\)/.test(comp));
+  ok("compartilhar leva os números", /resultado=\{\[\s*`Média da semana/.test(comp));
+  ok("idade e altura fora da faixa têm mensagem e não viram estimativa", /data-testid="ajuda-idade-altura"/.test(comp) && /idade < IDADE_ADULTA/.test(comp));
+  {
+    const r = calculaCiclo({ kcal: 1300, pesoKg: 100, objetivo: "emagrecer" }, [M(90, "pesado"), R, M(90, "pesado"), R, R, R, R]);
+    ok("30 g/dia com treino na semana vem com aviso de procurar nutricionista", r.avisos.some((a) => /nutricionista/.test(a)));
+  }
+  ok("estado salvo malformado não quebra", /salvo\.semana\.length === 7/.test(comp));
+  const pag = require("fs").readFileSync("app/ferramentas/ciclo-de-carboidratos/page.tsx", "utf8");
+  ok("a página não promete 'entre 20% e 35%' exatos", !/entre 20% e 35%/.test(pag) && !/entre 20% e 35%/.test(comp));
+}
+
 console.log(falhas === 0 ? "\nTODOS OS TESTES PASSARAM\n" : `\n${falhas} TESTE(S) FALHARAM\n`);
 process.exit(falhas === 0 ? 0 : 1);

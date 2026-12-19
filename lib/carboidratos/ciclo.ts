@@ -225,6 +225,8 @@ export interface Resultado {
   media: { carb: number; prot: number; gord: number; kcal: number };
   totalSemana: { carb: number; kcal: number };
   homogenea: boolean;
+  /** Os sete dias com o mesmo carboidrato na tela, depois do arredondamento. */
+  diasIguais: boolean;
   /** A média de carboidrato já era baixa demais para ciclar. */
   semCiclo: boolean;
   /** Algum limite de segurança segurou a distribuição. */
@@ -242,34 +244,37 @@ const r5 = (n: number) => Math.round(n / 5) * 5;
  * O total da semana é preservado sempre que os limites permitem.
  */
 export function distribui(total: number, pesos: number[], piso: number[], teto: number[]): { valores: number[]; limitado: boolean } {
+  /*
+   * Enchimento por nível: cada dia recebe λ × peso, preso entre o seu piso e
+   * o seu teto, e λ é ajustado (bissecção) até a soma bater o total.
+   *
+   * A versão anterior prendia primeiro quem estourava o teto e depois quem
+   * ficava abaixo do piso, sem soltar os do teto quando os do piso subiam:
+   * com os dois limites ativos, a semana ganhava carboidrato (80 kg em
+   * déficit: média de 259 g em vez de 250). Assim o total da semana fica
+   * preservado sempre que piso e teto permitem.
+   */
   const n = pesos.length;
-  const valores = new Array<number>(n).fill(0);
-  const preso = new Array<boolean>(n).fill(false);
-  let limitado = false;
-  for (let it = 0; it < 2 * n + 2; it++) {
-    const livres = pesos.map((_, i) => i).filter((i) => !preso[i]);
-    if (livres.length === 0) break;
-    const jaPreso = valores.reduce((t, v, i) => (preso[i] ? t + v : t), 0);
-    const somaPesos = livres.reduce((t, i) => t + pesos[i], 0);
-    const resto = total - jaPreso;
-    let mudou = false;
-    for (const i of livres) {
-      const v = somaPesos > 0 ? (resto * pesos[i]) / somaPesos : resto / livres.length;
-      valores[i] = v;
+  const clamp = (v: number, i: number) => Math.min(teto[i], Math.max(piso[i], v));
+  const soma = (lambda: number) => pesos.reduce((t, w, i) => t + clamp(lambda * w, i), 0);
+  const somaPiso = piso.reduce((t, x) => t + x, 0);
+  const somaTeto = teto.reduce((t, x, i) => t + Math.max(x, piso[i]), 0);
+  let valores: number[];
+  if (total <= somaPiso) valores = piso.slice();
+  else if (total >= somaTeto) valores = teto.map((x, i) => Math.max(x, piso[i]));
+  else {
+    const pesoMin = Math.max(1e-9, Math.min(...pesos.filter((w) => w > 0)));
+    let lo = 0;
+    let hi = Math.max(...teto.map((x, i) => Math.max(x, piso[i]))) / pesoMin + 1;
+    for (let it = 0; it < 200; it++) {
+      const mid = (lo + hi) / 2;
+      if (soma(mid) < total) lo = mid; else hi = mid;
     }
-    /**
-     * Um lado por vez: prender teto e piso na mesma rodada faria o total
-     * escapar (o que sai do dia alto não chegaria aos baixos). Primeiro os
-     * que estouraram o teto; só quando nenhum estoura, os que ficaram abaixo
-     * do piso.
-     */
-    const acima = livres.filter((i) => valores[i] > teto[i] + 1e-9);
-    const abaixo = acima.length > 0 ? [] : livres.filter((i) => valores[i] < piso[i] - 1e-9);
-    for (const i of acima) { valores[i] = teto[i]; preso[i] = true; mudou = true; }
-    for (const i of abaixo) { valores[i] = piso[i]; preso[i] = true; mudou = true; }
-    if (mudou) limitado = true;
-    if (!mudou) break;
+    valores = pesos.map((w, i) => clamp(((lo + hi) / 2) * w, i));
   }
+  const media = total / n;
+  const somaPesos = pesos.reduce((t, w) => t + w, 0);
+  const limitado = valores.some((v, i) => Math.abs(v - (somaPesos > 0 ? (total * pesos[i]) / somaPesos : media)) > 1e-6);
   return { valores, limitado };
 }
 
@@ -283,7 +288,7 @@ export function calculaCiclo(base: Base, semana: DiaEntrada[], niveisEditados?: 
   if (macros.impossivel) {
     return {
       dias: [], media: { carb: 0, prot: 0, gord: 0, kcal: 0 }, totalSemana: { carb: 0, kcal: 0 },
-      homogenea: sug.homogenea, semCiclo: true, limitado: false, impossivel: true,
+      homogenea: sug.homogenea, diasIguais: true, semCiclo: true, limitado: false, impossivel: true,
       avisos: ["Com essas calorias, a proteína e a gordura de referência já ocupam a meta inteira e não sobra carboidrato para distribuir. Confira as calorias ou procure orientação individual."],
     };
   }
@@ -304,6 +309,10 @@ export function calculaCiclo(base: Base, semana: DiaEntrada[], niveisEditados?: 
   if (semCiclo) {
     valores = semana.map(() => carbMedia);
     avisos.push("Com essas calorias, o carboidrato médio já fica abaixo de 130 g por dia. Ciclar deixaria os dias leves baixos demais, então todos os dias ficaram iguais.");
+    /* 130 g é a referência mínima de ingestão (IOM 2005); bem abaixo disso, com treino na semana, a conta não basta. */
+    if (carbMedia < CARB_MIN_DIA / 2 && semana.some((d) => d.sessoes.length > 0)) {
+      avisos.push("O carboidrato do dia ficou bem abaixo da referência mínima de 130 g, e a sua semana tem treino. Esse número sai da conta das calorias, não é recomendação: antes de comer assim, converse com um nutricionista.");
+    }
   } else {
     const pisoDia = Math.max(CARB_MIN_DIA, pisoPorGordura);
     const pesos = niveis.map((n) => PESO_NIVEL[n]);
@@ -335,7 +344,8 @@ export function calculaCiclo(base: Base, semana: DiaEntrada[], niveisEditados?: 
       nivel: semCiclo ? "medio" : niveis[i],
       nivelSugerido: semCiclo ? "medio" : sug.niveis[i],
       carb,
-      carbFaixa: [r5(c * 0.93), r5(c * 1.07)],
+      /* Com ciclo, a faixa do dia não desce abaixo dos 130 g que a página promete. */
+      carbFaixa: [semCiclo ? r5(c * 0.93) : Math.max(r5(c * 0.93), CARB_MIN_DIA), r5(c * 1.07)],
       prot,
       gord,
       kcal: prot * KCAL_G_PROT + carb * KCAL_G_CARB + gord * KCAL_G_GORD,
@@ -367,6 +377,8 @@ export function calculaCiclo(base: Base, semana: DiaEntrada[], niveisEditados?: 
     media,
     totalSemana: { carb: soma("carb"), kcal: soma("kcal") },
     homogenea: sug.homogenea && !niveisEditados?.some((n) => n !== null && n !== undefined),
+    /* Depois do arredondamento em 5 g, uma diferença pequena pode sumir: os sete dias iguais na tela. */
+    diasIguais: dias.every((d) => d.carb === dias[0].carb),
     semCiclo,
     limitado,
     avisos,

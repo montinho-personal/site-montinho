@@ -29,6 +29,7 @@ import {
   type Sexo,
   aplicaDeficit,
   arredondaKcal,
+  cartaoDeficit,
   calculaTDEE,
   calculaTMB,
   formataFaixa,
@@ -139,6 +140,9 @@ export default function CalculadoraDeficit({
     return { tmb, tdee, fator: nivel.fator };
   }, [completo, peso, altura, idade, sexo, nivel]);
 
+  /* IMC abaixo de 18,5 (baixo peso pela OMS): o déficit vem com aviso, não sozinho. */
+  const imcBaixo = peso !== null && altura !== null && peso / (altura / 100) ** 2 < 18.5;
+
   /** View: só quando o bloco entra de fato na tela. */
   useEffect(() => {
     const el = raiz.current;
@@ -216,7 +220,7 @@ export default function CalculadoraDeficit({
                 className={campo}
               />
               <p id={`peso-erro-${placement}`} className={erro}>
-                {pesoTexto.trim() !== "" && !pesoOk ? "Confira o peso informado." : ""}
+                {pesoTexto.trim() !== "" && !pesoOk ? `Confira o peso: entre ${PESO_MIN} e ${PESO_MAX} kg.` : ""}
               </p>
             </div>
 
@@ -258,7 +262,7 @@ export default function CalculadoraDeficit({
                 className={campo}
               />
               <p id={`idade-erro-${placement}`} className={erro}>
-                {idadeTexto.trim() !== "" && !idadeOk ? "Informe sua idade." : ""}
+                {idadeTexto.trim() !== "" && !idadeOk ? `Informe a idade em anos, de ${IDADE_MIN} a ${IDADE_MAX}.` : ""}
               </p>
             </div>
           </div>
@@ -355,7 +359,10 @@ export default function CalculadoraDeficit({
         </div>
 
         {/* ── Resultado ──────────────────────────────────────────────── */}
-        <div aria-live="polite">
+        <p className="sr-only" aria-live="polite" data-testid="resumo-deficit">
+          {resultado && !menorDeIdade ? `Gasto diário estimado: ${formataFaixa(resultado.tdee)} kcal.` : ""}
+        </p>
+        <div>
           {menorDeIdade ? (
             <div className="border border-white/20 p-6 h-full flex items-center">
               <p className="text-gray-200 text-base leading-relaxed">{ORIENTACAO_MENOR_IDADE}</p>
@@ -418,6 +425,12 @@ export default function CalculadoraDeficit({
                 <h3 className="text-white font-bold text-lg mb-1" style={h}>
                   Escolha uma faixa de déficit
                 </h3>
+                {imcBaixo && (
+                  <p className="text-[#E8C77A] text-sm leading-relaxed mb-4 border-l-2 border-[#BA9E50] pl-3" data-testid="aviso-imc-baixo">
+                    Com esse peso e essa altura, o IMC fica abaixo de 18,5, a faixa que a OMS chama de baixo peso. Nesse caso,
+                    déficit calórico não é ponto de partida: converse com um médico ou nutricionista antes de comer menos.
+                  </p>
+                )}
                 <p className="text-gray-400 text-sm mb-4 leading-relaxed">
                   Cada faixa é um percentual do seu gasto — por isso escala com
                   o seu caso, em vez de um corte fixo igual para todo mundo.
@@ -425,20 +438,18 @@ export default function CalculadoraDeficit({
 
                 <div className="grid gap-3">
                   {FAIXAS_DEFICIT.map((f) => {
-                    const metaAlta = aplicaDeficit(resultado.tdee, f.percentualMin);
-                    const metaBaixa = aplicaDeficit(resultado.tdee, f.percentualMax);
-                    /** A meta menor é a do maior percentual. */
-                    const meta = { min: metaBaixa.min, max: metaAlta.max };
-                    const cortadoMin = resultado.tdee.min - metaAlta.min;
-                    const cortadoMax = resultado.tdee.max - metaBaixa.max;
+                    /** Meta e corte já nos números da tela: gasto − corte = meta fecha. */
+                    const { meta, corte: cortado } = cartaoDeficit(resultado.tdee, f);
+                    const cortadoMin = cortado.min;
+                    const cortadoMax = cortado.max;
                     const pct =
                       f.percentualMin === f.percentualMax
                         ? `${f.percentualMin}%`
                         : `${f.percentualMin}–${f.percentualMax}%`;
                     const corte =
-                      arredondaKcal(cortadoMin) === arredondaKcal(cortadoMax)
-                        ? `${arredondaKcal(cortadoMin).toLocaleString("pt-BR")}`
-                        : `${arredondaKcal(cortadoMin).toLocaleString("pt-BR")}–${arredondaKcal(cortadoMax).toLocaleString("pt-BR")}`;
+                      cortadoMin === cortadoMax
+                        ? `${cortadoMin.toLocaleString("pt-BR")}`
+                        : `${Math.min(cortadoMin, cortadoMax).toLocaleString("pt-BR")}–${Math.max(cortadoMin, cortadoMax).toLocaleString("pt-BR")}`;
 
                     const escolhida = faixaSel === f.id;
                     return (
@@ -505,22 +516,21 @@ export default function CalculadoraDeficit({
                     Próximo passo
                   </p>
                   <p className="text-gray-200 text-sm leading-relaxed mb-3">
-                    Sua meta está definida{(() => {
+                    Sua estimativa{(() => {
                       const f = FAIXAS_DEFICIT.find((x) => x.id === faixaSel);
                       if (!f) return "";
-                      const m = aplicaDeficit(resultado.tdee, f.percentualMax);
-                      return ` — ≈ ${formataFaixa(m)} kcal/dia, com o ${f.titulo.toLowerCase()}`;
-                    })()}. Agora distribua essas calorias em proteína,
-                    carboidrato e gordura — é o passo 3 do caminho da dieta, e
-                    sua meta já vai preenchida.
+                      const { meta } = cartaoDeficit(resultado.tdee, f);
+                      return `: ≈ ${formataFaixa(meta)} kcal/dia, com o ${f.titulo.toLowerCase()}`;
+                    })()}. Para distribuir essas calorias em proteína,
+                    carboidrato e gordura, a calculadora de macros já abre com a ponta de baixo da faixa.
+                    O plano alimentar é com o nutricionista.
                   </p>
                   <Link
                     href="/ferramentas/calculadora-macros"
                     onClick={() => {
                       const f = FAIXAS_DEFICIT.find((x) => x.id === faixaSel);
                       if (f) {
-                        const m = aplicaDeficit(resultado.tdee, f.percentualMax);
-                        guardaKcalParaMacros(m.min);
+                        guardaKcalParaMacros(cartaoDeficit(resultado.tdee, f).meta.min);
                       }
                       trackEvent("calorie_macros_click", { placement });
                     }}
@@ -535,10 +545,7 @@ export default function CalculadoraDeficit({
                       href="/ferramentas/monte-seu-cardapio"
                       onClick={() => {
                         const f = FAIXAS_DEFICIT.find((x) => x.id === faixaSel);
-                        if (f) {
-                          const m = aplicaDeficit(resultado.tdee, f.percentualMax);
-                          guardaKcalParaMacros(m.min);
-                        }
+                        if (f) guardaKcalParaMacros(cartaoDeficit(resultado.tdee, f).meta.min);
                         if (peso !== null) guardaPesoParaProteina(peso);
                         trackEvent("calorie_macros_click", { placement: `${placement}-cardapio` });
                       }}
@@ -585,12 +592,19 @@ export default function CalculadoraDeficit({
                         × {String(resultado.fator).replace(".", ",")} ={" "}
                         <span className="text-white">{formataFaixa(resultado.tdee)} kcal/dia</span>
                       </p>
-                      <p className="pt-2">
-                        Déficit de 20%: × 0,80 ={" "}
-                        <span className="text-white">
-                          {formataFaixa(aplicaDeficit(resultado.tdee, 20))} kcal/dia
-                        </span>
-                      </p>
+                      {(() => {
+                        /* A conta da faixa escolhida, não um 20% fixo. */
+                        const f = FAIXAS_DEFICIT.find((x) => x.id === faixaSel) ?? FAIXAS_DEFICIT[0];
+                        const fat = (p: number) => (1 - p / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+                        const pct = f.percentualMin === f.percentualMax ? `${f.percentualMin}%` : `${f.percentualMin}–${f.percentualMax}%`;
+                        const mult = f.percentualMin === f.percentualMax ? fat(f.percentualMin) : `${fat(f.percentualMax)}–${fat(f.percentualMin)}`;
+                        return (
+                          <p className="pt-2" data-testid="conta-deficit">
+                            Déficit de {pct}: × {mult} ={" "}
+                            <span className="text-white">{formataFaixa(cartaoDeficit(resultado.tdee, f).meta)} kcal/dia</span>
+                          </p>
+                        );
+                      })()}
                     </div>
 
                     <p className="text-gray-500 text-xs leading-relaxed">
@@ -677,9 +691,7 @@ export default function CalculadoraDeficit({
                     const f = FAIXAS_DEFICIT.find((x) => x.id === faixaSel);
                     const linhas = [`Meu gasto diário estimado: ≈ ${formataFaixa(resultado.tdee)} kcal`];
                     if (f) {
-                      const alta = aplicaDeficit(resultado.tdee, f.percentualMin);
-                      const baixa = aplicaDeficit(resultado.tdee, f.percentualMax);
-                      linhas.push(`Referência de ${f.titulo.toLowerCase()}: ≈ ${formataFaixa({ min: baixa.min, max: alta.max })} kcal/dia`);
+                      linhas.push(`Referência de ${f.titulo.toLowerCase()}: ≈ ${formataFaixa(cartaoDeficit(resultado.tdee, f).meta)} kcal/dia`);
                     }
                     return linhas;
                   })()}
@@ -701,7 +713,7 @@ export default function CalculadoraDeficit({
                 placement={placement}
                 aoContinuar={() => {
                   const f = FAIXAS_DEFICIT.find((x) => x.id === faixaSel);
-                  if (f) guardaKcalParaMacros(aplicaDeficit(resultado.tdee, f.percentualMax).min);
+                  if (f) guardaKcalParaMacros(cartaoDeficit(resultado.tdee, f).meta.min);
                   if (peso !== null) guardaPesoParaProteina(peso);
                 }}
               />

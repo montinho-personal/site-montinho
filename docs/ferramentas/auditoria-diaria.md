@@ -47,8 +47,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 36 | `/ferramentas/calculadora-tempo-hyrox` | 490 | 11 | 17/12/2026 | Contas certas (5 casos à mão e mais de 25 na tela; formato oficial do HYROX conferido). 9 correções: pace da meta arredondado para o lado errado (1h15 pedia 3:43 e terminava em 1:15:03), meta com pace de caminhada, "5,5" lido como 5:05 sem aviso, faixa de 4:33 da Roxzone faltando, % somando 99, meta impossível sem dizer quanto passa, "1h" recusado, resultado abaixo da dobra no celular, aria-live. Pendente: conferir os números da Roxzone na fonte (site bloqueado aqui). |
 | 37 | `/ferramentas/calculadora-descanso-entre-series` | 278 | 2 | 18/12/2026 | Regras conferidas (9 casos do fisiologista e mais de 15 na tela, todos iguais ao motor; Singer 2024 e Grgic 2017/2018 conferidos). 12 correções: faixa de resistência acima do teto (2:00–2:30), "Muito difícil" com RIR diferente nos dois modos, "Composto pesado" do modo rápido era o muito exigente, explicação com o nome do exercício depois de trocar a categoria, isolador de força dizendo "mais curto" para 2:00, bipe mudo no iPhone e contexto de áudio acumulando, +30s sem teto rodando, "1 séries" e "1 minutos", frase da frequência cardíaca sem fonte, "descansar mais não atrapalha" (era "sem diferença clara"), resultado abaixo da dobra no celular, aria-live. Pendente: potência, resistência perto da falha e iniciante acima do ACSM 2009; regra do RIR sem fonte. |
 | 38 | `/ferramentas/teste-mobilidade` | 278 | 1 | 18/12/2026 | Classificação conferida (8 casos da fisioterapeuta e 6 do QA; cortes de 10 e 12 cm no limite certo). 16 correções: protocolo com 5 exercícios no pré-treino (teto 4), tudo "não consigo avaliar" lido como mobilidade boa, reteste comparando o lado melhor, troca de régua mantendo o número, respostas de testes descartados contando no mapa, medida negativa ou de 999 cm aceita, comparação que nunca aparecia, botão que não fazia nada, bloqueio dizendo "quase nunca é sério" a quem marcou dormência ou trauma, FAQ com causa, "principal sinal" e teste em pé, "dois ou três exercícios", lista de regiões, rótulo de lado, anúncio para leitor de tela, teste de schema velho. Pendente: posição ajoelhada x cortes do teste em pé, regra de assimetria, dose semanal abaixo de Ingram. |
-| 39 | `/ferramentas/ciclo-de-carboidratos` | 254 | 4 |  |  |
-| 40 | `/ferramentas/calculadora-deficit-calorico` | 211 | 0 |  |  |
+| 39 | `/ferramentas/ciclo-de-carboidratos` | 254 | 4 | 19/12/2026 | Contas certas na maioria (9 casos da nutricionista, 8 do QA; 4P+4C+9G e totais conferidos). 1 erro de conta corrigido: com os dois limites de gordura ativos, a média semanal de carboidrato subia (80 kg em déficit: 259 g em vez de 250; 120 kg: 529 em vez de 514). Mais 11 correções: faixa do dia abaixo de 130 g, "dias de maior demanda receberam mais" com os sete dias iguais, estimativa fora de 1.200–5.000 sem explicação, "2.000" kcal recusado, idade e altura sem limite, 30 g/dia com treino sem aviso, compartilhar sem números, "entre 20% e 35%" exato, estado salvo malformado, aria-live, "3 g/kg". Pendente: dias de corrida longa abaixo das diretrizes de carboidrato. |
+| 40 | `/ferramentas/calculadora-deficit-calorico` | 211 | 0 | 19/12/2026 | Contas certas (9 casos da nutricionista e 6 do QA, Mifflin 1990 conferido). 10 correções: "gasto − corte = meta" não fechava na tela (2.540 − 250 = 2.280), conta da metodologia fixa em 20%, macros recebendo outra ponta e número sem arredondar, sem aviso de IMC abaixo de 18,5, "caminho da dieta" e "meta definida" no próximo passo, mensagens de peso e idade sem a faixa, "equação mais usada" e "ritmo escolhido" sem fonte, aria-live. Pendente: piso absoluto de calorias, critério do aviso abaixo da TMB, fonte dos fatores e das faixas de déficit, trilha "O caminho da dieta" e FitChef. |
 | 41 | `/ferramentas/calculadora-imc` | 182 | 0 |  |  |
 | 42 | `/ferramentas/calculadora-tmb-tdee` | 179 | 2 |  |  |
 | 43 | `/ferramentas/calculadora-volume-treino` | 153 | 0 |  |  |
@@ -75,6 +75,39 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 19/12/2026: Ciclo de Carboidratos e Calculadora de Déficit Calórico
+
+Especialistas: QA no navegador (computador e iPhone 13), nutricionista esportiva para as duas (sem ver o código) e revisor de código para cada uma.
+
+**Ciclo de carboidratos.** Calorias do dia fixas; proteína 1,6 a 2,0 g/kg; gordura média 30% (20% a 35% por dia); carboidrato é o resto, distribuído pela demanda de treino, com dia baixo a partir de 130 g e dia alto até 1,6 vez o baixo.
+
+| Caso | Esperado (à mão) | Mostrado |
+|---|---|---|
+| Exemplo da página: 75 kg, 2.200 kcal | P 120, G 73, C média 265 | igual |
+| Homem 80 kg, déficit, 3 dias pesados | 2.345 kcal, C média 250; baixo 220, alto ≈ 290 | média 259, alto 310 (corrigido: 250, alto 290) |
+| Mulher 60 kg, manter | 1.781 kcal, C 215,7 | 1.781, média 215 |
+| Homem 120 kg, ganho, muito ativo | C média 513; baixo 460, alto ≈ 583 | média 529, alto 620 (corrigido: 514, alto 585) |
+| 100 kg, 1.200 kcal, organizar | P 160, G 40, C 50, sem ciclo | igual, com explicação |
+| Mulher 40 kg, 70 anos, sedentária, déficit | ≈ 843 kcal, fora da faixa | botão travado sem mensagem (corrigido) |
+
+Corrigido (com teste que trava): distribuição por bissecção (o total da semana é preservado sempre que piso e teto permitem); faixa do dia sem descer abaixo de 130 g com ciclo; "seus dias de maior demanda receberam mais" some quando o arredondamento deixa os sete dias iguais; estimativa fora de 1.200–5.000 kcal com explicação; idade (18 a 100) e altura (120 a 230 cm) com mensagem; kcal com ponto de milhar; aviso de procurar nutricionista quando o carboidrato fica abaixo de 65 g com treino na semana; compartilhar com a média e os dias alto e baixo; "perto de 20% a 35%" no lugar de "entre"; estado salvo malformado não quebra; g/kg com uma casa; aria-live só no resumo.
+
+Pendente de decisão do Montinho: com calorias fixas, dias de corrida longa ficam bem abaixo das diretrizes de carboidrato para treino de endurance (corrida de 90 min em 3,9 g/kg; 3 × 2 h em 5,2 g/kg, contra cerca de 6 a 10 g/kg), sem aviso na página.
+
+**Déficit calórico.** Mifflin-St Jeor 1990, fatores 1,2 a 1,9, faixas de 10%, 15–20% e 25% do gasto, arredondadas à dezena.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Homem 30 anos, 80 kg, 180 cm, moderado | TMB 1.780, gasto 2.760, 10% 2.480, 15–20% 2.210–2.350, 25% 2.070 | igual |
+| Mulher 35 anos, 60 kg, 165 cm, leve | 1.300 / 1.780 / 1.600 / 1.420–1.510 / 1.340 | igual |
+| Homem 75 anos, 70 kg, 170 cm, sedentário | 1.390 / 1.670 / 1.500, aviso abaixo da TMB | igual |
+| Homem 75 kg, 165 cm, 30 anos, 1,55, 10% | 2.540 − 260 = 2.280 | "2.540 − 250 → 2.280" (corrigido) |
+| Mulher 25 anos, 40 kg, 165 cm (IMC 14,7) | aviso de baixo peso | três faixas sem aviso (corrigido) |
+
+Corrigido (com teste que trava): corte calculado dos números já arredondados, com varredura; a conta da metodologia segue a faixa escolhida; próximo passo, compartilhar e macros usam a mesma meta do cartão, arredondada; aviso de IMC abaixo de 18,5 (OMS); próximo passo sem "caminho da dieta" e "meta definida", com "o plano alimentar é com o nutricionista"; mensagens de peso e idade com a faixa aceita; sem "equação mais usada" e "ritmo escolhido"; aria-live só no resumo.
+
+Pendente de decisão do Montinho: não há piso absoluto de calorias (70 anos, 45 kg: metas de 790 a 950 kcal só com o aviso da TMB); o aviso "abaixo da TMB" depende só do fator (todo "pouco ativo" recebe o aviso na faixa moderada); os fatores de atividade e as faixas de déficit não têm fonte citada; a trilha "O caminho da dieta" e o FAQ "o Montinho FitChef transforma o número em cardápio" (já estavam pendentes).
 
 ### 18/12/2026: Calculadora de Descanso Entre Séries e Teste de Mobilidade
 
