@@ -2859,3 +2859,36 @@ Evidência: `docs/seo/serp/stiff-vs-mesa-flexora-2026-12-18.json`. SerpApi, celu
 **Ficou de fora e vale pauta:** nada.
 
 **Viram seção (2 por dia):** nenhum aplicado. Os 4 itens que sobram seguem travados por falta de fonte (mensalidades oficiais de Alphaville, diária da Gaviões e da Bluefit, regra da IBJJF e sopa na base de alimentos).
+
+## 2026-12-19 (rotina diária): revisão de `quantos-abdominais-por-dia` (escolhido pelo Search Console)
+
+A fila de revisões estava vazia, então o artigo saiu do Search Console (28 dias até 18/12): 3.734 impressões, 2 cliques, CTR 0,05%, posição 16,3. Não tinha pesquisa do SerpApi antes. As buscas são "quantos abdominais por dia para definir / perder barriga" (posição 9 a 10), "quantas séries de abdominal por dia" e "60 abdominais por dia".
+
+Evidência: `docs/seo/serp/quantos-abdominais-por-dia-2026-12-19.json`. SerpApi, celular, São Paulo, busca "quantos abdominais por dia para perder barriga" e autocompletar de "quantos abdominais por dia"; 2 da cota.
+
+- **Formato:** orgânicos com 4 posts de Instagram e 1 vídeo do YouTube, ao lado de portais (fit4, g1, TV Pampa, Folha Vitória). O site não aparece entre os 9. Concorrência fraca.
+- **Autocompletar:**
+  - ✅ perder barriga, iniciantes, definir, definir a barriga, tanquinho, trincar, emagrecer, ter resultado, devo fazer, é o ideal, homem (resposta curta, tabela por nível e FAQ).
+  - ❌ "perder barriga rápido" (promessa).
+- **PAA:**
+  - ✅ "O que acontece se eu fizer 50 abdominais todos os dias?" e "…1000 por dia?" (H2 e 2 FAQs, com a conta do Compêndio 2024).
+  - ✅ "Quantos abdominais precisa para perder 1 kg?" (FAQ e lista).
+  - ✅ "O que perde mais barriga, cardio ou abdominal?" (parágrafo e FAQ).
+- **Outras pesquisas:** não vieram. Do GSC, ✅ "quantas séries de abdominal por dia" (FAQ nova).
+- **Visão de IA:**
+  - Abre com "não existe número mágico", seguido de 3 a 4 séries de 8 a 20 repetições (cita o ACSM), "por que só abdominal não seca" e "como encaixar".
+  - Cita Konnen, O Globo, Catraca Livre, Hipertrofia.org, Minha Vida, Lusíadas e 2 Instagram. Não cita o site.
+  - O lead passou a responder do mesmo jeito, com o número na primeira frase.
+
+**O que mudou no texto** (`updatedAt` 19/12):
+- Resposta curta no topo.
+- H2 "O que acontece se fizer 50 ou 1.000 abdominais por dia?", com a conta pelo Compêndio 2024 (calistenia moderada, 3,8 METs) e 20 repetições por minuto declaradas como suposição.
+- 5 FAQs novas.
+- Tirei a FAQ com "homens a partir de ~15% e mulheres de ~22%" e "3 a 4 semanas", que não tinham fonte.
+- "Não se compare" e o Compêndio nas referências.
+
+**Título e descrição:** proposta enviada ao Montinho; o título atual tem "Guia Honesto", termo que não aparece na pesquisa.
+
+**Ficou de fora e vale pauta:** nada.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 4 itens que sobram seguem travados por falta de fonte.
