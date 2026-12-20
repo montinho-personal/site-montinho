@@ -19,7 +19,7 @@ export const REFERENCIA_TMB = {
   rotuloCurto: "Mifflin-St Jeor (1990)",
   url: "https://pubmed.ncbi.nlm.nih.gov/2305711/",
   detalhe:
-    "Equação derivada de calorimetria indireta em 498 adultos saudáveis (251 homens e 247 mulheres, de 19 a 78 anos), metade com peso normal e metade com obesidade.",
+    "Equação derivada de calorimetria indireta em 498 adultos saudáveis (251 homens e 247 mulheres, de 19 a 78 anos), cerca de metade com peso normal (264) e metade com obesidade (234).",
 };
 
 /**

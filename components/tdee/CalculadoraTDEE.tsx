@@ -87,6 +87,8 @@ export default function CalculadoraTDEE({
 
   const raiz = useRef<HTMLDivElement>(null);
   const jaCompletou = useRef(false);
+  const caixaResultado = useRef<HTMLDivElement>(null);
+  const tinhaResultado = useRef(false);
 
   useEffect(() => {
     const el = raiz.current;
@@ -111,10 +113,20 @@ export default function CalculadoraTDEE({
   const pesoOk = peso !== null && peso >= PESO_MIN && peso <= PESO_MAX;
   const alturaOk = altura !== null && altura >= ALTURA_MIN && altura <= ALTURA_MAX;
   const idadeOk = idade !== null && idade >= IDADE_MIN && idade <= IDADE_MAX;
-  const menorDeIdade = idadeOk && idade! < IDADE_ADULTA;
+  /* De 1 a 17 anos a resposta é a orientação para menores, não "informe sua idade". */
+  const menorDeIdade = idade !== null && idade >= 1 && idade < IDADE_ADULTA;
 
   const nivel = NIVEIS.find((n) => n.id === nivelId) ?? null;
   const completo = pesoOk && alturaOk && idadeOk && sexo !== null && nivel !== null && !menorDeIdade;
+
+  /* No celular o gasto nasce bem abaixo da tela depois de escolher o nível: desce até ele uma vez. */
+  useEffect(() => {
+    if (completo && !tinhaResultado.current) {
+      const el = caixaResultado.current;
+      if (el && el.getBoundingClientRect().top > window.innerHeight - 120) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    tinhaResultado.current = completo;
+  }, [completo]);
 
   const tmb = completo ? calculaTMB(peso!, altura!, idade!, sexo!) : null;
   const tdee = tmb && nivel ? calculaTDEE(tmb, nivel.fator) : null;
@@ -199,7 +211,7 @@ export default function CalculadoraTDEE({
                 className={campo}
               />
               <p id={`tdee-peso-erro-${placement}`} className={erro}>
-                {pesoTexto.trim() !== "" && !pesoOk ? "Confira o peso informado." : ""}
+                {pesoTexto.trim() !== "" && !pesoOk ? `Confira o peso: entre ${PESO_MIN} e ${PESO_MAX} kg.` : ""}
               </p>
             </div>
 
@@ -220,7 +232,7 @@ export default function CalculadoraTDEE({
                 className={campo}
               />
               <p id={`tdee-altura-erro-${placement}`} className={erro}>
-                {alturaTexto.trim() !== "" && !alturaOk ? "Confira sua altura." : ""}
+                {alturaTexto.trim() !== "" && !alturaOk ? `Confira a altura: entre ${ALTURA_MIN} e ${ALTURA_MAX} cm.` : ""}
               </p>
             </div>
 
@@ -241,7 +253,7 @@ export default function CalculadoraTDEE({
                 className={campo}
               />
               <p id={`tdee-idade-erro-${placement}`} className={erro}>
-                {idadeTexto.trim() !== "" && !idadeOk ? "Informe sua idade." : ""}
+                {idadeTexto.trim() !== "" && !idadeOk && !menorDeIdade ? `Informe a idade em anos, de ${IDADE_MIN} a ${IDADE_MAX}.` : ""}
               </p>
             </div>
           </div>
@@ -336,7 +348,10 @@ export default function CalculadoraTDEE({
         </div>
 
         {/* ── Resultado ──────────────────────────────────────────────── */}
-        <div aria-live="polite">
+        <p className="sr-only" aria-live="polite" data-testid="resumo-tdee">
+          {completo && tdee ? `Gasto diário estimado: ${formataFaixa(tdee)} kcal.` : ""}
+        </p>
+        <div ref={caixaResultado} className="scroll-mt-24">
           {menorDeIdade ? (
             <div className="border border-[#BA9E50]/40 bg-[#BA9E50]/[0.05] p-5">
               <p className="text-gray-200 leading-relaxed">{ORIENTACAO_MENOR_IDADE}</p>
@@ -362,6 +377,9 @@ export default function CalculadoraTDEE({
 
               <p className="text-gray-400 text-sm text-center py-1" aria-hidden="true">
                 × {String(nivel.fator).replace(".", ",")} <span className="text-gray-500">(sua rotina: {nivel.titulo.toLowerCase()})</span>
+              </p>
+              <p className="text-gray-500 text-xs text-center -mt-1 mb-2" data-testid="nota-arredondamento">
+                A conta usa a TMB sem arredondar; por isso o gasto pode diferir em até 10 kcal da multiplicação dos números da tela.
               </p>
 
               <div className="border border-[#BA9E50]/50 bg-[#BA9E50]/[0.06] p-6 mb-4">
@@ -492,7 +510,7 @@ export default function CalculadoraTDEE({
                     <p className="text-gray-200 text-sm leading-relaxed mb-3">{NARRATIVA_GANHO}</p>
                     <p className="text-gray-300 text-sm leading-relaxed mb-1">
                       Superávit moderado: {SUPERAVIT_MIN} a {SUPERAVIT_MAX} kcal acima do gasto — a mesma
-                      referência dos artigos do site. Para o seu gasto estimado, isso significa comer
+                      referência dos artigos do site. Para o seu gasto estimado, isso corresponderia a cerca de
                     </p>
                     <p className="text-white font-bold text-2xl mb-3" style={h}>
                       ≈ {formataFaixa(faixaGanho(tdee))} <span className="text-sm font-normal text-gray-300">kcal/dia</span>

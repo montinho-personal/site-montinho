@@ -56,10 +56,10 @@ const faq: ItemFAQ[] = [
   { question: "Qual é a tabela de IMC?", answer: "Para adultos, pela OMS: abaixo de 18,5 é baixo peso; de 18,5 a 24,9, peso normal; de 25 a 29,9, sobrepeso; de 30 a 34,9, obesidade grau I; de 35 a 39,9, grau II; 40 ou mais, grau III." },
   { question: "O IMC é diferente para homem e mulher?", answer: "Não. Para adultos a tabela é a mesma para os dois sexos. O que muda entre homens e mulheres é a composição do corpo, que o IMC não vê: por isso o percentual de gordura tem faixas diferentes por sexo." },
   { question: "O IMC serve para quem faz musculação?", answer: `Mal. Ele não separa músculo de gordura. Uma pessoa de 1,75 m e 85 kg tem IMC de ${fmt1(ex)}, \"sobrepeso\" na tabela, mesmo que seja musculosa e magra. Para quem treina, percentual de gordura e relação cintura-altura dizem muito mais.` },
-  { question: "Qual o peso ideal pelo IMC?", answer: "O IMC dá uma faixa, não um número: é o peso entre 18,5 e 24,9 de IMC para a sua altura. Para 1,70 m, de 53,5 a 72,0 kg. Dentro dela, o melhor peso depende de quanto disso é músculo." },
+  { question: "Qual o peso ideal pelo IMC?", answer: `O IMC dá uma faixa, não um número: é o peso entre 18,5 e 24,9 de IMC para a sua altura. Para 1,70 m, de ${fmt1(faixaPesoNormal(1.7).de)} a ${fmt1(faixaPesoNormal(1.7).ate)} kg. Dentro dela, o melhor peso depende de quanto disso é músculo.` },
   { question: "Quem pesa 78 kg é obeso?", answer: `Depende da altura, e nem sempre do peso só. Com 78 kg, o IMC é ${fmt1(imc(78, 1.8))} em quem tem 1,80 m (normal), ${fmt1(imc(78, 1.7))} com 1,70 m (sobrepeso) e ${fmt1(imc(78, 1.6))} com 1,60 m (obesidade grau I). E se boa parte desses 78 kg for músculo, o IMC exagera.` },
-  { question: "Como calcular o IMC de criança e adolescente?", answer: "A conta é a mesma, mas a leitura não usa a tabela de adultos: o resultado é comparado com curvas de crescimento por idade e sexo. Esse acompanhamento é feito pelo pediatra." },
-  { question: "O IMC muda para idosos?", answer: "Alguns serviços de saúde usam faixas diferentes para idosos, porque com a idade o corpo perde músculo e altura. Esta calculadora usa a tabela de adultos da OMS; para idosos, a leitura deve ser feita com o médico." },
+  { question: "Como calcular o IMC de criança e adolescente?", answer: "A conta é a mesma, mas até os 19 anos a leitura não usa a tabela de adultos: o resultado é comparado com curvas de crescimento por idade e sexo. Esse acompanhamento é feito pelo pediatra." },
+  { question: "O IMC muda para idosos?", answer: "Com a idade o corpo perde músculo e altura, e o IMC não enxerga isso. Esta calculadora usa a tabela de adultos da OMS; para idosos, a leitura deve ser feita com o médico." },
   { question: "Qual é melhor que o IMC?", answer: "Para saber se o peso é gordura ou músculo, o percentual de gordura. Para o risco ligado à gordura da barriga, a relação cintura-altura, que órgãos como o NICE, do Reino Unido, recomendam usar junto com o IMC." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) };
@@ -96,10 +96,10 @@ export default function CalculadoraImcPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-gray-300 leading-relaxed">
           <div className="border border-[#BA9E50]/50 bg-[#BA9E50]/[0.06] p-5">
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Por que o IMC não é a melhor medida, ainda mais para quem treina</h2>
-            <p className="mb-3">O IMC foi criado no século 19 para estudar populações, não para avaliar uma pessoa. Ele divide o peso pela altura e mais nada. Por isso:</p>
+            <p className="mb-3">O IMC divide o peso pela altura ao quadrado e mais nada. Serve bem para triagem em grupos de pessoas, mas diz pouco sobre uma pessoa sozinha. Por isso:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li><strong className="text-white">Não separa músculo de gordura.</strong> Uma pessoa de 1,75 m e 85 kg tem IMC {fmt1(ex)}, &quot;sobrepeso&quot;, seja ela musculosa e seca ou sedentária com barriga.</li>
-              <li><strong className="text-white">Não mostra onde está a gordura.</strong> A gordura da barriga pesa mais na saúde que a do quadril, e o IMC não enxerga a diferença.</li>
+              <li><strong className="text-white">Não mostra onde está a gordura.</strong> Por isso o NICE recomenda medir também a relação cintura-altura, que olha a gordura da barriga.</li>
               <li><strong className="text-white">Engana nos dois sentidos.</strong> Quem perdeu músculo e ganhou gordura pode continuar com IMC &quot;normal&quot; e estar pior do que parece.</li>
             </ul>
             <p className="mt-3">Quem treina força e quer saber como está de verdade deve olhar outras medidas:</p>

@@ -49,8 +49,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 38 | `/ferramentas/teste-mobilidade` | 278 | 1 | 18/12/2026 | Classificação conferida (8 casos da fisioterapeuta e 6 do QA; cortes de 10 e 12 cm no limite certo). 16 correções: protocolo com 5 exercícios no pré-treino (teto 4), tudo "não consigo avaliar" lido como mobilidade boa, reteste comparando o lado melhor, troca de régua mantendo o número, respostas de testes descartados contando no mapa, medida negativa ou de 999 cm aceita, comparação que nunca aparecia, botão que não fazia nada, bloqueio dizendo "quase nunca é sério" a quem marcou dormência ou trauma, FAQ com causa, "principal sinal" e teste em pé, "dois ou três exercícios", lista de regiões, rótulo de lado, anúncio para leitor de tela, teste de schema velho. Pendente: posição ajoelhada x cortes do teste em pé, regra de assimetria, dose semanal abaixo de Ingram. |
 | 39 | `/ferramentas/ciclo-de-carboidratos` | 254 | 4 | 19/12/2026 | Contas certas na maioria (9 casos da nutricionista, 8 do QA; 4P+4C+9G e totais conferidos). 1 erro de conta corrigido: com os dois limites de gordura ativos, a média semanal de carboidrato subia (80 kg em déficit: 259 g em vez de 250; 120 kg: 529 em vez de 514). Mais 11 correções: faixa do dia abaixo de 130 g, "dias de maior demanda receberam mais" com os sete dias iguais, estimativa fora de 1.200–5.000 sem explicação, "2.000" kcal recusado, idade e altura sem limite, 30 g/dia com treino sem aviso, compartilhar sem números, "entre 20% e 35%" exato, estado salvo malformado, aria-live, "3 g/kg". Pendente: dias de corrida longa abaixo das diretrizes de carboidrato. |
 | 40 | `/ferramentas/calculadora-deficit-calorico` | 211 | 0 | 19/12/2026 | Contas certas (9 casos da nutricionista e 6 do QA, Mifflin 1990 conferido). 10 correções: "gasto − corte = meta" não fechava na tela (2.540 − 250 = 2.280), conta da metodologia fixa em 20%, macros recebendo outra ponta e número sem arredondar, sem aviso de IMC abaixo de 18,5, "caminho da dieta" e "meta definida" no próximo passo, mensagens de peso e idade sem a faixa, "equação mais usada" e "ritmo escolhido" sem fonte, aria-live. Pendente: piso absoluto de calorias, critério do aviso abaixo da TMB, fonte dos fatores e das faixas de déficit, trilha "O caminho da dieta" e FitChef. |
-| 41 | `/ferramentas/calculadora-imc` | 182 | 0 |  |  |
-| 42 | `/ferramentas/calculadora-tmb-tdee` | 179 | 2 |  |  |
+| 41 | `/ferramentas/calculadora-imc` | 182 | 0 | 20/12/2026 | Contas certas (7 casos à mão e mais de 20 na tela; faixas da OMS conferidas em todos os limites). 13 correções: faixa de "peso normal" desencontrada da classificação (99,76 kg com 2 m era normal e a faixa parava em 99,6), cabeçalho cobrindo o resultado no celular, IMC 208 e 5,7 aceitos sem aviso, "0x46" e "1e2" lidos como número, 13,75 arredondado para 13,7, aviso de idade sem "a partir de 20 anos", frases sem fonte (século 19, "alguns serviços", gordura da barriga), NICE fora das fontes, CTA "plano" sem "de treino", erro que não sumia ao editar, aria-live. Teste novo: scripts/imc-test.ts. Pendente: classificar pelo IMC arredondado (18,498 → 18,5 → normal). |
+| 42 | `/ferramentas/calculadora-tmb-tdee` | 179 | 2 | 20/12/2026 | Contas certas (8 casos da nutricionista e 7 do QA, Mifflin 1990 conferido). 10 correções: "TMB × fator" da tela não fechando com o gasto (39% das combinações) agora com nota, "passa de 800 kcal" falso para muita gente, trabalho sentado como "moderadamente ativo", "metade e metade" (264 e 234), "isso significa comer", menor de 14 com "informe sua idade", mensagens sem a faixa, resultado abaixo da dobra no celular, aria-live, teste de schema velho. Pendente: fonte dos fatores de atividade e da Katch-McArdle, trilha "O caminho da dieta" e FitChef. |
 | 43 | `/ferramentas/calculadora-volume-treino` | 153 | 0 |  |  |
 | 44 | `/ferramentas/monte-seu-cardapio` | 126 | 6 |  |  |
 | 45 | `/ferramentas/calculadora-percentual-de-gordura` | 97 | 2 |  |  |
@@ -75,6 +75,40 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 20/12/2026: Calculadora de IMC e Calculadora de TMB e TDEE
+
+Especialistas: QA no navegador (computador e iPhone 13), avaliadora física (IMC) e nutricionista esportiva (TMB e TDEE), sem ver o código, e revisor de código para cada uma.
+
+**IMC.** Peso ÷ altura²; faixas da OMS e da ABESO; o IMC é arredondado a uma casa antes de classificar.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 70 kg, 1,75 m | 22,9, normal | igual |
+| 50 kg, 1,65 m | 18,4, baixo peso | igual |
+| 95 kg, 1,80 m | 29,3, sobrepeso | igual |
+| 120 kg, 1,70 m | 41,5, obesidade grau III | igual |
+| 99,76 kg, 2 m | 24,9, normal, dentro da faixa | normal, mas a faixa parava em 99,6 (corrigido: até 99,8) |
+| 300 kg, 1,20 m | recusar | "IMC 208,3" (corrigido: pede para conferir) |
+
+Corrigido (com teste novo, scripts/imc-test.ts): faixa de peso normal calculada pela mesma regra da classificação, com varredura de 120 a 230 cm; épsilon no arredondamento; altura zero não vira "obesidade"; IMC fora de 10 a 80 pede para conferir; leitura só de dígitos com vírgula ou ponto; "a partir de 20 anos"; frases sem fonte trocadas e o NICE nas fontes; CTA "plano de treino"; erro some ao editar; resultado com margem do cabeçalho; resumo curto para leitor de tela.
+
+Pendente de decisão do Montinho: a classificação usa o IMC arredondado (18,498 → 18,5 → normal), que é o que a tela mostra; a leitura estrita de "abaixo de 18,5" daria baixo peso.
+
+**TMB e TDEE.** Mifflin-St Jeor 1990 e fatores de 1,2 a 1,9, arredondados à dezena; sexo não informado vira faixa entre as duas equações.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Homem 30 anos, 80 kg, 180 cm, moderado | 1.780 / 2.760 | igual |
+| Mulher 35 anos, 60 kg, 165 cm, leve | 1.300 / 1.780 | igual |
+| Homem 75 anos, 70 kg, 170 cm, sedentário | 1.390 / 1.670 | igual |
+| Mulher 40 anos, 150 kg, 170 cm, muito ativa | 2.200 / 3.800 | igual |
+| Sexo não informado, 30 anos, 80 kg, 180 cm | 1.610–1.780 / 2.500–2.760 | igual |
+| Homem 18 anos, 30 kg, 120 cm, 1,725 | TMB 970 → 970 × 1,725 = 1.673 | gasto 1.660 (a conta usa a TMB sem arredondar; nota na tela) |
+
+Corrigido (com teste que trava): nota de arredondamento ao lado de "TMB × fator"; "mais da metade da TMB" no lugar de "passa de 800 kcal"; trabalho sentado "entre levemente e moderadamente ativo"; "cerca de metade (264 e 234)"; "corresponderia a cerca de" no lugar de "isso significa comer"; menores de 14 com a orientação de menor; mensagens de peso, altura e idade com a faixa; rolagem até o gasto no celular; aria-live só no resumo; teste de schema atualizado.
+
+Pendente de decisão do Montinho: os fatores de atividade e a Katch-McArdle não têm fonte citada; a trilha "O caminho da dieta" e o "Montinho FitChef transforma tudo em comida de verdade" (já pendentes).
 
 ### 19/12/2026: Ciclo de Carboidratos e Calculadora de Déficit Calórico
 
