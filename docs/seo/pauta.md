@@ -137,6 +137,8 @@ Perguntas das 8 buscas da rotina (`docs/seo/visao-de-ia.md`). O acervo foi confe
 | ~~Quantos ovos dão 20 g de proteína? Quanto soma 100 g no dia?~~ aplicado em 16/12 (2 FAQs, TACO, sem cardápio) | `proteina-em-alimentos-tabela-completa` (FAQ) | PAA de "tabela de proteína dos alimentos" (visão de IA, 16/12) |
 | ~~Quanto pedalar para perder 1 kg?~~ aplicado em 16/12 (H3 e FAQ, Compêndio e Hall 2011) | `bicicleta-emagrece` (FAQ) e a calculadora | PAA de "calculadora de calorias bicicleta" (visão de IA, 16/12) |
 | Corte de peso no jiu-jitsu: como é a pesagem (com kimono, logo antes da luta) e por que o corte é diferente do MMA. Só com a regra oficial da IBJJF; sem fonte, não aplicar. 17/12: ibjjf.com e cbjj.com.br não abrem neste ambiente; fica. | `corte-de-peso-ufc` (H2 e FAQ) | autocompletar de "corte de peso" (16/12) |
+| Quanto custa o Hyrox (valor da inscrição por categoria), só com o preço do site oficial do Hyrox Brasil. | `hyrox-brasil-2026` (H2 e FAQ) | outras pesquisas de "ordem das estações do hyrox" (20/12) |
+| Provas do Hyrox no Brasil em 2027: conferir se `hyrox-brasil-2026` cobre a temporada 2026/27; se não, atualizar a página ou propor `hyrox-brasil-2027` (calendário só com fonte oficial). | `hyrox-brasil-2026` | outras pesquisas de "ordem das estações do hyrox" (20/12) |
 | ~~Perder 1 kg por semana é saudável? Como perder 1 kg de gordura por semana.~~ Aplicado em 13/12 (2 FAQs). | `quantos-quilos-da-para-perder-por-mes` | outras pesquisas de "quantas calorias tem 1kg de gordura" (12/12) |
 | Sopa de macarrão engorda? (390/mês). 26/11: a base de alimentos não tem sopa (só "colher de sopa"); fica. | `sopa-emagrece` ou `macarrao-engorda`, quando houver dado de sopa na base | outras pesquisas de "macarrão engorda" (16/11) |
 | ~~Zona de queima de gordura ("fat burn", 1.000/mês)~~ aplicado em 18/11 (FAQ e menção na seção) | `zonas-de-frequencia-cardiaca` (já explica a "zona de queima" da esteira; falta o FAQ "o que é fat burn?") | PAA de "efeito afterburn" (16/11) |
@@ -180,6 +182,7 @@ que ficou de fora.
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`uva-passa-engorda`~~ revisado em 10/12 (fila vazia; escolhido pelo Search Console: 4.980 impressões, 1 clique, posição 10,1; sem pesquisa anterior).
+- ~~`estacoes-do-hyrox`~~ revisado em 20/12 (fila vazia; escolhido pelo Search Console: 4.311 impressões, 11 cliques, posição 9,7; sem pesquisa anterior).
 - ~~`quantos-abdominais-por-dia`~~ revisado em 19/12 (fila vazia; escolhido pelo Search Console: 3.734 impressões, 2 cliques, CTR 0,05%, posição 16,3; sem pesquisa anterior).
 - ~~`stiff-vs-mesa-flexora`~~ revisado em 18/12 (fila vazia; escolhido pelo Search Console: 3.851 impressões, 7 cliques, CTR 0,18%, posição 5,7; sem pesquisa anterior).
 - ~~`polichinelo-queima-quantas-calorias`~~ revisado em 17/12 (fila vazia; escolhido pelo Search Console: 7.059 impressões, 18 cliques, CTR 0,25%, posição 6,8; sem pesquisa anterior).

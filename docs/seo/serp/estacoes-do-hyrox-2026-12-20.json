@@ -1,0 +1,105 @@
+{
+ "busca": "ordem das estações do hyrox",
+ "data": "2026-12-20",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": {
+  "busca": "estações hyrox",
+  "sugestoes": [
+   "estacoes hyrox ordem",
+   "estacoes hyrox oficial",
+   "estacoes hyrox open",
+   "estacoes prova hyrox",
+   "sequencia estacoes hyrox",
+   "8 estacoes hyrox",
+   "hyrox estacoes e pesos",
+   "hyrox estacoes",
+   "hyrox stations",
+   "hyrox exercícios",
+   "hyrox event",
+   "hyrox events"
+  ]
+ },
+ "perguntas": [
+  "Qual a sequência das estações do HYROX?",
+  "Qual a ordem dos exercícios do HYROX?",
+  "Quantas estações tem HYROX?",
+  "Quais são as categorias do HYROX?"
+ ],
+ "outras_pesquisas": [
+  "HYROX estações",
+  "Provas de HYROX no Brasil 2027",
+  "Prova HYROX oficial",
+  "HYROX prova completa",
+  "Prova HYROX valor",
+  "Categorias HYROX idade"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "A ordem oficial do HYROX _lSEoa5fJF-SSruEPmf-L2Qo_24 é sempre [Início do texto destacado] 8 blocos de 1 km de corrida + 1 estação funcional [Fim do texto destacado] (8 km de corrida + 8 estações no total):",
+   "Em duplas (Doubles), o sled costuma ser dividido em trechos de 2×25 m e a corrida é feita em conjunto. Cargas e repetições podem sofrer ajustes entre temporadas, então vale conferir o regulamento da sua etapa. Para ver o detalhe do guia completo, acesse HYROX: guia da prova oficial, estações e treino - HugoCross _lSEoa5fJF-SSruEPmf-L2Qo_34 .",
+   "Se você quiser adaptar isso ao seu treino ou prova, me diga:",
+   "Assim eu monto uma estratégia de ritmo e divisão de esforço por estação.",
+   "1 km de corrida + SkiErg — 1.000 m",
+   "1 km de corrida + Sled Push (empurrar trenó) — 50 m (Open: 102 kg fem. / 152 kg masc., com trenó)",
+   "1 km de corrida + Sled Pull (puxar trenó com corda) — 50 m (Open: 78 kg fem. / 103 kg masc., com trenó)",
+   "1 km de corrida + Burpee Broad Jumps — 80 m",
+   "1 km de corrida + Remo (Row) — 1.000 m",
+   "1 km de corrida + Farmer's Carry — 200 m (Open: 2 × 16 kg fem. / 2 × 24 kg masc.)",
+   "1 km de corrida + Sandbag Lunges — 100 m (Open: 10 kg fem. / 20 kg masc.)",
+   "1 km de corrida + Wall Balls — 100 reps (Open: 4 kg fem. / 6 kg masc.)",
+   "(Open, Pro, Doubles ou Relay)",
+   "Objetivo (estreia, tempo de prova ou simulado)"
+  ],
+  "fontes": [
+   {
+    "titulo": "A sequência oficial do HYROX é sempre: 1 km corrida + 1 estação (repetido 8x) 📌 Ordem das estações",
+    "endereco": "https://www.instagram.com/reel/DVUqi-tjV08/"
+   },
+   {
+    "titulo": "Treino de Hyrox para Iniciantes: Guia das 8 Estações",
+    "endereco": "https://ropestore.com.br/blogs/news/treino-hyrox-iniciantes-8-estacoes"
+   },
+   {
+    "titulo": "O que é HYROX",
+    "endereco": "https://hyroxbrazil.com/pt-br/o-que-e-o-hyrox/"
+   },
+   {
+    "titulo": "HYROX: guia da prova oficial, estações e treino - HugoCross",
+    "endereco": "https://hugocross.com.br/hyrox-tudo-o-que-voce-precisa-saber/"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "A sequência oficial do HYROX é sempre: 1 km corrida + 1 estação (repetido 8x) Ordem das estações",
+   "endereco": "https://www.instagram.com/reel/DVUqi-tjV08/"
+  },
+  {
+   "posicao": 2,
+   "titulo": "HYROX: guia da prova oficial, estações e treino",
+   "endereco": "https://hugocross.com.br/hyrox-tudo-o-que-voce-precisa-saber/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "As 8 estações de uma corrida HYROX, na ordem - HyCoach",
+   "endereco": "https://hycoach.ai/pt/discover/hyrox/stations"
+  },
+  {
+   "posicao": 4,
+   "titulo": "O que é HYROX",
+   "endereco": "https://hyroxbrazil.com/pt-br/o-que-e-o-hyrox/?switch_language=pt-br"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Conhecendo HYROX e suas 8 estações treino☑️☑️☑️",
+   "endereco": "https://www.instagram.com/p/DWXOXgzkXIH/"
+  },
+  {
+   "posicao": 6,
+   "titulo": "HYROX: O Que É, as 8 Estações, Cargas e Treino (2026/27)",
+   "endereco": "https://welltrainer.com.br/blog/hyrox-o-que-e-como-treinar-e-prescrever/"
+  }
+ ]
+}
