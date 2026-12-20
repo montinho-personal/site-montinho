@@ -17,7 +17,7 @@ import VideoCaminho from "@/components/video/VideoCaminho";
  * O padrão das ferramentas do site: H1 + parágrafo indexável, a calculadora
  * cedo (quem chegou buscando "quantas calorias gasto por dia" quer calcular,
  * não ler 4 mil palavras), e o conteúdo editorial enxuto embaixo, para quem
- * quer entender. Canonical para si mesma, BreadcrumbList e nada de schema
+ * quer entender. Canonical para si mesma, BreadcrumbList, o FAQPage do FAQ visível e nada de schema
  * inventado. O slug segue o padrão dos irmãos (calculadora-*).
  */
 export const metadata: Metadata = {
@@ -67,7 +67,7 @@ const PERGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "Quem faz musculação deve escolher qual nível de atividade?",
-    a: "O nível depende do dia inteiro, não só do treino. Quem treina uma hora e trabalha sentado costuma ficar em moderadamente ativo. Na dúvida entre dois níveis, comece pelo menor e ajuste pelo que acontece com o peso nas semanas seguintes.",
+    a: "O nível depende do dia inteiro, não só do treino. Quem treina uma hora e trabalha sentado o resto do dia costuma ficar entre levemente e moderadamente ativo. Na dúvida entre dois níveis, comece pelo menor e ajuste pelo que acontece com o peso nas semanas seguintes.",
   },
   {
     q: "Como usar o TDEE para o déficit calórico?",
@@ -194,8 +194,8 @@ export default function CalculadoraTmbTdeePage() {
             </h2>
             <p className="text-gray-300 leading-relaxed">
               Muda — e muito: para a mesma pessoa, a diferença entre
-              &ldquo;pouco ativo&rdquo; e &ldquo;muito ativo&rdquo; passa de
-              800 kcal por dia. O erro mais comum é escolher o nível pelo
+              &ldquo;pouco ativo&rdquo; e &ldquo;muito ativo&rdquo; é de mais da
+              metade da TMB: para quem tem TMB de 1.600 kcal, uns 840 kcal por dia. O erro mais comum é escolher o nível pelo
               treino e esquecer as outras 23 horas: quem treina uma hora e
               trabalha sentado o dia todo raramente é &ldquo;muito
               ativo&rdquo;. Na dúvida entre dois níveis, comece pelo menor e

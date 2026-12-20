@@ -5,7 +5,7 @@ import Link from "next/link";
 import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
-import { FAIXAS_IMC, faixaImc, faixaPesoNormal, fmt1, imc, parseNumero } from "@/lib/imc";
+import { FAIXAS_IMC, IMC_PLAUSIVEL, faixaImc, faixaPesoNormal, fmt1, imc, parseNumero } from "@/lib/imc";
 
 /** Nada sai do navegador. Os eventos levam só a faixa e se a pessoa treina. */
 
@@ -27,7 +27,7 @@ export default function CalculadoraImc() {
   useEffect(() => { trackOncePerSession("bmi_view", {}); }, []);
   const muda = (fn: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!iniciou.current) { iniciou.current = true; trackEvent("bmi_started", {}); }
-    fn(e.target.value); setRes(null);
+    fn(e.target.value); setRes(null); setErro(null);
   };
 
   function calcular(e: React.FormEvent) {
@@ -37,9 +37,10 @@ export default function CalculadoraImc() {
     const m = bruto !== null && bruto > 3 ? bruto / 100 : bruto; // aceita 175 ou 1,75
     if (kg === null || kg < 30 || kg > 300) return setErro("Digite o peso em kg, entre 30 e 300.");
     if (m === null || m < 1.2 || m > 2.3) return setErro("Digite a altura em metros (1,75) ou em centímetros (175).");
-    if (treina === null) return setErro("Responda se você treina força com regularidade: muda a leitura do resultado.");
-    setErro(null);
+    if (treina === null) return setErro("Responda se você treina musculação com regularidade: muda a leitura do resultado.");
     const v = imc(kg, m);
+    if (!(v >= IMC_PLAUSIVEL.min && v <= IMC_PLAUSIVEL.max)) return setErro("Confira o peso e a altura: essa combinação dá um IMC que não se vê em adultos. Pode ter um dígito trocado.");
+    setErro(null);
     setRes({ v, alturaM: m, treina });
     const faixaId = faixaImc(v).id;
     trackEvent("bmi_completed", { faixa: faixaId, treina: treina ? "sim" : "nao" });
@@ -71,17 +72,18 @@ export default function CalculadoraImc() {
             <button type="button" aria-pressed={treina === false} onClick={() => { setTreina(false); setRes(null); }} className={chip(treina === false)}>Não</button>
           </div>
         </fieldset>
-        <p className="text-xs text-gray-500">Para adultos. Em crianças e adolescentes o IMC se lê por curva de idade e sexo, com o pediatra.</p>
+        <p className="text-xs text-gray-500">Para adultos, a partir de 20 anos. Em crianças e adolescentes o IMC se lê por curva de idade e sexo, com o pediatra.</p>
         {erro && <p role="alert" className="text-sm text-red-400">{erro}</p>}
         <button type="submit" className={`w-full bg-white text-black px-6 py-3.5 text-sm font-semibold min-h-[52px] hover:bg-gray-100 ${foco}`}>Calcular meu IMC</button>
       </form>
 
       {res && f && pn && (
-        <div ref={resRef} tabIndex={-1} aria-live="polite" className="mt-6 border-t border-white/10 pt-6 outline-none space-y-4">
+        <div ref={resRef} tabIndex={-1} className="scroll-mt-24 mt-6 border-t border-white/10 pt-6 outline-none space-y-4">
           <div>
             <p className="text-sm text-gray-400">Seu IMC</p>
             <p className="text-5xl font-bold text-white my-1" style={h}>{fmt1(res.v)}</p>
             <p className="text-lg font-semibold" style={{ color: f.cor }}>{f.nome}</p>
+            <p className="sr-only" role="status" data-testid="resumo-imc">IMC {fmt1(res.v)}, {f.nome.toLowerCase()}.</p>
           </div>
           <div>
             <div className="relative h-3 flex" aria-hidden="true">
@@ -90,13 +92,13 @@ export default function CalculadoraImc() {
             </div>
             <div className="flex justify-between text-[11px] text-gray-500 mt-1" aria-hidden="true"><span>15</span><span>25</span><span>35</span><span>45</span></div>
           </div>
-          <p className="text-gray-300">Para {res.alturaM.toFixed(2).replace(".", ",")} m, o IMC normal vai de <strong className="text-white">{fmt1(pn.de)} a {fmt1(pn.ate)} kg</strong>.</p>
+          <p className="text-gray-300">Para {res.alturaM.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} m, o IMC normal vai de <strong className="text-white">{fmt1(pn.de)} a {fmt1(pn.ate)} kg</strong>.</p>
 
           <div className="border border-[#BA9E50]/50 bg-[#BA9E50]/[0.06] p-4">
             <p className="text-white font-semibold mb-1">{res.treina ? "Para quem treina, o IMC engana" : "O IMC é só o começo da conversa"}</p>
             <p className="text-gray-200 text-sm leading-relaxed">
               {res.treina
-                ? "O IMC só enxerga peso e altura. Ele não sabe se o seu peso é músculo ou gordura: quem ganhou massa costuma cair em \"sobrepeso\" estando magro. Para saber como você está de verdade, olhe a gordura, não o peso."
+                ? "O IMC só enxerga peso e altura. Ele não sabe se o seu peso é músculo ou gordura: quem ganhou massa pode cair em \"sobrepeso\" estando magro. Para saber como você está de verdade, olhe a gordura, não o peso."
                 : "O IMC só enxerga peso e altura. Duas pessoas com o mesmo IMC podem ter corpos bem diferentes: uma com mais músculo, outra com mais gordura na barriga. Ele serve de triagem, não de diagnóstico."}
             </p>
             <ul className="mt-3 space-y-1 text-sm">
@@ -108,8 +110,8 @@ export default function CalculadoraImc() {
           <div className="border border-white/15 p-4">
             <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-2" style={{ color: "#BA9E50" }}>{FECHAMENTO_COMPARACAO.titulo}</p>
             {FECHAMENTO_COMPARACAO.paragrafos.map((t) => <p key={t} className="text-white text-sm leading-relaxed mb-3">{t}</p>)}
-            <p className="text-gray-200 text-sm leading-relaxed">Esse número é um ponto de partida. Quer ajuda para transformar isso em um plano para você?</p>
-            <a href={getWhatsAppUrl("Oi Montinho! Calculei meu IMC no site e queria ajuda para montar um plano.")} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("bmi_whatsapp", { faixa: f.id })} className={`mt-3 inline-flex items-center justify-center border border-white/25 text-white px-5 py-3 text-sm min-h-[48px] hover:border-white/60 ${foco}`}>Falar com o Montinho no WhatsApp</a>
+            <p className="text-gray-200 text-sm leading-relaxed">Esse número é um ponto de partida. Quer ajuda para transformar isso em um plano de treino para você?</p>
+            <a href={getWhatsAppUrl("Oi Montinho! Calculei meu IMC no site e queria ajuda para montar um plano de treino.")} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("bmi_whatsapp", { faixa: f.id })} className={`mt-3 inline-flex items-center justify-center border border-white/25 text-white px-5 py-3 text-sm min-h-[48px] hover:border-white/60 ${foco}`}>Falar com o Montinho no WhatsApp</a>
           </div>
         </div>
       )}

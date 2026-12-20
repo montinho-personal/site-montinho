@@ -42,6 +42,17 @@ const ok = (nome: string, cond: boolean, detalhe = "") => {
 const ler = (p: string) => fs.readFileSync(p, "utf8");
 const semComentarios = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
+// Auditoria de 20/12.
+{
+  const c = ler("components/tdee/CalculadoraTDEE.tsx");
+  ok("aria-live só no resumo curto", (c.match(/aria-live="polite"/g) ?? []).length === 1 && /data-testid="resumo-tdee"/.test(c));
+  ok("nota de arredondamento ao lado de TMB × fator", /data-testid="nota-arredondamento"/.test(c));
+  ok("menor de 14 recebe a orientação de menor, não 'informe sua idade'", /idade >= 1 && idade < IDADE_ADULTA/.test(c));
+  ok("sem 'isso significa comer'", !/isso significa comer/.test(c));
+  ok("rola até o gasto quando ele nasce fora da tela", /el\.scrollIntoView/.test(c));
+  ok("mensagens de peso e altura dizem a faixa", /entre \$\{PESO_MIN\} e \$\{PESO_MAX\} kg/.test(c) && /entre \$\{ALTURA_MIN\} e \$\{ALTURA_MAX\} cm/.test(c));
+}
+
 console.log("\n" + "=".repeat(64) + "\nUM MOTOR SÓ: lib/tdee REUSA lib/calorias\n" + "=".repeat(64));
 
 /**
@@ -249,7 +260,9 @@ console.log("\n" + "=".repeat(64) + "\nSEO E ECOSSISTEMA\n" + "=".repeat(64));
   const pagina = ler("app/ferramentas/calculadora-tmb-tdee/page.tsx");
   ok("canonical para ela mesma", pagina.includes("canonical: `${SITE_URL}/ferramentas/calculadora-tmb-tdee`"));
   ok("H1 e openGraph declarados", /<h1/.test(pagina) && /openGraph/.test(pagina));
-  ok("BreadcrumbList, sem FAQPage nem rating inventado", /BreadcrumbList/.test(pagina) && !/FAQPage|AggregateRating/.test(pagina));
+  ok("BreadcrumbList e FAQPage só do FAQ visível; nada de rating inventado", /BreadcrumbList/.test(pagina) && !/AggregateRating/.test(pagina) && (!/FAQPage/.test(pagina) || /mainEntity: PERGUNTAS\.map/.test(pagina)));
+  ok("sem 'passa de 800 kcal' para todo mundo", !/passa de\s+800 kcal/.test(pagina));
+  ok("trabalho sentado não é 'moderadamente ativo' direto", !/trabalha sentado costuma ficar em moderadamente ativo/.test(pagina));
   ok("tem conteúdo editorial de verdade (4+ h2)", (pagina.match(/<h2/g) ?? []).length >= 4);
   ok("está no sitemap", ler("app/sitemap.ts").includes("/ferramentas/calculadora-tmb-tdee"));
   ok("está na central /ferramentas (catálogo + ItemList gerado)", /href: "\/ferramentas\/calculadora-tmb-tdee"/.test(ler("lib/ferramentas/catalogo.ts")) && /FERRAMENTAS_NO_AR\.map\(/.test(ler("app/ferramentas/page.tsx")));
