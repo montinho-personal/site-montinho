@@ -193,12 +193,14 @@ ${FONTE_FORMATO}
       "SkiErg, sled push, sled pull, burpee broad jump, remo, farmers carry, sandbag lunges e wall balls: a ordem, os pesos oficiais por categoria e o que treinar em cada estação.",
     category: "Treinamento",
     date: "2026-10-23",
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-20",
     readTime: "8 min",
     author: "Montinho",
     tags: ["estações hyrox", "pesos hyrox", "sled push hyrox", "sled pull hyrox", "skierg hyrox", "wall ball hyrox", "hyrox categorias", "hyrox open pro"],
     faq: [
       { question: "Quais são os exercícios do Hyrox?", answer: "São 8 estações, sempre nesta ordem: SkiErg (1.000 m), sled push (50 m), sled pull (50 m), burpee broad jump (80 m), remo (1.000 m), farmers carry (200 m), sandbag lunges (100 m) e wall balls (100 repetições). Antes de cada uma, 1 km de corrida." },
+      { question: "Quantas estações tem o Hyrox?", answer: "Oito, sempre na mesma ordem e cada uma depois de 1 km de corrida: SkiErg, sled push, sled pull, burpee broad jump, remo, farmers carry, sandbag lunges e wall balls. No total são 8 km de corrida e 8 estações." },
+      { question: "Qual a idade mínima para fazer o Hyrox?", answer: "16 anos no dia da prova, pelo regulamento oficial. Os detalhes das provas no Brasil estão no guia do Hyrox Brasil." },
       { question: "Qual é a sequência do Hyrox?", answer: "1 km de corrida e uma estação, oito vezes: corrida + SkiErg, corrida + sled push, corrida + sled pull, corrida + burpee broad jump, corrida + remo, corrida + farmers carry, corrida + sandbag lunges e corrida + wall balls. A prova termina na última wall ball." },
       { question: "As estações do Hyrox são sempre as mesmas?", answer: "São. A ordem e as distâncias são padronizadas em todas as provas oficiais, no Brasil e fora. O que muda de uma categoria para outra é o peso: Open, Pro, feminino e masculino." },
       { question: "Qual o peso do sled push no Hyrox?", answer: "Pelo site oficial, 102 kg no Open feminino, 152 kg no Open masculino e no Pro feminino, e 202 kg no Pro masculino, já contando o trenó." },
@@ -272,8 +274,12 @@ ${FONTE_FORMATO}
 <p style="margin:2rem 0 1rem;color:#9ca3af;font-style:italic">Veja em 1 minuto como é a prova: 8 km de corrida, 8 estações e a parte que mais pesa no seu tempo.</p>
 <div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/A-sB4wESQBY?rel=0" title="HYROX em 1 minuto: qual é a parte mais longa da prova? — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
 
+<h2>Não se compare</h2>
+<p>O tempo de estação de quem está no vídeo foi feito com outro corpo, outro histórico de treino e outra categoria. Use a ordem e os pesos desta página para montar o seu treino, compare o seu simulado com o seu simulado anterior e vá subindo aos poucos. Para ver quanto cada estação pesa no seu tempo final, use a <a href="/ferramentas/calculadora-tempo-hyrox">calculadora de tempo do Hyrox</a>.</p>
+
 <h2>Leia também</h2>
 <ul>
+<li><a href="/blog/hyrox-brasil-2026">Hyrox no Brasil: provas, inscrição e idade mínima</a></li>
 <li><a href="/blog/treino-de-hyrox">Treino de Hyrox: planilha de 8 semanas</a></li>
 <li><a href="/blog/hyrox-o-que-e">Hyrox: o que é e como funciona</a></li>
 <li><a href="/blog/hyrox-pft">Hyrox PFT: o que é o teste e como fazer</a></li>

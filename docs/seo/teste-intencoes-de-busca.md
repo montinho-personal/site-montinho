@@ -2892,3 +2892,37 @@ Evidência: `docs/seo/serp/quantos-abdominais-por-dia-2026-12-19.json`. SerpApi,
 **Ficou de fora e vale pauta:** nada.
 
 **Viram seção (2 por dia):** nenhum aplicado; os 4 itens que sobram seguem travados por falta de fonte.
+
+## 2026-12-20 (rotina diária): revisão de `estacoes-do-hyrox` (escolhido pelo Search Console)
+
+A fila de revisões estava vazia, então o artigo saiu do Search Console (28 dias até 19/12): 4.311 impressões, 11 cliques, CTR 0,26%, posição 9,7. Não tinha pesquisa do SerpApi antes. As buscas que mais aparecem são "ordem hyrox", "estações hyrox", "sequência" e "cargas do hyrox".
+
+Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular, São Paulo, busca "ordem das estações do hyrox" e autocompletar de "estações hyrox"; a visão de IA veio em duas etapas, então foram 3 da cota.
+
+- **Formato:** imagens, vídeos e vídeos curtos no topo. Os orgânicos são Instagram (1º e 5º), HugoCross, HyCoach, o site oficial do Hyrox Brasil e Welltrainer. O artigo não aparece entre os 6.
+- **Autocompletar:**
+  - ✅ ordem, oficial, open, prova, sequência, 8 estações, estações e pesos (já cobertos).
+  - ✅ "hyrox exercícios" (FAQ existente).
+  - ❌ "hyrox stations", "hyrox event(s)" (em inglês).
+- **PAA:**
+  - ✅ "Qual a sequência das estações do HYROX?" e "Qual a ordem dos exercícios?" (já tinha).
+  - ✅ "Quantas estações tem HYROX?" (FAQ nova).
+  - ✅ "Quais são as categorias do HYROX?" (já tinha).
+- **Outras pesquisas:**
+  - ✅ estações, prova oficial, prova completa (já cobertos).
+  - ✅ "categorias HYROX idade" (FAQ nova de idade mínima, 16 anos, com link para `hyrox-brasil-2026`, que tem a fonte).
+  - ❌ "Provas de HYROX no Brasil 2027" e "Prova HYROX valor" (fora do tema da página; vão para a pauta).
+- **Visão de IA:**
+  - Abre com "8 blocos de 1 km de corrida + 1 estação" e lista as 8 estações com as cargas da Open.
+  - Cita Instagram, Ropestore, Hyrox Brasil e HugoCross; não cita o site.
+  - O artigo já responde do mesmo jeito: lead com "8 estações, sempre na mesma ordem" e a tabela de pesos com fonte oficial.
+
+**O que mudou no texto** (`updatedAt` 20/12): FAQs "Quantas estações tem o Hyrox?" e "Qual a idade mínima?"; "Não se compare" com link para a calculadora de tempo; `hyrox-brasil-2026` no "Leia também".
+
+**Título e descrição:** proposta enviada ao Montinho; "cargas" e "sequência" aparecem na pesquisa e não estão no título.
+
+**Ficou de fora:**
+- "Provas de HYROX no Brasil 2027": conferir se `hyrox-brasil-2026` cobre a temporada 2026/27 ou se pede página nova (pauta).
+- "Prova HYROX valor": vira seção de `hyrox-brasil-2026`, só com o preço do site oficial (pauta).
+
+**Viram seção (2 por dia):** nenhum aplicado; os 4 itens que sobram seguem travados por falta de fonte.
