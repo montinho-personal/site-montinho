@@ -30,6 +30,20 @@ import { MUSCULOS, type Dia, type MusculoId } from "./musculos";
 /** Peso da participação secundária. Convenção declarada, não lei. */
 export const PESO_SECUNDARIO = 0.5;
 
+/** Teto de séries por exercício (ou por músculo no modo rápido). Acima disso é erro de digitação. */
+export const MAX_SERIES = 99;
+
+/**
+ * Lê o que a pessoa digitou no campo de séries. Série é número inteiro:
+ * "3,5" e "3.5" viram 3 (antes viravam 35, porque o separador era apagado
+ * e os dígitos colavam). Vazio ou lixo vira 0; acima do teto, o teto.
+ */
+export function parseSeries(txt: string): number {
+  const m = String(txt ?? "").match(/\d+/);
+  if (!m) return 0;
+  return Math.min(MAX_SERIES, Number(m[0]));
+}
+
 export interface ItemTreino {
   /** Identificador único da linha, para editar e remover. */
   uid: string;
@@ -122,9 +136,11 @@ export function calculaVolume(dias: DiaTreino[]): VolumeMusculo[] {
 
         if (!porDia.has(m)) porDia.set(m, new Map());
         const dm = porDia.get(m)!;
-        const atual = dm.get(d.uid);
+        /* Sessão = dia da semana: dois blocos na mesma segunda contam como
+           uma sessão só (o "Duplicar dia" mantém o dia). */
+        const atual = dm.get(d.dia);
         if (atual) atual.series += it.series;
-        else dm.set(d.uid, { dia: d.dia, nome: d.nome, series: it.series });
+        else dm.set(d.dia, { dia: d.dia, nome: d.nome, series: it.series });
       }
 
       for (const m of it.secundarios) {
@@ -178,7 +194,8 @@ export interface FaixaVolume {
  * proximidade da falha, a recuperação, o histórico nem o objetivo de quem
  * digitou — não tem informação para dizer o que a pessoa deveria fazer.
  *
- * Os cortes vêm da literatura citada em FONTES: o ACSM 2026 descreve
+ * Os cortes de 5 e 10 séries seguem as categorias de Schoenfeld 2017; os de
+ * 15 e 20 são convenção de leitura desta ferramenta. O ACSM 2026 descreve
  * benefício associado a volumes maiores com referência em torno de 10 séries
  * semanais e relação dose-resposta com retornos progressivamente menores em
  * volumes altos. Isso NÃO autoriza dizer "todo mundo precisa de 10 a 20
@@ -228,10 +245,12 @@ export const FAIXAS: FaixaVolume[] = [
 ];
 
 export function classificaVolume(series: number): FaixaVolume {
-  for (const f of FAIXAS) {
-    if (series >= f.min && (f.max === null || series <= f.max)) return f;
-  }
-  return FAIXAS[0];
+  /* Só pelo limite de baixo: valor fracionado (9,5) cai na faixa de baixo
+     dele, e não no buraco entre 9 e 10. Não finito conta como 0. */
+  const n = Number.isFinite(series) ? series : 0;
+  let achada = FAIXAS[0];
+  for (const f of FAIXAS) if (n >= f.min) achada = f;
+  return achada;
 }
 
 // ─── Concentração ────────────────────────────────────────────────────────────
@@ -364,7 +383,7 @@ export const FONTES = {
     rotulo: "Hubal et al., Medicine & Science in Sports & Exercise (2005)",
     url: "https://pubmed.ncbi.nlm.nih.gov/15947721/",
     resumo:
-      "585 pessoas treinaram o mesmo programa por 12 semanas. O ganho de tamanho do músculo variou de −2% a +59% entre os participantes — algumas praticamente sem mudança, outras com ganho enorme, fazendo exatamente o mesmo treino.",
+      "585 pessoas fizeram o mesmo treino de flexão de cotovelo (bíceps de um braço) por 12 semanas. O ganho de tamanho do músculo variou de −2% a +59% entre os participantes — algumas praticamente sem mudança, outras com ganho enorme, fazendo exatamente o mesmo treino.",
   },
   /**
    * Proximidade da falha. A leitura tem que ser precisa nos dois sentidos:
@@ -386,6 +405,13 @@ export const FONTES = {
     resumo:
       "Síntese de 137 revisões sistemáticas e mais de 30 mil participantes. Descreve benefício de hipertrofia associado a volumes maiores, com referência em torno de 10 séries semanais por grupo, e uma relação dose-resposta com retornos progressivamente menores conforme o volume sobe.",
   },
+  pelland: {
+    rotulo:
+      "Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC. The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains. Sports Medicine (2026)",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41343037/",
+    resumo:
+      "Meta-regressão com 67 estudos e 2.058 participantes. Testou contar a série indireta como 0, 0,5 ou 1 e encontrou a evidência mais forte para 0,5; mais volume deu mais hipertrofia e força, com retornos menores nos volumes altos.",
+  },
   schoenfeld: {
     rotulo:
       "Schoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass. Journal of Sports Sciences (2017)",
@@ -403,8 +429,8 @@ export const NOTA_VOLUME_NAO_E_TUDO =
  * não escondido num accordion.
  *
  * Toda faixa de referência aqui é MÉDIA DE ESTUDO. Média descreve grupo, não
- * pessoa. Os mesmos 15 exercícios, as mesmas 15 séries, aplicados em 585
- * pessoas, produziram de −2% a +59% de mudança. Uma calculadora que mostra
+ * pessoa. O mesmo treino de flexão de cotovelo (um braço só), aplicado em 585
+ * pessoas, produziu de −2% a +59% de mudança. Uma calculadora que mostra
  * "volume moderado" sem dizer isso está fingindo saber o que só o corpo da
  * pessoa responde ao longo das semanas.
  */
@@ -431,7 +457,7 @@ export const NOTA_SERIES_CONTABILIZADAS =
   "Contamos as séries que você registrou como trabalho. A ferramenta não sabe o quanto cada série chegou perto da falha, e por isso não as chama de séries efetivas.";
 
 export const NOTA_EQUIVALENTES =
-  "Exercícios compostos também estimulam músculos auxiliares, mas não existe conversão universal exata entre uma série indireta e uma série direta. A contagem equivalente usa 0,5 como convenção de modelagem para visualizar essa participação — é estimativa, não medida.";
+  "Exercícios compostos também estimulam músculos auxiliares, mas não existe conversão universal exata entre uma série indireta e uma série direta. A contagem equivalente usa 0,5 como convenção de modelagem para visualizar essa participação; é o valor que melhor se ajustou aos dados numa meta-análise de 2026 (Pelland), mas continua sendo estimativa, não medida.";
 
 export const NOTA_TECNICAS =
   "Técnicas como drop-set e rest-pause alteram o estímulo e a fadiga, mas não têm conversão universal em número de séries. Registre como a série que você fez.";

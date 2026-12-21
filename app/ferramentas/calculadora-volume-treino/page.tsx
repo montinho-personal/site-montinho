@@ -59,7 +59,7 @@ const breadcrumbSchema = {
 const PERGUNTAS: { q: string; a: string }[] = [
   {
     q: "Quantas séries por grupo muscular por semana para hipertrofia?",
-    a: "A literatura aponta uma relação dose-resposta: mais séries semanais tendem a dar mais hipertrofia, até um ponto em que o ganho extra diminui. Por isso a página mostra faixas por nível, e não um número único. Vale igual para costas, quadríceps, ombro, posterior e qualquer outro músculo: a calculadora soma as séries de cada um a partir do seu treino.",
+    a: "A literatura aponta uma relação dose-resposta: mais séries semanais tendem a dar mais hipertrofia, até um ponto em que o ganho extra diminui. Por isso a página mostra faixas de leitura, e não um número único. Vale igual para costas, quadríceps, ombro, posterior e qualquer outro músculo: a calculadora soma as séries de cada um a partir do seu treino.",
   },
   {
     q: "É melhor fazer 3 ou 4 séries para hipertrofia?",
@@ -175,7 +175,9 @@ export default function CalculadoraVolumePage() {
             <p className="text-gray-300 leading-relaxed mb-5">
               As faixas abaixo são <strong className="text-white">régua de leitura, não meta</strong>. O volume
               adequado para você depende de experiência, esforço das séries, escolha de exercício, frequência,
-              recuperação, sono, alimentação, idade e fase de treino — coisas que nenhuma calculadora sabe.
+              recuperação, sono, alimentação, idade e fase de treino — coisas que nenhuma calculadora sabe. Os
+              cortes de 5 e 10 séries seguem as categorias da meta-análise de Schoenfeld (2017); os de 15 e 20 são
+              uma convenção desta ferramenta para separar os volumes altos, sem estudo que marque esses números.
             </p>
             <ul className="space-y-3">
               {FAIXAS.map((f) => (
@@ -251,9 +253,13 @@ export default function CalculadoraVolumePage() {
             <p className="text-gray-300 leading-relaxed mb-3">
               O indicador principal da ferramenta são as séries diretas. Se você ligar a contagem de secundários,
               cada série indireta soma {String(PESO_SECUNDARIO).replace(".", ",")} série equivalente — e isso é uma{" "}
-              <strong className="text-white">convenção de modelagem, não um achado científico</strong>. Não existe
+              <strong className="text-white">convenção de modelagem, não uma medida</strong>. Não existe
               conversão universal exata entre uma série indireta e uma direta; o número serve para visualizar que
-              o tríceps de quem faz muito supino não está em zero.
+              o tríceps de quem faz muito supino não está em zero. A meta-análise de{" "}
+              <a href={FONTES.pelland.url} target="_blank" rel="noopener noreferrer" className={ln}>
+                Pelland et al. (2026)
+              </a>{" "}
+              testou contar a série indireta como 0, 0,5 ou 1 e encontrou o melhor ajuste com 0,5.
             </p>
             <p className="text-gray-300 leading-relaxed">
               A ferramenta também nunca soma a mesma série em vários músculos como se fossem séries diferentes.

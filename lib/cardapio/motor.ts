@@ -65,7 +65,7 @@ export const TOLERANCIA_IDEAL = { kcal: 0.05, prot: 0.1, carb: 0.1, gord: 0.15 }
 export const LIMITE_DURO = { kcal: 0.08, protAbaixo: 0.15, gordAbaixo: 0.2 } as const;
 
 export const MENSAGEM_META_BAIXA =
-  "Com os dados informados, prefiro não gerar automaticamente um cardápio nessa faixa de calorias. Vale rever sua meta ou procurar orientação individual.";
+  "Com os dados informados, a ferramenta não gera automaticamente um cardápio nessa faixa de calorias. Vale rever sua meta ou procurar orientação individual.";
 
 /**
  * Situações em que um gerador automático não é a ferramenta certa. Sem
@@ -250,9 +250,16 @@ const PAPEIS: Record<Momento, { grupos: AlimentoCardapio["grupo"][][]; }> = {
  *      banco inteiro vale, porque um prato vazio não ajuda ninguém.
  */
 export function selecionados(momento: Momento, pedido: PedidoCardapio): Set<string> | null {
-  const daRefeicao = pedido.habituais[momento] ?? [];
+  /* Escolha salva que a dieta ou as restrições de agora proíbem não conta:
+     senão a pessoa marca whey, depois põe "sem lactose", e a refeição fica
+     vazia (auditoria de 21/12/2026). */
+  const vale = (id: string) => {
+    const a = ALIMENTO_CARDAPIO_POR_ID.get(id);
+    return a !== undefined && permitido(a, pedido.dieta, pedido.restricoes);
+  };
+  const daRefeicao = (pedido.habituais[momento] ?? []).filter(vale);
   if (daRefeicao.length > 0) return new Set(daRefeicao);
-  const todos = new Set(Object.values(pedido.habituais).flat());
+  const todos = new Set(Object.values(pedido.habituais).flat().filter(vale));
   const servem = [...todos].filter((id) => ALIMENTO_CARDAPIO_POR_ID.get(id)?.momentos.includes(momento));
   return servem.length > 0 ? new Set(servem) : null;
 }
@@ -953,13 +960,19 @@ export function listaDeCompras(semana: CardapioDia[]): ItemCompra[] {
   return [...soma.entries()]
     .map(([id, gramas]) => {
       const a = ALIMENTO_CARDAPIO_POR_ID.get(id)!;
-      const unidade = /^1\s(ovo|banana|maçã|laranja|unidade|pote|copo|dose)/.test(a.porcao.rotulo);
-      const quantidade = unidade
+      /* Copo é bebida: vai em litros (14 "un" eram 14 copos, não 14 caixas). */
+      const copo = /^1\scopo/.test(a.porcao.rotulo);
+      const unidade = /^1\s(ovo|banana|maçã|laranja|unidade|pote|dose)/.test(a.porcao.rotulo);
+      const quantidade = copo
+        ? `${(Math.ceil(gramas / 100) / 10).toFixed(1).replace(".", ",")} L`
+        : unidade
         ? `${Math.ceil(gramas / a.porcao.g)} un`
         : gramas >= 1000
           ? `${(Math.ceil(gramas / 100) / 10).toFixed(1).replace(".", ",")} kg`
           : `${Math.ceil(gramas / 100) * 100} g`;
-      return { alimentoId: id, nome: a.nome, categoria: CATEGORIA_COMPRA[a.grupo], quantidade };
+      /* Arroz, feijão e carne entram pelo peso pronto; cru pesa bem menos. */
+      const pronto = /cozid|grelhad|hidratad/i.test(`${a.estado ?? ""} ${a.nome}`);
+      return { alimentoId: id, nome: pronto ? `${a.nome} (peso pronto)` : a.nome, categoria: CATEGORIA_COMPRA[a.grupo], quantidade };
     })
     .sort((x, y) => x.categoria.localeCompare(y.categoria) || x.nome.localeCompare(y.nome));
 }
@@ -1032,7 +1045,7 @@ export function buildCardapioWhatsApp(dados: {
  * e o carboidrato da tabela inclui a fibra, que rende menos energia.
  */
 export const NOTA_MACROS_KCAL =
-  "As calorias vêm direto da tabela TACO, alimento por alimento. Se você fizer a conta pelos macros (proteína × 4, carboidrato × 4, gordura × 9), o resultado pode sair um pouco diferente, em geral até 3%: a fibra entra no carboidrato mas rende menos energia, e cada alimento tem seus próprios fatores de conversão.";
+  "As calorias vêm da tabela TACO quando o alimento está nela; os que não estão (como tilápia, macarrão e grão-de-bico) e os industrializados usam valor de rótulo ou estimativa, sinalizados em cada item. Se você fizer a conta pelos macros (proteína × 4, carboidrato × 4, gordura × 9), o resultado pode sair um pouco diferente, em geral até 3% no total do dia (num alimento sozinho pode passar disso): a fibra entra no carboidrato mas rende menos energia, e cada alimento tem seus próprios fatores de conversão.";
 
 export const NOTA_TOLERANCIA =
   "O total do dia não bate a meta no centavo de propósito: as porções são caseiras (1 ovo, 1 concha), e uma diferença de até 8% é menor que a variação normal de quem pesa comida. Referência é para orientar, não para escravizar.";

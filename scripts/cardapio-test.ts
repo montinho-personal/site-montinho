@@ -799,5 +799,26 @@ console.log("\n== Quantidade em gramas (20/10/2026)");
   ok("número inválido não muda nada", definePeso(c, ri, "arroz-branco", NaN) === c);
 }
 
+console.log("\nAUDITORIA 21/12/2026");
+{
+  const p = pedido({ dieta: "vegetariano", restricoes: ["lactose", "ovo"], metaKcal: 2000, habituais: { cafe: ["whey", "ovo-cozido"] } });
+  const c = geraCardapio(p);
+  const cafe = c.refeicoes.find((r) => r.momento === "cafe");
+  ok("hábito salvo que a restrição proíbe não esvazia a refeição", !!cafe && cafe.itens.length > 0);
+  ok("o dia não despenca (fica perto da meta)", Math.abs(totalDia(c).kcal - 2000) <= 2000 * 0.15);
+  ok("selecionados ignora hábito proibido", selecionados("cafe", p) === null || ![...(selecionados("cafe", p) ?? [])].some((id) => id === "whey" || id === "ovo-cozido"));
+  const sem = geraSemana(geraCardapio(pedido({ dieta: "vegano", metaKcal: 2200 })), pedido({ dieta: "vegano", metaKcal: 2200 }), "um-pouco");
+  const lista = listaDeCompras(sem);
+  ok("bebida em copo vai em litros, não em unidades", lista.filter((i) => /Bebida vegetal|Leite/.test(i.nome)).every((i) => / L$/.test(i.quantidade)));
+  const onivora = listaDeCompras(geraSemana(geraCardapio(pedido()), pedido(), "um-pouco"));
+  ok("cozidos e grelhados avisam que é peso pronto", onivora.filter((i) => /cozid|grelhad/i.test(i.nome)).every((i) => /\(peso pronto\)/.test(i.nome)));
+  ok("aveia sai para quem evita glúten", !geraCardapio(pedido({ restricoes: ["gluten"] })).refeicoes.some((r) => r.itens.some((i) => i.alimentoId === "aveia")));
+  const comp = fs.readFileSync("components/cardapio/MonteSeuCardapio.tsx", "utf8");
+  ok("teto de kcal do formulário é o do cardápio", /kcal <= KCAL_MAX_CARDAPIO/.test(comp));
+  ok("quadro de mudança usa a mesma tolerância da página", !/0\.05;/.test(comp) && /TOLERANCIA_KCAL/.test(comp) && TOLERANCIA_KCAL === 0.08);
+  ok("ferramenta não fala em primeira pessoa que montou o cardápio", !/montei seu cardápio/i.test(comp));
+  ok("aria-live não envolve o cardápio inteiro", !/<div aria-live="polite">/.test(comp));
+}
+
 console.log(falhas === 0 ? "\nTODOS OS TESTES PASSARAM\n" : `\n${falhas} TESTE(S) FALHARAM\n`);
 process.exit(falhas === 0 ? 0 : 1);
