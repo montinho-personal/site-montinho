@@ -2928,3 +2928,52 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 **Viram seção (2 por dia):** nenhum aplicado; os 4 itens que sobram seguem travados por falta de fonte.
 
 **Título de `estacoes-do-hyrox` trocado em 21/12, com aprovação do Montinho (20/12).** De "Estações do Hyrox: Ordem, Pesos por Categoria e Técnica" para "Estações do Hyrox: Ordem, Sequência e Cargas por Categoria" (H1 e title), e descrição nova ("As 8 estações do Hyrox na ordem da prova, depois de cada 1 km de corrida. Veja as cargas de sled push, sled pull, wall ball e sandbag em cada categoria."). Linha de base do GSC (Supermetrics, 28 dias até 19/12): 4.311 impressões, 11 cliques, CTR 0,26%, posição 9,7. Comparar em 18/01/2027; se o clique não subir, voltar.
+
+## 2026-12-21 — Revisão de `eliptico-emagrece` e `hyrox-brasil-2026` (temporada 2027)
+
+**Escolha:** fila de revisões vazia; pelo Search Console (28 dias): 3.337 impressões, 13 cliques, posição 13,9, sem pesquisa anterior registrada.
+
+**Pesquisa:** SerpApi, celular, São Paulo: "elíptico emagrece" (página + autocompletar = 2 buscas; a visão de IA veio inteira). Evidência: `docs/seo/serp/eliptico-emagrece-2026-12-21.json`.
+
+- **Formato:** texto com orgânicos de saúde (Saúde Américas, Unimed-BH, Tua Saúde, Drogaraia, Netshoes, Defitness), dois do Instagram e um vídeo do YouTube. Não pede ferramenta, mas a calculadora de calorias do elíptico já existe e está linkada. Concorrentes: dois resultados do Instagram no top 7 (fracos).
+- **Autocompletar:**
+  - ✅ mais que esteira, emagrece mesmo, treino para emagrecer, aparelho, academia, cardio (já cobertos).
+  - ✅ braços, pernas, barriga (H2 novo sobre emagrecimento localizado).
+  - ✅ antes e depois, quantos quilos ("Não se compare" com o simulador de emagrecimento).
+- **PAA:**
+  - ✅ "Quantos minutos de elíptico por dia para emagrecer?" (H2 existente).
+  - ✅ "Qual parte do corpo o elíptico trabalha?" (FAQ existente).
+  - ✅ "Qual emagrece mais, elíptico ou esteira?" (H2 existente, corrigido com Brown 2010).
+  - ✅ "O que acontece se fizer elíptico todos os dias?" (H2 e FAQ novos, OMS 2020).
+- **Outras pesquisas:**
+  - ✅ "20 minutos de elíptico queima quantas calorias" (FAQ nova, Compêndio 2024).
+  - ✅ perde barriga, abdômen, glúteos, braços (H2 novo).
+  - ✅ para que serve, como usar, elíptico ou esteira (já cobertos).
+  - ❌ "Elíptico Preço" e "Elíptico profissional" (compra de aparelho).
+- **Visão de IA:**
+  - Abre com "sim, com déficit calórico e constância" e "30 minutos queimam de 180 a 400 kcal".
+  - Depois traz listas: por que ajuda e como tirar mais resultado (postura, regularidade, OMS).
+  - Cita Saúde Américas, Unimed-BH, Netshoes, Defitness, Tua Saúde, Instagram e YouTube; não cita o site.
+  - O artigo já respondia com a tabela do Compêndio (185 a 425 kcal); a FAQ de abertura passou a nomear a fonte.
+
+**O que mudou no texto** (`updatedAt` 21/12):
+- H2 novos: "O que acontece se fizer elíptico todos os dias?", "Elíptico emagrece barriga, braços ou pernas?" (Vispute 2011) e "Não se compare".
+- 3 FAQs novas.
+- Correções de fonte:
+  - "percepção de esforço menor" saiu: Brown 2010 achou, no mesmo esforço percebido, gasto parecido e frequência cardíaca maior no elíptico;
+  - "visor superestima 20-30%" saiu (sem fonte);
+  - o gasto semanal do protocolo 1 foi refeito (370 a 1.070 kcal; o texto dizia 700 a 1.500);
+  - a referência Ainsworth 2011 virou Herrmann 2024, que é o Compêndio usado nas contas;
+  - entraram OMS (Bull 2020) e Vispute 2011.
+
+**Ficou de fora:**
+- "Elíptico preço" e "elíptico profissional": não cabe (compra de aparelho; preço de varejo muda e não é serviço do Montinho).
+- "Elíptico ou esteira" tem resultados próprios, mas o artigo já tem a seção; artigo separado canibalizaria (`eliptico-emagrece`, `quanto-tempo-de-esteira-para-emagrecer`). Não vira pauta.
+
+**Viram seção (2 por dia):**
+- ✅ `hyrox-brasil-2026`, temporada 2027. O localizador oficial (hyrox.com/find-my-race, 21/12/2026) lista no Brasil só o Hyrox São Paulo, em 8 e 9/05/2027, com local a definir.
+  - Entraram: H2 "Hyrox no Brasil em 2027" e a FAQ "Vai ter Hyrox no Rio em 2027?".
+  - Atualizados: lead, tabela (Rio realizado), FAQs de data e de cidades, preparação e fontes. `updatedAt` 21/12.
+  - A descrição da página ainda cita "Rio de Janeiro em novembro": proposta enviada ao Montinho.
+- ❌ Preço do Hyrox: o site do Hyrox Brasil (hyroxbrazil.com) não abre neste ambiente, e a página global da prova não traz preço. Fica na pauta.
+- Os outros 4 itens seguem travados por falta de fonte: academia mais cara, diária Gaviões/Bluefit, pesagem IBJJF e sopa.

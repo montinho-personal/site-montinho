@@ -606,33 +606,38 @@ ${FONTE_FORMATO}
     category: "Treinamento",
     tipo: "noticia",
     date: "2026-10-23",
-    updatedAt: "2026-10-23",
+    updatedAt: "2026-12-21",
     readTime: "4 min",
     author: "Montinho",
     tags: ["hyrox brasil 2026", "provas hyrox 2026", "hyrox rio de janeiro 2026", "hyrox rj", "calendário hyrox", "hyrox inscrição"],
     faq: [
-      { question: "Quando é o próximo Hyrox no Brasil?", answer: "O Hyrox Rio de Janeiro, nos dias 21 e 22 de novembro de 2026, no Riocentro, na Barra Olímpica. Depois, São Paulo em 8 e 9 de maio de 2027, com local ainda a definir. A etapa de São Paulo de 2026 foi em 17 e 18 de outubro, no Distrito Anhembi." },
-      { question: "Quando é o Hyrox São Paulo 2027?", answer: "A data divulgada é 8 e 9 de maio de 2027. Em 23/10/2026, o local ainda não tinha sido anunciado e as inscrições não estavam abertas." },
+      { question: "Quando é o próximo Hyrox no Brasil?", answer: "O Hyrox São Paulo, em 8 e 9 de maio de 2027, com local ainda a definir. Em 21/12/2026, era a única prova no Brasil no localizador oficial do Hyrox. As etapas de 2026 já passaram: São Paulo em 17 e 18 de outubro e Rio de Janeiro em 21 e 22 de novembro." },
+      { question: "Quando é o Hyrox São Paulo 2027?", answer: "Em 8 e 9 de maio de 2027, segundo a página oficial da prova. Em 21/12/2026, o local e os horários ainda apareciam como a definir." },
       { question: "Onde vai ser o Hyrox Rio de Janeiro 2026?", answer: "No Riocentro, na Av. Salvador Allende, 6555, Barra Olímpica, nos dias 21 e 22 de novembro de 2026, segundo o site oficial." },
-      { question: "Tem Hyrox em Curitiba, Brasília ou BH em 2026?", answer: "Até 23/10/2026, o calendário oficial do Hyrox no Brasil não trazia provas nessas cidades na temporada 2026/2027. Para treinar nelas, procure um Training Club; para correr a prova, as etapas confirmadas são São Paulo e Rio." },
+      { question: "Vai ter Hyrox no Rio de Janeiro em 2027?", answer: "Em 21/12/2026, o localizador oficial do Hyrox não listava prova no Rio em 2027: a única etapa brasileira era São Paulo, em 8 e 9 de maio. Novas datas costumam ser anunciadas ao longo da temporada; confira o site oficial antes de planejar." },
+      { question: "Tem Hyrox em Curitiba, Brasília ou BH em 2026?", answer: "Até 21/12/2026, o calendário oficial do Hyrox não trazia provas nessas cidades na temporada 2026/2027. Para treinar nelas, procure um Training Club; para correr a prova, a próxima etapa no Brasil é São Paulo, em maio de 2027." },
       { question: "Como se inscrever no Hyrox?", answer: "Pelo site oficial do Hyrox Brasil, na página de cada prova, escolhendo a categoria e o dia. O preço muda por categoria e por lote, e algumas categorias esgotam antes da data." },
       { question: "Qual a idade mínima para fazer o Hyrox?", answer: "16 anos no dia da prova, pelo regulamento oficial. Não há idade máxima." },
       { question: "Quais categorias tem o Hyrox Rio de Janeiro 2026?", answer: "Individual Open e Pro, feminino e masculino; duplas feminina, masculina e mista, também Pro; e revezamentos feminino, masculino e misto, divididos entre sábado e domingo." },
     ],
     content: `<img src="/blog-images/hyrox-brasil-2026-capa.webp" alt="Capa: Hyrox no Brasil, calendário 2026/2027 e inscrição. Ilustração de um atleta rompendo a fita de chegada, com ícones de São Paulo, Rio de Janeiro e inscrição" title="Hyrox no Brasil 2026/2027: Calendário de Provas e Inscrição — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;"/>
 
-<p>A temporada 2026/2027 do Hyrox no Brasil começou com <strong>São Paulo, em 17 e 18 de outubro</strong>, segue com o <strong>Rio de Janeiro, em 21 e 22 de novembro de 2026</strong>, e volta a <strong>São Paulo em 8 e 9 de maio de 2027</strong>, com local ainda a definir (situação em 23/10/2026).</p>
+<p>A temporada 2026/2027 do Hyrox no Brasil teve <strong>São Paulo, em 17 e 18 de outubro</strong>, e o <strong>Rio de Janeiro, em 21 e 22 de novembro de 2026</strong>. A próxima prova é <strong>São Paulo, em 8 e 9 de maio de 2027</strong>, com local ainda a definir (situação em 21/12/2026, no localizador oficial do Hyrox).</p>
 
 <h2>Calendário do Hyrox no Brasil 2026/2027</h2>
 <table>
 <thead><tr><th>Prova</th><th>Data</th><th>Local</th><th>Situação</th></tr></thead>
 <tbody>
 <tr><td>Hyrox São Paulo</td><td>17 e 18/10/2026</td><td>Distrito Anhembi</td><td>Realizada — veja o <a href="/blog/resultado-hyrox-sao-paulo-2026">resultado</a></td></tr>
-<tr><td>Hyrox Rio de Janeiro</td><td>21 e 22/11/2026</td><td>Riocentro, Barra Olímpica</td><td>Confirmada no site oficial</td></tr>
-<tr><td>Hyrox São Paulo 2027</td><td>8 e 9/05/2027</td><td>A definir</td><td>Data divulgada; inscrições ainda não abertas</td></tr>
+<tr><td>Hyrox Rio de Janeiro</td><td>21 e 22/11/2026</td><td>Riocentro, Barra Olímpica</td><td>Realizada</td></tr>
+<tr><td>Hyrox São Paulo 2027</td><td>8 e 9/05/2027</td><td>A definir</td><td>Única prova no Brasil no localizador oficial em 21/12/2026</td></tr>
 </tbody>
 </table>
 <p>Datas, locais e categorias mudam. Antes de fechar viagem ou inscrição, confira a página da prova no <a href="https://hyroxbrazil.com/find-your-race/" target="_blank" rel="noopener noreferrer">site oficial do Hyrox Brasil</a>.</p>
+
+<h2>Hyrox no Brasil em 2027</h2>
+<p>Em 21/12/2026, o localizador oficial do Hyrox (hyrox.com) mostrava <strong>uma prova no Brasil</strong>: o Hyrox São Paulo, em 8 e 9 de maio de 2027. A página da prova ainda trazia local, horários e retirada de kit como "a definir". Não havia data para o Rio de Janeiro nem para outras cidades em 2027. Quando o local e a venda abrirem, esta página será atualizada.</p>
+<p>Até maio, dá tempo de cumprir as 8 semanas da <a href="/blog/treino-de-hyrox">planilha de treino de Hyrox</a> com folga e de testar o seu ritmo na <a href="/ferramentas/calculadora-tempo-hyrox">calculadora de tempo do Hyrox</a>.</p>
 
 <h2>Hyrox Rio de Janeiro 2026</h2>
 <ul>
@@ -660,7 +665,7 @@ ${FONTE_FORMATO}
 <p>Idade mínima: <strong>16 anos no dia da prova</strong>, pelo regulamento oficial. Os pesos de cada categoria estão em <a href="/blog/estacoes-do-hyrox">estações do Hyrox</a>.</p>
 
 <h2>Quanto tempo de preparação até a prova</h2>
-<p>Para o Rio, a menos de um mês da prova, não dá para construir base nova: dá para chegar descansado e afiado, com um simulado controlado e a última semana leve. Para São Paulo em maio de 2027, há tempo para as 8 semanas da <a href="/blog/treino-de-hyrox">planilha de treino de Hyrox</a>, com folga.</p>
+<p>Para São Paulo em maio de 2027, há tempo para as 8 semanas da <a href="/blog/treino-de-hyrox">planilha de treino de Hyrox</a>, com folga, e ainda para uma base de corrida antes delas. Nas duas últimas semanas, não dá para construir base nova: o objetivo é chegar descansado, com um simulado controlado e a última semana leve.</p>
 
 <h2>Não se compare</h2>
 <p>A prova dá um tempo, e o tempo do lado vira comparação. Cada pessoa tem a própria genética, rotina e história, com altos e baixos. O que importa é encontrar um treino que dê para seguir pelo resto da vida, com aderência e progressão. Se quiser montar a preparação comigo, <a href="/preparacao-para-hyrox">conheça a preparação para o Hyrox</a> ou fale comigo pelo WhatsApp no fim da página.</p>
@@ -673,6 +678,8 @@ ${FONTE_FORMATO}
 <li><a href="https://hyrox.com/event/hyrox-rio-de-janeiro/" target="_blank" rel="noopener noreferrer">HYROX — Creapure HYROX Rio de Janeiro: data, local e categorias (oficial)</a></li>
 <li><a href="https://hyroxbrazil.com/find-your-race/" target="_blank" rel="noopener noreferrer">HYROX Brasil — Encontre sua corrida (oficial)</a></li>
 <li><a href="https://distritoanhembi.com.br/en/events/hyrox-sao-paulo-2026-2/" target="_blank" rel="noopener noreferrer">Distrito Anhembi — HYROX São Paulo 2026</a></li>
+<li><a href="https://hyrox.com/find-my-race/" target="_blank" rel="noopener noreferrer">HYROX — Find My Race (localizador oficial; Brasil: só São Paulo, 8–9/05/2027, consultado em 21/12/2026)</a></li>
+<li><a href="https://hyrox.com/event/hyrox-sao-paulo/" target="_blank" rel="noopener noreferrer">HYROX — página oficial do Hyrox São Paulo 2027 (local e horários a definir)</a></li>
 <li><a href="https://www.hyresult.com/event/s9-2027-sao-paulo" target="_blank" rel="noopener noreferrer">HYRESULT — HYROX São Paulo 2027 (data, sem venda aberta)</a></li>
 <li><a href="https://rundida.com/hyrox/event/sao-paulo/" target="_blank" rel="noopener noreferrer">Rundida — HYROX São Paulo, 17–18/10/2026 e 8–9/05/2027</a></li>
 <li><a href="https://www.roxradar.com/events/hyrox-rio-de-janeiro-2026" target="_blank" rel="noopener noreferrer">RoxRadar — HYROX Rio de Janeiro 2026 (situação dos ingressos)</a></li>

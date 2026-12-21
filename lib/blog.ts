@@ -106118,7 +106118,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "O elíptico (ou transport) é um dos aparelhos mais usados — e mais mal usados — da academia. Ele emagrece? Sim, dentro de um déficit calórico, e com a vantagem do baixo impacto nas articulações. Mostro quantas calorias ele gasta de verdade e como montar treinos que funcionam.",
     category: "Emagrecimento",
     date: "2026-08-02",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-21",
     readTime: "10 min",
     author: "Montinho Personal Trainer",
     tags: ["elíptico", "transport", "cardio", "emagrecimento", "queima de gordura"],
@@ -106127,7 +106127,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
         question:
           "Elíptico emagrece mesmo?",
         answer:
-          "Sim, desde que dentro de um déficit calórico. Trinta minutos em intensidade moderada gastam cerca de 185 kcal para quem pesa 70 kg e 235 para 90 kg; no esforço vigoroso, de 330 a 425 kcal. O aparelho ajuda a criar o déficit, mas a alimentação continua sendo o fator principal do emagrecimento.",
+          "Sim, desde que dentro de um déficit calórico. Pelo Compêndio de Atividades Físicas de 2024, trinta minutos em intensidade moderada gastam cerca de 185 kcal para quem pesa 70 kg e 235 para 90 kg; no esforço vigoroso, de 330 a 425 kcal. O aparelho ajuda a criar o déficit, mas a alimentação continua sendo o fator principal do emagrecimento.",
       },
       {
         question:
@@ -106139,7 +106139,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
         question:
           "Elíptico ou esteira: qual é melhor para emagrecer?",
         answer:
-          "Em intensidades equivalentes, o gasto calórico é parecido. O elíptico tem menos impacto nas articulações e percepção de esforço menor; a corrida na esteira pode gastar mais por minuto. O melhor é o que você consegue fazer com constância várias vezes por semana.",
+          "Em intensidades equivalentes, o gasto calórico é parecido. Num estudo que comparou os dois no mesmo esforço percebido, o gasto de energia foi parecido (Brown, 2010). O elíptico tem menos impacto nas articulações; a corrida na esteira pode gastar mais por minuto. O melhor é o que você consegue fazer com constância várias vezes por semana.",
       },
       {
         question:
@@ -106154,10 +106154,25 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
           "Principalmente quadríceps, glúteos, posteriores de coxa e panturrilhas, com participação de costas, peito e braços quando você usa as alavancas ativamente. Aumentar a inclinação enfatiza glúteos e posteriores. É um estímulo cardiovascular — para construir músculo de verdade, a musculação continua necessária.",
       },
       {
+        question: "20 minutos de elíptico queima quantas calorias?",
+        answer:
+          "Pelo Compêndio de Atividades Físicas de 2024, cerca de 120 kcal para quem pesa 70 kg e 160 kcal para 90 kg em ritmo moderado (5,0 METs). No esforço vigoroso (9,0 METs), cerca de 220 e 285 kcal. São estimativas: resistência, cadência e uso dos braços mudam o número.",
+      },
+      {
+        question: "O que acontece se fizer elíptico todos os dias?",
+        answer:
+          "Em ritmo moderado, dá para fazer todos os dias: a OMS recomenda de 150 a 300 minutos de atividade aeróbica moderada por semana, e 30 minutos por dia cabem nessa faixa. O gasto semanal sobe, o condicionamento melhora e, com déficit calórico, o peso tende a cair. Se for fazer intervalado forte, alterne com dias leves, e não deixe o cardio tomar o lugar da musculação.",
+      },
+      {
+        question: "Elíptico emagrece os braços, as pernas ou a barriga?",
+        answer:
+          "Não existe emagrecimento localizado: o corpo tira gordura de todo lugar, na ordem dele. Num estudo, 6 semanas de abdominais sem déficit não reduziram a gordura da barriga (Vispute, 2011). O elíptico ajuda pelo gasto calórico total; braços, pernas e barriga afinam juntos quando há déficit.",
+      },
+      {
         question:
           "As calorias do visor do elíptico são confiáveis?",
         answer:
-          "Não muito: os visores costumam superestimar o gasto em 20 a 30%, principalmente se você não informar seu peso. Use o número como referência de progresso entre sessões, não como valor absoluto para 'compensar' comida.",
+          "Servem como referência, não como valor exato: o aparelho não mede o seu gasto, ele estima por uma fórmula, e muitas vezes nem pede o seu peso. Use o número como referência de progresso entre sessões, não como valor absoluto para 'compensar' comida.",
       },
     ],
     content: `
@@ -106171,7 +106186,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <tr><th>Intensidade</th><th>Pessoa de 70 kg</th><th>Pessoa de 90 kg</th></tr>
 <tr><td>Moderada (dá para falar frases, com pausas)</td><td>cerca de 185 kcal</td><td>cerca de 235 kcal</td></tr> <tr><td>Vigorosa (só palavras soltas)</td><td>cerca de 330 kcal</td><td>cerca de 425 kcal</td></tr>
 </table>
-<p>Dois avisos importantes. Primeiro: o visor do aparelho costuma <strong>superestimar em 20-30%</strong> — ele não sabe sua eficiência de movimento e muitas vezes nem pede seu peso. Segundo: pesquisas de percepção de esforço mostram algo interessante sobre o elíptico — o gasto energético é comparável ao da esteira em intensidades semelhantes, mas a percepção de esforço tende a ser menor. Traduzindo: você queima parecido <em>sentindo</em> que trabalha menos. Para quem odeia cardio, isso é ouro.</p>
+<p>Dois avisos importantes. Primeiro: o visor do aparelho costuma <strong>errar o gasto</strong>: ele estima por uma fórmula, não sabe sua eficiência de movimento e muitas vezes nem pede seu peso. Segundo: num estudo com 18 adultos que treinaram 15 minutos na esteira e no elíptico no mesmo esforço percebido, o gasto de energia foi parecido nos dois, com frequência cardíaca mais alta no elíptico (Brown, 2010). Traduzindo: para quem não gosta de correr, o elíptico entrega um gasto equivalente sem o impacto da corrida.</p>
 <h2>As vantagens reais do elíptico</h2>
 <h3>1. Baixo impacto nas articulações</h3>
 <p>Seus pés não deixam os pedais, então não há a fase de aterrissagem da corrida, que multiplica o peso corporal sobre joelhos e tornozelos. Para quem está com sobrepeso importante, voltando de lesão ou com condropatias, é uma das melhores opções de cardio na academia — na mesma linha de impacto reduzido da <a href="/blog/bicicleta-emagrece">bicicleta</a> e da natação.</p>
@@ -106186,7 +106201,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <li>20-35 min em intensidade moderada: você consegue falar frases curtas, mas não bater papo confortavelmente;</li>
 <li>5 min de desaquecimento.</li>
 </ul>
-<p>Simples e sustentável. Três a cinco sessões por semana já criam um gasto adicional relevante de 700 a 1.500 kcal semanais.</p>
+<p>Simples e sustentável. De três sessões de 20 minutos a cinco de 35 minutos, o gasto extra fica entre cerca de 370 e 1.070 kcal por semana para quem pesa 70 kg (Compêndio de 2024, 5,0 METs).</p>
 <h3>Protocolo 2 — Intervalado (intermediários)</h3>
 <ul>
 <li>5 min de aquecimento;</li>
@@ -106205,7 +106220,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <li><strong>Achar que o elíptico substitui a musculação:</strong> não substitui. Cardio gasta energia; musculação constrói o tecido que sustenta seu metabolismo e seu shape.</li>
 </ol>
 <h2>Elíptico vs. esteira, bike e escada: qual emagrece mais?</h2>
-<p>A pergunta certa não é "qual gasta mais", e sim "qual você consegue fazer com constância". Em intensidades equivalentes, os gastos são próximos. A corrida na esteira pode gastar mais por minuto, mas tem impacto; a bike exige mais tempo para o mesmo gasto; <a href="/blog/subir-escada-emagrece">subir escada</a> é intensa, mas cansa rápido quem está começando. O elíptico fica num ponto doce: gasto bom, impacto baixo, percepção de esforço menor. Nos meus mais de 40 kg perdidos, o que fez diferença não foi o aparelho perfeito — foi aparecer todos os dias. Escolha o cardio que você odeia menos.</p>
+<p>A pergunta certa não é "qual gasta mais", e sim "qual você consegue fazer com constância". Em intensidades equivalentes, os gastos são próximos. A corrida na esteira pode gastar mais por minuto, mas tem impacto; a bike exige mais tempo para o mesmo gasto; <a href="/blog/subir-escada-emagrece">subir escada</a> é intensa, mas cansa rápido quem está começando. O elíptico fica num ponto doce: gasto bom e impacto baixo. Nos meus mais de 40 kg perdidos, o que fez diferença não foi o aparelho perfeito — foi aparecer todos os dias. Escolha o cardio que você odeia menos.</p>
 <h2>Quanto tempo de elíptico por dia para emagrecer?</h2>
 <p>Minha recomendação prática para a maioria dos alunos:</p>
 <ul>
@@ -106215,15 +106230,29 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 </ul>
 <p>E lembre: o cardio é o ajudante, não o protagonista. O protagonista do emagrecimento é o <a href="/blog/deficit-calorico-como-calcular">déficit calórico</a>, construído principalmente na cozinha. Trinta minutos de elíptico em ritmo moderado gastam ~185 kcal para 70 kg; um combo de fast food repõe 1.000 em dez minutos. A conta precisa fechar no dia inteiro, não só na academia.</p>
 <p>Um último cuidado: se você é sedentário há muito tempo, tem hipertensão, problemas cardíacos ou muitos quilos a perder, faça uma avaliação médica antes de começar qualquer programa de exercícios. Não é burocracia — é o que permite treinar forte com tranquilidade.</p>
+<h2>O que acontece se fizer elíptico todos os dias?</h2>
+<p>Em ritmo moderado, não há problema em usar o elíptico todos os dias. A OMS recomenda de 150 a 300 minutos de atividade aeróbica moderada por semana para adultos (Bull, 2020), e 30 minutos por dia, todos os dias, somam 210. O que muda com a rotina diária:</p>
+<ul>
+<li><strong>O gasto semanal sobe:</strong> 30 minutos moderados por dia somam cerca de 1.290 kcal na semana para quem pesa 70 kg (Compêndio de 2024);</li>
+<li><strong>O condicionamento melhora</strong>, e o mesmo ritmo passa a parecer mais leve. É a hora de subir a resistência;</li>
+<li><strong>O peso só cai com déficit:</strong> se a alimentação compensar o gasto, a balança não sai do lugar.</li>
+</ul>
+<p>Dois cuidados: intervalado forte todos os dias atrapalha a recuperação, então alterne com dias leves; e o elíptico não ocupa o lugar da musculação, que é o que preserva músculo enquanto você emagrece.</p>
+<h2>Elíptico emagrece barriga, braços ou pernas?</h2>
+<p>As buscas pedem "elíptico emagrece barriga", "emagrece os braços" e "emagrece as pernas", mas o corpo não tira gordura do lugar que está se mexendo. Num estudo, 6 semanas de abdominais, 5 vezes por semana, sem mudar a alimentação, não reduziram a gordura da barriga nem a circunferência abdominal (Vispute, 2011). No elíptico vale o mesmo: as pernas e os glúteos trabalham mais, e os braços entram quando você empurra e puxa as hastes, mas a gordura sai do corpo todo quando há déficit calórico. O que o aparelho faz pela barriga é somar gasto ao dia.</p>
+<h2>Não se compare com o "antes e depois" dos outros</h2>
+<p>Muita gente procura "elíptico emagrece antes e depois" para saber quanto vai perder. Só que cada um tem a própria genética, rotina e história, com altos e baixos, e a foto de outra pessoa não diz quanto você vai perder. O que funciona é encontrar um cardio e um treino que dê para seguir pelo resto da vida, com aderência e progressão: hoje 20 minutos, daqui a um mês 30 com mais resistência. Se quiser ver quanto dá para perder em quanto tempo com os seus números, use o <a href="/ferramentas/simulador-emagrecimento">simulador de emagrecimento</a>.</p>
 <h2>Minha conclusão honesta</h2>
-<p>Sim, o elíptico emagrece — como qualquer cardio bem feito dentro de um déficit calórico. Seus diferenciais são o baixo impacto, o trabalho de corpo inteiro e a percepção de esforço menor, que facilita a constância, especialmente para quem carrega mais peso ou tem articulações sensíveis. Use resistência de verdade, varie os protocolos, combine com musculação e alimentação ajustada, e o transport vira uma ferramenta poderosa. Sem estratégia, ele é só um lugar caro de assistir televisão.</p>
+<p>Sim, o elíptico emagrece — como qualquer cardio bem feito dentro de um déficit calórico. Seus diferenciais são o baixo impacto e o trabalho de corpo inteiro, que facilitam a constância, especialmente para quem carrega mais peso ou tem articulações sensíveis. Use resistência de verdade, varie os protocolos, combine com musculação e alimentação ajustada, e o transport vira uma ferramenta poderosa. Sem estratégia, ele é só um lugar caro de assistir televisão.</p>
 
 <p>Este vídeo explica de forma direta para que serve o elíptico e como usá-lo a favor do emagrecimento — um bom complemento ao que mostro abaixo.</p>
 <div class="yt-wrapper"><iframe src="https://www.youtube.com/embed/13dt0dtMK1k?rel=0" title="ELÍPTICO Para Que Serve? Elíptico emagrece?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 <h2>Referências</h2>
 <ul>
-<li>Ainsworth BE, et al. 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine & Science in Sports & Exercise, 2011.</li>
+<li>Herrmann SD, et al. 2024 Adult Compendium of Physical Activities: a third update of the energy costs of human activities. Journal of Sport and Health Science, 2024.</li>
+<li>Bull FC, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine, 2020.</li>
+<li>Vispute SS, et al. The effect of abdominal exercise on abdominal fat. Journal of Strength and Conditioning Research, 2011.</li>
 <li>Brown GA, et al. Comparison of energy expenditure on a treadmill vs. an elliptical device at a self-selected exercise intensity. Journal of Strength and Conditioning Research, 2010.</li>
 <li>Swift DL, et al. The role of exercise and physical activity in weight loss and maintenance. Progress in Cardiovascular Diseases, 2014.</li>
 </ul>`,
