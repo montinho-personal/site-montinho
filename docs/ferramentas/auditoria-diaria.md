@@ -51,8 +51,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 40 | `/ferramentas/calculadora-deficit-calorico` | 211 | 0 | 19/12/2026 | Contas certas (9 casos da nutricionista e 6 do QA, Mifflin 1990 conferido). 10 correções: "gasto − corte = meta" não fechava na tela (2.540 − 250 = 2.280), conta da metodologia fixa em 20%, macros recebendo outra ponta e número sem arredondar, sem aviso de IMC abaixo de 18,5, "caminho da dieta" e "meta definida" no próximo passo, mensagens de peso e idade sem a faixa, "equação mais usada" e "ritmo escolhido" sem fonte, aria-live. Pendente: piso absoluto de calorias, critério do aviso abaixo da TMB, fonte dos fatores e das faixas de déficit, trilha "O caminho da dieta" e FitChef. |
 | 41 | `/ferramentas/calculadora-imc` | 182 | 0 | 20/12/2026 | Contas certas (7 casos à mão e mais de 20 na tela; faixas da OMS conferidas em todos os limites). 13 correções: faixa de "peso normal" desencontrada da classificação (99,76 kg com 2 m era normal e a faixa parava em 99,6), cabeçalho cobrindo o resultado no celular, IMC 208 e 5,7 aceitos sem aviso, "0x46" e "1e2" lidos como número, 13,75 arredondado para 13,7, aviso de idade sem "a partir de 20 anos", frases sem fonte (século 19, "alguns serviços", gordura da barriga), NICE fora das fontes, CTA "plano" sem "de treino", erro que não sumia ao editar, aria-live. Teste novo: scripts/imc-test.ts. Pendente: classificar pelo IMC arredondado (18,498 → 18,5 → normal). |
 | 42 | `/ferramentas/calculadora-tmb-tdee` | 179 | 2 | 20/12/2026 | Contas certas (8 casos da nutricionista e 7 do QA, Mifflin 1990 conferido). 10 correções: "TMB × fator" da tela não fechando com o gasto (39% das combinações) agora com nota, "passa de 800 kcal" falso para muita gente, trabalho sentado como "moderadamente ativo", "metade e metade" (264 e 234), "isso significa comer", menor de 14 com "informe sua idade", mensagens sem a faixa, resultado abaixo da dobra no celular, aria-live, teste de schema velho. Pendente: fonte dos fatores de atividade e da Katch-McArdle, trilha "O caminho da dieta" e FitChef. |
-| 43 | `/ferramentas/calculadora-volume-treino` | 153 | 0 |  |  |
-| 44 | `/ferramentas/monte-seu-cardapio` | 126 | 6 |  |  |
+| 43 | `/ferramentas/calculadora-volume-treino` | 153 | 0 | 21/12/2026 | Contas certas: 6 casos do fisiologista e 8 do QA, recontados à mão (diretas, 0,5 por indireta, aquecimento fora, limites 4/5, 9/10, 14/15 e 19/20). 9 correções: "3,5" e "2,5" séries viravam 35 e 25 (agora 3 e 2, com teto de 99); treino salvo corrompido derrubava a calculadora a cada visita; valor fracionado caía no buraco entre faixas (9,5 virava "muito baixo"); dois blocos no mesmo dia contavam 2 sessões; séries de modelo podiam trocar de exercício; aria-live na área toda; card só com indiretas mostrava "muito baixo"; FAQ falava em "faixas por nível" que não existem; cortes de 15 e 20 apresentados como literatura (agora: convenção da ferramenta) e Pelland 2026 citado para o 0,5. Teste de schema desatualizado corrigido. Glúteo como direto no leg press e no stiff: proposta. |
+| 44 | `/ferramentas/monte-seu-cardapio` | 126 | 6 | 21/12/2026 | Contas certas: 8 configurações do QA (totais = soma dos itens, ao grama) e 6 cardápios da nutricionista conferidos na TACO (1 a 2%). 10 correções: alimento salvo que a restrição nova proíbe esvaziava refeições (vegetariano sem lactose e ovo com whey marcado: 283 kcal no dia); lista de compras em peso cozido sem aviso e bebida em "un" (14 copos viravam 14 caixas, agora 2,5 L); formulário aceitava 8.000 kcal e o motor só chega a 5.000; quadro de troca dizia 5% e a página 8%; "tudo da TACO" quando tilápia, macarrão e outros não estão nela; aveia liberada para quem evita glúten; aria-live no cardápio inteiro; botões −/+ de 36 px no celular; "Por que montei seu cardápio" e "prefiro não gerar" em primeira pessoa; o ajuste de comida no CTA (agora "com o nutricionista; o treino é comigo"). Ritmo de 0,5% a 1% por semana ganhou fonte (Helms 2014) e a conta 0,45 kg. Propostas: proteína por peso ajustado em peso alto, nome "com o Montinho" e "FitChef". |
 | 45 | `/ferramentas/calculadora-percentual-de-gordura` | 97 | 2 |  |  |
 | 46 | `/ferramentas/previsor-sao-silvestre` | 95 | 0 |  |  |
 | 47 | `/ferramentas/teste-de-cooper` | 95 | 0 |  |  |
@@ -75,6 +75,41 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 21/12/2026: Calculadora de Volume de Treino e Monte seu Cardápio
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício (volume) e nutricionista esportiva (cardápio), sem ver o código, e revisor de código para cada uma. (Os seis foram chamados duas vezes: a primeira rodada foi cortada por um reinício do ambiente.)
+
+**Volume.** Séries diretas por músculo por semana; indireta vale 0,5 (Pelland 2026); faixas 0–4, 5–9, 10–14, 15–19 e 20+ (5 e 10 de Schoenfeld 2017).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Full-body 3x (agachamento, supino, remada, 3 séries) | peito, costas, quadríceps e glúteo 9 = baixo; indiretas 4,5 | igual |
+| Upper/Lower 4x (modelo) | peito 13, costas 13, quadríceps 13, glúteo 21, posterior 10 | igual |
+| PPL 6x | peito e costas 14 = moderado | igual |
+| Iniciante (2/4/5 séries) | 2 e 4 muito baixo; 5 baixo | igual |
+| Volume alto (20, 19, 15, 14) | muito elevado, elevado, elevado, moderado | igual |
+| "3,5" séries | recusar o decimal | 35 (corrigido: 3) |
+| 999 séries | teto | aceitava (corrigido: 99) |
+
+**Cardápio.** Itens com valores da TACO (ou rótulo, sinalizado); totais por refeição e por dia; tolerância de 8%.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 1.500 kcal, 60 kg, emagrecer | ~1.500, P 96 | 1.505, P 98 (TACO item a item: ~1.493) |
+| 2.500 kcal, 80 kg, manter | ~2.500, P 128 | 2.491, P 126 |
+| 3.200 kcal, 90 kg, sem ovo e frango | ~3.200, P 180 | 3.213, P 183, restrições respeitadas |
+| 2.100 kcal, 80 kg, re-soma do QA | totais = soma dos itens | 2.111 / 136 / 229 / 69, igual |
+| Vegetariano, sem lactose e ovo, whey marcado antes | refeições com comida | 283 kcal no dia (corrigido) |
+| 6.000 kcal, emagrecer | recusar acima de 5.000 | gerava 3.949 kcal com aviso (corrigido) |
+
+Corrigido com teste (scripts/volume-test.ts e scripts/cardapio-test.ts, seção "AUDITORIA 21/12/2026"). Conferência no navegador local: as duas páginas passaram no computador e no celular, sem erro de JavaScript; "3,5" vira 3, "999" vira 99 e treino salvo corrompido não derruba a tela.
+
+**Para o Montinho decidir:**
+- Volume: glúteo conta como músculo direto no leg press e no stiff, o que leva o glúteo a 21 séries no modelo Upper/Lower. Proposta: tirar o glúteo do direto no leg press (manter como secundário).
+- Volume: as FAQs "4 treinos por semana é suficiente, e com folga", "1 a 3 exercícios por músculo" e "6 a 12 repetições" não citam fonte. Proposta: tirar ou citar.
+- Cardápio: proteína de 1,6 g/kg pelo peso total. Com 130 kg e 1.200 kcal, a meta é 208 g, e o carboidrato fica em 2 g. Proposta: usar peso ajustado quando o IMC é alto, com piso de carboidrato. É mudança de fórmula.
+- Cardápio: "Monte seu cardápio com o Montinho" (H1 e título de compartilhamento) e o nome "FitChef" passam a ideia de que ele monta a dieta. Proposta: "Monte seu cardápio no site do Montinho". É mudança de título.
 
 ### 20/12/2026: Calculadora de IMC e Calculadora de TMB e TDEE
 

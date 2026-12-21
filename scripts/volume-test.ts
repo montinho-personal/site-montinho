@@ -37,6 +37,8 @@ import {
   achadosParaRevisao,
   buildVolumeWhatsApp,
   CONVITE_REVISAO,
+  MAX_SERIES,
+  parseSeries,
 } from "../lib/treino/volume";
 import { ARTIGOS_COM_CALCULADORA } from "../lib/proteina";
 import { ARTIGOS_COM_CALCULADORA_DEFICIT } from "../lib/calorias";
@@ -387,7 +389,8 @@ ok("canonical para ela mesma", /canonical: `\$\{SITE_URL\}\/ferramentas\/calcula
 ok("declara openGraph", /openGraph:/.test(pagina));
 ok("tem H1", /<h1/.test(pagina));
 ok("tem conteúdo indexável", (pagina.match(/<h2/g) ?? []).length >= 5 && pagina.length > 6000);
-ok("BreadcrumbList, sem schema inventado", /BreadcrumbList/.test(paginaSemComentarios) && !/AggregateRating|"Review"|FAQPage/.test(paginaSemComentarios));
+ok("BreadcrumbList, sem schema inventado", /BreadcrumbList/.test(paginaSemComentarios) && !/AggregateRating|"Review"/.test(paginaSemComentarios));
+ok("o FAQPage (se houver) sai do mesmo FAQ visível", !/FAQPage/.test(paginaSemComentarios) || /PERGUNTAS\.map/.test(paginaSemComentarios));
 ok("está no sitemap", fs.readFileSync("app/sitemap.ts", "utf8").includes("/ferramentas/calculadora-volume-treino"));
 ok("está na central", fs.readFileSync("lib/ferramentas/catalogo.ts", "utf8").includes("/ferramentas/calculadora-volume-treino"));
 ok("o slug não colide com o artigo volume-de-treino-ideal", slugs.has("volume-de-treino-ideal"));
@@ -433,6 +436,26 @@ console.log("\n" + "=".repeat(64) + "\nO CONVITE DE REVISÃO (o ponto de venda n
   ok("a pessoa é avisada de que o botão abre o WhatsApp", /Abre o WhatsApp com esses pontos/.test(componente));
   ok("existe a saída de ver como funciona antes de falar", /Ver como funciona o acompanhamento/.test(componente));
   ok("o evento do convite está declarado", fs.readFileSync("lib/analytics.ts", "utf8").includes('"training_volume_whatsapp_click"'));
+}
+
+console.log("\n" + "=".repeat(64) + "\nAUDITORIA 21/12/2026\n" + "=".repeat(64));
+{
+  ok("'3,5' séries vira 3, não 35", parseSeries("3,5") === 3 && parseSeries("3.5") === 3 && parseSeries("2,5") === 2);
+  ok("campo vazio ou lixo vira 0", parseSeries("") === 0 && parseSeries("abc") === 0);
+  ok("séries têm teto (999 vira o máximo)", parseSeries("999") === MAX_SERIES && MAX_SERIES === 99);
+  ok("9,5 séries cai em 'baixo', não no buraco entre faixas", classificaVolume(9.5).nivel === classificaVolume(9).nivel);
+  ok("14,5 e 19,5 ficam na faixa de baixo delas", classificaVolume(14.5).nivel === classificaVolume(14).nivel && classificaVolume(19.5).nivel === classificaVolume(19).nivel);
+  ok("NaN e negativo contam como 0", classificaVolume(NaN).nivel === classificaVolume(0).nivel && classificaVolume(-1).nivel === classificaVolume(0).nivel);
+  ok("limites inteiros continuam iguais (4|5, 9|10, 14|15, 19|20)",
+    [4, 5, 9, 10, 14, 15, 19, 20].map((x) => classificaVolume(x).nivel).join() === "muito-baixo,baixo,baixo,moderado,moderado,elevado,elevado,muito-elevado");
+  const dup = calculaVolume([dia("Seg", "Push A", [mk("supino-reto-barra", 3)]), dia("Seg", "Push B", [mk("supino-reto-barra", 3)])]);
+  const peito = dup.find((v) => v.musculo === "peitoral")!;
+  ok("dois blocos na mesma segunda = 1 sessão (6 séries)", peito.sessoes === 1 && peito.diretas === 6 && estaConcentrado(peito) === estaConcentrado(peito));
+  ok("o componente limpa o treino salvo antes de usar", /setDias\(limpaDias\(dados\.dias\)\)/.test(componente));
+  ok("modelo casa exercício e séries antes de filtrar", !/d\.itens\[i\]\.series/.test(componente));
+  ok("aria-live só no resumo, não na área toda", !/<div aria-live="polite">/.test(componente));
+  ok("o Pelland 2026 está nas fontes e na página", Boolean((FONTES as Record<string, { url: string }>).pelland) && /FONTES\.pelland\.url/.test(pagina));
+  ok("a página não diz que tem faixas por nível", !/faixas por nível/.test(pagina));
 }
 
 console.log(falhas === 0 ? "\nTODOS OS TESTES PASSARAM\n" : `\n${falhas} TESTE(S) FALHARAM\n`);

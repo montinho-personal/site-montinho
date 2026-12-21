@@ -26,6 +26,7 @@ import {
   type VolumeMusculo,
   calculaVolume,
   classificaVolume,
+  parseSeries,
   equivalentes,
   estaConcentrado,
   itemDeExercicio,
@@ -60,6 +61,41 @@ const uid = () => `i${Date.now().toString(36)}${(contador++).toString(36)}`;
 
 type Modo = "completo" | "rapido";
 
+const MUSCULO_IDS = new Set<MusculoId>(MUSCULOS.map((m) => m.id));
+const DIA_IDS = new Set<string>(DIAS);
+
+/**
+ * Treino salvo no aparelho pode vir de versão antiga ou corrompido. Um item
+ * sem músculos ou com séries em texto derrubava o cálculo a cada visita,
+ * e o dado ruim nunca era regravado. Limpa item por item; o que não dá
+ * para aproveitar sai.
+ */
+function limpaDias(bruto: unknown[]): DiaTreino[] {
+  const listaMusculos = (x: unknown): MusculoId[] =>
+    Array.isArray(x) ? x.filter((m): m is MusculoId => MUSCULO_IDS.has(m as MusculoId)) : [];
+  const dias: DiaTreino[] = [];
+  for (const d of bruto) {
+    if (!d || typeof d !== "object") continue;
+    const dd = d as Record<string, unknown>;
+    if (typeof dd.uid !== "string" || !DIA_IDS.has(String(dd.dia))) continue;
+    const itens = (Array.isArray(dd.itens) ? dd.itens : []).flatMap((it) => {
+      if (!it || typeof it !== "object") return [];
+      const ii = it as Record<string, unknown>;
+      const primarios = listaMusculos(ii.primarios);
+      if (typeof ii.uid !== "string" || typeof ii.nome !== "string" || primarios.length === 0) return [];
+      return [{
+        ...(ii as object),
+        series: parseSeries(String(ii.series ?? "")),
+        tipo: ii.tipo === "aquecimento" ? "aquecimento" : "trabalho",
+        primarios,
+        secundarios: listaMusculos(ii.secundarios),
+      } as ItemTreino];
+    });
+    dias.push({ ...(dd as object), itens } as DiaTreino);
+  }
+  return dias;
+}
+
 export default function CalculadoraVolume({ placement }: { placement: string }) {
   const [modo, setModo] = useState<Modo>("completo");
   const [dias, setDias] = useState<DiaTreino[]>([]);
@@ -83,8 +119,14 @@ export default function CalculadoraVolume({ placement }: { placement: string }) 
       const bruto = localStorage.getItem(CHAVE);
       if (bruto) {
         const dados = JSON.parse(bruto);
-        if (Array.isArray(dados?.dias)) setDias(dados.dias);
-        if (dados?.rapido && typeof dados.rapido === "object") setRapido(dados.rapido);
+        if (Array.isArray(dados?.dias)) setDias(limpaDias(dados.dias));
+        if (dados?.rapido && typeof dados.rapido === "object") {
+          const limpo: Record<string, string> = {};
+          for (const [k, v] of Object.entries(dados.rapido)) {
+            if (MUSCULO_IDS.has(k as MusculoId)) limpo[k] = String(parseSeries(String(v)) || "");
+          }
+          setRapido(limpo);
+        }
         if (dados?.modo === "rapido" || dados?.modo === "completo") setModo(dados.modo);
       }
     } catch {
@@ -209,10 +251,12 @@ export default function CalculadoraVolume({ placement }: { placement: string }) 
       uid: uid(),
       dia: d.dia,
       nome: d.nome,
+      /* Casa exercício e séries antes de filtrar: se um id sumir do cadastro,
+         os seguintes não herdam as séries do vizinho. */
       itens: d.itens
-        .map((x) => EXERCICIO_POR_ID.get(x.id))
-        .filter((e): e is NonNullable<typeof e> => e !== undefined)
-        .map((e, i) => itemDeExercicio(e, uid(), d.itens[i].series)),
+        .map((x) => ({ e: EXERCICIO_POR_ID.get(x.id), series: x.series }))
+        .filter((x): x is { e: NonNullable<typeof x.e>; series: number } => x.e !== undefined)
+        .map((x) => itemDeExercicio(x.e, uid(), x.series)),
     }));
     setModo("completo");
     setDias(novos);
@@ -375,7 +419,7 @@ export default function CalculadoraVolume({ placement }: { placement: string }) 
                   value={rapido[m.id] ?? ""}
                   onChange={(e) => {
                     marcaInicio();
-                    setRapido((x) => ({ ...x, [m.id]: e.target.value.replace(/\D/g, "") }));
+                    setRapido((x) => ({ ...x, [m.id]: /\d/.test(e.target.value) ? String(parseSeries(e.target.value)) : "" }));
                   }}
                   className="w-20 bg-black border border-white/25 focus:border-[#BA9E50] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#BA9E50] text-white text-lg font-bold px-3 py-2 text-center min-h-[44px]"
                 />
@@ -386,7 +430,11 @@ export default function CalculadoraVolume({ placement }: { placement: string }) 
       )}
 
       {/* ── Resultado ──────────────────────────────────────────────── */}
-      <div aria-live="polite">
+      {/* Só o resumo é anunciado: a área toda re-lida a cada tecla cansa quem usa leitor de tela. */}
+      <p className="sr-only" aria-live="polite">
+        {temResultado ? `${r.gruposAtingidos} grupos musculares, ${r.seriesTrabalho} séries de trabalho por semana.` : ""}
+      </p>
+      <div>
         {!temResultado ? (
           <div className="border border-dashed border-white/20 p-6">
             <p className="text-gray-300 leading-relaxed">
@@ -751,7 +799,11 @@ function MusculoCard({
           {v.sessoes} {v.sessoes === 1 ? "sessão" : "sessões"} por semana
           {v.sessoes > 0 && ` · ${fmt(Math.round(mediaPorSessao(v) * 10) / 10)} por sessão`}
         </p>
-        <p className="text-gray-300 text-sm mt-2 font-medium">{faixa.rotulo}</p>
+        {v.diretas > 0 ? (
+          <p className="text-gray-300 text-sm mt-2 font-medium">{faixa.rotulo}</p>
+        ) : (
+          <p className="text-gray-400 text-sm mt-2">Só séries indiretas; a faixa usa as diretas.</p>
+        )}
         <p className="text-gray-500 text-xs mt-2">{aberto ? "Fechar detalhes" : "Ver detalhes"}</p>
       </button>
 
@@ -975,7 +1027,7 @@ function DiaCard({
                     type="text"
                     inputMode="numeric"
                     value={String(it.series)}
-                    onChange={(e) => onMudaItem(it.uid, { series: Number(e.target.value.replace(/\D/g, "")) || 0 })}
+                    onChange={(e) => onMudaItem(it.uid, { series: parseSeries(e.target.value) })}
                     className="w-16 bg-black border border-white/25 focus:border-[#BA9E50] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#BA9E50] text-white text-lg font-bold px-2 py-1.5 text-center min-h-[44px]"
                   />
                   <span className="text-gray-500 text-xs whitespace-nowrap">

@@ -99,7 +99,7 @@ const FAQ_EDITORIAL: { pergunta: string; resposta: string }[] = [
   {
     pergunta: "Existe cardápio para perder 1 kg por semana, 5 kg ou 10 kg em um mês?",
     resposta:
-      "Nenhum cardápio garante um número na balança. Um ritmo sustentável fica perto de 0,5% a 1% do peso por semana, de 0,4 a 0,9 kg para quem pesa 90 kg. Promessas de 3 kg em 10 dias ou 10 kg em 7 dias contam água e intestino vazio, e o peso volta. Para ver quanto cabe no seu prazo, use a calculadora de meta de peso.",
+      "Nenhum cardápio garante um número na balança. Uma revisão sobre preparação de atletas naturais (Helms, 2014) recomenda perder perto de 0,5% a 1% do peso por semana para preservar músculo: de 0,45 a 0,9 kg para quem pesa 90 kg. Promessas de 3 kg em 10 dias ou 10 kg em 7 dias contam água e intestino vazio, e o peso volta. Para ver quanto cabe no seu prazo, use a calculadora de meta de peso.",
   },
   {
     pergunta: "Dá para montar um cardápio para emagrecer barato?",

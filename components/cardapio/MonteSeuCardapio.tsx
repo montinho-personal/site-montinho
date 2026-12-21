@@ -23,6 +23,8 @@ import {
   buildCardapioWhatsApp,
   DIAS_SEMANA,
   KCAL_MIN_CARDAPIO,
+  KCAL_MAX_CARDAPIO,
+  TOLERANCIA_KCAL,
   MENSAGEM_FALTA_GORDURA,
   MENSAGEM_META_BAIXA,
   NOTA_TOLERANCIA,
@@ -267,7 +269,7 @@ export default function MonteSeuCardapio({ placement }: { placement: string }) {
 
   const kcal = useMemo(() => normalizaNumero(e.kcalTexto), [e.kcalTexto]);
   const peso = useMemo(() => normalizaNumero(e.pesoTexto), [e.pesoTexto]);
-  const kcalOk = kcal !== null && kcal >= KCAL_MIN_CARDAPIO && kcal <= KCAL_MAX;
+  const kcalOk = kcal !== null && kcal >= KCAL_MIN_CARDAPIO && kcal <= KCAL_MAX_CARDAPIO;
   const kcalBaixa = kcal !== null && kcal >= KCAL_MIN && kcal < KCAL_MIN_CARDAPIO;
   const pesoOk = peso !== null && peso >= PESO_MIN && peso <= PESO_MAX;
 
@@ -814,8 +816,12 @@ export default function MonteSeuCardapio({ placement }: { placement: string }) {
       )}
 
       {/* ── Resultado ──────────────────────────────────────────────── */}
+      {/* Só o total é anunciado: o cardápio inteiro re-lido a cada troca cansa quem usa leitor de tela. */}
+      <p className="sr-only" aria-live="polite">
+        {e.etapa === "resultado" && cardapio ? `Cardápio pronto: cerca de ${Math.round(totalDia(cardapio).kcal)} kcal no dia.` : ""}
+      </p>
       {e.etapa === "resultado" && cardapio && pedido && (
-        <div aria-live="polite">
+        <div>
           <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-2 print:hidden" style={{ color: "#BA9E50" }}>
             Pronto. Seu cardápio ganhou um chalalá.
           </p>
@@ -940,7 +946,7 @@ export default function MonteSeuCardapio({ placement }: { placement: string }) {
                                       onBlur={(ev) => confirma(ev.currentTarget)}
                                       onKeyDown={(ev) => { if (ev.key === "Enter") (ev.currentTarget as HTMLInputElement).blur(); }}
                                       aria-label={`Gramas de ${a.nome.toLowerCase()} no ${r.nome.toLowerCase()}`}
-                                      className="w-14 h-9 bg-transparent border border-white/25 text-white text-sm text-center focus:outline-none focus:border-[#BA9E50]"
+                                      className="w-14 h-11 bg-transparent border border-white/25 text-white text-sm text-center focus:outline-none focus:border-[#BA9E50]"
                                     />
                                     g
                                   </label>
@@ -961,7 +967,7 @@ export default function MonteSeuCardapio({ placement }: { placement: string }) {
                                     }}
                                     disabled={d < 0 ? it.porcoes <= a.passo : it.porcoes >= a.maxPorcoes * 2}
                                     aria-label={`${nome} ${a.nome.toLowerCase()} no ${r.nome.toLowerCase()}`}
-                                    className="w-9 h-9 border border-white/25 text-white text-base leading-none disabled:opacity-30 hover:border-white/60"
+                                    className="w-11 h-11 border border-white/25 text-white text-base leading-none disabled:opacity-30 hover:border-white/60"
                                   >
                                     {sinal}
                                   </button>
@@ -1144,7 +1150,7 @@ export default function MonteSeuCardapio({ placement }: { placement: string }) {
 
           {/* Por que assim */}
           <div className="border-l-2 pl-4 mt-6" style={{ borderColor: "#BA9E50" }}>
-            <p className="text-white text-sm font-semibold mb-1">Por que montei seu cardápio assim?</p>
+            <p className="text-white text-sm font-semibold mb-1">Por que o cardápio ficou assim?</p>
             <p className="text-gray-300 text-sm leading-relaxed">{porQueAssim(pedido)}</p>
           </div>
 
@@ -1340,9 +1346,10 @@ export default function MonteSeuCardapio({ placement }: { placement: string }) {
                   </Link>{" "}
                   — proteína por peso corporal primeiro, gordura como fração da
                   energia, carboidrato com o restante. Os valores dos alimentos
-                  vêm da TACO 4ª ed. (NEPA/Unicamp), com o estado (cru, cozido,
-                  grelhado) declarado em cada item, e industrializados usam
-                  valor típico de rótulo.
+                  vêm da TACO 4ª ed. (NEPA/Unicamp) quando o alimento está nela,
+                  com o estado (cru, cozido, grelhado) declarado em cada item;
+                  os que a TACO não tem e os industrializados usam valor típico
+                  de rótulo ou estimativa, sinalizados no item.
                 </p>
                 <p>
                   As porções são caseiras de propósito: o motor só trabalha em
@@ -1434,10 +1441,10 @@ export default function MonteSeuCardapio({ placement }: { placement: string }) {
               E o treino?
             </p>
             <p className="text-gray-300 leading-relaxed mb-3">
-              Você acabou de organizar a parte mais trabalhosa. O que este
-              cardápio não faz — e nenhuma ferramenta faz em alguns minutos — é
-              ajustar quando a rotina muda, quando o peso trava por três
-              semanas ou quando a fome não bate com a conta.
+              Você acabou de organizar uma referência de alimentação. Ajustar a
+              comida quando o peso trava ou a fome não bate com a conta é
+              trabalho do nutricionista. O treino é comigo: ajustar quando a
+              rotina muda, quando a carga para de subir ou quando você falta.
             </p>
             <p className="text-gray-300 leading-relaxed mb-6">
               E tem a outra metade: comer para emagrecer sem treinar é perder
@@ -1534,7 +1541,7 @@ function QuadroMudanca({ cardapio, mudanca, onFechar }: { cardapio: CardapioDia;
     ["Gorduras", agora.gord, cardapio.metaGord, d.gord, "g"],
   ];
   const difMeta = Math.round(agora.kcal - cardapio.metaKcal);
-  const dentro = Math.abs(agora.kcal - cardapio.metaKcal) <= cardapio.metaKcal * 0.05;
+  const dentro = Math.abs(agora.kcal - cardapio.metaKcal) <= cardapio.metaKcal * TOLERANCIA_KCAL;
   return (
     <div className="mt-3 border border-white/20 p-4 print:hidden" style={{ background: "#0d0d0d" }} role="status" aria-live="polite" data-testid="quadro-mudanca">
       <div className="flex items-start justify-between gap-3 mb-3">
@@ -1559,7 +1566,7 @@ function QuadroMudanca({ cardapio, mudanca, onFechar }: { cardapio: CardapioDia;
       </div>
       <p className="text-gray-400 text-xs mt-3">
         {dentro
-          ? "As calorias do dia continuam perto da meta (até 5% de diferença)."
+          ? `As calorias do dia continuam perto da meta (até ${Math.round(TOLERANCIA_KCAL * 100)}% de diferença).`
           : `O dia está ${Math.abs(difMeta)} kcal ${difMeta > 0 ? "acima" : "abaixo"} da meta. Ajuste uma porção ou outra refeição para compensar, se quiser.`}
       </p>
     </div>
