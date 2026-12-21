@@ -2926,3 +2926,5 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 - "Prova HYROX valor": vira seção de `hyrox-brasil-2026`, só com o preço do site oficial (pauta).
 
 **Viram seção (2 por dia):** nenhum aplicado; os 4 itens que sobram seguem travados por falta de fonte.
+
+**Título de `estacoes-do-hyrox` trocado em 21/12, com aprovação do Montinho (20/12).** De "Estações do Hyrox: Ordem, Pesos por Categoria e Técnica" para "Estações do Hyrox: Ordem, Sequência e Cargas por Categoria" (H1 e title), e descrição nova ("As 8 estações do Hyrox na ordem da prova, depois de cada 1 km de corrida. Veja as cargas de sled push, sled pull, wall ball e sandbag em cada categoria."). Linha de base do GSC (Supermetrics, 28 dias até 19/12): 4.311 impressões, 11 cliques, CTR 0,26%, posição 9,7. Comparar em 18/01/2027; se o clique não subir, voltar.

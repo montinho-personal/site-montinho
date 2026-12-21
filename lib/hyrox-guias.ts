@@ -185,10 +185,10 @@ ${FONTE_FORMATO}
   /* ───────────────────────── Estações ───────────────────────── */
   {
     slug: "estacoes-do-hyrox",
-    title: "Estações do Hyrox: Ordem, Pesos por Categoria e Técnica",
-    metaTitle: "Estações do Hyrox: Ordem, Pesos por Categoria e Técnica",
+    title: "Estações do Hyrox: Ordem, Sequência e Cargas por Categoria",
+    metaTitle: "Estações do Hyrox: Ordem, Sequência e Cargas por Categoria",
     metaDescription:
-      "As 8 estações do Hyrox na ordem da prova, o peso do sled push, sled pull, wall ball e sandbag em cada categoria (Open, Pro, dupla) e como treinar cada uma.",
+      "As 8 estações do Hyrox na ordem da prova, depois de cada 1 km de corrida. Veja as cargas de sled push, sled pull, wall ball e sandbag em cada categoria.",
     excerpt:
       "SkiErg, sled push, sled pull, burpee broad jump, remo, farmers carry, sandbag lunges e wall balls: a ordem, os pesos oficiais por categoria e o que treinar em cada estação.",
     category: "Treinamento",
@@ -211,7 +211,7 @@ ${FONTE_FORMATO}
       { question: "Quais são as categorias do Hyrox?", answer: "Individual Open e Pro, feminino e masculino; dupla feminina, masculina e mista, também em Open e Pro; e revezamento de quatro pessoas, feminino, masculino e misto. Há ainda a categoria adaptativa, com regulamento próprio." },
       { question: "Qual a estação mais difícil do Hyrox?", answer: "Para quem nunca treinou com trenó, costuma ser o sled push ou o sled pull. Para quem já chega cansado das corridas, as wall balls, que fecham a prova. Depende de onde você é mais fraco: é ali que vale treinar." },
     ],
-    content: `<img src="/blog-images/estacoes-do-hyrox-capa.webp" alt="Capa: Estações do Hyrox, ordem, pesos e técnica. Ilustração dos equipamentos da prova (SkiErg, trenó, corda, remo, kettlebells, sandbag e bola) ao longo de um percurso, com ícones de 8 estações, pesos e técnica" title="Estações do Hyrox: Ordem, Pesos por Categoria e Técnica — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;"/>
+    content: `<img src="/blog-images/estacoes-do-hyrox-capa.webp" alt="Capa: Estações do Hyrox, ordem, pesos e técnica. Ilustração dos equipamentos da prova (SkiErg, trenó, corda, remo, kettlebells, sandbag e bola) ao longo de um percurso, com ícones de 8 estações, pesos e técnica" title="Estações do Hyrox: Ordem, Sequência e Cargas por Categoria — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;"/>
 
 <p>O Hyrox tem <strong>8 estações, sempre na mesma ordem</strong>, em qualquer prova do mundo. Antes de cada uma, 1 km de corrida. O que muda de uma categoria para outra é o peso: o percurso é igual para todo mundo.</p>
 
