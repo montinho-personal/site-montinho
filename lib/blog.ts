@@ -10688,7 +10688,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
       "O Mounjaro mata o apetite, mas sua necessidade de proteína não diminui — ela aumenta. Descubra quanto consumir por dia e as estratégias práticas para bater essa meta mesmo sem sentir fome.",
     category: "Emagrecimento",
     date: "2026-06-26",
-    updatedAt: "2026-07-29",
+    updatedAt: "2026-12-22",
     readTime: "9 min",
     author: "Montinho",
     tags: [
@@ -10704,7 +10704,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
       {
         question: "Quantos gramas de proteína devo consumir por dia usando Mounjaro?",
         answer:
-          "O mínimo recomendado pela literatura científica é 1,6 g por kg de peso corporal por dia. Para quem usa Mounjaro em déficit calórico, o ideal é chegar a 2 g/kg ou mais para proteger ao máximo a massa muscular. Por exemplo, uma pessoa de 80 kg deve consumir entre 128 g e 160 g de proteína diariamente.",
+          "A referência da Sociedade Internacional de Nutrição Esportiva (ISSN, 2017) para quem treina é de 1,4 a 2,0 g por kg de peso por dia: de 112 a 160 g para quem pesa 80 kg. Numa meta-análise com quem fazia musculação (Morton, 2018), o ganho de massa magra parou de subir por volta de 1,6 g/kg. A meta de cada pessoa em uso de Mounjaro é definida com o médico e o nutricionista.",
       },
       {
         question: "Posso usar whey protein para bater a meta de proteína com Mounjaro?",
@@ -10714,7 +10714,27 @@ RIR 3 = parou com 3 reps sobrando.</p>
       {
         question: "O que acontece se eu não consumir proteína suficiente usando Mounjaro?",
         answer:
-          "Você perde massa muscular junto com a gordura. Estudos mostram que sem ingestão adequada de proteína em déficit calórico, até 30-40% da perda de peso pode vir de músculo. Isso piora o metabolismo a longo prazo e resulta em reganho de peso mais rápido ao encerrar o tratamento.",
+          "O risco é perder mais massa magra junto com a gordura. No estudo SURMOUNT-1, cerca de 25% do peso perdido com tirzepatida foi massa magra e 75% foi gordura (Look, 2025). Proteína suficiente e musculação são as duas ferramentas para proteger essa parte.",
+      },
+      {
+        question: "Qual a melhor proteína para quem toma Mounjaro?",
+        answer:
+          "A que você consegue comer. Com pouco apetite, ajudam as fontes com muita proteína em pouco volume: pela TACO, 100 g de peito de frango grelhado têm 32 g de proteína, o patinho grelhado 35,9 g e o ovo cozido 13,3 g. O whey é prático quando a comida não desce. Quem monta o cardápio é o nutricionista.",
+      },
+      {
+        question: "Proteína de soja é boa para quem usa Mounjaro?",
+        answer:
+          "Pode entrar na conta. Pela TACO, 100 g de tofu têm 6,6 g de proteína; a proteína de soja texturizada hidratada tem cerca de 17 g por 100 g pelo rótulo típico. O que importa é o total do dia, somando todas as fontes.",
+      },
+      {
+        question: "Como calcular quanta proteína comer usando Mounjaro?",
+        answer:
+          "Multiplique o peso por 1,4 a 2,0 g, a faixa da ISSN para quem treina: 70 kg dão de 98 a 140 g por dia. A calculadora de proteína do site faz a conta com o seu peso e objetivo. Em peso muito alto, a meta costuma ser ajustada pelo profissional que acompanha você.",
+      },
+      {
+        question: "Barra de proteína serve para quem usa Mounjaro?",
+        answer:
+          "Serve como lanche quando a comida não desce, mas leia o rótulo: veja quantos gramas de proteína vêm por unidade e quantas calorias vêm junto. Muitas barras têm mais carboidrato e gordura do que proteína.",
       },
       {
         question: "A proteína precisa ser distribuída ao longo do dia?",
@@ -10724,11 +10744,11 @@ RIR 3 = parou com 3 reps sobrando.</p>
       {
         question: "Proteína em excesso faz mal para os rins?",
         answer:
-          "Em pessoas saudáveis sem doença renal preexistente, ingestões de até 2,2 g/kg são consideradas seguras pela literatura científica. Se você tem histórico de problema renal, converse com seu nefrologista antes de aumentar a proteína.",
+          "Em adultos sem doença renal, uma meta-análise de 28 estudos não encontrou diferença na função dos rins entre dietas com mais proteína (1,5 g/kg ou mais por dia) e dietas com menos (Devries, 2018). Quem tem doença renal ou histórico de problema nos rins precisa conversar com o nefrologista antes de aumentar a proteína.",
       },
     ],
     faqSchema: [
-      { question: "Qual a quantidade ideal de proteína por dia?", answer: "Para ganho de massa ou emagrecimento com preservação muscular, recomenda-se de 1,6 a 2,2g de proteína por kg de peso corporal por dia, conforme consenso do ISSN publicado no Journal of the International Society of Sports Nutrition." },
+      { question: "Qual a quantidade ideal de proteína por dia?", answer: "Para ganho de massa ou emagrecimento com preservação muscular, a referência é de 1,4 a 2,0 g de proteína por kg de peso corporal por dia, conforme o posicionamento da ISSN (2017) no Journal of the International Society of Sports Nutrition." },
       { question: "Carboidrato engorda?", answer: "Carboidrato não engorda por si só. O ganho de gordura ocorre pelo excesso calórico total, independentemente da fonte. Carboidratos são a principal fonte de energia para treinos intensos e devem ser ajustados de acordo com o objetivo." },
       { question: "Devo fazer quantas refeições por dia?", answer: "A frequência de refeições tem impacto mínimo sobre composição corporal quando as calorias e macros totais são mantidos. O mais importante é a adequação calórica e proteica diária, não o número de refeições." },
       { question: "O que são macronutrientes e como calculá-los?", answer: "Macronutrientes são proteínas, carboidratos e gorduras — os três pilares da alimentação. O cálculo começa pela estimativa do gasto calórico total (GET) e depois distribui as calorias conforme o objetivo (déficit, manutenção ou superávit)." },
@@ -10754,9 +10774,9 @@ RIR 3 = parou com 3 reps sobrando.</p>
 
 <p>Há um paradoxo importante aqui: <strong>quando você come menos calorias, seu corpo precisa de mais proteína</strong>, não menos. Isso acontece porque em déficit calórico, o organismo tem maior tendência a usar aminoácidos (os blocos construtores da proteína) como fonte de energia — um processo chamado gliconeogênese.</p>
 
-<p>Para combater isso, você precisa fornecer proteína suficiente para que o corpo não precise "canibalizar" os músculos. Um estudo publicado no <em>British Journal of Nutrition</em> com atletas mostrou que <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener noreferrer">ingestões a partir de 1,6 g/kg de proteína por dia maximizam a síntese proteica muscular</a>, mesmo em pessoas que já treinam há algum tempo.</p>
+<p>Para combater isso, você precisa fornecer proteína suficiente para que o corpo não precise "canibalizar" os músculos. Uma meta-análise publicada no <em>British Journal of Sports Medicine</em> com quem fazia musculação mostrou que <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener noreferrer">acima de cerca de 1,6 g/kg de proteína por dia o ganho de massa magra parou de subir</a>, mesmo em pessoas que já treinam há algum tempo.</p>
 
-<p>Para usuários de Mounjaro que estão em déficit calórico acelerado, essa necessidade pode ser ainda maior — muitos especialistas recomendam 2 g/kg ou mais. Se você pesa 75 kg, estamos falando de pelo menos 120 g de proteína por dia, idealmente chegando a 150 g.</p>
+<p>A referência da Sociedade Internacional de Nutrição Esportiva para quem treina é de <a href="https://pubmed.ncbi.nlm.nih.gov/28642676/" target="_blank" rel="noopener noreferrer">1,4 a 2,0 g por kg de peso por dia</a> (Jäger, 2017). Para quem pesa 75 kg, isso dá de 105 a 150 g por dia. A meta de quem usa Mounjaro é definida com o médico e o nutricionista; o número ajuda a entender a ordem de grandeza. Para fazer a conta com o seu peso, use a <a href="/ferramentas/calculadora-de-proteina">calculadora de proteína</a>.</p>
 
 <h2>O efeito silencioso da perda de músculo</h2>
 
@@ -10833,6 +10853,26 @@ RIR 3 = parou com 3 reps sobrando.</p>
   <p><strong>Lembre-se:</strong> O Mounjaro é uma ferramenta poderosa para perder gordura. Mas sem proteína adequada e treino de força, você perde músculo junto — e isso compromete o resultado final e a saúde metabólica a longo prazo.</p>
 </blockquote>
 
+<h2>Qual a melhor proteína para quem toma Mounjaro?</h2>
+<p>A melhor é a que você consegue comer todo dia. Com o apetite baixo, a conta fica mais fácil com fontes que trazem muita proteína em pouco volume. Valores por 100 g, pela TACO (4ª edição), exceto onde indicado:</p>
+<table>
+<thead><tr><th>Alimento (100 g)</th><th>Proteína</th><th>Calorias</th></tr></thead>
+<tbody>
+<tr><td>Patinho grelhado</td><td>35,9 g</td><td>219 kcal</td></tr>
+<tr><td>Peito de frango grelhado</td><td>32 g</td><td>159 kcal</td></tr>
+<tr><td>Queijo minas frescal</td><td>17,4 g</td><td>264 kcal</td></tr>
+<tr><td>Proteína de soja texturizada hidratada (rótulo típico)</td><td>17 g</td><td>115 kcal</td></tr>
+<tr><td>Sardinha em conserva, escorrida</td><td>15,9 g</td><td>285 kcal</td></tr>
+<tr><td>Ovo cozido</td><td>13,3 g</td><td>146 kcal</td></tr>
+<tr><td>Tofu</td><td>6,6 g</td><td>64 kcal</td></tr>
+<tr><td>Iogurte natural</td><td>4,1 g</td><td>51 kcal</td></tr>
+</tbody>
+</table>
+<p>A soja entra na conta como qualquer outra fonte: o que importa é o total do dia. O whey ajuda quando a comida sólida não desce, e está explicado em <a href="/blog/whey-protein-para-quem-usa-mounjaro">whey protein para quem usa Mounjaro</a>. Barra de proteína pode quebrar um galho, desde que o rótulo mostre mais proteína do que açúcar e gordura. Para comparar outros alimentos, veja a <a href="/blog/proteina-em-alimentos-tabela-completa">tabela de proteína dos alimentos</a>. Montar o cardápio é trabalho do nutricionista; aqui o objetivo é você entender os números.</p>
+
+<h2>Não se compare</h2>
+<p>Duas pessoas com a mesma dose de Mounjaro emagrecem em ritmos diferentes e perdem proporções diferentes de gordura e músculo. Cada um tem a própria genética, rotina e história, com altos e baixos. O que funciona é encontrar um jeito de comer e de treinar que dê para seguir pelo resto da vida, com aderência e progressão, e não copiar o número de outra pessoa.</p>
+
 <h2>Quer ajuda para montar seu plano durante o Mounjaro?</h2>
 
 <p>Se você está usando Mounjaro e quer garantir que está preservando o máximo de massa muscular possível durante o emagrecimento, posso te ajudar a montar um protocolo personalizado de treino. Acesse a página de <a href="/consultoria">consultoria online</a> e saiba como funciona.</p>
@@ -10842,6 +10882,16 @@ RIR 3 = parou com 3 reps sobrando.</p>
 <p style="margin:2rem 0 1rem;color:#9ca3af;font-style:italic">Usa Mounjaro e o peso está caindo? Veja no vídeo qual é o melhor treino para não perder músculo junto.</p>
 <div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/ul6Xi60zPeY?rel=0" title="Melhor treino para quem usa Mounjaro — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
 </div>
+
+<h2>Referências</h2>
+<ul>
+<li>Jäger R, et al. International Society of Sports Nutrition Position Stand: protein and exercise. Journal of the International Society of Sports Nutrition, 2017.</li>
+<li>Morton RW, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. British Journal of Sports Medicine, 2018.</li>
+<li>Look M, et al. Body composition changes during weight reduction with tirzepatide in the SURMOUNT-1 study of adults with obesity or overweight. Diabetes, Obesity and Metabolism, 2025.</li>
+<li>Devries MC, et al. Changes in kidney function do not differ between healthy adults consuming higher- compared with lower- or normal-protein diets: a systematic review and meta-analysis. Journal of Nutrition, 2018.</li>
+<li>Mozaffarian D, et al. Nutritional priorities to support GLP-1 therapy for obesity: a joint Advisory. American Journal of Clinical Nutrition, 2025.</li>
+<li>NEPA/Unicamp. Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição, 2011.</li>
+</ul>
 
 <h2>Leia também:</h2>
 <ul>
