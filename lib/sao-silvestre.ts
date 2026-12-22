@@ -5,7 +5,8 @@
  *
  *   1. Riegel (1981): T2 = T1 × (D2 / D1)^1,06. É a fórmula padrão de
  *      equivalência entre distâncias, usada pelas calculadoras de prova do
- *      mundo inteiro. Funciona bem entre 5 km e a meia; fora disso, erra.
+ *      mundo inteiro. Riegel a validou para provas de cerca de 3,5 a 230
+ *      minutos, faixa em que cabem os 15 km de quase todo mundo.
  *   2. Margem do percurso: a São Silvestre não é plana (a subida da
  *      Brigadeiro Luís Antônio fica na reta final) e a largada do pelotão
  *      geral é congestionada. Não existe coeficiente publicado para isso,
@@ -70,6 +71,11 @@ export function lerTempo(txt: string): number | null {
   let t = txt.trim().toLowerCase().replace(/\s*(minutos?|mins?)\s*$/, "")
     .replace(/\s+e\s+/g, " ").replace(/\s*horas?\s*/, "h");
   if (!t) return null;
+  /* "25,5" ou "25.5": um dígito depois do separador é minuto decimal
+     (25,5 = 25:30), do jeito que o teclado do celular deixa digitar.
+     "28.30" (dois dígitos) continua sendo 28:30. */
+  const dec = t.match(/^(\d{1,3})[.,](\d)$/);
+  if (dec) return Number(dec[1]) * 60 + Number(dec[2]) * 6 || null;
   const h = t.match(/^(\d{1,2})\s*h\s*(\d{1,2})?\s*(?:m(?:in)?)?\s*(?:(\d{1,2})\s*s?)?$/);
   if (h) t = `${h[1]}:${h[2] ?? "0"}:${h[3] ?? "0"}`;
   else t = t.replace(/\s*(?:''|"|”)\s*$/, "").replace(/\s*(?:m(?:in)?|'|’)\s*/g, ":").replace(/\s*(?:s|"|”|'')\s*$/, "").replace(/[.,;\s]+/g, ":").replace(/:$/, "");
@@ -108,7 +114,7 @@ export function lerTempoNaDistancia(txt: string, km: number): { seg: number; leu
 
 export function validaReferencia(tempoSeg: number, km: number): string | null {
   const pace = tempoSeg / km;
-  if (pace < PACE_MIN) return "Esse tempo é mais rápido que o recorde mundial. Confira se digitou minutos e segundos no lugar certo. Acima de uma hora, use 1:05:00 ou 1h05.";
+  if (pace <= PACE_MIN) return "Esse tempo é mais rápido que o recorde mundial. Confira se digitou minutos e segundos no lugar certo. Acima de uma hora, use 1:05:00 ou 1h05.";
   if (pace > PACE_MAX) return "Nesse ritmo a prova vira caminhada, e a fórmula deixa de valer. Veja o guia para quem está começando.";
   return null;
 }
@@ -127,6 +133,14 @@ export function nivel(seg: number): NivelId {
 }
 
 const comMargem = (plano: number): Faixa => ({ min: plano * (1 + MARGEM_PERCURSO.min), max: plano * (1 + MARGEM_PERCURSO.max) });
+
+/** Tempo máximo de prova pelo regulamento de 2026: 3 horas. */
+export const TEMPO_LIMITE_SEG = 3 * 3600;
+
+/** A faixa prevista passa do tempo limite da prova? */
+export function passaDoLimite(f: Faixa): boolean {
+  return f.max > TEMPO_LIMITE_SEG;
+}
 
 export function prever(tempoSeg: number, referencia: ReferenciaId): Previsao {
   const ref = REFERENCIAS.find((r) => r.id === referencia)!;

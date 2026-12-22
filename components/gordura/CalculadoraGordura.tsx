@@ -6,7 +6,7 @@ import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { FECHAMENTO_COMPARACAO } from "@/lib/filosofia";
 import {
-  FAIXAS, RESULTADO_MAX, RESULTADO_MIN, SITIOS_3, SITIOS_7, dobras3, dobras7, faixaDe, fmt1, marinha, parseNumero,
+  FAIXAS, RESULTADO_MAX, RESULTADO_MIN, SITIOS_3, SITIOS_7, dobras3, dobras7, faixaDe, fmt1, marinha, naTela, parseNumero, partesDoPeso, somaMaxima,
   type Metodo, type Sexo,
 } from "@/lib/percentual-gordura";
 
@@ -57,6 +57,7 @@ export default function CalculadoraGordura() {
   function calcular(e: React.FormEvent) {
     e.preventDefault();
     const peso = (v.peso ?? "").trim() ? n("peso") : null;
+    if ((v.peso ?? "").trim() && peso === null) return setErro("Digite o peso só com números, como 75 ou 75,5. Se não quiser informar, deixe em branco.");
     if (peso !== null && (peso < 30 || peso > 300)) return setErro("O peso vai de 30 a 300 kg. Se não quiser informar, deixe em branco.");
     let pct: number | null = null;
     if (metodo === "fita") {
@@ -65,6 +66,7 @@ export default function CalculadoraGordura() {
       if (p === null || p < 20 || p > 70) return setErro("Digite o pescoço em centímetros, entre 20 e 70.");
       if (c === null || c < 40 || c > 200) return setErro("Digite a cintura em centímetros, entre 40 e 200.");
       if (sexo === "mulher" && (q === null || q < 50 || q > 200)) return setErro("Digite o quadril em centímetros, entre 50 e 200.");
+      if (sexo === "homem" && c <= p) return setErro("A cintura precisa ser maior que o pescoço. Confira as duas medidas, em centímetros.");
       pct = marinha(sexo, a, p, c, q);
     } else {
       const idade = n("idade");
@@ -75,14 +77,19 @@ export default function CalculadoraGordura() {
         if (x === null || x < 2 || x > 80) return setErro(`Digite a dobra ${s.toLowerCase()} em milímetros, entre 2 e 80.`);
         soma += x;
       }
+      if (soma > somaMaxima(metodo, sexo))
+        return setErro(`A soma das dobras deu ${fmt1(soma)} mm, acima do que a equação consegue ler (até ${somaMaxima(metodo, sexo)} mm). Confira as medidas: costuma ser centímetro no lugar de milímetro.`);
       pct = metodo === "dobras3" ? dobras3(sexo, soma, idade) : dobras7(sexo, soma, idade);
     }
     if (pct === null || !Number.isFinite(pct) || pct < RESULTADO_MIN || pct > RESULTADO_MAX)
       return setErro("A conta deu um valor fora do possível. Confira as medidas: costuma ser uma unidade trocada (mm por cm) ou um campo digitado errado.");
     setErro(null);
+    /* A faixa usa o número que a tela mostra: 20,04 aparece "20,0" e é "aceitável", não "acima". */
+    pct = naTela(pct);
     setRes({ pct, peso });
     trackEvent("bodyfat_completed", { metodo, faixa: faixaDe(pct, sexo).id });
-    setTimeout(() => resRef.current?.focus(), 50);
+    /* Rola com margem para o cabeçalho fixo não cobrir o número, e só então foca. */
+    setTimeout(() => { resRef.current?.scrollIntoView({ block: "start" }); resRef.current?.focus({ preventScroll: true }); }, 50);
   }
 
   const f = res ? faixaDe(res.pct, sexo) : null;
@@ -106,7 +113,7 @@ export default function CalculadoraGordura() {
           <legend className="text-sm text-gray-300 mb-2">Sexo</legend>
           <div className="grid grid-cols-2 gap-2">
             {(["homem", "mulher"] as Sexo[]).map((s) => (
-              <button key={s} type="button" aria-pressed={sexo === s} onClick={() => { setSexo(s); setRes(null); }} className={chip(sexo === s)}>{s === "homem" ? "Homem" : "Mulher"}</button>
+              <button key={s} type="button" aria-pressed={sexo === s} onClick={() => { setSexo(s); setRes(null); setErro(null); }} className={chip(sexo === s)}>{s === "homem" ? "Homem" : "Mulher"}</button>
             ))}
           </div>
         </fieldset>
@@ -138,11 +145,12 @@ export default function CalculadoraGordura() {
       </form>
 
       {res && f && (
-        <div ref={resRef} tabIndex={-1} aria-live="polite" className="mt-6 border-t border-white/10 pt-6 outline-none space-y-4">
+        <div ref={resRef} tabIndex={-1} className="scroll-mt-24 mt-6 border-t border-white/10 pt-6 outline-none space-y-4">
           <div>
             <p className="text-sm text-gray-400">Seu percentual de gordura estimado</p>
             <p className="text-5xl font-bold text-white my-1" style={h}>{fmt1(res.pct)}%</p>
             <p className="text-lg font-semibold text-[#BA9E50]">{f.nome}</p>
+            <p className="sr-only" aria-live="polite">{`${fmt1(res.pct)}% de gordura, ${f.nome}.`}</p>
           </div>
           <div>
             <div className="relative h-3 flex" aria-hidden="true">
@@ -153,10 +161,10 @@ export default function CalculadoraGordura() {
           </div>
           <p className="text-gray-200 leading-relaxed">{f.descricao}</p>
           {res.peso && (
-            <p className="text-gray-300">Com {fmt1(res.peso)} kg, são cerca de <strong className="text-white">{fmt1((res.peso * res.pct) / 100)} kg de gordura</strong> e {fmt1(res.peso * (1 - res.pct / 100))} kg de massa magra (músculo, osso, órgãos e água).</p>
+            <p className="text-gray-300">Com {fmt1(res.peso)} kg, são cerca de <strong className="text-white">{fmt1(partesDoPeso(res.peso, res.pct).gordura)} kg de gordura</strong> e {fmt1(partesDoPeso(res.peso, res.pct).magra)} kg de massa magra (músculo, osso, órgãos e água).</p>
           )}
           <p className="text-xs text-gray-500">
-            {metodo === "fita" ? "A fita erra, em média, 3 a 4 pontos para mais ou para menos." : "Com adipômetro, o resultado depende muito de quem mede: compare sempre com a mesma pessoa e o mesmo aparelho."}{" "}
+            {metodo === "fita" ? "A fita é uma estimativa e pode errar alguns pontos para mais ou para menos." : "Com adipômetro, o resultado depende muito de quem mede: compare sempre com a mesma pessoa e o mesmo aparelho."}{" "}
             Use para acompanhar a sua evolução, não para se comparar com o número de outra pessoa. Para ver o caminho até outro percentual, use a <Link href="/ferramentas/composicao-corporal" className={ln}>calculadora de composição corporal</Link>.
           </p>
           <div className="border border-white/15 p-4">

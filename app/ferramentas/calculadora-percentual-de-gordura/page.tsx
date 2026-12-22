@@ -53,15 +53,15 @@ const breadcrumbSchema = {
 
 const nomeFaixa = (pct: number, s: "homem" | "mulher") => faixaDe(pct, s).nome.toLowerCase();
 const faq: ItemFAQ[] = [
-  { question: "Como calcular o percentual de gordura em casa?", answer: "Com uma fita métrica, pelo método da Marinha dos EUA: homens medem altura, pescoço e cintura no umbigo; mulheres medem também o quadril. A calculadora desta página faz a conta. O erro médio é de 3 a 4 pontos percentuais." },
+  { question: "Como calcular o percentual de gordura em casa?", answer: "Com uma fita métrica, pelo método da Marinha dos EUA: homens medem altura, pescoço e cintura no umbigo; mulheres medem também o quadril. A calculadora desta página faz a conta. É uma estimativa: pode errar alguns pontos para mais ou para menos, e serve melhor para acompanhar a sua evolução com as mesmas medidas." },
   { question: "Quanto é 20% de gordura corporal?", answer: `Para um homem, 20% está na ${nomeFaixa(20, "homem")}; para uma mulher, na ${nomeFaixa(20, "mulher")}. Em quilos, 20% de quem pesa 80 kg são 16 kg de gordura.` },
-  { question: "Quanto é 15% de gordura corporal?", answer: `Num homem, 15% está na ${nomeFaixa(15, "homem")}: saudável e possível de manter sem viver em restrição. Numa mulher, 15% fica na ${nomeFaixa(15, "mulher")}, que exige controle contínuo para se manter.` },
-  { question: "23% de gordura corporal é muito?", answer: `Depende do sexo. Para mulher, 23% está na ${nomeFaixa(23, "mulher")}. Para homem, 23% já fica ${nomeFaixa(23, "homem")}, e reduzir traz ganho de saúde.` },
+  { question: "Quanto é 15% de gordura corporal?", answer: `Num homem, 15% está na ${nomeFaixa(15, "homem")}: saudável e possível de manter sem viver em restrição. Numa mulher, 15% fica na ${nomeFaixa(15, "mulher")}.` },
+  { question: "23% de gordura corporal é muito?", answer: `Depende do sexo. Para mulher, 23% está na ${nomeFaixa(23, "mulher")}. Para homem, 23% já fica ${nomeFaixa(23, "homem")}.` },
   { question: "Como calcular o percentual de gordura com 7 dobras?", answer: `Some as sete dobras em milímetros (${SITIOS_7.join(", ").toLowerCase()}) e aplique a equação de Jackson e Pollock, que dá a densidade do corpo; a equação de Siri transforma a densidade em percentual. A calculadora faz as duas contas.` },
   { question: "Quais são as 3 dobras?", answer: `Para homens: ${SITIOS_3.homem.join(", ").toLowerCase()}. Para mulheres: ${SITIOS_3.mulher.join(", ").toLowerCase()}. É o protocolo de 3 dobras de Jackson e Pollock.` },
   { question: "E o protocolo de 4 dobras?", answer: "O de 4 dobras (como o de Durnin e Womersley) usa outros pontos e outra equação. Esta calculadora faz 3 e 7 dobras de Jackson e Pollock, os mais usados em academia. Se o seu avaliador usa 4 dobras, peça o resultado a ele." },
   { question: "Onde medir para calcular o percentual de gordura?", answer: "Na fita: pescoço logo abaixo do gogó, cintura no umbigo (homens) ou na parte mais fina (mulheres) e quadril na parte mais larga. Nas dobras: sempre do lado direito, pinçando só a pele e a gordura, sem o músculo." },
-  { question: "Fita, dobras ou bioimpedância: qual é melhor?", answer: "Nenhuma é exata. Dobras feitas por alguém experiente costumam ser as mais precisas das três; a fita é a mais fácil de repetir sozinho; a balança de bioimpedância varia com a água do corpo. O mais útil é escolher um método e repetir sempre do mesmo jeito para ver a tendência." },
+  { question: "Fita, dobras ou bioimpedância: qual é melhor?", answer: "Nenhuma é exata. Dobras dependem muito de quem mede; a fita é a mais fácil de repetir sozinho; a balança de bioimpedância varia com a água do corpo. O mais útil é escolher um método e repetir sempre do mesmo jeito para ver a tendência." },
   { question: "Qual é o percentual de gordura ideal?", answer: "Para saúde, homens costumam ficar bem entre 10% e 20% e mulheres entre 18% e 28%. Abaixo disso é faixa de atleta, que exige muito controle para manter. O ideal para você depende do que você quer fazer com o corpo." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) };
@@ -71,7 +71,7 @@ const ln = "underline underline-offset-4 decoration-1 decoration-white/30 hover:
 const intervalo = (k: number, s: "homem" | "mulher") => {
   const ate = FAIXAS[k].ate[s];
   const de = k ? FAIXAS[k - 1].ate[s] : 0;
-  if (k === 0) return `até ${ate}%`;
+  if (k === 0) return `abaixo de ${ate}%`;
   if (ate >= 100) return `acima de ${de}%`;
   return `${de}% a ${ate}%`;
 };
@@ -138,7 +138,7 @@ export default function CalculadoraGorduraPage() {
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Fita, dobras ou bioimpedância?</h2>
-            <p>Nenhum método de campo mede gordura de verdade: todos estimam. A fita é a mais fácil de repetir sozinho; as dobras, feitas por alguém experiente, costumam ser mais precisas; a bioimpedância muda com a água do corpo, a comida e o treino do dia. Se a balança já te deu um percentual, a <Link href="/ferramentas/composicao-corporal" className={ln}>calculadora de composição corporal</Link> mostra quanto disso é gordura e quanto é massa magra em quilos. Para uma leitura simples de gordura na barriga, use a <Link href="/ferramentas/relacao-cintura-altura" className={ln}>relação cintura-altura</Link>.</p>
+            <p>Nenhum método de campo mede gordura de verdade: todos estimam. A fita é a mais fácil de repetir sozinho; as dobras dependem muito de quem mede; a bioimpedância muda com a água do corpo, a comida e o treino do dia. Se a balança já te deu um percentual, a <Link href="/ferramentas/composicao-corporal" className={ln}>calculadora de composição corporal</Link> mostra quanto disso é gordura e quanto é massa magra em quilos. Para uma leitura simples de gordura na barriga, use a <Link href="/ferramentas/relacao-cintura-altura" className={ln}>relação cintura-altura</Link>.</p>
           </div>
 
           <div>

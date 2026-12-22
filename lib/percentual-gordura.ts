@@ -8,10 +8,10 @@
  * respostas diferentes ao mesmo número.
  *
  * FITA — Marinha americana (Hodgdon e Beckett, Naval Health Research
- * Center, 1984), versão em centímetros:
+ * Center, 1984; o original é em polegadas), versão métrica em centímetros:
  *   homem:  495 / (1,0324 − 0,19077·log10(cintura − pescoço) + 0,15456·log10(altura)) − 450
  *   mulher: 495 / (1,29579 − 0,35004·log10(cintura + quadril − pescoço) + 0,22100·log10(altura)) − 450
- * Erro típico de 3 a 4 pontos percentuais.
+ * O erro depende da pessoa e de quem mede; a página não cita um número.
  *
  * DOBRAS — Jackson e Pollock (1978 homens, 1980 mulheres) dão a densidade
  * corporal; Siri (1961) converte: % = 495 / densidade − 450.
@@ -31,9 +31,10 @@ import { faixaDe, FAIXAS, type Sexo } from "./composicao";
 export { faixaDe, FAIXAS, type Sexo };
 
 export const FONTES_GORDURA = [
-  { rotulo: "Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy men and women from body circumferences and height. Naval Health Research Center, 1984", url: "https://apps.dtic.mil/sti/citations/ADA143890" },
+  { rotulo: "Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy men and women from body circumferences and height. Naval Health Research Center, relatório técnico, 1984 (equações originais em polegadas; aqui, a versão métrica)", url: "https://apps.dtic.mil/sti/citations/ADA143890" },
   { rotulo: "Jackson AS, Pollock ML. Generalized equations for predicting body density of men. British Journal of Nutrition, 1978", url: "https://pubmed.ncbi.nlm.nih.gov/718832/" },
   { rotulo: "Jackson AS, Pollock ML, Ward A. Generalized equations for predicting body density of women. Medicine & Science in Sports & Exercise, 1980", url: "https://pubmed.ncbi.nlm.nih.gov/7402053/" },
+  { rotulo: "Siri WE. Body composition from fluid spaces and density: analysis of methods (1961). Reimpresso em Nutrition, 1993", url: "https://pubmed.ncbi.nlm.nih.gov/8286893/" },
 ];
 
 export type Metodo = "fita" | "dobras3" | "dobras7";
@@ -76,9 +77,34 @@ export const SITIOS_7 = ["Peitoral", "Axilar média", "Tríceps", "Subescapular"
 export const RESULTADO_MIN = 2;
 export const RESULTADO_MAX = 60;
 
+/** Só dígitos com vírgula ou ponto decimal: "1e2" e "0x10" não são medida. */
 export const parseNumero = (s: string): number | null => {
-  const n = Number(s.replace(",", ".").trim());
-  return s.trim() && Number.isFinite(n) ? n : null;
+  const t = s.trim();
+  if (!/^\d+([.,]\d+)?$/.test(t)) return null;
+  return Number(t.replace(",", "."));
 };
+
+/**
+ * Até onde a soma das dobras faz sentido em cada equação. As de Jackson e
+ * Pollock são parábolas: depois do vértice, mais dobra dá MENOS gordura
+ * (homem, 7 dobras, 80 anos: soma 395 dava 43,5%, soma 560 dava 36,3%).
+ * O teto é o vértice de cada uma.
+ */
+export function somaMaxima(metodo: "dobras3" | "dobras7", sexo: Sexo): number {
+  const [b, c] = metodo === "dobras3"
+    ? (sexo === "homem" ? [0.0008267, 0.0000016] : [0.0009929, 0.0000023])
+    : (sexo === "homem" ? [0.00043499, 0.00000055] : [0.00046971, 0.00000056]);
+  return Math.floor(b / (2 * c));
+}
+
+/** Arredonda a uma casa, como a tela mostra; a faixa usa o mesmo número. */
+export const naTela = (x: number) => Math.round(x * 10 + 1e-9 * Math.sign(x)) / 10;
+
+/** Gordura e massa magra que somam exatamente o peso mostrado. */
+export function partesDoPeso(peso: number, pct: number): { gordura: number; magra: number } {
+  const p = naTela(peso);
+  const gordura = naTela((p * pct) / 100);
+  return { gordura, magra: naTela(p - gordura) };
+}
 
 export const fmt1 = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
