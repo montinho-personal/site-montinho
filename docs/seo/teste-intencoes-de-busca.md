@@ -2977,3 +2977,58 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
   - A descrição da página ainda cita "Rio de Janeiro em novembro": proposta enviada ao Montinho.
 - ❌ Preço do Hyrox: o site do Hyrox Brasil (hyroxbrazil.com) não abre neste ambiente, e a página global da prova não traz preço. Fica na pauta.
 - Os outros 4 itens seguem travados por falta de fonte: academia mais cara, diária Gaviões/Bluefit, pesagem IBJJF e sopa.
+
+## 2026-12-22 — Revisão de `proteina-para-quem-usa-mounjaro`
+
+**Escolha:** a fila de revisões está vazia. O artigo saiu do Search Console (28 dias): 4.280 impressões, 12 cliques, CTR 0,28%, posição 11,9, sem pesquisa anterior.
+
+**Pesquisa:** SerpApi, celular, São Paulo: "proteína para quem usa mounjaro" (página + autocompletar = 2 buscas). Evidência: `docs/seo/serp/proteina-para-quem-usa-mounjaro-2026-12-22.json`.
+
+**Formato e concorrência:** sem visão de IA e sem ferramenta no topo. Os orgânicos são fracos:
+- Facebook (1º);
+- três posts do Instagram;
+- o blog do Instituto AlphaPró;
+- duas lojas (Indcaps e Growth);
+- uma farmácia (Nissei);
+- um vídeo do YouTube.
+
+É uma busca com prioridade na pauta. O artigo não aparece entre os 9.
+
+**Autocompletar:**
+- ✅ "melhor proteína", "proteína boa" e "fontes de proteína": seção nova com tabela da TACO.
+- ✅ "quanto de proteína", "meta de proteína", "cálculo de proteína" e "quantidade diária": faixa da ISSN 2017 e link para a calculadora de proteína.
+- ✅ "proteína de soja" e "proteína de soja é bom": FAQ e tabela.
+- ✅ "barra de proteína": FAQ.
+
+**PAA:**
+- ✅ "Qual a melhor proteína para quem toma Mounjaro?": seção e FAQ.
+- ✅ "Qual a meta de proteína para quem toma Mounjaro?": FAQ refeita com fonte.
+- ✅ "Posso usar whey protein enquanto tomo Mounjaro?": já estava.
+- ❌ "Qual é o cardápio recomendado para quem toma tirzepatida?": cardápio é dieta; o texto diz que é trabalho do nutricionista.
+
+**Outras pesquisas:**
+- ✅ "melhor proteína para quem toma Mounjaro".
+- ✅ whey e creatina para quem toma Mounjaro: links para os artigos que já existem.
+- ❌ "cardápio para quem toma Mounjaro" e "melhores carboidratos para quem toma Mounjaro": dieta.
+- ❌ whey isolado, hidrolisado e "qual melhor whey para emagrecer": já cobertos em `whey-concentrado-vs-isolado-vs-hidrolisado`, `whey-protein-para-quem-usa-mounjaro` e `whey-protein-engorda`; ranking de marca não cabe.
+
+**O que mudou no texto** (`updatedAt` 22/12):
+- Seções novas: "Qual a melhor proteína para quem toma Mounjaro?" (tabela da TACO) e "Não se compare".
+- 4 FAQs novas: melhor proteína, soja, como calcular, barra.
+- Lista de referências, que o artigo não tinha.
+- Correções de fonte:
+  - "até 30-40% da perda é músculo" virou "cerca de 25% do peso perdido foi massa magra" (SURMOUNT-1, Look 2025);
+  - "1,6 g/kg maximizam a síntese, no British Journal of Nutrition" virou "o ganho de massa magra parou de subir perto de 1,6 g/kg" (Morton 2018, British Journal of Sports Medicine);
+  - "muitos especialistas recomendam 2 g/kg ou mais" virou a faixa da ISSN 2017, 1,4 a 2,0 g/kg;
+  - "até 2,2 g/kg é seguro" virou Devries 2018 (sem diferença na função renal em adultos sem doença renal);
+  - o FAQ do schema dizia "1,6 a 2,2 g pela ISSN" e passou para 1,4 a 2,0.
+- O consenso de GLP-1 (Mozaffarian 2025) entrou só como referência: o resumo dele não traz g/kg.
+
+**Ficou de fora:** nada vale artigo novo. Cardápio e carboidrato não cabem (o Montinho não passa dieta). Whey, creatina e tipos de whey já têm artigo. Ranking de marca não cabe.
+
+**Viram seção (2 por dia):** nenhum aplicado. Os 5 itens que sobram seguem sem fonte acessível daqui:
+- academia mais cara;
+- diária da Gaviões e da Bluefit;
+- pesagem da IBJJF (ibjjf.com não abre);
+- preço do Hyrox (hyroxbrazil.com não abre);
+- sopa de macarrão.
