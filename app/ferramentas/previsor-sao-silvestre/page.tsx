@@ -65,7 +65,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Qual o tempo do vencedor da São Silvestre?",
-    answer: "Na 100ª edição, em 2025, o etíope Muse Gizachew venceu em 44min28s, e a tanzaniana Sisilia Panga, em 51min08s. Para o pelotão geral, o tempo típico fica entre 1h10 e 2h.",
+    answer: "Na 100ª edição, em 2025, o etíope Muse Gizachew venceu em 44min28s, e a tanzaniana Sisilia Panga, em 51min08s. Para o pelotão geral, o tempo depende do nível de cada um; a tabela abaixo mostra o pace que cada tempo final exige.",
   },
   {
     question: "Qual o tempo limite da São Silvestre?",
@@ -89,7 +89,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Dá tempo de treinar para a São Silvestre começando agora?",
-    answer: "Para quem já corre 5 km sem parar, sim: três meses bastam para chegar aos 15 km com segurança, subindo o volume aos poucos. Para quem ainda não corre, dá para completar a prova alternando corrida e caminhada — o objetivo do primeiro ano é terminar inteiro, não o tempo.",
+    answer: "Depende de quanto falta e de onde você parte. Quem já corre 5 km sem parar precisa de algumas semanas subindo o volume aos poucos até os 15 km; com pouco tempo, o objetivo é chegar descansado, não aumentar o volume de repente. Para quem ainda não corre, dá para completar a prova alternando corrida e caminhada — o objetivo do primeiro ano é terminar inteiro, não o tempo.",
   },
   {
     question: "A subida da Brigadeiro atrasa muito?",
@@ -155,7 +155,7 @@ export default function PrevisorSaoSilvestrePage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Tempo médio e pace na São Silvestre</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
-              A maior parte do pelotão geral termina os 15 km entre 1h10 e 2h. O pace médio que cada tempo exige:
+              O pace médio que cada tempo final exige nos 15 km:
             </p>
             <table className="w-full text-sm mb-4">
               <caption className="sr-only">Tempo final na São Silvestre e pace médio por quilômetro</caption>
@@ -172,7 +172,7 @@ export default function PrevisorSaoSilvestrePage() {
               <li><strong className="text-white">Tempo limite:</strong> 3 horas contadas a partir das 9h50 (a prova fecha às 12h50), para todos os pelotões, pelo regulamento de 2026.</li>
             </ul>
             <p className="text-gray-400 text-sm mt-3">
-              Fontes: regulamento oficial da 100ª São Silvestre; Gazeta Esportiva e Wikipédia (recorde); CNN Brasil e Olympics.com (2025).
+              Fontes: regulamento oficial da 101ª São Silvestre (2026); Gazeta Esportiva e Wikipédia (recorde); CNN Brasil e Olympics.com (2025).
               Ruas e trechos no <Link href="/blog/percurso-sao-silvestre" className={ln}>percurso da São Silvestre</Link>.
             </p>
           </div>
@@ -182,7 +182,7 @@ export default function PrevisorSaoSilvestrePage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               A base é a fórmula de Peter Riegel, publicada em 1981 e usada até hoje pelas calculadoras de prova: o tempo
               previsto é o tempo conhecido multiplicado pela razão das distâncias elevada a {EXPOENTE_RIEGEL.toLocaleString("pt-BR")}.
-              Ela acerta melhor entre 5 km e a meia maratona — exatamente onde os 15 km estão.
+              Riegel a validou para provas de cerca de 3,5 a 230 minutos de duração, faixa em que cabem os 15 km de quase todo mundo.
             </p>
             <p className="text-gray-300 leading-relaxed">
               A São Silvestre não é plana: a subida da Avenida Brigadeiro Luís Antônio vem na reta final, e a largada do

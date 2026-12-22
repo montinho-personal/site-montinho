@@ -53,8 +53,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 42 | `/ferramentas/calculadora-tmb-tdee` | 179 | 2 | 20/12/2026 | Contas certas (8 casos da nutricionista e 7 do QA, Mifflin 1990 conferido). 10 correções: "TMB × fator" da tela não fechando com o gasto (39% das combinações) agora com nota, "passa de 800 kcal" falso para muita gente, trabalho sentado como "moderadamente ativo", "metade e metade" (264 e 234), "isso significa comer", menor de 14 com "informe sua idade", mensagens sem a faixa, resultado abaixo da dobra no celular, aria-live, teste de schema velho. Pendente: fonte dos fatores de atividade e da Katch-McArdle, trilha "O caminho da dieta" e FitChef. |
 | 43 | `/ferramentas/calculadora-volume-treino` | 153 | 0 | 21/12/2026 | Contas certas: 6 casos do fisiologista e 8 do QA, recontados à mão (diretas, 0,5 por indireta, aquecimento fora, limites 4/5, 9/10, 14/15 e 19/20). 9 correções: "3,5" e "2,5" séries viravam 35 e 25 (agora 3 e 2, com teto de 99); treino salvo corrompido derrubava a calculadora a cada visita; valor fracionado caía no buraco entre faixas (9,5 virava "muito baixo"); dois blocos no mesmo dia contavam 2 sessões; séries de modelo podiam trocar de exercício; aria-live na área toda; card só com indiretas mostrava "muito baixo"; FAQ falava em "faixas por nível" que não existem; cortes de 15 e 20 apresentados como literatura (agora: convenção da ferramenta) e Pelland 2026 citado para o 0,5. Teste de schema desatualizado corrigido. Glúteo como direto no leg press e no stiff: proposta. |
 | 44 | `/ferramentas/monte-seu-cardapio` | 126 | 6 | 21/12/2026 | Contas certas: 8 configurações do QA (totais = soma dos itens, ao grama) e 6 cardápios da nutricionista conferidos na TACO (1 a 2%). 10 correções: alimento salvo que a restrição nova proíbe esvaziava refeições (vegetariano sem lactose e ovo com whey marcado: 283 kcal no dia); lista de compras em peso cozido sem aviso e bebida em "un" (14 copos viravam 14 caixas, agora 2,5 L); formulário aceitava 8.000 kcal e o motor só chega a 5.000; quadro de troca dizia 5% e a página 8%; "tudo da TACO" quando tilápia, macarrão e outros não estão nela; aveia liberada para quem evita glúten; aria-live no cardápio inteiro; botões −/+ de 36 px no celular; "Por que montei seu cardápio" e "prefiro não gerar" em primeira pessoa; o ajuste de comida no CTA (agora "com o nutricionista; o treino é comigo"). Ritmo de 0,5% a 1% por semana ganhou fonte (Helms 2014) e a conta 0,45 kg. Propostas: proteína por peso ajustado em peso alto, nome "com o Montinho" e "FitChef". |
-| 45 | `/ferramentas/calculadora-percentual-de-gordura` | 97 | 2 |  |  |
-| 46 | `/ferramentas/previsor-sao-silvestre` | 95 | 0 |  |  |
+| 45 | `/ferramentas/calculadora-percentual-de-gordura` | 97 | 2 | 22/12/2026 | Contas certas: 17 casos refeitos à mão pelo avaliador (Marinha em cm, Jackson e Pollock 3 e 7 dobras, Siri) batem com o motor a menos de 0,02 ponto; 9 casos do QA na tela. 11 correções: número mostrado e faixa desencontrados no limite (20,04% aparecia "20,0" e "acima da faixa"); gordura + massa magra somando 0,1 kg a mais que o peso; soma de 7 dobras acima do vértice da equação dava MENOS gordura (homem, 80 anos: soma 560 = 36,3%); peso "abc" ignorado sem aviso; "1e2" e "0x10" aceitos como número; cintura menor que o pescoço com mensagem genérica; erro velho ao trocar de sexo; resultado escondido sob o cabeçalho no celular; aria-live na área toda; "até 5%" quando o motor usa "abaixo de"; afirmações sem fonte ("erro de 3 a 4 pontos", "dobras mais precisas", "exige controle contínuo", "traz ganho de saúde"). Siri entrou nas referências. Teste novo: scripts/percentual-gordura-test.ts. Faixas sem fonte: proposta (a mesma da composição, de 17/12). |
+| 46 | `/ferramentas/previsor-sao-silvestre` | 95 | 0 | 22/12/2026 | Contas certas: 6 casos do fisiologista e 17 do QA (Riegel com expoente 1,06 e margem de 2% a 6%) iguais à tela, ao segundo. 10 correções: "25,5" lido como 25:05 (agora 25:30); previsão acima das 3 h do limite sem aviso; 5 km em 12:30 (mais rápido que o recorde) aceito; "faltam 1 semanas"; cenários de melhora de 3% e 6% a 9 dias da prova (agora só "manter" com menos de 3 semanas); "nos meia maratona"; erro velho ao trocar de distância; resultado sem rolar até a vista e sem aria-live; fonte do tempo limite apontando o regulamento de 2025; afirmações sem fonte ("pelotão geral entre 1h10 e 2h", "três meses bastam", "acerta melhor entre 5 km e a meia", agora "Riegel a validou de 3,5 a 230 minutos"). Testes novos em scripts/sao-silvestre-test.ts. |
 | 47 | `/ferramentas/teste-de-cooper` | 95 | 0 |  |  |
 | 48 | `/ferramentas/simulador-fim-de-semana` | 62 | 0 |  |  |
 | 49 | `/ferramentas/comparador-whey-protein` | 53 | 0 |  |  |
@@ -75,6 +75,41 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 22/12/2026: Calculadora de Percentual de Gordura e Previsor da São Silvestre
+
+Especialistas: QA no navegador (computador e iPhone 13), avaliador físico (gordura) e fisiologista do exercício (São Silvestre), sem ver o código, e revisor de código para cada uma. O avaliador não conseguiu usar a página no ar (a Vercel mostrou a verificação de robô ao Chromium deste ambiente); os valores dele foram comparados com o motor e com a tela local.
+
+**Percentual de gordura.** Marinha dos EUA em cm (Hodgdon e Beckett 1984, versão métrica), Jackson e Pollock (1978 e 1980) e Siri (1961).
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| Marinha H 178/38/88 | 18,70% | 18,70% (motor) |
+| Marinha M 160/36/105/125 | 54,03% (constantes métricas) | 54,03% |
+| JP3 H Σ60, 30 anos | 17,95% | 17,95% |
+| JP7 M Σ150, 40 anos | 28,72% | 28,72% |
+| Marinha H 178/38/86, 80 kg (tela) | 17,2%, 13,8 + 66,2 kg | igual |
+| 20,04% na faixa | "20,0%" e "aceitável" | "acima da faixa" (corrigido) |
+| 7 dobras H, 80 anos, soma 560 | recusar | 36,3% (corrigido: recusa acima de 395 mm) |
+
+**São Silvestre.** T15 = T × (15/D)^1,06, mais 2% a 6% de margem.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 5 km 25:00 | 1:21:43 a 1:24:55, 5:27 a 5:40/km | igual |
+| 10 km 50:00 | 1:18:23 a 1:21:27 | igual |
+| 10 km 40:00 | 1:02:42 a 1:05:10 | igual |
+| Meia 1:45:00 | 1:14:36 a 1:17:32 | igual |
+| 5 km 35:00 | 1:54:24 a 1:58:53 | igual |
+| 5 km "25,5" | 25:30, 1:23:21 a 1:26:37 | 25:05 (corrigido) |
+| 5 km 60:00 | aviso de limite de 3 h | sem aviso (corrigido) |
+
+Conferência no navegador local: as duas páginas passaram no computador e no celular, sem erro de JavaScript.
+
+**Para o Montinho decidir:**
+- Gordura: as faixas (homem 5/10/15/20, mulher 12/18/23/28) não seguem a tabela do ACE nem Gallagher 2000. É a mesma proposta da composição corporal, de 17/12.
+- São Silvestre: o fisiologista acha que o artigo de 1981 de Riegel ajusta um expoente entre 1,07 e 1,08 para recordes masculinos, e que 1,06 é o valor arredondado usado nas calculadoras. Ele não conseguiu abrir o artigo. Trocar o expoente seria mudança de fórmula.
+- Observação técnica: a Vercel passou a mostrar a verificação de robô ao navegador automático deste ambiente depois de várias visitas seguidas. O Google e o Bing passam (são robôs verificados), mas convém olhar se o modo de desafio está ligado no painel da Vercel.
 
 ### 21/12/2026: Calculadora de Volume de Treino e Monte seu Cardápio
 
