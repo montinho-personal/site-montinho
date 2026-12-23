@@ -182,6 +182,7 @@ que ficou de fora.
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`uva-passa-engorda`~~ revisado em 10/12 (fila vazia; escolhido pelo Search Console: 4.980 impressões, 1 clique, posição 10,1; sem pesquisa anterior).
+- ~~`treino-de-hyrox`~~ revisado em 23/12 (fila vazia; escolhido pelo Search Console: 4.294 impressões, 45 cliques, posição 16,1; sem pesquisa anterior).
 - ~~`proteina-para-quem-usa-mounjaro`~~ revisado em 22/12 (fila vazia; escolhido pelo Search Console: 4.280 impressões, 12 cliques, CTR 0,28%, posição 11,9; sem pesquisa anterior).
 - ~~`eliptico-emagrece`~~ revisado em 21/12 (fila vazia; escolhido pelo Search Console: 3.337 impressões, 13 cliques, posição 13,9; sem pesquisa anterior).
 - ~~`estacoes-do-hyrox`~~ revisado em 20/12 (fila vazia; escolhido pelo Search Console: 4.311 impressões, 11 cliques, posição 9,7; sem pesquisa anterior).
