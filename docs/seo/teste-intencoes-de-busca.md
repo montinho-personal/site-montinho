@@ -3039,3 +3039,13 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 - A descrição continua a mesma; a proposta nova espera aprovação.
 - Linha de base do GSC (28 dias até 22/12): 4.081 impressões, 11 cliques, CTR 0,27%, posição 12,1.
 - Medir em 20/01/2027: se o clique não subir, voltar o título.
+
+## 2026-12-23 — Segunda conferência de `academia-abre-no-natal-e-ano-novo-2026`
+
+- **Smart Fit:** páginas oficiais das 5 unidades de Barueri e Alphaville (Sodimac Alphaville, Carrefour Hiper Tamboré, Av. Zélia, Barueri Centro, Parque Shopping Barueri) consultadas em 23/12.
+  - Nenhuma traz horário especial para 24, 25 e 31/12 ou 1º/1.
+  - O horário de feriado é o mesmo de 08/12: 8h às 17h nas três primeiras e 8h às 14h nas duas últimas.
+- **Bluefit, Bodytech e Bio Ritmo:** os sites não mencionam Natal, Ano Novo nem horário especial.
+- **Mudou no texto** (`updatedAt` 23/12):
+  - o aviso do topo e as FAQs do Natal agora dizem "a rede não publicou horário especial até 23/12; vale o horário de feriado da unidade";
+  - a tabela segue com "aguardando a rede divulgar".

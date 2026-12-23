@@ -55,6 +55,7 @@ export const FIM_DE_ANO_POSTS: BlogPost[] = [
       "Horário de feriado de cada unidade da Smart Fit em Barueri e Alphaville, o que muda em 24, 25 e 31 de dezembro e 1º de janeiro, e como confirmar antes de sair de casa.",
     category: "Academias",
     date: "2026-12-08",
+    updatedAt: "2026-12-23",
     readTime: "5 min",
     author: "Montinho",
     tags: ["academia", "natal", "ano novo", "feriado", "Barueri", "Alphaville", "Smart Fit"],
@@ -62,12 +63,12 @@ export const FIM_DE_ANO_POSTS: BlogPost[] = [
       {
         question: "A academia abre no Natal?",
         answer:
-          "As grandes redes costumam abrir nos feriados com horário reduzido, mas Natal e Ano Novo podem ter horário especial. Em 08/12/2026, as unidades da Smart Fit em Barueri mostravam horário de feriado das 8h às 14h ou das 8h às 17h, conforme a unidade, e ainda não tinham publicado horário especial para 25/12. Esta página será atualizada quando sair.",
+          "As grandes redes costumam abrir nos feriados com horário reduzido, mas Natal e Ano Novo podem ter horário especial. Em 23/12/2026, as unidades da Smart Fit em Barueri mostravam horário de feriado das 8h às 14h ou das 8h às 17h, conforme a unidade, e a rede não tinha publicado horário especial para 25/12. Sem aviso da rede, vale o horário de feriado da unidade.",
       },
       {
         question: "A Smart Fit fecha no Natal?",
         answer:
-          "Até 08/12/2026, a rede não tinha publicado horário especial para o Natal de 2026 nas páginas das unidades de Barueri, que mostravam o horário de feriado comum. Confira no app ou na página da unidade antes de ir; esta página será atualizada quando a rede divulgar.",
+          "Até 23/12/2026, a rede não tinha publicado horário especial para o Natal de 2026 nas páginas das unidades de Barueri, que mostravam o horário de feriado comum. Sem aviso da rede, vale esse horário de feriado; confira no app ou na página da unidade antes de ir.",
       },
       {
         question: "A academia abre dia 24 e dia 31 de dezembro?",
@@ -91,10 +92,10 @@ export const FIM_DE_ANO_POSTS: BlogPost[] = [
       },
     ],
     content: `${CAPA("academia-abre-no-natal-e-ano-novo-2026", "Academia no Natal e no Ano Novo 2026, horários em Barueri", T_ACAD)}
-<p><strong>Resposta curta:</strong> as unidades da Smart Fit em Barueri e Alphaville abrem nos feriados, das <strong>8h às 14h ou das 8h às 17h</strong>, conforme a unidade (página oficial de cada uma, consultada em 08/12/2026). Até essa data, a rede ainda não tinha publicado horário especial para o <strong>Natal (25/12)</strong> e o <strong>Ano Novo (1º/1)</strong> de 2026. <strong>Esta página será atualizada assim que as redes divulgarem.</strong></p>
+<p><strong>Resposta curta:</strong> as unidades da Smart Fit em Barueri e Alphaville abrem nos feriados, das <strong>8h às 14h ou das 8h às 17h</strong>, conforme a unidade (página oficial de cada uma, consultada em 08/12 e de novo em 23/12/2026). <strong>A rede não publicou horário especial para o Natal (25/12) e o Ano Novo (1º/1) até 23/12; vale o horário de feriado da unidade.</strong> Bluefit, Bodytech e Bio Ritmo também não publicaram horário especial nos sites.</p>
 
 <h2>Horário de feriado das unidades em Barueri e Alphaville</h2>
-<p>Horário que cada unidade mostra no site oficial da Smart Fit para feriados (consulta em 08/12/2026):</p>
+<p>Horário que cada unidade mostra no site oficial da Smart Fit para feriados (consultas em 08/12 e 23/12/2026; o horário de feriado não mudou):</p>
 <table>
 <thead><tr><th>Unidade</th><th>Feriado</th><th>Natal e Ano Novo 2026</th></tr></thead>
 <tbody>
@@ -137,7 +138,7 @@ export const FIM_DE_ANO_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li>Smart Fit, páginas oficiais das unidades ${a(sf("sodimac-alphaville"), "Sodimac Alphaville")}, ${a(sf("carrefour-hiper-tambore"), "Carrefour Hiper Tamboré")}, ${a(sf("barueri-av-zelia"), "Barueri - Av. Zélia")}, ${a(sf("barueri-centro"), "Barueri Centro")} e ${a(sf("parque-shopping-barueri"), "Parque Shopping Barueri")}, consultadas em 08/12/2026.</li>
+<li>Smart Fit, páginas oficiais das unidades ${a(sf("sodimac-alphaville"), "Sodimac Alphaville")}, ${a(sf("carrefour-hiper-tambore"), "Carrefour Hiper Tamboré")}, ${a(sf("barueri-av-zelia"), "Barueri - Av. Zélia")}, ${a(sf("barueri-centro"), "Barueri Centro")} e ${a(sf("parque-shopping-barueri"), "Parque Shopping Barueri")}, consultadas em 08/12 e 23/12/2026.</li>
 </ul>
 `,
   },
