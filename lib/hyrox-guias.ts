@@ -33,7 +33,7 @@ export const HYROX_GUIAS_POSTS: BlogPost[] = [
       "Um treino de Hyrox junta corrida, força e corrida cansada na mesma semana. A planilha de 8 semanas, os WODs que mais se parecem com a prova e como adaptar na academia comum.",
     category: "Treinamento",
     date: "2026-10-23",
-    updatedAt: "2026-10-30",
+    updatedAt: "2026-12-23",
     readTime: "9 min",
     author: "Montinho",
     tags: ["treino de hyrox", "planilha hyrox", "hyrox workout", "wod hyrox", "treino hyrox iniciante", "hyrox na academia"],
@@ -52,6 +52,9 @@ export const HYROX_GUIAS_POSTS: BlogPost[] = [
       { question: "Quais são os 8 exercícios do Hyrox?", answer: "Na ordem da prova: SkiErg (1.000 m), sled push (50 m), sled pull (50 m), burpee broad jump (80 m), remo (1.000 m), farmers carry (200 m), sandbag lunges (100 m) e wall balls (100 repetições). Antes de cada um, 1 km de corrida. Os pesos de cada categoria estão no artigo sobre as estações do Hyrox." },
       { question: "Qual a diferença entre Hyrox e CrossFit?", answer: "O Hyrox é uma prova fixa, igual no mundo todo: 8 km de corrida e 8 estações. O CrossFit é um método de treino que muda todo dia e inclui movimentos técnicos, como levantamento olímpico e ginástica. A comparação completa está no artigo Hyrox vs CrossFit." },
       { question: "Onde fazer treino de Hyrox perto de mim?", answer: "Num box ou Training Club com aula de Hyrox, ou na academia que você já frequenta, com as estações adaptadas. Para Alphaville, Barueri, Santana de Parnaíba e Aldeia da Serra, os lugares estão nos guias de onde treinar Hyrox de cada cidade; para conferir se o lugar é credenciado, use o buscador oficial de Training Clubs." },
+      { question: "Para que serve o treino de Hyrox?", answer: "Para preparar a prova e, mesmo sem competir, para treinar ao mesmo tempo corrida, força e resistência: o circuito de 1 km de corrida e uma estação obriga a correr cansado, que é o que o dia a dia de quem treina pouco não cobra. Quem treina só para ter condicionamento pode usar o mesmo formato com cargas menores." },
+      { question: "Como é o treino de Hyrox em dupla?", answer: "Na prova em dupla, os dois correm juntos os 8 km e dividem o trabalho das estações como quiserem. No treino, vale praticar as trocas e combinar quem faz cada parte, além do mesmo bloco de corrida cansada. As regras e a divisão estão em Hyrox em dupla." },
+      { question: "Existe treino de Hyrox adaptado?", answer: "Existe. O regulamento oficial do Hyrox tem uma categoria adaptativa, para atletas com deficiência, com regras próprias. Para quem tem dor ou lesão, o treino é adaptado trocando o movimento ou reduzindo a carga e a distância, com liberação do médico ou do fisioterapeuta quando for o caso." },
       { question: "Simulado de Hyrox: quando fazer?", answer: "Um meio simulado (4 km + 4 estações) por volta da sexta semana e um simulado completo em ritmo controlado duas semanas antes da prova. Na última semana, não; ali o objetivo é chegar descansado." },
     ],
     content: `<img src="/blog-images/treino-de-hyrox-capa.webp" alt="Capa: Treino de Hyrox, planilha de 8 semanas e como começar. Ilustração de um atleta lançando a bola no wall ball, com ícones de corrida, força e 8 semanas" title="Treino de Hyrox: Planilha de 8 Semanas, WOD e Como Começar — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;"/>
@@ -159,6 +162,12 @@ export const HYROX_GUIAS_POSTS: BlogPost[] = [
 <h2>O erro mais comum: treinar as partes separadas</h2>
 <p>Quem vem da corrida treina 10 km e chega no trenó sem perna. Quem vem da musculação empurra o trenó bem e anda na quinta corrida. O treino que corrige os dois é o mesmo: <strong>correr logo depois da estação</strong>, toda semana. É o dia da planilha que não pode sair.</p>
 
+<h2>Treino de Hyrox em dupla</h2>
+<p>Na prova em dupla, os dois atletas correm juntos os 8 km e dividem as estações como preferirem, pelo regulamento oficial. No treino, o bloco principal continua sendo a corrida cansada, com duas diferenças: praticar a troca entre os dois sem perder tempo e decidir antes quem faz cada parte de cada estação. A divisão de cada estação e as categorias estão em <a href="/blog/hyrox-em-dupla">Hyrox em dupla</a>.</p>
+
+<h2>Não se compare</h2>
+<p>O tempo do colega de box ou do vídeo de quem terminou a prova em 1 hora não diz nada sobre o seu treino. Cada um tem a própria genética, rotina e história, com altos e baixos. O que funciona é achar um jeito de treinar que dê para seguir semana após semana, com aderência e progressão: correr um pouco melhor cansado do que no mês passado. Para ter uma referência só sua, use a <a href="/ferramentas/calculadora-tempo-hyrox">calculadora de tempo do Hyrox</a>.</p>
+
 <h2>Preparação com acompanhamento</h2>
 <p>A planilha é igual para todo mundo; a semana de cada um não é. Quando você falta no dia da corrida cansada, quando a carga do agachamento para de subir ou quando o ritmo de prova sai mais lento que o planejado, alguém precisa decidir o que muda. Eu monto a <a href="/preparacao-para-hyrox">preparação para o Hyrox</a> e ajusto conforme o que acontece em cada treino, na <a href="/consultoria-online">consultoria online</a> ou presencialmente nos locais de <a href="/onde-atendo">onde atendo</a>.</p>
 
@@ -179,6 +188,7 @@ export const HYROX_GUIAS_POSTS: BlogPost[] = [
 <h2>Fontes</h2>
 <ul>
 ${FONTE_FORMATO}
+${FONTE_REGRAS}
 </ul>`,
   },
 

@@ -3049,3 +3049,44 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 - **Mudou no texto** (`updatedAt` 23/12):
   - o aviso do topo e as FAQs do Natal agora dizem "a rede não publicou horário especial até 23/12; vale o horário de feriado da unidade";
   - a tabela segue com "aguardando a rede divulgar".
+
+## 2026-12-23 — Revisão de `treino-de-hyrox`
+
+**Escolha:** a fila de revisões está vazia. O artigo saiu do Search Console (28 dias): 4.294 impressões, 45 cliques, posição 16,1, sem pesquisa anterior.
+
+**Pesquisa:** SerpApi, celular, São Paulo: "treino de hyrox". Foram 3 chamadas: página, autocompletar e a visão de IA em duas etapas. Evidência: `docs/seo/serp/treino-de-hyrox-2026-12-23.json`.
+
+**Formato e concorrência:**
+- Página com painel de conhecimento, vídeos e vídeos curtos; só 5 orgânicos (Casa do Fitness, HugoCross, Bluefit, ge, M1 Fitness).
+- O texto sozinho disputa espaço com os vídeos.
+- O artigo não aparece entre os 5.
+
+**Autocompletar:**
+- ✅ na academia, em casa, para fazer em casa, completo, iniciante: seções já existentes.
+- ✅ em dupla: seção e FAQ novas, com link para `hyrox-em-dupla`.
+- ✅ adaptado: FAQ nova (categoria adaptativa do regulamento oficial e adaptação por dor ou lesão).
+- ✅ serve para que: FAQ nova.
+- ✅ perto de mim: FAQ já existente, com os guias da região.
+- ❌ cidades de fora da região (RJ, João Pessoa, Fortaleza, BH, Manaus, Santo André): não cabe; o site cobre Alphaville e região.
+
+**PAA:** ✅ todas já respondidas no texto ou no FAQ: como montar, os 8 exercícios, o que é, quais os exercícios.
+
+**Outras pesquisas:**
+- ✅ wod, iniciante, perto de mim, na academia, completo, em casa, onde treinar: já cobertos.
+- ✅ aula de Hyrox, como funciona, "é crossfit", Hyrox vs CrossFit: FAQ e links para `hyrox-o-que-e` e `hyrox-vs-crossfit`.
+- ❌ "Hyrox tradução": não cabe.
+
+**Visão de IA:**
+- Abre com "8 blocos de 1 km de corrida alternados com 8 exercícios".
+- Depois lista as estações, uma semana-modelo de 2 a 3 dias de força e 2 a 3 de corrida, um treino híbrido pronto e cuidados.
+- Cita YouTube, Rope Store, Bluefit, HugoCross, ge e Centauro; não cita o site.
+- O artigo já responde do mesmo jeito: resposta direta, planilha de 8 semanas e treino completo.
+
+**O que mudou no texto** (`updatedAt` 23/12):
+- Seções novas: "Treino de Hyrox em dupla" e "Não se compare", com link para a calculadora de tempo.
+- 3 FAQs novas: para que serve, em dupla, adaptado.
+- O regulamento oficial entrou nas fontes.
+
+**Ficou de fora:** nada vale artigo novo. As cidades de fora da região e "tradução" não cabem. Dupla, CrossFit e "o que é" já têm artigo próprio.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 5 itens que sobram seguem sem fonte acessível daqui.

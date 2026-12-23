@@ -1,0 +1,151 @@
+{
+  "busca": "treino de hyrox",
+  "data": "2026-12-23",
+  "aparelho": "mobile",
+  "local": "Sao Paulo,State of Sao Paulo,Brazil",
+  "autocompletar": [
+    "treino de hyrox na academia",
+    "treino de hyrox perto de mim",
+    "treino de hyrox em casa",
+    "treino de hyrox rj",
+    "treino de hyrox completo",
+    "treino de hyrox em joao pessoa",
+    "treino de hyrox iniciante",
+    "treino de hyrox em fortaleza",
+    "treino de hyrox para fazer em casa",
+    "treino de hyrox bh",
+    "treino de hyrox adaptado",
+    "treino de hyrox serve para que",
+    "treino de hyrox em dupla",
+    "treino de hyrox em manaus",
+    "treino de hyrox em santo andre"
+  ],
+  "perguntas": [
+    "Como montar um treino de HYROX?",
+    "Quais são os 8 exercícios do HYROX?",
+    "O que é treino de HYROX?",
+    "Quais são os exercícios do HYROX?"
+  ],
+  "outras_pesquisas": [
+    "Treino Hyrox wod",
+    "Treino hyrox iniciante",
+    "Treino de HYROX perto de mim",
+    "Treino de hyrox na academia",
+    "Hyrox treino completo",
+    "Treino hyrox em casa",
+    "HYROX onde treinar",
+    "Aula de hyrox",
+    "Hyrox como funciona",
+    "Hyrox tradução",
+    "Hyrox é crossfit",
+    "Hyrox vs CrossFit"
+  ],
+  "visao_de_ia": {
+    "texto": [
+      "Um treino de Hyrox mistura corrida de resistência com estações funcionais de força, seguindo o formato da prova oficial: [Início do texto destacado] 8 blocos de 1 km de corrida alternados com 8 exercícios [Fim do texto destacado] (em São Paulo, há academias filiadas e opções como a Bluefit — ex.: unidade Maria Antonia —, com mensalidades que costumam variar de R$ 200 a R$ 600 conforme o espaço). Para detalhes das estações, confira o guia de treino de Hyrox para iniciantes.",
+      "As 8 estações da prova (para orientar o treino)",
+      [
+        "SkiErg (1.000 m)",
+        "Sled Push (50 m — empurrar trenó)",
+        "Sled Pull (50 m — puxar trenó)",
+        "Burpee Broad Jump (80 m)",
+        "Rowing / Remo (1.000 m)",
+        "Farmers Carry (200 m — carregar kettlebells)",
+        "Sandbag Lunges (100 m — avanços com saco de areia)",
+        "Wall Balls (100 repetições)"
+      ],
+      "Estrutura semanal base (iniciantes / intermediários)",
+      "Um ciclo de 8 a 12 semanas costuma equilibrar 2–3 dias de força, 2–3 de corrida, 1–2 sessões híbridas e 1 descanso/recuperação:",
+      [
+        "Seg — Força base: Agachamento, levantamento terra, remada e desenvolvimento (ex.: 3–4 séries × 6–10 reps, RPE 7–8, descanso 90–120 s).",
+        "Ter — Corrida leve: 30–45 min em ritmo conversável (RPE 5–6).",
+        "Qua — Técnica de estações: 3–4 estações + ergômetros em volume reduzido, priorizando postura (ex.: 3 rounds, descanso 60–90 s).",
+        "Qui — Recuperação ativa: Caminhada leve e mobilidade.",
+        "Sex — Força + pegada: Afundo, puxada e farmers carry (3–4 séries × 8–12 reps ou 30–60 m, RPE 7–8).",
+        "Sáb — Simulado híbrido (WOD): 3–5 rounds de 600 m–1 km de corrida + 1 estação, descanso curto só nas transições.",
+        "Dom — Descanso."
+      ],
+      "Treino híbrido pronto (para testar hoje)",
+      [
+        "Aquecimento (8–10 min): 5 min trote leve + mobilidade de tornozelos, quadril e ombros.",
+        "Bloco principal (4 rounds, ~35–45 min):"
+      ],
+      "Cuidados rápidos para não estourar",
+      [
+        "Ritmo e técnica: Comece a corrida abaixo do que acha que aguenta; se a lombar, joelhos ou ombros perderem o alinhamento, corte carga ou pausa antes de ir à falha.",
+        "Sinais de alerta: Dor aguda em articulação, formigamento/irradiação ou tontura pedem pausa e avaliação médica — não force o volume.",
+        "Logística: Use tênis com equilíbrio entre estabilidade e amortecimento (evite solado mole demais nos avanços) e teste hidratação/luvas nos treinos longos."
+      ],
+      "Veja como a aula funciona na prática e para quem ela costuma fazer sentido:",
+      "Se você quiser ajustar o treino ao seu momento, me diga:",
+      [
+        "Seu objetivo (só condicionamento ou preparação para prova e em quantas semanas)",
+        "Equipamentos disponíveis (academia completa, só corrida/peso livre ou box filiado)",
+        "Frequência semanal e algum ponto de atenção físico"
+      ],
+      "Com isso eu monto a progressão de cargas e volumes (com lógica de sobrecarga e deload) e, se quiser, indico academias ou treinos híbridos na região."
+    ],
+    "fontes": [
+      {
+        "fonte": "YouTube",
+        "link": "https://www.youtube.com/shorts/XVyytFfB5UA"
+      },
+      {
+        "fonte": "Rope Store",
+        "link": "https://ropestore.com.br/blogs/news/treino-hyrox-iniciantes-8-estacoes"
+      },
+      {
+        "fonte": "Bluefit",
+        "link": "https://www.bluefit.com.br/blog/hyrox"
+      },
+      {
+        "fonte": "HugoCross",
+        "link": "https://hugocross.com.br/hyrox-tudo-o-que-voce-precisa-saber/"
+      },
+      {
+        "fonte": "ge",
+        "link": "https://ge.globo.com/eu-atleta/treinos/noticia/2025/01/05/hyrox-conheca-tendencia-fitness-que-pode-virar-febre-em-2025-e-desbancar-crossfit.ghtml"
+      },
+      {
+        "fonte": "HugoCross",
+        "link": "https://hugocross.com.br/crossfit/2026/04/15/hyrox-treino-guia-completo-preparacao/"
+      },
+      {
+        "fonte": "Centauro Loja de Esportes",
+        "link": "https://www.centauro.com.br/arena/artigo/esportes/o-que-e-hyrox"
+      }
+    ]
+  },
+  "organicos": [
+    {
+      "posicao": 1,
+      "titulo": "HYROX: O QUE É E PARA QUEM É INDICADA ESTA NOVA MODALIDADE?",
+      "link": "https://blog.casadofitness.com.br/hyrox-o-que-e-para-quem-e-indicada-nova-modalidade/"
+    },
+    {
+      "posicao": 2,
+      "titulo": "HYROX treino: como se preparar e quais exercícios fazer",
+      "link": "https://hugocross.com.br/crossfit/2026/04/15/hyrox-treino-guia-completo-preparacao/"
+    },
+    {
+      "posicao": 3,
+      "titulo": "HYROX",
+      "link": "https://www.bluefit.com.br/blog/hyrox"
+    },
+    {
+      "posicao": 4,
+      "titulo": "Hyrox: o que é e como treinar atividade que pode desbancar crossfit",
+      "link": "https://ge.globo.com/eu-atleta/treinos/noticia/2025/01/05/hyrox-conheca-tendencia-fitness-que-pode-virar-febre-em-2025-e-desbancar-crossfit.ghtml"
+    },
+    {
+      "posicao": 5,
+      "titulo": "Hyrox: o que é? Como funciona e como se preparar? - M1 Fitness",
+      "link": "https://m1fitnessoficial.com.br/hyrox-o-que-e-como-funciona/"
+    }
+  ],
+  "outros_blocos": [
+    "knowledge_graph",
+    "inline_videos",
+    "short_videos"
+  ]
+}
