@@ -55,8 +55,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 44 | `/ferramentas/monte-seu-cardapio` | 126 | 6 | 21/12/2026 | Contas certas: 8 configurações do QA (totais = soma dos itens, ao grama) e 6 cardápios da nutricionista conferidos na TACO (1 a 2%). 10 correções: alimento salvo que a restrição nova proíbe esvaziava refeições (vegetariano sem lactose e ovo com whey marcado: 283 kcal no dia); lista de compras em peso cozido sem aviso e bebida em "un" (14 copos viravam 14 caixas, agora 2,5 L); formulário aceitava 8.000 kcal e o motor só chega a 5.000; quadro de troca dizia 5% e a página 8%; "tudo da TACO" quando tilápia, macarrão e outros não estão nela; aveia liberada para quem evita glúten; aria-live no cardápio inteiro; botões −/+ de 36 px no celular; "Por que montei seu cardápio" e "prefiro não gerar" em primeira pessoa; o ajuste de comida no CTA (agora "com o nutricionista; o treino é comigo"). Ritmo de 0,5% a 1% por semana ganhou fonte (Helms 2014) e a conta 0,45 kg. Propostas: proteína por peso ajustado em peso alto, nome "com o Montinho" e "FitChef". |
 | 45 | `/ferramentas/calculadora-percentual-de-gordura` | 97 | 2 | 22/12/2026 | Contas certas: 17 casos refeitos à mão pelo avaliador (Marinha em cm, Jackson e Pollock 3 e 7 dobras, Siri) batem com o motor a menos de 0,02 ponto; 9 casos do QA na tela. 11 correções: número mostrado e faixa desencontrados no limite (20,04% aparecia "20,0" e "acima da faixa"); gordura + massa magra somando 0,1 kg a mais que o peso; soma de 7 dobras acima do vértice da equação dava MENOS gordura (homem, 80 anos: soma 560 = 36,3%); peso "abc" ignorado sem aviso; "1e2" e "0x10" aceitos como número; cintura menor que o pescoço com mensagem genérica; erro velho ao trocar de sexo; resultado escondido sob o cabeçalho no celular; aria-live na área toda; "até 5%" quando o motor usa "abaixo de"; afirmações sem fonte ("erro de 3 a 4 pontos", "dobras mais precisas", "exige controle contínuo", "traz ganho de saúde"). Siri entrou nas referências. Teste novo: scripts/percentual-gordura-test.ts. Faixas sem fonte: proposta (a mesma da composição, de 17/12). |
 | 46 | `/ferramentas/previsor-sao-silvestre` | 95 | 0 | 22/12/2026 | Contas certas: 6 casos do fisiologista e 17 do QA (Riegel com expoente 1,06 e margem de 2% a 6%) iguais à tela, ao segundo. 10 correções: "25,5" lido como 25:05 (agora 25:30); previsão acima das 3 h do limite sem aviso; 5 km em 12:30 (mais rápido que o recorde) aceito; "faltam 1 semanas"; cenários de melhora de 3% e 6% a 9 dias da prova (agora só "manter" com menos de 3 semanas); "nos meia maratona"; erro velho ao trocar de distância; resultado sem rolar até a vista e sem aria-live; fonte do tempo limite apontando o regulamento de 2025; afirmações sem fonte ("pelotão geral entre 1h10 e 2h", "três meses bastam", "acerta melhor entre 5 km e a meia", agora "Riegel a validou de 3,5 a 230 minutos"). Testes novos em scripts/sao-silvestre-test.ts. |
-| 47 | `/ferramentas/teste-de-cooper` | 95 | 0 |  |  |
-| 48 | `/ferramentas/simulador-fim-de-semana` | 62 | 0 |  |  |
+| 47 | `/ferramentas/teste-de-cooper` | 95 | 0 | 23/12/2026 | Contas certas: 12 casos do fisiologista e 11 do QA (Cooper 1968, (d − 504,9) ÷ 44,73; limites da tabela 2.399/2.400 e 2.800/2.801) iguais à tela. 10 correções: resultado escondido sob o cabeçalho no celular; "1e3" aceito como 1.000 m; "2 400", "2400m" e "2.400,0" recusados; 5.000 m aceito (acima do recorde mundial; teto agora 4.800 m); classe do evento calculada sem arredondar; erro velho na tela ao corrigir o campo; aria-live na área toda; "faltam cerca de 1 metros"; "chegar a média" sem crase; "a mais usada em avaliações físicas" sem fonte. Teste novo: scripts/cooper-test.ts. |
+| 48 | `/ferramentas/simulador-fim-de-semana` | 62 | 0 | 23/12/2026 | Contas certas: 7 cenários da nutricionista e 6 do QA (saldo da semana, parte construída e consumida, % preservado, faixa de ±5%) iguais à tela. 8 correções: a projeção de 4, 8 e 12 semanas ignorava o movimento do fim de semana ("+4 mil passos" mudava o saldo, mas não o peso); bebida no sábado apagava a comida descrita para o dia; exemplo da página dizia 72% para um caso que dá 84%; "uns 4 dias de déficit" aplicado ao total, e não à diferença; "Flexível e planejado" prometia manter a sobremesa; o CTA dizia que a semana "cria resultado" mesmo sem déficit e falava em "ter resultado"; aria-live na área toda; "2e0" lido como 20. Testes novos em scripts/fim-de-semana-test.ts. |
 | 49 | `/ferramentas/comparador-whey-protein` | 53 | 0 |  |  |
 | 50 | `/ferramentas/substituidor-de-exercicios` | 43 | 0 |  |  |
 | 51 | `/ferramentas/comparador-de-exercicios` | 40 | 0 |  |  |
@@ -75,6 +75,42 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 23/12/2026: Teste de Cooper e Simulador do Fim de Semana
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício (Cooper) e nutricionista esportiva (fim de semana), sem ver o código, e revisor de código para cada uma. Parte dos testes rodou numa cópia local idêntica, porque a verificação de robô da Vercel barrou o navegador automático algumas vezes.
+
+**Teste de Cooper.** VO₂ máx = (d − 504,9) ÷ 44,73 (Cooper, JAMA 1968); classes da tabela do Topend Sports.
+
+| Caso | Esperado | Mostrado |
+|---|---|---|
+| 1.600 m, homem 25 | 24,5, abaixo da média, 7:30/km | igual |
+| 2.400 m, homem 25 | 42,4, acima da média | igual |
+| 2.800 m, homem 25 | 51,3, acima da média (falta 1 m) | igual, mas "1 metros" (corrigido) |
+| 2.801 m, homem 25 | 51,3, excelente | igual |
+| 3.200 m, homem 45 | 60,3, excelente, 3:45/km | igual |
+| "1e3" | recusar | 1.000 m, 11,1 (corrigido) |
+| 5.000 m | recusar (acima do recorde) | 100,5 (corrigido: teto de 4.800 m) |
+
+**Simulador do Fim de Semana.** Saldo = soma dos 7 dias; construído = 5 × (dia útil − manutenção); manutenção com faixa de ±5%; projeção de Hall e Forbes.
+
+| Caso (manutenção/útil/sáb/dom) | Esperado | Mostrado |
+|---|---|---|
+| 2.200/1.700/3.100/2.800 | −2.500 / +1.500 / −1.000 / 40% | igual |
+| 2.200/1.700/3.100/1.700 | −2.100, 84% | igual (a página dizia 72%, corrigido) |
+| 2.200/1.700/3.800/3.600 | +500, perto da manutenção | igual |
+| 2.200 todo dia | 0, sem divisão por zero | igual |
+| 2.200/800/6.000/6.000 | +600 | igual |
+| "Muito menos movimento", comendo normal | projeção sobe | 0,0 kg (corrigido) |
+| Refeição livre + 4 cervejas no sábado | comida + bebida | só bebida (corrigido) |
+
+Conferência no navegador local: as duas páginas passaram no computador e no celular, sem erro de JavaScript.
+
+**Para o Montinho decidir:**
+- Cooper: a tabela de classes vem do Topend Sports, um site secundário que não diz de onde tirou as normas. A proposta é achar a fonte primária ou dizer isso na página.
+- Fim de semana: semanas de +500 e +600 kcal aparecem como "perto da manutenção", porque a faixa cruza o zero. A nutricionista sugere "leve superávit". Seria uma mudança de critério.
+- Fim de semana: frases sem fonte, como "a maior parte baixa em dois a cinco dias" e "a compensação tende a puxar o próximo exagero". As calorias das bebidas também não citam TACO nem rótulo. A proposta é tirar as frases ou achar fonte para elas.
+- Fim de semana: "parte consumida" (+2.100) e a soma do "Onde" (+3.100) usam bases diferentes na mesma tela. Também falta uma opção de +3 mil passos para a sugestão da "menor mudança". É ajuste de tela, para fazer junto com a decisão do critério.
 
 ### 22/12/2026: Calculadora de Percentual de Gordura e Previsor da São Silvestre
 

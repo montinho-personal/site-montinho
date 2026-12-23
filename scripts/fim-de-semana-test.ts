@@ -3,6 +3,7 @@
  *   npx tsx scripts/fim-de-semana-test.ts
  */
 import { readFileSync } from "fs";
+import { parseNumero } from "../lib/simulador/emagrecimento";
 import {
   SEM_AJUSTE, balanca, comparaRefeicaoFds, classifica, contribuicoes, fmtFaixaKcal, fmtKcal, fraseDaSemana, insight, mudancas, projecao, recomecar, semana,
   ARTIGOS_COM_LINK_FIM_DE_SEMANA, type EntradaFds,
@@ -149,6 +150,35 @@ const cmp = readFileSync("components/simulador/SimuladorFimDeSemana.tsx", "utf8"
 ok("fechamento da filosofia antes do CTA", cmp.indexOf("FECHAMENTO_COMPARACAO.paragrafos") > 0 && cmp.indexOf("FECHAMENTO_COMPARACAO.paragrafos") < cmp.indexOf("weekend_whatsapp_click"));
 ok("eventos não levam dado sensível", !/trackEvent\([^)]*(kcal|peso|saldo|medicacao|bebida:)/.test(cmp));
 ok("WhatsApp com a mensagem padrão, sem números", /Fiz o Simulador do Fim de Semana no seu site/.test(cmp) && !/msgComDados/.test(cmp));
+
+console.log("\nAuditoria 23/12/2026");
+{
+  const normal = e({ modo: "nao-sei", comoCome: "normal", movimento: "parecido" });
+  const menos = e({ modo: "nao-sei", comoCome: "normal", movimento: "muito-menos" });
+  const mais = e({ modo: "nao-sei", comoCome: "normal", movimento: "muito-mais" });
+  const pN = projecao(normal, semana(normal))[2].delta, pMenos = projecao(menos, semana(menos))[2].delta, pMais = projecao(mais, semana(mais))[2].delta;
+  ok("menos movimento no fds pesa na projeção (sobe)", pMenos > pN + 0.05, { pN, pMenos });
+  ok("mais movimento no fds pesa na projeção (desce)", pMais < pN - 0.05, { pN, pMais });
+  const sA = semana(e({})), sP = semana(e({}), { ...SEM_AJUSTE, passosExtra: 4000 });
+  ok("+4 mil passos muda a coluna 'com a mudança'", projecao(e({}), sP)[2].delta < projecao(e({}), sA)[2].delta);
+  const soCerveja = e({ modo: "nao-sei", comoCome: "plano", sabado: "refeicao", eventos: [{ uid: "b", dia: "sabado", itemId: "cerveja", qtd: 4, kcalManual: null }] });
+  const sc = semana(soCerveja);
+  ok("só bebida no sábado não apaga a 'refeição mais livre' descrita", sc.extras.sabado.comida.mid > 0 && sc.extras.sabado.bebida.mid > 0, sc.extras.sabado);
+  ok("sinal: gasto extra médio positivo com mais movimento", semana(mais).gastoExtraMedio > 0 && semana(menos).gastoExtraMedio < 0);
+}
+{
+  const cmp = readFileSync("components/simulador/SimuladorFimDeSemana.tsx", "utf8");
+  ok("'Flexível e planejado' não promete manter a sobremesa", !/a sobremesa, se estiver nela/.test(cmp));
+  ok("CTA sem déficit nos dias úteis não diz que a semana cria resultado", /s\.construido\.mid < -1/.test(cmp) && !/para você ter resultado/.test(cmp));
+  ok("aria-live só em resumo curto", !/relative" aria-live="polite"/.test(cmp) && !/<div aria-live="polite" data-testid="cenario-b">/.test(cmp));
+  const pag = readFileSync("app/ferramentas/simulador-fim-de-semana/page.tsx", "utf8");
+  ok("dias de déficit ligados à diferença, não ao total", /Só a diferença, \$\{fmtKcal\(RR\.diferenca\)/.test(pag));
+  ok("exemplo da página bate com a frase (mesmo sábado, domingo igual à semana)", /kcalSabado: 3100, kcalDomingo: 1700/.test(pag));
+}
+{
+  ok("'2e0' e '1e3' não viram número", parseNumero("2e0") === null && parseNumero("1e3") === null);
+  ok("unidade no fim continua valendo", parseNumero("82 kg") === 82 && parseNumero("2.000 kcal") === 2000 && parseNumero("82,5") === 82.5);
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

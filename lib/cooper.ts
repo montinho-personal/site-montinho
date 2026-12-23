@@ -6,9 +6,8 @@
  * contra o teste em esteira de laboratório).
  *
  * As faixas por idade e sexo são a tabela de referência do Topend Sports
- * (Rob Wood), a mais reproduzida em português e inglês. A fonte não traz
- * faixa de 13 a 19 anos com a mesma régua, por isso a ferramenta é para
- * adultos de 20 anos ou mais.
+ * (Rob Wood). A ferramenta usa só as faixas de adultos (20 anos ou mais),
+ * as mesmas para homem e mulher em quatro grupos de idade.
  */
 
 export type Sexo = "homem" | "mulher";
@@ -73,12 +72,32 @@ export const fmtPace = (minPorKm: number) => {
 
 /** Abaixo de ~1 km em 12 minutos é caminhada lenta: a fórmula, feita com corredores, perde o sentido. */
 export const DIST_MIN = 1000;
-export const DIST_MAX = 5000;
+/** O recorde mundial dos 5.000 m dá perto de 4.770 m em 12 minutos: acima de 4.800 é erro de digitação. */
+export const DIST_MAX = 4800;
 
+/** Só dígitos com vírgula ou ponto decimal: "1e3" e "0x10" não são número. */
 export const parseNumero = (s: string): number | null => {
-  const n = Number(s.replace(",", ".").trim());
-  return s.trim() && Number.isFinite(n) ? n : null;
+  const t = s.trim();
+  if (!/^\d+([.,]\d+)?$/.test(t)) return null;
+  return Number(t.replace(",", "."));
 };
+
+/**
+ * Distância dos 12 minutos como a pessoa digitar: "2400", "2.400",
+ * "2.400,0", "2 400", "2400m", "2400 metros" ou em km ("2,4", "2.4 km").
+ * Abaixo de 10 é km. Devolve metros, ou null.
+ */
+export function lerDistancia(txt: string): number | null {
+  let t = txt.trim().toLowerCase();
+  let km = false;
+  if (/\s*(km|quil[oô]metros?)$/.test(t)) { km = true; t = t.replace(/\s*(km|quil[oô]metros?)$/, ""); }
+  else t = t.replace(/\s*(metros?|m)$/, "");
+  t = t.replace(/\s+/g, "");
+  if (/^\d{1,2}\.\d{3}(,\d+)?$/.test(t)) t = t.replace(".", ""); // ponto de milhar
+  const n = parseNumero(t);
+  if (n === null) return null;
+  return km || n < 10 ? n * 1000 : n;
+}
 export const fmt1 = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 export const fmtInt = (n: number) => Math.round(n).toLocaleString("pt-BR");
 
