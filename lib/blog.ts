@@ -10683,7 +10683,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
     title: "Proteína para Quem Usa Mounjaro: Meta por Dia e Melhores Fontes",
     metaTitle: "Proteína para Quem Usa Mounjaro: Meta por Dia e Melhores Fontes",
     metaDescription:
-      "A meta é 1,6 a 2 g por kg de peso — 128 a 160 g para quem tem 80 kg. Veja como distribuir no dia e as estratégias para chegar lá comendo pouco volume.",
+      "Quanto de proteína por dia para quem usa Mounjaro, pela referência da ISSN, e quais alimentos têm mais proteína em pouco volume. Veja como calcular a sua meta.",
     excerpt:
       "O Mounjaro mata o apetite, mas sua necessidade de proteína não diminui — ela aumenta. Descubra quanto consumir por dia e as estratégias práticas para bater essa meta mesmo sem sentir fome.",
     category: "Emagrecimento",

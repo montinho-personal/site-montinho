@@ -3097,3 +3097,8 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 - O H1 e a descrição continuam os mesmos.
 - Linha de base do GSC (28 dias até 22/12): 4.251 impressões, 48 cliques, CTR 1,13%, posição 16,0.
 - Medir em 20/01/2027: se o clique não subir, voltar.
+
+**Descrição de `proteina-para-quem-usa-mounjaro` trocada em 23/12, com aprovação do Montinho.**
+- Antes: "A meta é 1,6 a 2 g por kg de peso — 128 a 160 g para quem tem 80 kg...".
+- Agora: "Quanto de proteína por dia para quem usa Mounjaro, pela referência da ISSN, e quais alimentos têm mais proteína em pouco volume. Veja como calcular a sua meta."
+- Mesma linha de base do título (4.081 impressões, 11 cliques, posição 12,1), medida junto em 20/01/2027.
