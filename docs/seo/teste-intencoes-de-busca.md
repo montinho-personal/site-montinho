@@ -3090,3 +3090,10 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 **Ficou de fora:** nada vale artigo novo. As cidades de fora da região e "tradução" não cabem. Dupla, CrossFit e "o que é" já têm artigo próprio.
 
 **Viram seção (2 por dia):** nenhum aplicado; os 5 itens que sobram seguem sem fonte acessível daqui.
+
+**Title de `treino-de-hyrox` trocado em 23/12, com aprovação do Montinho.**
+- Antes: "Treino de Hyrox: Planilha de 8 Semanas e WOD para Iniciante".
+- Agora: "Treino de Hyrox: Planilha de 8 Semanas, na Academia e em Casa".
+- O H1 e a descrição continuam os mesmos.
+- Linha de base do GSC (28 dias até 22/12): 4.251 impressões, 48 cliques, CTR 1,13%, posição 16,0.
+- Medir em 20/01/2027: se o clique não subir, voltar.

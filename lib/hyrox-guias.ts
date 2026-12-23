@@ -26,7 +26,7 @@ export const HYROX_GUIAS_POSTS: BlogPost[] = [
   {
     slug: "treino-de-hyrox",
     title: "Treino de Hyrox: Planilha de 8 Semanas, WOD e Como Começar",
-    metaTitle: "Treino de Hyrox: Planilha de 8 Semanas e WOD para Iniciante",
+    metaTitle: "Treino de Hyrox: Planilha de 8 Semanas, na Academia e em Casa",
     metaDescription:
       "Treino de Hyrox com planilha de 8 semanas: corrida, força e simulado na mesma semana, WODs de Hyrox, a versão para iniciante e como treinar sem trenó.",
     excerpt:
