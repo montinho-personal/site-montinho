@@ -3032,3 +3032,10 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 - pesagem da IBJJF (ibjjf.com não abre);
 - preço do Hyrox (hyroxbrazil.com não abre);
 - sopa de macarrão.
+
+**Título de `proteina-para-quem-usa-mounjaro` trocado em 23/12, com aprovação do Montinho.**
+- Antes: "Quanto de Proteína Consumir Usando Mounjaro" (H1) e "Proteína no Mounjaro: 1,6 a 2 g/kg e Como Bater a Meta" (title).
+- Agora: "Proteína para Quem Usa Mounjaro: Meta por Dia e Melhores Fontes" nos dois.
+- A descrição continua a mesma; a proposta nova espera aprovação.
+- Linha de base do GSC (28 dias até 22/12): 4.081 impressões, 11 cliques, CTR 0,27%, posição 12,1.
+- Medir em 20/01/2027: se o clique não subir, voltar o título.
