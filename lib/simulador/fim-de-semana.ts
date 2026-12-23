@@ -191,6 +191,8 @@ export interface Semana {
   movimentoPerdido: number;
   /** Ingestão média diária dos 7 dias — o que entra na projeção. */
   ingestaoMedia: Faixa;
+  /** Gasto a mais (ou a menos, se negativo) por dia, em média, pelo movimento do fim de semana. */
+  gastoExtraMedio: number;
 }
 
 export function manutencaoEstimada(e: Pick<EntradaFds, "sexo" | "idade" | "alturaCm" | "pesoKg" | "rotina">): number {
@@ -232,8 +234,15 @@ export function extrasDoDia(e: EntradaFds, d: DiaFds, util: number, aj: Ajustes 
     // Cada refeição do construtor substitui uma refeição comum.
     let refs = refeicoes.map((x) => soma(kcalEvento(x), F(-refeicaoComum, -refeicaoComum)));
     if (aj.proximaRefeicao && refs.length > 1) refs = [refs.reduce((a, b) => (b.mid > a.mid ? b : a))];
-    const comida = soma(...refs, ...(aj.proximaRefeicao ? [] : extrasSoltos.map(kcalEvento)));
     const bebida = escala(soma(...bebidas.map(kcalEvento)), aj.bebidas);
+    /* Só bebida no dia: a comida que a pessoa descreveu (ex.: "refeição mais
+       livre") continua valendo. Antes, uma cerveja apagava o sábado inteiro. */
+    if (refeicoes.length === 0 && extrasSoltos.length === 0) {
+      const base = d === "sexta" ? EXTRA_SEXTA[e.sexta] : EXTRA_PADRAO[d === "sabado" ? e.sabado : e.domingo];
+      const comidaBase = aj.proximaRefeicao ? F(Math.min(base.min, EXTRA_PADRAO.refeicao.min), Math.min(base.max, EXTRA_PADRAO.refeicao.max)) : base;
+      return { comida: comidaBase, bebida };
+    }
+    const comida = soma(...refs, ...(aj.proximaRefeicao ? [] : extrasSoltos.map(kcalEvento)));
     return { comida: { min: Math.max(0, comida.min), mid: Math.max(0, comida.mid), max: Math.max(0, comida.max) }, bebida };
   }
 
@@ -273,7 +282,7 @@ export function semana(e: EntradaFds, aj: Ajustes = SEM_AJUSTE): Semana {
   const estado = classifica(saldo);
   const totalIngestao = soma(escala(U, 7), ex.sexta.comida, ex.sexta.bebida, ex.sabado.comida, ex.sabado.bebida, ex.domingo.comida, ex.domingo.bebida);
   const movimentoPerdido = -(movBase.sab + movBase.dom);
-  return { manutencao: m.faixa, manutencaoInformada: m.informada, ingestaoUtil: util, dias, construido, consumido, saldo, preservado, estado, extras: ex, movimentoPerdido, ingestaoMedia: escala(totalIngestao, 1 / 7) };
+  return { manutencao: m.faixa, manutencaoInformada: m.informada, ingestaoUtil: util, dias, construido, consumido, saldo, preservado, estado, extras: ex, movimentoPerdido, ingestaoMedia: escala(totalIngestao, 1 / 7), gastoExtraMedio: (mov.sab + mov.dom) / 7 };
 }
 
 /** Déficit / perto da manutenção / acima, pela faixa — nunca por um número só. */
@@ -423,9 +432,12 @@ function simula(e: EntradaFds, ingestao: number, manut: number, semanas: number)
 
 /** "E se todo fim de semana fosse assim?" — variação de peso em 4, 8 e 12 semanas, com faixa. */
 export function projecao(e: EntradaFds, s: Semana): PontoFds[] {
-  const mid = simula(e, s.ingestaoMedia.mid, s.manutencao.mid, 12);
-  const lo = simula(e, s.ingestaoMedia.min, s.manutencao.max, 12);
-  const hi = simula(e, s.ingestaoMedia.max, s.manutencao.min, 12);
+  /* O movimento do fim de semana entra na projeção como no saldo da semana
+     (antes ficava de fora: "muito menos movimento" dava 0,0 kg). */
+  const g = s.gastoExtraMedio;
+  const mid = simula(e, s.ingestaoMedia.mid - g, s.manutencao.mid, 12);
+  const lo = simula(e, s.ingestaoMedia.min - g, s.manutencao.max, 12);
+  const hi = simula(e, s.ingestaoMedia.max - g, s.manutencao.min, 12);
   return [4, 8, 12].map((w) => ({ semana: w, delta: mid[w], min: Math.min(lo[w], hi[w]), max: Math.max(lo[w], hi[w]) }));
 }
 

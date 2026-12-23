@@ -379,7 +379,9 @@ export default function SimuladorFimDeSemana({ placement }: { placement: string 
   const fraseShare = s.estado === "deficit" ? "Continuei em déficit." : s.estado === "equilibrio" ? "Fiquei próximo da manutenção." : "Meu saldo semanal virou positivo.";
   const cta = s.estado === "deficit"
     ? { titulo: "Boa notícia: seu fim de semana não está anulando sua semana.", texto: "O próximo passo é acompanhar a tendência por algumas semanas e ajustar somente se necessário. Se quiser alguém olhando isso com você — e um treino montado para a sua rotina —, eu posso ajudar.", botao: "Quero ajuda para organizar meu treino" }
-    : { titulo: "Encontramos um ponto importante.", texto: "Sua semana está criando resultado, mas parte relevante dele está sendo perdida no fim de semana. Você provavelmente não precisa jogar tudo fora e começar outra dieta. Talvez precise de uma estratégia que também funcione sábado e domingo — e eu posso estruturar seu treino e seu acompanhamento para você ter resultado sem depender de semanas perfeitas.", botao: "Quero montar uma estratégia com o Montinho" };
+    : { titulo: "Encontramos um ponto importante.", texto: s.construido.mid < -1
+        ? "Sua semana cria um déficit, mas parte relevante dele está sendo perdida no fim de semana. Você provavelmente não precisa jogar tudo fora e começar outra dieta. Talvez precise de uma rotina que também funcione sábado e domingo — e eu posso estruturar seu treino e acompanhar com você, sem depender de semanas perfeitas."
+        : "Do jeito que está, a semana não cria déficit nem nos dias úteis. A alimentação é com o nutricionista; o treino e a constância eu posso estruturar e acompanhar com você, sem depender de semanas perfeitas.", botao: "Quero montar meu treino com o Montinho" };
   async function compartilhar() {
     trackEvent("weekend_share_clicked", { placement });
     const texto = `Meu fim de semana realmente estraga a dieta? ${fraseShare} Teste o seu no simulador do Montinho Personal Trainer:`;
@@ -389,7 +391,9 @@ export default function SimuladorFimDeSemana({ placement }: { placement: string 
   return (
     <div ref={raiz} className="scroll-mt-24 space-y-8" data-testid="simulador-resultado">
       {/* 1 — a frase e o "uau" */}
-      <div className="border border-white/15 bg-gradient-to-b from-white/[0.06] to-transparent p-5 sm:p-8 relative" aria-live="polite">
+      {/* Só o resumo é anunciado; a área toda re-lida a cada mudança cansa quem usa leitor de tela. */}
+      <p className="sr-only" aria-live="polite">{`${fraseDaSemana(s)} ${est.rotulo}: ${fmtFaixaKcal(s.saldo)}.`}</p>
+      <div className="border border-white/15 bg-gradient-to-b from-white/[0.06] to-transparent p-5 sm:p-8 relative">
         <div className="absolute top-0 left-0 h-[2px] w-16" style={{ background: DOURADO }} aria-hidden="true" />
         <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-3" style={{ color: DOURADO }}>Sua semana em uma frase</p>
         <h2 ref={tituloRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-white leading-snug mb-4 outline-none" style={h} data-testid="frase">{fraseDaSemana(s)}</h2>
@@ -461,9 +465,9 @@ export default function SimuladorFimDeSemana({ placement }: { placement: string 
           ))}
         </div>
         {!igual && (
-          <div aria-live="polite" data-testid="cenario-b">
+          <div data-testid="cenario-b">
             <Comparacao tituloA="Cenário A — seu fim de semana atual" tituloB="Cenário B — com a mudança" a={s} b={sB} rotuloA={`${ROTULO_ESTADO[s.estado].simbolo} ${ROTULO_ESTADO[s.estado].rotulo}`} rotuloB={`${ROTULO_ESTADO[sB.estado].simbolo} ${ROTULO_ESTADO[sB.estado].rotulo}`} />
-            <p className="text-white mt-3">Diferença na semana: <strong className="tabular-nums">{fmtKcal(sB.saldo.mid - s.saldo.mid)}</strong>. {fraseDaSemana(sB)}</p>
+            <p className="text-white mt-3" aria-live="polite">Diferença na semana: <strong className="tabular-nums">{fmtKcal(sB.saldo.mid - s.saldo.mid)}</strong>. {fraseDaSemana(sB)}</p>
           </div>
         )}
         <div className="flex flex-wrap gap-3">
@@ -471,7 +475,7 @@ export default function SimuladorFimDeSemana({ placement }: { placement: string 
           <button type="button" onClick={() => { setAj({ ...SEM_AJUSTE, bebidas: temBebida ? 0.5 : 1, proximaRefeicao: true }); trackEvent("weekend_scenario_changed", { placement, control: "flexivel-planejado" }); }} className={btnSec}>Flexível e planejado</button>
           {!igual && <button type="button" onClick={() => mexe("reset", SEM_AJUSTE)} className="text-gray-400 text-sm underline underline-offset-4 min-h-[44px]">Voltar ao cenário atual</button>}
         </div>
-        <p className="text-gray-500 text-xs">“Flexível e planejado” mantém uma refeição social por dia{temBebida ? ", metade das bebidas" : ""} e a sobremesa, se estiver nela — e volta à rotina na refeição seguinte.</p>
+        <p className="text-gray-500 text-xs">“Flexível e planejado” mantém uma refeição social por dia{temBebida ? " e metade das bebidas" : ""} e volta à rotina na refeição seguinte.</p>
       </div>
 
       {/* 4 — uma refeição × fim de semana inteiro */}

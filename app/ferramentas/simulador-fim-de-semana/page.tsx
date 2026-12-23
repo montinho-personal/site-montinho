@@ -62,7 +62,7 @@ const REF: EntradaFds = {
   passosUtil: null, passosSabado: null, passosDomingo: null, treinaFds: "nao", compensa: "nao", medicacao: "nao",
 };
 const EX = semana(REF);
-const EX2 = semana({ ...REF, kcalSabado: 2900, kcalDomingo: 2200 });
+const EX2 = semana({ ...REF, kcalSabado: 3100, kcalDomingo: 1700 });
 const CMP = comparaRefeicaoFds(REF);
 const RR = recomecar(REF);
 const pct = (n: number | null) => `${Math.round((n ?? 0) * 100)}%`;
@@ -162,7 +162,7 @@ export default function SimuladorFimDeSemanaPage() {
 
           <Secao titulo="Exagerei no fim de semana: o que faço agora?">
             <p className="text-gray-300 leading-relaxed mb-3"><strong className="text-white">Volte para a rotina normal na próxima refeição.</strong> Não é preciso esperar segunda-feira, e não é preciso compensar. Jejum punitivo, cardio para “pagar” a comida, cortar comida drasticamente, desidratar ou qualquer forma de purgação não fazem parte de uma estratégia — tendem a puxar o próximo exagero.</p>
-            <p className="text-gray-300 leading-relaxed mb-3">O efeito “já que eu saí da dieta…” é o que transforma uma refeição em fim de semana. No exemplo, voltar na refeição seguinte custa cerca de {fmtKcal(RR.b).replace("+", "")}; adiar a volta para segunda custa {fmtKcal(RR.a).replace("+", "")} — {RR.diasDeDeficit !== null ? `o equivalente a uns ${Math.round(RR.diasDeDeficit)} dias do déficit da semana` : "várias vezes mais"}. A diferença não vem do alimento; vem da decisão de adiar. E não precisa compensar: nada de jejum punitivo nem de cardio para “pagar” — só voltar à rotina.</p>
+            <p className="text-gray-300 leading-relaxed mb-3">O efeito “já que eu saí da dieta…” é o que transforma uma refeição em fim de semana. No exemplo, voltar na refeição seguinte custa cerca de {fmtKcal(RR.b).replace("+", "")}; adiar a volta para segunda custa {fmtKcal(RR.a).replace("+", "")}. {RR.diasDeDeficit !== null ? `Só a diferença, ${fmtKcal(RR.diferenca).replace("+", "")}, equivale a uns ${Math.round(RR.diasDeDeficit)} dias do déficit da semana.` : "É várias vezes mais."} A diferença não vem do alimento; vem da decisão de adiar. E não precisa compensar: nada de jejum punitivo nem de cardio para “pagar” — só voltar à rotina.</p>
             <p className="text-gray-300 leading-relaxed">Se comer e compensar virou um ciclo difícil de controlar, vale conversar com um profissional de saúde — veja também <Link href="/blog/compulsao-alimentar-como-controlar" className={ln}>compulsão alimentar</Link>.</p>
           </Secao>
 

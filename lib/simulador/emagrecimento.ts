@@ -177,6 +177,9 @@ export const INCERTEZA = 0.05;
 
 /** Aceita "82,5", "82.5", " 82 kg ". Devolve null para o resto — nunca NaN. */
 export function parseNumero(t: string): number | null {
+  /* Unidade no fim pode ("82 kg", "2.000 kcal"); letra no meio não: "2e0" virava 20. */
+  const semUnidade = t.trim().toLowerCase().replace(/\s*(kg|kcal|cal|cm|passos)\s*$/, "");
+  if (/[a-z]/i.test(semUnidade)) return null;
   const bruto = t.replace(/[^\d.,-]/g, "");
   // Ponto de milhar ("2.000", "2.500" kcal): antes virava 2 ou 2,5. A própria
   // mensagem de erro escreve "6.000". Mesmo critério de lib/polichinelo.ts.

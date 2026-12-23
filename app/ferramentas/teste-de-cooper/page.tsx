@@ -117,7 +117,7 @@ export default function TesteCooperPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Tabela do teste de Cooper por idade</h2>
             <div className="space-y-6"><Tabela sexo="homem" /><Tabela sexo="mulher" /></div>
-            <p className="text-sm text-gray-400 mt-3">Tabela de referência do <a href={FONTE_NORMAS.url} target="_blank" rel="noopener noreferrer" className={ln}>Topend Sports</a>, a mais usada em avaliações físicas.</p>
+            <p className="text-sm text-gray-400 mt-3">Tabela de referência do <a href={FONTE_NORMAS.url} target="_blank" rel="noopener noreferrer" className={ln}>Topend Sports</a>.</p>
           </div>
 
           <div>
