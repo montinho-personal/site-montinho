@@ -75,7 +75,8 @@ export default function Comparador({ inicialA, inicialB, placement = "ferramenta
   const [a, setA] = useState<string | null>(inicialA ?? null);
   const [b, setB] = useState<string | null>(inicialB ?? null);
   const [obj, setObj] = useState<Objetivo | null>(null);
-  const [dor, setDor] = useState(false);
+  const [dorCampo, setDorCampo] = useState({ a: false, b: false });
+  const dor = dorCampo.a || dorCampo.b;
   const [trocando, setTrocando] = useState<"a" | "b" | null>(null);
   const resRef = useRef<HTMLDivElement>(null);
   const comparados = useRef(new Set<string>());
@@ -109,20 +110,24 @@ export default function Comparador({ inicialA, inicialB, placement = "ferramenta
 
   const escolhe = (qual: "a" | "b") => (id: string) => {
     (qual === "a" ? setA : setB)(id); setTrocando(null);
+    /* No celular o resultado nasce abaixo da dobra: quando o par fecha, leva a pessoa até ele. */
+    if (qual === "a" ? b : a) window.setTimeout(() => resRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }), 80);
     trackEvent(qual === "a" ? "exercise_compare_select_a" : "exercise_compare_select_b", { exercicio: id, placement });
   };
-  const onTexto = (t: string) => { setDor(mencionaDor(t)); if (t.trim().length >= 3 && !buscaComparavel(t, 1).length) trackEvent("exercise_compare_search", { resultado: "nao_encontrado", termo: t.trim().toLowerCase().slice(0, 40) }); };
+  /* O aviso de dor vale por campo: digitar no segundo não apaga o do primeiro. */
+  const onTextoDe = (qual: "a" | "b") => (t: string) => { setDorCampo((d) => ({ ...d, [qual]: mencionaDor(t) })); onTextoBusca(t); };
+  const onTextoBusca = (t: string) => { if (t.trim().length >= 3 && !buscaComparavel(t, 1).length) trackEvent("exercise_compare_search", { resultado: "nao_encontrado", termo: t.trim().toLowerCase().slice(0, 40) }); };
   const usaPar = (x: string, y: string) => { setA(x); setB(y); setObj(null); window.setTimeout(() => resRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }), 60); };
 
   return (
     <div className="border border-white/15 bg-[#0d0d0d] p-4 sm:p-6" data-testid="comparador">
       <div className="grid sm:grid-cols-[1fr_auto_1fr] gap-3 items-end">
-        <Campo key={`a-${a}`} rotulo="Exercício 1" valor={a} onEscolhe={escolhe("a")} onTexto={onTexto} placeholder="Ex.: agachamento livre" />
+        <Campo key={`a-${a}`} rotulo="Exercício 1" valor={a} onEscolhe={escolhe("a")} onTexto={onTextoDe("a")} placeholder="Ex.: agachamento livre" />
         <div className="flex sm:flex-col items-center justify-center gap-2 pb-1">
           <span className="text-xs font-semibold tracking-[0.2em]" style={{ color: DOURADO }}>VS</span>
           {a && b && <button type="button" onClick={() => { setA(b); setB(a); }} className={`text-xs text-gray-400 border border-white/15 px-2 py-1 min-h-[32px] ${foco}`} aria-label="Inverter a ordem dos exercícios">⇄ inverter</button>}
         </div>
-        <Campo key={`b-${b}`} rotulo="Exercício 2" valor={b} onEscolhe={escolhe("b")} onTexto={onTexto} placeholder="Ex.: leg press" />
+        <Campo key={`b-${b}`} rotulo="Exercício 2" valor={b} onEscolhe={escolhe("b")} onTexto={onTextoDe("b")} placeholder="Ex.: leg press" />
       </div>
 
       {dor && <p className="mt-4 text-sm text-gray-200 border border-white/15 p-3" role="status">A causa de uma dor ou lesão não pode ser determinada por esta ferramenta, e ela não diz qual exercício é mais adequado para isso. Procure uma avaliação com médico ou fisioterapeuta.</p>}
@@ -152,7 +157,9 @@ function Resultado({ a, b, obj, setObj, trocar, trocando, n }: { a: Lado; b: Lad
   const titulo = `${a.nome} ou ${b.nome}?`;
 
   return (
-    <div className="mt-8 space-y-7" aria-live="polite">
+    <div className="mt-8 space-y-7">
+      {/* Só o par é anunciado; a tabela inteira re-lida a cada troca cansa quem usa leitor de tela. */}
+      <p className="sr-only" role="status">{`Comparação pronta: ${a.nome} e ${b.nome}.`}</p>
       <div className="sticky top-16 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-[#0d0d0d]/95 border-b border-white/10 text-sm text-white font-semibold truncate">{a.nome} <span style={{ color: DOURADO }}>↔</span> {b.nome}</div>
 
       <section>
@@ -176,7 +183,7 @@ function Resultado({ a, b, obj, setObj, trocar, trocando, n }: { a: Lado; b: Lad
           {[[a, b], [b, a]].map(([l, o]) => (
             <div key={l.id} className="border border-white/15 p-4">
               <p className="text-white font-semibold mb-2">{l.nome}</p>
-              <Lista itens={diferencas(l, o).length ? diferencas(l, o) : ["sem diferença marcante nos critérios da base"]} />
+              <Lista itens={diferencas(l, o).length ? diferencas(l, o) : ["sem diferença nos critérios desta tabela; a diferença de ênfase está na resposta acima"]} />
             </div>
           ))}
         </div>

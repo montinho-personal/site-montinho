@@ -68,5 +68,25 @@ const casos: [string, string | null][] = [
 ];
 for (const [q, esp] of casos) { const r = detectaComparacao(q); check(`Pergunte: "${q}"`, (r ? r.join("__") : null) === esp, String(r)); }
 
+// Auditoria 25/12/2026
+{
+  check("'puxada dorsal', 'dormir' e 'os dois' não são dor", !mencionaDor("puxada dorsal") && !mencionaDor("dormir bem") && !mencionaDor("os dois exercicios"));
+  check("'doendo', 'machuquei', 'lesionei' e 'incômodo' são dor", mencionaDor("ombro doendo") && mencionaDor("machuquei o joelho") && mencionaDor("lesionei") && mencionaDor("incômodo no ombro") && mencionaDor("dor no joelho"));
+  check("pergunta com dor não vira par", detectaComparacao("agachamento ou leg press com dor no joelho") === null);
+  check("hífen e × na pergunta", detectaComparacao("leg-press ou agachamento livre")?.includes("leg-press") === true && detectaComparacao("agachamento livre × leg press") !== null);
+  check("três opções não viram par", detectaComparacao("supino ou crucifixo ou flexão") === null);
+  const L = (id: string) => lado(id)!;
+  const txt = (x: string, y: string) => diferencas(L(x), L(y)).join(" | ");
+  check("barra fixa não é 'peso livre'", !/peso livre/.test(txt("barra-fixa", "puxada-frente")), txt("barra-fixa", "puxada-frente"));
+  check("polia não 'guia o caminho'", !/guia o caminho/.test(txt("cross-over", "supino-reto-barra")), txt("cross-over", "supino-reto-barra"));
+  check("remada curvada não tem 'tronco apoiado'", !/apoiado/.test(txt("remada-curvada", "barra-fixa")), txt("remada-curvada", "barra-fixa"));
+  check("elevação lateral não tem 'apoio externo'", !/apoio externo/.test(txt("elevacao-lateral", "desenvolvimento-barra")), txt("elevacao-lateral", "desenvolvimento-barra"));
+  const cmp = readFileSync("components/comparador/Comparador.tsx", "utf8");
+  check("aviso de dor por campo", /dorCampo\.a \|\| dorCampo\.b/.test(cmp));
+  check("aria-live só no resumo", !/space-y-7" aria-live="polite"/.test(cmp));
+  const lib = readFileSync("lib/treino/comparador.ts", "utf8");
+  check("sem 'levantar mais no' (gênero) e sem 'trocar o pino' em anilha", !/Quer levantar mais no/.test(lib) && !/trocar o pino e repetir/.test(lib));
+}
+
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTODOS OS TESTES PASSARAM");
 process.exit(falhas ? 1 : 0);

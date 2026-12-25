@@ -63,19 +63,23 @@ const DIARIAS = filtrar({ modo: "diaria", soMusculacao: false, soComPreco: false
 const TESTES = filtrar({ modo: "experimental", soMusculacao: false, soComPreco: false });
 const VISITAS = TESTES.filter((o) => !o.treino).map((o) => o.academia);
 const ULTIMA = OFERTAS.map((o) => o.conferidaEm).sort().at(-1)!;
+/** Data da conferência mais recente só entre as diárias: é a que vale para a frase das diárias. */
+const ULTIMA_DIARIA = DIARIAS.map((o) => o.conferidaEm).sort().at(-1)!;
+/** "A", "A e B", "A, B e C". */
+const lista = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} e ${xs.at(-1)}`);
 
 const faq: ItemFAQ[] = [
   {
     question: "Tem academia com diária em Alphaville?",
-    answer: `Tem. Com fonte oficial, a ${NITRO.academia} tem day use de musculação, pago no local, e a ${IRON.academia} vende aula avulsa na recepção, no dia do treino. Para cross training, a ${DROPIN.academia} tem aula avulsa (drop in). O valor é a consultar com cada academia.`,
+    answer: `Tem. Com fonte oficial, a ${NITRO.academia} tem day use de musculação, pago no local, e a ${IRON.academia} vende aula avulsa na recepção, no dia do treino. Para cross training, a rede da ${DROPIN.academia} publica aula avulsa (drop in); confirme na unidade. O valor é a consultar com cada academia.`,
   },
   {
     question: "Como funciona a diária na academia?",
-    answer: "Você paga por um dia de acesso, sem matrícula e sem plano. Cada academia chama de um jeito (diária, day use, aula avulsa, drop in) e define onde pagar, o que está incluído e em que horário a entrada vale. Em geral não precisa agendar, mas vale confirmar antes de ir.",
+    answer: "Você paga por um dia de acesso, sem matrícula e sem plano. Cada academia chama de um jeito (diária, day use, aula avulsa, drop in) e define onde pagar, o que está incluído e em que horário a entrada vale. As regras de agendamento mudam de uma para outra: confirme antes de ir, ainda mais em feriado e fim de ano, quando o horário costuma ser reduzido.",
   },
   {
     question: "Quanto custa uma aula avulsa na academia?",
-    answer: "Depende da academia, e o valor muda sem aviso. Por isso esta lista não mostra preço: confirme o valor da diária ou da aula avulsa direto na recepção ou no canal oficial da unidade antes de ir.",
+    answer: "Depende da academia, e o valor muda sem aviso. Por isso esta lista não mostra o preço das academias: confirme o valor da diária ou da aula avulsa direto na recepção ou no canal oficial da unidade antes de ir.",
   },
   {
     question: "Como funciona a aula experimental na academia?",
@@ -95,7 +99,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Diária ou mensalidade: o que compensa?",
-    answer: "Multiplique o valor da diária pelas idas do mês e compare com o plano mensal da mesma academia. A diária compensa para quem está de passagem ou quer testar; para quem vai treinar toda semana, o plano quase sempre sai mais em conta.",
+    answer: "Multiplique o valor da diária pelas idas do mês e compare com o plano mensal da mesma academia. A diária compensa para quem está de passagem ou quer testar; para quem vai treinar toda semana, faça a conta com o plano mensal antes de decidir.",
   },
 ];
 
@@ -147,7 +151,7 @@ export default function DiariaExperimentalPage() {
               </strong>
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Para cross training, a {DROPIN.academia} tem aula avulsa (drop in). São as {DIARIAS.length} ofertas de entrada por dia confirmadas em fonte oficial até {dataTxt(ULTIMA)}.
+              Para cross training, a rede da {DROPIN.academia} publica aula avulsa (drop in); confirme na unidade. São as {DIARIAS.length} ofertas de entrada por dia conferidas em fonte oficial até {dataTxt(ULTIMA_DIARIA)}. Em feriado e no fim de ano, o horário costuma mudar: confirme com a academia antes de sair de casa.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
@@ -182,14 +186,14 @@ export default function DiariaExperimentalPage() {
             <ul className="text-gray-300 leading-relaxed space-y-2 list-disc pl-5">
               <li>Na {NITRO.academia}, o day use é pago direto no local e dá acesso a todas as áreas, com estacionamento incluso por até 3 horas.</li>
               <li>Na {IRON.academia}, a aula avulsa é contratada no dia do treino, na recepção, sem agendamento.</li>
-              <li>Leve documento e confirme se a entrada avulsa vale no horário em que você pretende chegar: o site das academias nem sempre diz.</li>
+              <li>Confirme se a entrada avulsa vale no horário em que você pretende chegar: o site das academias nem sempre diz.</li>
             </ul>
           </div>
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Aula experimental: como funciona e quem oferece</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
-              <strong className="text-white">"Aula experimental" quer dizer coisas diferentes, e nem sempre é treino.</strong> Em box de CrossFit e em academia de luta costuma ser uma aula de verdade. Em {VISITAS.join(" e ")}, o que o site oferece é uma visita agendada para conhecer o espaço.
+              <strong className="text-white">"Aula experimental" quer dizer coisas diferentes, e nem sempre é treino.</strong> Em box de CrossFit e em academia de luta costuma ser uma aula de verdade. {VISITAS.length > 0 && <>Em {lista(VISITAS)}, o que o site oferece é uma visita agendada para conhecer o espaço.</>}
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
@@ -227,7 +231,7 @@ export default function DiariaExperimentalPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Diária ou mensalidade: o que compensa</h2>
             <p className="text-gray-300 leading-relaxed">
-              <strong className="text-white">Multiplique o valor da diária pelas idas do mês e compare com o plano mensal da mesma academia.</strong> A diária serve para quem está de passagem ou quer testar. Para quem vai treinar toda semana, o plano quase sempre sai mais em conta, e a constância é o que faz o treino dar resultado.
+              <strong className="text-white">Multiplique o valor da diária pelas idas do mês e compare com o plano mensal da mesma academia.</strong> A diária serve para quem está de passagem ou quer testar. Para quem vai treinar toda semana, vale fazer essa conta antes de decidir; o que pesa no treino é a constância.
             </p>
           </div>
 
