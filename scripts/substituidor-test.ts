@@ -2,7 +2,7 @@
  * Casos de referência do Substituidor de Exercícios.
  */
 import assert from "node:assert/strict";
-import { EXERCICIOS, EXERCICIO_POR_ID } from "../lib/treino/exercicios";
+import { EXERCICIOS, EXERCICIO_POR_ID, buscaExercicios } from "../lib/treino/exercicios";
 import { ACADEMIA_COMPLETA, PERFIL, exerciciosSemPerfil } from "../lib/treino/biomecanica";
 import { CURADAS, buscaSubstituivel, substitui } from "../lib/treino/substituicoes";
 import { PAGINAS_SUBSTITUIR } from "../lib/treino/substituir-seo";
@@ -64,6 +64,37 @@ t("motivo muda o resultado (desconforto x mais avançado no supino)", () => {
 t("desconforto sempre traz o aviso; variar traz o aviso de não trocar à toa", () => {
   for (const e of EXERCICIOS.slice(0, 40)) assert.ok(substitui({ exercicioId: e.id, motivo: "desconforto", equipamentos: ACADEMIA_COMPLETA })!.avisos.some((x) => /avaliação/.test(x)));
   assert.ok(substitui({ exercicioId: "leg-press", motivo: "variar", equipamentos: ACADEMIA_COMPLETA })!.avisos.some((x) => /não precisa trocar/.test(x)));
+});
+t("auditoria 24/12: 'mais simples' não devolve exercício mais técnico (puxada → sem barra fixa)", () => {
+  const ids = (id: string, motivo: "mais-simples" | "desconforto" | "variar") => substitui({ exercicioId: id, motivo, equipamentos: ACADEMIA_COMPLETA })!.proximas.map((x) => x.ex.id);
+  assert.ok(!ids("puxada-frente", "mais-simples").includes("barra-fixa"));
+  assert.ok(ids("puxada-frente", "mais-simples").length > 0);
+});
+t("auditoria 24/12: 'desconforto' não devolve puxada por trás da nuca nem remada alta", () => {
+  for (const e of EXERCICIOS) {
+    const r = substitui({ exercicioId: e.id, motivo: "desconforto", equipamentos: ACADEMIA_COMPLETA })!;
+    const filtrou = r.proximas.every((a) => a.ex.tecnica <= PERFIL[e.id].tecnica && a.ex.estabilidade <= PERFIL[e.id].estabilidade);
+    if (filtrou) assert.ok(!r.proximas.some((a) => a.ex.id === "puxada-atras" || a.ex.id === "remada-alta"), e.id);
+  }
+  const v = substitui({ exercicioId: "puxada-frente", motivo: "variar", equipamentos: ACADEMIA_COMPLETA })!;
+  const nuca = [...v.proximas, ...v.mesmoMusculo].find((a) => a.ex.id === "puxada-atras");
+  if (nuca) assert.ok(/ombro/.test(nuca.muda.join(" ")));
+});
+t("auditoria 24/12: 'Mesmo padrão' só com o mesmo padrão; 'guiado' só em máquina ou Smith", () => {
+  for (const e of EXERCICIOS) for (const a of substitui({ exercicioId: e.id, motivo: "variar", equipamentos: ACADEMIA_COMPLETA })!.proximas) {
+    if (a.tags.includes("Mesmo padrão")) assert.equal(a.ex.padrao, PERFIL[e.id].padrao, `${e.id} → ${a.ex.id}`);
+    if (!a.curada && a.muda.includes("Mais estável e guiado")) assert.ok(a.ex.precisa.includes("maquina") || a.ex.precisa.includes("smith"), `${e.id} → ${a.ex.id}`);
+  }
+});
+t("auditoria 24/12: 'mais avançado' no supino reto não devolve máquina nem a mesma lista do padrão", () => {
+  const av = substitui({ exercicioId: "supino-reto-barra", motivo: "mais-avancado", equipamentos: ACADEMIA_COMPLETA })!.proximas.map((x) => x.ex.id);
+  const pad = substitui({ exercicioId: "supino-reto-barra", motivo: "sem-aparelho", equipamentos: ACADEMIA_COMPLETA })!.proximas.map((x) => x.ex.id);
+  assert.ok(!av.includes("supino-maquina"));
+  assert.notDeepEqual(av, pad);
+});
+t("auditoria 24/12: busca aceita hífen e palavra colada", () => {
+  assert.equal(buscaExercicios("leg-press")[0]?.id, "leg-press");
+  assert.equal(buscaExercicios("legpress")[0]?.id, "leg-press");
 });
 t("nenhum texto diz que substitui perfeitamente nem cita EMG", () => {
   for (const e of EXERCICIOS) for (const a of [...substitui({ exercicioId: e.id, motivo: "variar", equipamentos: ACADEMIA_COMPLETA })!.proximas]) {

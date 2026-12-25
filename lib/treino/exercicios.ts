@@ -229,14 +229,19 @@ export function normaliza(texto: string): string {
  * pessoas não digitam o nome completo do exercício no meio do treino.
  */
 export function buscaExercicios(termo: string, limite = 8): Exercicio[] {
-  const t = normaliza(termo);
+  /* Hífen e espaço dobrado valem como um espaço ("leg-press"), e a forma
+     colada também acha ("legpress"). */
+  const limpa = (x: string) => normaliza(x).replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+  const t = limpa(termo);
   if (t === "") return [];
-  const palavras = t.split(/\s+/);
+  const palavras = t.split(" ");
+  const colado = t.replace(/ /g, "");
 
   const pontua = (e: Exercicio): number => {
-    const alvos = [normaliza(e.nome), ...(e.aliases ?? []).map(normaliza)];
+    const alvos = [limpa(e.nome), ...(e.aliases ?? []).map(limpa)];
     let melhor = -1;
     for (const alvo of alvos) {
+      if (colado.length >= 4 && alvo.replace(/ /g, "").includes(colado)) melhor = Math.max(melhor, 30);
       if (alvo === t) melhor = Math.max(melhor, 100);
       else if (alvo.startsWith(t)) melhor = Math.max(melhor, 80);
       else if (alvo.includes(t)) melhor = Math.max(melhor, 60);

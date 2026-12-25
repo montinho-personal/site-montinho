@@ -67,12 +67,12 @@ const faq: ItemFAQ[] = [
   { question: "Como saber se o whey compensa?", answer: "Olhe três números do rótulo: peso do pote, porção e proteína por porção. Divida a proteína pela porção para saber a concentração e o preço pela proteína total para saber o custo. Depois compare o custo de 25 g de proteína entre os produtos." },
   { question: "Qual a marca de whey mais confiável?", answer: "O comparador não dá selo de confiança: ele usa o que a marca declara no rótulo. Para confiar no rótulo, vale ver se a marca publica laudo de análise do lote e se o produto aparece em testes independentes, como os de entidades de defesa do consumidor, sempre olhando a data do teste." },
   { question: "Por que alguns wheys são bem mais baratos?", answer: "Concentração menor (menos proteína por porção), mistura com outras proteínas, embalagem maior ou venda direta pela fábrica são explicações comuns. O preço sozinho não diz qual é o caso — a proteína por porção diz. Por isso a comparação é sempre pelo custo da proteína." },
-  { question: "Whey isolado ou concentrado: qual compensa mais?", answer: "Pelo custo da proteína, o concentrado costuma sair mais barato. O isolado tem mais proteína por grama e menos lactose, o que importa para quem tem intolerância. Para ganhar massa, a proteína total do dia pesa mais que o tipo de whey." },
+  { question: "Whey isolado ou concentrado: qual compensa mais?", answer: "Pelo custo da proteína, o concentrado costuma sair mais barato. O isolado tem mais proteína por grama e menos lactose, o que importa para quem tem intolerância. Para ganhar massa, a proteína total do dia pesa mais que o tipo de whey: numa meta-análise de 49 estudos, foi a ingestão total que se associou ao ganho de massa magra (Morton, 2018)." },
   { question: "Quanto rende 1 kg de whey?", answer: "Depende da concentração. Com 24 g de proteína em 30 g, 1 kg tem cerca de 800 g de proteína, ou 32 doses de 25 g. Com 18 g em 30 g, são 600 g de proteína e 24 doses." },
   { question: "Qual é o whey mais gostoso e barato?", answer: "Sabor é pessoal e muda por sabor e versão da fórmula. O comparador ainda não tem avaliação de sabor: ela vai entrar só com notas reais de quem usou, nunca inventadas. Até lá, compare o custo e teste uma embalagem menor antes de comprar o pote grande." },
   { question: "Qual o melhor whey custo-benefício de 2026?", answer: "O que entregar a proteína mais barata no dia em que você comprar — e isso muda com promoção. O ranking desta página é recalculado com os preços conferidos nas lojas oficiais e mostra o custo de 25 g de proteína de cada um; preço velho sai da lista." },
   { question: "Qual o melhor whey isolado custo-benefício?", answer: "O isolado costuma custar mais por grama de proteína que o concentrado; ele compensa para quem precisa de menos lactose. Para comparar dois isolados, use a opção de digitar o rótulo: peso, porção, proteína e preço de cada um." },
-  { question: "\"100% whey\" no nome quer dizer que é puro?", answer: "Não necessariamente. O nome não diz quanto de proteína há em cada porção — o rótulo diz. Há produto com \"100%\" no nome e menos de 60% de proteína na porção. Divida a proteína pela porção para saber a concentração." },
+  { question: "\"100% whey\" no nome quer dizer que é puro?", answer: "Não necessariamente. O nome não diz quanto de proteína há em cada porção — o rótulo diz. Divida a proteína pela porção para saber a concentração." },
   { question: "Quanto tempo dura um pote de 900 g de whey?", answer: "Com porção de 30 g, são 30 doses: um mês tomando uma dose por dia, ou duas semanas com duas. Com porção de 40 g, são cerca de 22 doses. A Calculadora de Whey faz a conta com a sua dose." },
   { question: "O preço do comparador é atualizado?", answer: `Os preços do catálogo são conferidos à mão na loja oficial, com data. Preço com mais de ${VALIDADE_PRECO_DIAS} dias aparece como último preço conhecido e não entra na comparação. Se o preço que você vê na loja for outro, use a opção de digitar o rótulo.` },
 ];
@@ -123,7 +123,7 @@ async function RankingDoMomento() {
                 <td className="py-2 pr-3 text-gray-400">{i + 1}</td>
                 <td className="py-2 pr-3">{nomeCurtoWhey(l.produto)}</td>
                 <td className="py-2 pr-3">{reais(l.preco.precoCentavos)}</td>
-                <td className="py-2 pr-3">{Math.round(l.concentracaoPct)}%{l.concentracaoBaixa ? " ⚠️" : ""}</td>
+                <td className="py-2 pr-3">{Math.floor(l.concentracaoPct)}%{l.concentracaoBaixa ? " ⚠️" : ""}</td>
                 <td className="py-2 font-semibold text-white">{reais(l.centavosPor25g)}</td>
               </tr>
             ))}
@@ -217,7 +217,7 @@ export default function ComparadorWheyPage() {
               <li><strong className="text-white">Preço de equilíbrio</strong> = o preço em que um whey empataria com o mais econômico, pelo custo da proteína.</li>
             </ul>
             <p className="text-gray-400 text-sm leading-relaxed mt-3">
-              Tudo é estimativa a partir do rótulo declarado, que a norma permite arredondar. Os preços do catálogo são conferidos na loja
+              Tudo é estimativa a partir do rótulo declarado, que as regras de rotulagem da Anvisa (RDC 429/2020 e IN 75/2020) permitem arredondar. Os preços do catálogo são conferidos na loja
               oficial: o comparador usa o menor preço visto na página (&ldquo;a partir de&rdquo;), com loja e data; o valor exato muda conforme
               sabor e forma de pagamento. Com mais de {VALIDADE_PRECO_DIAS} dias, o preço sai da comparação, e o frete não entra (depende da região). Nenhuma marca paga para aparecer, e a ordem do resultado é
               só pelo custo da proteína.

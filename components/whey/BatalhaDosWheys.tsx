@@ -75,6 +75,7 @@ const MSG_PROBLEMA: Record<string, string> = {
   porcao_invalida: "A porção precisa ficar entre 5 e 200 g.",
   proteina_invalida: "Confira a proteína por porção.",
   proteina_maior_que_porcao: "A proteína não pode ser maior que a porção. Confira o rótulo.",
+  porcao_maior_que_pote: "A porção não pode ser maior que o pote. Confira o peso do pote e a porção, em gramas.",
   concentracao_impossivel: "Essa proporção de proteína não bate com um whey. Confira o rótulo.",
   preco: "Digite o preço do pote (de R$ 1 a R$ 5.000).",
 };
@@ -201,7 +202,11 @@ export default function BatalhaDosWheys({ catalogo }: { catalogo: ProdutoCatalog
             {catalogo.length > 0 && (
               <div className="flex gap-2 mb-3" role="group" aria-label={`Origem do whey ${idx + 1}`}>
                 <button type="button" onClick={() => atualizar(idx, ladoVazio())} aria-pressed={l.fonte === "catalogo"} className={aba(l.fonte === "catalogo")}>Escolher da lista</button>
-                <button type="button" onClick={() => { atualizar(idx, manualVazio()); }} aria-pressed={l.fonte === "manual"} className={aba(l.fonte === "manual")}>Digitar o rótulo</button>
+                <button type="button" onClick={() => {
+                  /* Vindo de um produto da lista, o rótulo já vai preenchido: falta só o preço que a pessoa está vendo. */
+                  const pr = l.fonte === "catalogo" ? catalogo.find((x) => x.slug === l.slug) : undefined;
+                  atualizar(idx, pr ? { fonte: "manual", nome: `${pr.marca} ${pr.linha}`.slice(0, 40), preco: "", pacote: String(pr.pacoteG), porcao: String(pr.porcaoG).replace(".", ","), proteina: String(pr.proteinaPorcaoG).replace(".", ",") } : manualVazio());
+                }} aria-pressed={l.fonte === "manual"} className={aba(l.fonte === "manual")}>Digitar o rótulo</button>
               </div>
             )}
             {l.fonte === "catalogo" ? (
@@ -244,6 +249,9 @@ export default function BatalhaDosWheys({ catalogo }: { catalogo: ProdutoCatalog
             outro (g de proteína):
             <input inputMode="numeric" value={gTexto ?? String(gDia)} onFocus={(e) => e.target.select()} onChange={(e) => { const t = e.target.value.replace(/[^\d,.]/g, "").slice(0, 5); setGTexto(t); const n = parseNumero(t); if (n !== null && n >= 5 && n <= 300) setGDia(Math.round(n)); }} onBlur={() => setGTexto(null)} className={campo + " w-20"} aria-label="Gramas de proteína por dia vindas do whey" />
           </label>
+          {gTexto !== null && gTexto.trim() !== "" && (() => { const n = parseNumero(gTexto); return n === null || n < 5 || n > 300; })() && (
+            <p role="status" className="text-amber-300 text-xs basis-full">Use um valor de 5 a 300 g de proteína por dia. Enquanto isso, a conta segue com {gDia} g.</p>
+          )}
         </div>
         {comRotulo.length > 0 && (
           <ul className="text-gray-300 text-sm mb-4 space-y-1" aria-label="Quanto pó isso dá por dia">
@@ -265,7 +273,11 @@ export default function BatalhaDosWheys({ catalogo }: { catalogo: ProdutoCatalog
         </p>
       </fieldset>
 
-      <div aria-live="polite">
+      {/* Só o resumo é anunciado; a tabela inteira re-lida a cada tecla cansa quem usa leitor de tela. */}
+      <p className="sr-only" aria-live="polite">
+        {comparando && dest ? (dest.maisEconomico ? `Mais econômico: ${nomeDe(validos, dest.maisEconomico)}.` : "Empate no custo por grama de proteína.") : ""}
+      </p>
+      <div>
         {!comparando ? (
           <p className="text-gray-400 text-sm border border-dashed border-white/15 p-5">
             Escolha ou preencha pelo menos dois wheys com preço para ver a batalha.
@@ -301,8 +313,10 @@ export default function BatalhaDosWheys({ catalogo }: { catalogo: ProdutoCatalog
                       const o = v.oferta as Oferta;
                       const a = analisa(o);
                       const ro = rotina(o, gDia, dias);
-                      const ehBarato = maisBarato && String(v.idx) === maisBarato.id;
-                      const extra = maisBarato && !ehBarato ? valePagarMais(maisBarato, o, gDia, dias) : null;
+                      /* No empate exato ninguém leva o selo nem a linha de "empata a R$". */
+                      const empate = dest?.maisEconomico === null;
+                      const ehBarato = !empate && maisBarato && String(v.idx) === maisBarato.id;
+                      const extra = !empate && maisBarato && !ehBarato ? valePagarMais(maisBarato, o, gDia, dias) : null;
                       return (
                         <tr key={v.idx} className="border-b border-white/10 align-top">
                           <th scope="row" className="text-left text-white py-3 pr-4 font-medium">
@@ -373,7 +387,8 @@ function resolver(l: Lado, idx: number, catalogo: ProdutoCatalogo[], agora: Date
     const rot = { pacoteG, porcaoG, proteinaPorcaoG };
     const prob = problemasRotulo(rot)[0];
     if (prob) return { ...base, oferta: null, problema: MSG_PROBLEMA[prob] };
-    if (preco === null) return { ...base, oferta: null };
+    /* Preço digitado que não dá para ler ("abc", "1,299.00") avisa; campo vazio só espera. */
+    if (preco === null) return l.preco.trim() ? { ...base, oferta: null, problema: MSG_PROBLEMA.preco } : { ...base, oferta: null };
     const oferta = { ...rot, precoCentavos: preco };
     if (!ofertaValida(oferta)) return { ...base, oferta: null, problema: MSG_PROBLEMA.preco };
     return { ...base, oferta };
@@ -417,15 +432,16 @@ interface OpcaoWhey {
 /** Remove acento e caixa para a busca achar "integralmedica" em "Integralmédica". */
 const normaliza = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-function opcoesDoCatalogo(catalogo: ProdutoCatalogo[]): OpcaoWhey[] {
+function opcoesDoCatalogo(catalogo: ProdutoCatalogo[], agora: Date): OpcaoWhey[] {
   return catalogo.map((p) => {
     const preco = precoReferencia(p);
     const oferta = preco ? { pacoteG: p.pacoteG, porcaoG: p.porcaoG, proteinaPorcaoG: p.proteinaPorcaoG, precoCentavos: preco.precoCentavos } : null;
     return {
       p,
       linha: p.linha.replace(/^Whey Protein /, "Whey "),
-      custo25: oferta && ofertaValida(oferta) ? analisa(oferta).centavosPor25g : null,
-      concentracao: p.proteinaPorcaoG / p.porcaoG,
+      /* Selo de "mais econômico" só para preço em dia e em estoque, como a comparação. */
+      custo25: oferta && preco && ofertaValida(oferta) && preco.emEstoque !== false && entraNoRanking(statusPreco(new Date(preco.verificadoEm), agora)) ? analisa(oferta).centavosPor25g : null,
+      concentracao: p.porcaoG > 0 ? p.proteinaPorcaoG / p.porcaoG : 0,
     };
   });
 }
@@ -436,7 +452,7 @@ function SeletorCatalogo({ lado, catalogo, outros, onChange }: { lado: Extract<L
   const [tipo, setTipo] = useState<(typeof FILTROS_TIPO)[number]["id"]>("todos");
   const [ordem, setOrdem] = useState<"custo" | "marca">("custo");
   const buscaRef = useRef<HTMLInputElement>(null);
-  const opcoes = useMemo(() => opcoesDoCatalogo(catalogo), [catalogo]);
+  const opcoes = useMemo(() => opcoesDoCatalogo(catalogo, new Date()), [catalogo]);
   const menorCusto = useMemo(() => Math.min(...opcoes.map((o) => o.custo25 ?? Infinity)), [opcoes]);
   const atual = opcoes.find((o) => o.p.slug === lado.slug);
 
@@ -481,7 +497,7 @@ function SeletorCatalogo({ lado, catalogo, outros, onChange }: { lado: Extract<L
             </span>
           </span>
         ) : (
-          <span className="flex-1 text-gray-400">Escolha um whey <span className="block text-xs text-gray-500">{opcoes.length} produtos com preço conferido</span></span>
+          <span className="flex-1 text-gray-400">Escolha um whey <span className="block text-xs text-gray-500">{opcoes.filter((o) => o.custo25 !== null).length} produtos com preço conferido</span></span>
         )}
         <span aria-hidden="true" className="text-gray-400 text-xs underline underline-offset-4">{atual ? "Trocar" : "Abrir"}</span>
       </button>
@@ -507,7 +523,7 @@ function SeletorCatalogo({ lado, catalogo, outros, onChange }: { lado: Extract<L
                 type="search"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar marca ou linha (ex.: Growth, isolado)"
+                placeholder="Buscar marca ou linha (ex.: isolado, concentrado)"
                 aria-label="Buscar whey"
                 className={campo + " w-full"}
               />
@@ -541,7 +557,7 @@ function SeletorCatalogo({ lado, catalogo, outros, onChange }: { lado: Extract<L
                         <span className="flex flex-wrap items-center gap-1.5 mt-1">
                           <span className="text-[11px] text-gray-300 border border-white/15 px-1.5 py-0.5">{peso(o.p.pacoteG)}</span>
                           <span className="text-[11px] text-gray-300 border border-white/15 px-1.5 py-0.5">{TIPOS_WHEY[o.p.tipo] ?? o.p.tipo}</span>
-                          <span className="text-[11px] text-gray-400">{Math.round(o.concentracao * 100)}% proteína</span>
+                          <span className="text-[11px] text-gray-400">{Math.floor(o.concentracao * 100)}% proteína</span>
                           {campeao && <span className="text-[11px] font-semibold px-1.5 py-0.5" style={{ color: "#000", background: "#BA9E50" }}>Mais econômico</span>}
                           {noOutro && !escolhido && <span className="text-[11px] text-gray-500">já no outro lado</span>}
                         </span>
@@ -594,7 +610,7 @@ function Situacao({ r }: { r: Resolvido; agora: Date }) {
       {r.status === "verificado" ? (
         <p className="text-gray-300">✓ A partir de {reais(r.oferta!.precoCentavos)}, conferido em {dataBR(r.precoInfo!.verificadoEm)}. O valor exato muda conforme sabor e forma de pagamento: confira na loja.</p>
       ) : (
-        <p className="text-amber-300">Último preço conhecido ({dataBR(r.precoInfo!.verificadoEm)}). Pode ter mudado e não entra na comparação — digite o preço atual para comparar.</p>
+        <p className="text-amber-300">Último preço conhecido ({dataBR(r.precoInfo!.verificadoEm)}). Pode ter mudado e não entra na comparação. Para comparar, toque em “Digitar o rótulo”: os dados do rótulo já vêm preenchidos, falta só o preço que você está vendo.</p>
       )}
       {r.precoInfo && (
         <a href={r.precoInfo.url} target="_blank" rel="noopener noreferrer nofollow" onClick={() => trackEvent("comparador_whey_loja_clicada", { produto: r.produto!.slug })} className="text-gray-400 underline underline-offset-4 inline-flex items-center min-h-[44px]">
