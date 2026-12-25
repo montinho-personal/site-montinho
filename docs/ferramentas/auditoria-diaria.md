@@ -57,8 +57,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 46 | `/ferramentas/previsor-sao-silvestre` | 95 | 0 | 22/12/2026 | Contas certas: 6 casos do fisiologista e 17 do QA (Riegel com expoente 1,06 e margem de 2% a 6%) iguais à tela, ao segundo. 10 correções: "25,5" lido como 25:05 (agora 25:30); previsão acima das 3 h do limite sem aviso; 5 km em 12:30 (mais rápido que o recorde) aceito; "faltam 1 semanas"; cenários de melhora de 3% e 6% a 9 dias da prova (agora só "manter" com menos de 3 semanas); "nos meia maratona"; erro velho ao trocar de distância; resultado sem rolar até a vista e sem aria-live; fonte do tempo limite apontando o regulamento de 2025; afirmações sem fonte ("pelotão geral entre 1h10 e 2h", "três meses bastam", "acerta melhor entre 5 km e a meia", agora "Riegel a validou de 3,5 a 230 minutos"). Testes novos em scripts/sao-silvestre-test.ts. |
 | 47 | `/ferramentas/teste-de-cooper` | 95 | 0 | 23/12/2026 | Contas certas: 12 casos do fisiologista e 11 do QA (Cooper 1968, (d − 504,9) ÷ 44,73; limites da tabela 2.399/2.400 e 2.800/2.801) iguais à tela. 10 correções: resultado escondido sob o cabeçalho no celular; "1e3" aceito como 1.000 m; "2 400", "2400m" e "2.400,0" recusados; 5.000 m aceito (acima do recorde mundial; teto agora 4.800 m); classe do evento calculada sem arredondar; erro velho na tela ao corrigir o campo; aria-live na área toda; "faltam cerca de 1 metros"; "chegar a média" sem crase; "a mais usada em avaliações físicas" sem fonte. Teste novo: scripts/cooper-test.ts. |
 | 48 | `/ferramentas/simulador-fim-de-semana` | 62 | 0 | 23/12/2026 | Contas certas: 7 cenários da nutricionista e 6 do QA (saldo da semana, parte construída e consumida, % preservado, faixa de ±5%) iguais à tela. 8 correções: a projeção de 4, 8 e 12 semanas ignorava o movimento do fim de semana ("+4 mil passos" mudava o saldo, mas não o peso); bebida no sábado apagava a comida descrita para o dia; exemplo da página dizia 72% para um caso que dá 84%; "uns 4 dias de déficit" aplicado ao total, e não à diferença; "Flexível e planejado" prometia manter a sobremesa; o CTA dizia que a semana "cria resultado" mesmo sem déficit e falava em "ter resultado"; aria-live na área toda; "2e0" lido como 20. Testes novos em scripts/fim-de-semana-test.ts. |
-| 49 | `/ferramentas/comparador-whey-protein` | 53 | 0 |  |  |
-| 50 | `/ferramentas/substituidor-de-exercicios` | 43 | 0 |  |  |
+| 49 | `/ferramentas/comparador-whey-protein` | 53 | 0 | 24/12/2026 | Contas certas: 8 comparações da nutricionista e 10 do QA (proteína no pote, custo por 25 g e por kg, potes inteiros, preço de empate) iguais à tela. O preço de empate arredonda para baixo de propósito (é o máximo que ainda empata). 11 correções: no empate exato uma linha levava "✓ mais econômico"; o seletor dava o selo "Mais econômico" e contava "13 produtos com preço conferido" com preços vencidos; preço ilegível ("abc", "1,299.00") sem aviso; porção maior que o pote aceita; 59,6% aparecia "60%" ao lado do aviso de menos de 60%; "outro (g)" fora de 5 a 300 falhava calado; trocar para "Digitar o rótulo" apagava o produto (agora o rótulo vem preenchido); aria-live na tabela toda; marca no exemplo da busca; "a norma permite arredondar" sem nomear a norma; frase sem fonte sobre "100%". Pendente de decisão: os preços do catálogo são de outubro. |
+| 50 | `/ferramentas/substituidor-de-exercicios` | 43 | 0 | 24/12/2026 | Músculos e padrões certos nos 12 exercícios do fisiologista e nos 10 do QA; sem id inexistente, duplicata ou par sem músculo principal em comum (151 exercícios). 10 correções: o motivo quase não mudava a lista ("mais simples" devolvia barra fixa para a puxada; "mais avançado" devolvia máquina para o supino); "sinto desconforto" devolvia puxada por trás da nuca e remada alta (agora saem e levam aviso de ombro nos outros motivos); etiqueta "Mesmo padrão" em movimento só parecido; "mais estável e guiado" em exercício livre; "variação do mesmo exercício" para terra no lugar do stiff; busca não achava "leg-press" nem "legpress"; nome digitado sem tocar na sugestão não dava resultado; resultado fora da tela no celular; aria-live no bloco inteiro; texto de compartilhar com "Não tem X?" para qualquer motivo. |
 | 51 | `/ferramentas/comparador-de-exercicios` | 40 | 0 |  |  |
 | 52 | `/ferramentas/academias-com-diaria-e-aula-experimental-alphaville` | 37 | 0 |  |  |
 | 53 | `/ferramentas/potencial-natural` | 28 | 3 |  |  |
@@ -75,6 +75,41 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 24/12/2026: Comparador de Whey e Substituidor de Exercícios
+
+Especialistas: QA no navegador (computador e iPhone 13), nutricionista esportiva (whey) e fisiologista do exercício (substituidor), sem ver o código, e revisor de código para cada uma. Todos testaram o site no ar.
+
+**Comparador de Whey.** Proteína no pote = pote ÷ porção × proteína; custo por grama = preço ÷ proteína no pote.
+
+| Caso (preço/pote/porção/proteína) | Esperado | Mostrado |
+|---|---|---|
+| 120/900/30/24 x 220/900/30/27 | 720 g, 80%, R$ 4,17 x 810 g, 90%, R$ 6,79; +R$ 78,70; empata a R$ 135,00 | igual |
+| 100/900/30/21 x 100/1.000/30/21 | R$ 3,97 x R$ 3,57; empata a R$ 90,00 | igual |
+| 100/900/40/24 x 100/900/30/24 | 540 g, R$ 4,63 x 720 g, R$ 3,47 | igual |
+| 129,90/900/32,5/21,5 x 89,90/907/31/24 | empata a R$ 76,22 (máximo que ainda empata) | igual |
+| 120/900 x 60/450 (empate) | "Empate", sem selo | selo "✓ mais econômico" numa linha (corrigido) |
+| 100/100/150/100 (porção maior que o pote) | recusar | aceitava (corrigido) |
+
+**Substituidor.** Alternativas com o mesmo músculo principal e o mesmo padrão de movimento.
+
+| Exercício | Esperado | Sugerido | Veredito |
+|---|---|---|---|
+| Supino reto com barra | halteres, máquina, flexão, inclinado | iguais + declinado | certo |
+| Leg press | hack, Smith, agachamento | iguais + leg 45 e horizontal | certo |
+| Mesa flexora | cadeira flexora, em pé, elástico, nordic | iguais | certo |
+| Puxada, "mais simples" | sem barra fixa | trazia barra fixa (corrigido) |
+| Puxada, "desconforto" | sem puxada por trás da nuca | trazia (corrigido) |
+| Desenvolvimento | sem elevação frontal em "mais parecidos" | traz, com "Mesmo padrão" (etiqueta corrigida; a posição é proposta) |
+
+**Para o Montinho decidir:**
+- Whey: todos os preços da lista são de 08 a 14/10. A ferramenta, corretamente, não compara preço vencido; então quem escolhe dois produtos da lista não vê comparação. Falta uma rotina de conferência de preços (ou tirar a lista e deixar só "Digitar o rótulo").
+- Whey: "A partir de" usa o menor preço de qualquer condição, inclusive cupom e assinatura, sem dizer qual. Proposta: mostrar a condição e deixar cupom e assinatura de fora.
+- Whey: o limite de 60% para "blend ou hipercalórico" não tem fonte; proposta: dizer que é critério da ferramenta.
+- Substituidor: cadastro de dificuldade. O búlgaro aparece como "mais simples" que o agachamento livre e o levantamento terra com a mesma dificuldade do stiff. Proposta: rever as notas de técnica desses exercícios.
+- Substituidor: pares curados como "muito próxima" que mudam de bilateral para unilateral ou de padrão (extensora → spanish squat, remada curvada → unilateral, abdução → cabo); rosca martelo e remada alta sem ressalva de músculo; "Rosca 21" é método, não exercício; supino fechado sem "mais parecidos".
+- Substituidor: a página de elevação pélvica lista o stiff como boa alternativa, e a do stiff diz que os dois "não se substituem".
+- Substituidor: "Não tem esse aparelho" ainda sugere variações no mesmo tipo de aparelho (leg press → leg press 45), e a opção iniciante/avançado quase não muda a lista.
 
 ### 23/12/2026: Teste de Cooper e Simulador do Fim de Semana
 

@@ -182,6 +182,9 @@ export interface Resultado {
   avisos: string[];
 }
 
+/** Exercícios que põem o ombro em posição mais exigente: levam aviso e saem da lista de quem sente desconforto. */
+const CAUTELA_OMBRO = new Set(["puxada-atras", "remada-alta"]);
+
 /* ───────────── Ajustes por motivo e nível ───────────── */
 
 function ajusteMotivo(o: Perfil, c: Perfil, motivo: Motivo, nivel?: Nivel): number {
@@ -206,7 +209,7 @@ function diferencas(o: Exercicio & Perfil, c: Exercicio & Perfil): string[] {
   if (c.padrao !== o.padrao) out.push(`Muda o movimento: de ${NOME_PADRAO[o.padrao]} para ${NOME_PADRAO[c.padrao]}`);
   if (c.cadeia !== o.cadeia) out.push(c.cadeia === "fechada" ? "Pés ou mãos apoiados: envolve mais articulações e equilíbrio" : "Membro livre: mais isolado, menos articulações");
   if (c.estabilidade > o.estabilidade) out.push("Exige mais estabilidade e controle do corpo");
-  if (c.estabilidade < o.estabilidade) out.push("Mais estável e guiado");
+  if (c.estabilidade < o.estabilidade) out.push(c.precisa.includes("maquina") || c.precisa.includes("smith") ? "Mais estável e guiado" : "Exige menos equilíbrio");
   if (c.tecnica > o.tecnica) out.push("Mais técnico de executar");
   if (c.tecnica < o.tecnica) out.push("Mais simples de executar");
   if (c.unilateral && !o.unilateral) out.push("Um lado por vez: carga menor por série");
@@ -214,7 +217,7 @@ function diferencas(o: Exercicio & Perfil, c: Exercicio & Perfil): string[] {
   if (o.precisa.length > 0 && c.precisa.length === 0 && o.categoria === "composto") out.push("Só o peso do corpo: para progredir, use mais repetições, pausas ou a versão unilateral");
   if (c.categoria !== o.categoria) out.push(c.categoria === "composto" ? "Vira exercício composto: outros músculos ajudam" : "Mais isolado que o original");
   if (c.equipamento !== o.equipamento || c.precisa.join() !== o.precisa.join()) out.push("Equipamento diferente: a carga não se compara");
-  if (out.length === 0) out.push("Variação do mesmo exercício: muda ângulo, pegada ou posição, e a ênfase dentro do músculo");
+  if (out.length === 0) out.push("Exercício parecido: muda ângulo, pegada ou posição, e a ênfase entre os músculos");
   return out.slice(0, 3);
 }
 
@@ -226,9 +229,10 @@ function preservados(o: Exercicio & Perfil, c: Exercicio & Perfil, comuns: Muscu
   return out;
 }
 
-function tags(o: Exercicio & Perfil, c: Exercicio & Perfil, mesmoPadrao: boolean): string[] {
+function tags(o: Exercicio & Perfil, c: Exercicio & Perfil, mesmoPadrao: boolean, vizinho = false): string[] {
   const t: string[] = [];
-  if (mesmoPadrao) t.push("Mesmo padrão"); else t.push("Mesmo músculo");
+  /* "Mesmo padrão" só quando o movimento é o mesmo; padrão vizinho é "parecido". */
+  if (mesmoPadrao) t.push("Mesmo padrão"); else if (vizinho) t.push("Movimento parecido"); else t.push("Mesmo músculo");
   if (c.precisa.length === 0) t.push("Casa");
   else if (!c.precisa.includes("maquina") && !c.precisa.includes("polia") && !c.precisa.includes("smith") && (o.precisa.includes("maquina") || o.precisa.includes("polia"))) t.push("Sem máquina");
   if (c.estabilidade < o.estabilidade) t.push("Mais estável");
@@ -282,11 +286,28 @@ export function substitui(p: Pedido): Resultado | null {
     if (!cur && curadas.size > 0 && tier === "muito-proxima") tier = "boa";
 
     const preserva = cur?.preserva ?? preservados(original, cand, comuns);
-    const muda = cur?.muda ?? diferencas(original, cand);
+    const mudaBase = cur?.muda ?? diferencas(original, cand);
+    const muda = CAUTELA_OMBRO.has(c.id) ? ["Posição de ombro mais exigente: se o ombro incomoda, prefira outra opção", ...mudaBase].slice(0, 3) : mudaBase;
     const porque = tier === "mesmo-musculo"
       ? `Trabalha ${comuns.map(nomeMusculo).join(" e ").toLowerCase()}, mas com outra função: ${NOME_PADRAO[cp.padrao]} em vez de ${NOME_PADRAO[op.padrao]}. Não reproduz o original, complementa.`
       : `${preserva.join("; ")}. ${muda.length ? "Mas " + muda[0].charAt(0).toLowerCase() + muda[0].slice(1) + "." : ""}`.trim();
-    todos.push({ ex: cand, tier, preserva, muda, quando: cur?.quando, porque, tags: tags(original, cand, mesmoPadrao || vizinho), curada: !!cur, score });
+    todos.push({ ex: cand, tier, preserva, muda, quando: cur?.quando, porque, tags: tags(original, cand, mesmoPadrao, vizinho), curada: !!cur, score });
+  }
+
+  /* O motivo precisa mudar a lista, não só a ordem (auditoria de 24/12/2026):
+     "mais simples" e "execução" não devolvem nada mais técnico nem menos
+     estável que o original; "desconforto" também não, nem os exercícios de
+     ombro em posição mais exigente. Se o filtro esvaziar a lista, vale a
+     lista inteira, para a pessoa não ficar sem resposta. */
+  const exigeMais = (a: Alternativa) => a.ex.tecnica > op.tecnica || a.ex.estabilidade > op.estabilidade;
+  const filtro = p.motivo === "mais-simples" || p.motivo === "execucao" ? (a: Alternativa) => !exigeMais(a)
+    : p.motivo === "desconforto" ? (a: Alternativa) => !exigeMais(a) && !CAUTELA_OMBRO.has(a.ex.id)
+    /* "Mais avançado" não devolve o que é mais fácil que o original. */
+    : p.motivo === "mais-avancado" ? (a: Alternativa) => !(a.ex.tecnica < op.tecnica || a.ex.estabilidade < op.estabilidade)
+    : null;
+  if (filtro) {
+    const filtrados = todos.filter(filtro);
+    if (filtrados.some((a) => a.tier !== "mesmo-musculo")) todos.splice(0, todos.length, ...filtrados);
   }
 
   const RANK: Record<Tier, number> = { "muito-proxima": 0, boa: 1, parcial: 2, "mesmo-musculo": 3 };
@@ -307,4 +328,4 @@ export const AVISO_CARGA = "A carga do novo exercício não precisa ser igual à
 /** Busca com aliases brasileiros, só entre exercícios com perfil. */
 export const buscaSubstituivel = (t: string, limite = 8) => buscaExercicios(t, limite * 2).filter((e) => PERFIL[e.id]).slice(0, limite);
 
-export const exercicioPorSlug = (slug: string) => EXERCICIOS.find((e) => e.id === normaliza(slug)) ?? null;
+export const exercicioPorSlug = (slug: string) => EXERCICIOS.find((e) => e.id === normaliza(slug).replace(/\s+/g, "-")) ?? null;

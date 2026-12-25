@@ -52,7 +52,7 @@ function Card({ a, sel, onSel, onAbrir }: { a: Alternativa; sel: boolean; onSel:
         <p className="text-xs text-gray-500 mt-1">{NIVEL_TXT[a.ex.tecnica]} · {ESTAB_TXT[a.ex.estabilidade]} · {a.ex.unilateral ? "um lado por vez" : "bilateral"}</p>
       </details>
       <label className="mt-3 flex items-center gap-2 text-xs text-gray-400 cursor-pointer min-h-[32px]">
-        <input type="checkbox" checked={sel} onChange={onSel} className="accent-[#BA9E50] w-4 h-4" /> Comparar
+        <input type="checkbox" checked={sel} onChange={onSel} aria-label={`Comparar ${a.ex.nome}`} className="accent-[#BA9E50] w-4 h-4" /> Comparar
       </label>
     </li>
   );
@@ -69,6 +69,7 @@ export default function Substituidor({ inicialId, inicialMotivo, inicialEquip, p
   const [nivel, setNivel] = useState<Nivel | null>(null);
   const [comparar, setComparar] = useState<string[]>([]);
   const ultimaBuscaVazia = useRef("");
+  const uidRes = useId().replace(/:/g, "");
 
   useEffect(() => {
     trackOncePerSession("exercise_substitution_view", { placement });
@@ -94,7 +95,12 @@ export default function Substituidor({ inicialId, inicialMotivo, inicialEquip, p
     trackEvent("exercise_selected", { exercicio: id, placement });
   };
   const escolheMotivo = (m: Motivo) => {
+    /* Quem digitou o nome e não tocou na sugestão: vale a primeira sugestão
+       (antes, a tela ficava parada, sem resultado e sem aviso). */
+    if (!exId && sugestoes[0]) escolhe(sugestoes[0].id);
     setMotivo(m); setComparar([]);
+    /* No celular o resultado nasce abaixo da dobra: leva a pessoa até ele. */
+    setTimeout(() => document.getElementById(`subst-res-${uidRes}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     if (m === "casa" && equip.includes("maquina")) setEquip(["halter", "elastico"]);
     trackEvent("substitution_reason_selected", { motivo: m });
   };
@@ -173,8 +179,11 @@ export default function Substituidor({ inicialId, inicialMotivo, inicialEquip, p
 
       {!res && exId && !motivo && <p className="text-sm text-gray-500 mt-5">Escolha o motivo para ver as alternativas.</p>}
 
+      {/* Região sempre montada e curta: é o que o leitor de tela anuncia a cada escolha. */}
+      <p className="sr-only" role="status">{res && orig ? `${res.proximas.length + res.mesmoMusculo.length} alternativas para ${orig.nome}.` : ""}</p>
+
       {res && orig && (
-        <div aria-live="polite" className="mt-7 border-t border-white/10 pt-6 space-y-6">
+        <div id={`subst-res-${uidRes}`} className="scroll-mt-24 mt-7 border-t border-white/10 pt-6 space-y-6">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] uppercase" style={{ color: DOURADO }}>Alternativas para</p>
             <h3 className="text-2xl font-bold text-white mt-1" style={h}>{orig.nome}</h3>
@@ -187,7 +196,7 @@ export default function Substituidor({ inicialId, inicialMotivo, inicialEquip, p
             <h3 className="text-white font-semibold mb-3">Mais parecidos</h3>
             {res.proximas.length ? (
               <ul className="space-y-3">{res.proximas.map((a) => <Card key={a.ex.id} a={a} sel={comparar.includes(a.ex.id)} onSel={() => toggleComp(a.ex.id)} onAbrir={() => trackEvent("alternative_open", { exercicio: exId ?? "", alternativa: a.ex.id })} />)}</ul>
-            ) : <p className="text-sm text-gray-400">Com esses equipamentos não encontrei uma alternativa com o mesmo movimento. Marque mais equipamentos ou veja abaixo outras formas de treinar o mesmo músculo.</p>}
+            ) : <p className="text-sm text-gray-400">Com esses equipamentos não encontrei uma alternativa com o mesmo movimento. Marque mais equipamentos{res.mesmoMusculo.length > 0 ? " ou veja abaixo outras formas de treinar o mesmo músculo" : ""}.</p>}
           </section>
 
           {res.mesmoMusculo.length > 0 && (
@@ -227,7 +236,7 @@ export default function Substituidor({ inicialId, inicialMotivo, inicialEquip, p
           <div onClickCapture={() => trackEvent("substitution_share", { exercicio: exId ?? "" })}>
             <Compartilhar
               contexto="tool-result" titulo="Qual exercício posso fazer no lugar?" caminho={(() => { const pg = PAGINAS_SUBSTITUIR.find((x) => x.exercicioId === exId && x.isIndexable); return pg ? `/substituir/${pg.slug}` : CAMINHO; })()} local="tool_result" ferramenta="substituidor_exercicios"
-              resultado={[`Não tem ${orig.nome.toLowerCase()}? Algumas alternativas para o mesmo objetivo: ${res.proximas.slice(0, 3).map((a) => a.ex.nome).join(", ")}`]}
+              resultado={[(() => { const nomes = [...res.proximas, ...res.mesmoMusculo].slice(0, 3).map((a) => a.ex.nome).join(", "); return nomes ? `Alternativas para ${orig.nome.toLowerCase()}, com o mesmo objetivo: ${nomes}` : `Alternativas para ${orig.nome.toLowerCase()}`; })()]}
               gancho="Achei isto:" aparencia="solido"
             />
           </div>

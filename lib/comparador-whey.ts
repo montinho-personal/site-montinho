@@ -86,6 +86,7 @@ export type ProblemaRotulo =
   | "porcao_invalida"
   | "proteina_invalida"
   | "proteina_maior_que_porcao"
+  | "porcao_maior_que_pote"
   | "concentracao_impossivel";
 
 export function problemasRotulo(r: Rotulo): ProblemaRotulo[] {
@@ -95,6 +96,7 @@ export function problemasRotulo(r: Rotulo): ProblemaRotulo[] {
   if (!num(r.porcaoG) || r.porcaoG < LIMITES.porcaoMinG || r.porcaoG > LIMITES.porcaoMaxG) p.push("porcao_invalida");
   if (!num(r.proteinaPorcaoG)) p.push("proteina_invalida");
   if (p.length) return p;
+  if (r.porcaoG > r.pacoteG) return ["porcao_maior_que_pote"];
   if (r.proteinaPorcaoG > r.porcaoG) return ["proteina_maior_que_porcao"];
   const c = concentracao(r.porcaoG, r.proteinaPorcaoG);
   if (c < LIMITES.concentracaoMin || c > LIMITES.concentracaoMax) return ["concentracao_impossivel"];

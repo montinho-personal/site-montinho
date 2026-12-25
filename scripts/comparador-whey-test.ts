@@ -125,5 +125,29 @@ console.log("\n12. RANKING DA PÁGINA");
   ok("blend a 50% leva aviso", r.find((x) => x.produto.slug === "blend")!.concentracaoBaixa);
 }
 
+// Auditoria 24/12/2026 (casos refeitos à mão pela nutricionista)
+{
+  const a1 = analisa({ pacoteG: 900, porcaoG: 30, proteinaPorcaoG: 24, precoCentavos: 12000 });
+  ok("120/900/30/24: 720 g de proteína, 80%, R$ 4,17 por 25 g", Math.abs(a1.proteinaTotalG - 720) < 1e-6 && Math.abs(a1.concentracaoPct - 80) < 1e-6 && Math.round(a1.centavosPor25g) === 417);
+  ok("preço de empate é o máximo que ainda empata (arredonda para baixo: 76,2255 → 76,22)",
+    precoEquilibrioCentavos({ pacoteG: 907, porcaoG: 31, proteinaPorcaoG: 24, precoCentavos: 8990 }, { pacoteG: 900, porcaoG: 32.5, proteinaPorcaoG: 21.5 }) === 7622);
+  ok("empate exato não tem 'mais econômico'", destaques([
+    { id: "0", pacoteG: 900, porcaoG: 30, proteinaPorcaoG: 24, precoCentavos: 12000 },
+    { id: "1", pacoteG: 450, porcaoG: 30, proteinaPorcaoG: 24, precoCentavos: 6000 },
+  ]).maisEconomico === null);
+  ok("porção maior que o pote é recusada", problemasRotulo({ pacoteG: 100, porcaoG: 200, proteinaPorcaoG: 150 }).includes("porcao_maior_que_pote" as never));
+  const fs = require("fs") as typeof import("fs");
+  const comp = fs.readFileSync("components/whey/BatalhaDosWheys.tsx", "utf8");
+  ok("no empate ninguém leva o selo na tabela", /const ehBarato = !empate &&/.test(comp));
+  ok("selo do seletor só com preço em dia e em estoque", /emEstoque !== false && entraNoRanking\(statusPreco/.test(comp));
+  ok("contagem de 'preço conferido' só conta os válidos", /opcoes\.filter\(\(o\) => o\.custo25 !== null\)\.length\} produtos com preço conferido/.test(comp));
+  ok("preço ilegível avisa", /l\.preco\.trim\(\) \? \{ \.\.\.base, oferta: null, problema: MSG_PROBLEMA\.preco \}/.test(comp));
+  ok("aria-live só no resumo", !/<div aria-live="polite">/.test(comp));
+  ok("sem marca no exemplo da busca", !/ex\.: Growth/.test(comp));
+  const pag = fs.readFileSync("app/ferramentas/comparador-whey-protein/page.tsx", "utf8");
+  ok("norma de rotulagem nomeada", /RDC 429\/2020/.test(pag));
+  ok("59,6% não aparece como 60% ao lado do aviso", /Math\.floor\(l\.concentracaoPct\)/.test(pag));
+}
+
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTudo certo.");
 process.exit(falhas ? 1 : 0);
