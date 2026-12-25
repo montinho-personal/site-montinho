@@ -55,9 +55,20 @@ export const SITE = "https://www.montinhopersonal.com.br";
  * Nada de identificador de pessoa, nada de dado do resultado — o link é
  * repassado adiante e não pode carregar quem o gerou.
  */
+/** Parâmetros que escolhem o conteúdo da página, sem dado de quem compartilha. */
+const PARAMS_DE_PAGINA = ["a", "b", "exercicio"] as const;
+
 export function urlCompartilhada(caminho: string, metodo: MetodoShare, contexto: ContextoShare): string {
   const limpo = caminho.split("?")[0].split("#")[0];
   const u = new URL(limpo.startsWith("http") ? limpo : `${SITE}${limpo.startsWith("/") ? "" : "/"}${limpo}`);
+  /* Dado da pessoa (peso, idade, resultado) nunca vai no link. O que pode ir
+     é o que identifica a página comparada: os exercícios do comparador. Sem
+     isso, o link compartilhado abria o comparador vazio. */
+  const query = new URLSearchParams(caminho.split("#")[0].split("?")[1] ?? "");
+  for (const k of PARAMS_DE_PAGINA) {
+    const v = query.get(k);
+    if (v && /^[a-z0-9-]{1,60}$/.test(v)) u.searchParams.set(k, v);
+  }
   u.searchParams.set("utm_source", "share");
   u.searchParams.set("utm_medium", metodo === "native" ? "native" : metodo === "copy_link" || metodo === "copy_message" ? "copy" : metodo);
   u.searchParams.set("utm_campaign", `${contexto}_share`);

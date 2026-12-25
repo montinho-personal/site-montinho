@@ -35,6 +35,9 @@ titulo("URL compartilhada");
   const sujo = urlCompartilhada("/ferramentas/calculadora-de-proteina?peso=96&idade=42#resultado", "whatsapp", "tool");
   ok("descarta query e hash da URL de origem", !sujo.includes("peso") && !sujo.includes("idade") && !sujo.includes("#"), sujo);
   ok("mantém o caminho canônico", sujo.startsWith(`${SITE}/ferramentas/calculadora-de-proteina?`));
+  const par = urlCompartilhada("/ferramentas/comparador-de-exercicios?a=leg-press&b=agachamento-livre", "whatsapp", "tool-result");
+  ok("o comparador compartilha o par de exercícios", par.includes("a=leg-press") && par.includes("b=agachamento-livre") && par.includes("utm_source=share"));
+  ok("valor estranho em a/b não passa", !urlCompartilhada("/x?a=<script>&b=96kg", "whatsapp", "tool").includes("a="));
   ok("nunca compartilha localhost", !urlCompartilhada("/x", "whatsapp", "article").includes("localhost"));
 }
 

@@ -59,8 +59,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 48 | `/ferramentas/simulador-fim-de-semana` | 62 | 0 | 23/12/2026 | Contas certas: 7 cenários da nutricionista e 6 do QA (saldo da semana, parte construída e consumida, % preservado, faixa de ±5%) iguais à tela. 8 correções: a projeção de 4, 8 e 12 semanas ignorava o movimento do fim de semana ("+4 mil passos" mudava o saldo, mas não o peso); bebida no sábado apagava a comida descrita para o dia; exemplo da página dizia 72% para um caso que dá 84%; "uns 4 dias de déficit" aplicado ao total, e não à diferença; "Flexível e planejado" prometia manter a sobremesa; o CTA dizia que a semana "cria resultado" mesmo sem déficit e falava em "ter resultado"; aria-live na área toda; "2e0" lido como 20. Testes novos em scripts/fim-de-semana-test.ts. |
 | 49 | `/ferramentas/comparador-whey-protein` | 53 | 0 | 24/12/2026 | Contas certas: 8 comparações da nutricionista e 10 do QA (proteína no pote, custo por 25 g e por kg, potes inteiros, preço de empate) iguais à tela. O preço de empate arredonda para baixo de propósito (é o máximo que ainda empata). 11 correções: no empate exato uma linha levava "✓ mais econômico"; o seletor dava o selo "Mais econômico" e contava "13 produtos com preço conferido" com preços vencidos; preço ilegível ("abc", "1,299.00") sem aviso; porção maior que o pote aceita; 59,6% aparecia "60%" ao lado do aviso de menos de 60%; "outro (g)" fora de 5 a 300 falhava calado; trocar para "Digitar o rótulo" apagava o produto (agora o rótulo vem preenchido); aria-live na tabela toda; marca no exemplo da busca; "a norma permite arredondar" sem nomear a norma; frase sem fonte sobre "100%". Pendente de decisão: os preços do catálogo são de outubro. |
 | 50 | `/ferramentas/substituidor-de-exercicios` | 43 | 0 | 24/12/2026 | Músculos e padrões certos nos 12 exercícios do fisiologista e nos 10 do QA; sem id inexistente, duplicata ou par sem músculo principal em comum (151 exercícios). 10 correções: o motivo quase não mudava a lista ("mais simples" devolvia barra fixa para a puxada; "mais avançado" devolvia máquina para o supino); "sinto desconforto" devolvia puxada por trás da nuca e remada alta (agora saem e levam aviso de ombro nos outros motivos); etiqueta "Mesmo padrão" em movimento só parecido; "mais estável e guiado" em exercício livre; "variação do mesmo exercício" para terra no lugar do stiff; busca não achava "leg-press" nem "legpress"; nome digitado sem tocar na sugestão não dava resultado; resultado fora da tela no celular; aria-live no bloco inteiro; texto de compartilhar com "Não tem X?" para qualquer motivo. |
-| 51 | `/ferramentas/comparador-de-exercicios` | 40 | 0 |  |  |
-| 52 | `/ferramentas/academias-com-diaria-e-aula-experimental-alphaville` | 37 | 0 |  |  |
+| 51 | `/ferramentas/comparador-de-exercicios` | 40 | 0 | 25/12/2026 | Músculos e movimentos certos nos 11 pares do fisiologista e nos 8 do QA; sem contradição entre A × B e B × A em 30 exercícios. 14 correções: o link compartilhado perdia o par de exercícios; aviso de dor disparava com "puxada dorsal" e "dormir" e não disparava com "doendo" e "machuquei"; digitar no segundo campo apagava o aviso do primeiro; pergunta com dor virava comparação; "usa peso livre" na barra fixa; "a polia guia o caminho"; "tronco apoiado" na remada curvada; "apoio externo" na elevação lateral; "não ensina o mesmo movimento" em variação próxima; "levantar mais no barra fixa"; "trocar o pino" em aparelho de anilha; "parecidos podem coexistir" quando a etiqueta diz que não são substitutos; pergunta com hífen, × ou três opções; aria-live no resultado inteiro e resultado fora da tela no celular. |
+| 52 | `/ferramentas/academias-com-diaria-e-aula-experimental-alphaville` | 37 | 0 | 25/12/2026 | Sem conta para refazer. Dados íntegros (10 ofertas, todas com fonte e data; 6 guias existem; contador igual à lista nos 4 filtros). Os sites oficiais das academias estão bloqueados neste ambiente: nenhum dado foi reconferido na fonte. 7 correções de texto: "confirmadas até 18 de novembro" incluía a BlackSheep, de 13/11 (a data agora sai das diárias); contador "ofertas confirmadas" virou "ofertas com fonte e data de conferência"; aviso de horário de feriado e fim de ano; BlackSheep como "a rede publica; confirme na unidade"; "em geral não precisa agendar", "o plano quase sempre sai mais em conta" e "leve documento" sem fonte; "esta lista não mostra preço" ao lado do "Grátis" da Arena 18; lista de visitas que quebraria com 0 ou 3 itens. Teste novo: falha se uma conferência passar de 90 dias. |
 | 53 | `/ferramentas/potencial-natural` | 28 | 3 |  |  |
 | 54 | `/ferramentas/mata-a-vontade` | 20 | 0 |  |  |
 | 55 | `/ferramentas/beliscometro` | 11 | 0 |  |  |
@@ -75,6 +75,38 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 25/12/2026: Comparador de Exercícios e Academias com Diária e Aula Experimental
+
+Especialistas: QA no navegador (computador e iPhone 13), fisiologista do exercício (comparador) e checador de fatos (academias), sem ver o código, e revisor de código para cada uma. A verificação de robô da Vercel barrou o navegador automático no site no ar; os testes de tela rodaram numa cópia local.
+
+**Comparador de Exercícios.** Compara músculos principais e secundários, padrão de movimento, estabilidade e técnica; não declara vencedor.
+
+| Par | Esperado | Mostrado | Veredito |
+|---|---|---|---|
+| Agachamento livre × leg press | quadríceps e glúteos; o agachamento exige mais tronco e técnica | igual | certo |
+| Stiff × mesa flexora | dobradiça de quadril × flexão de joelho; se complementam | igual | certo |
+| Puxada × barra fixa | mesma puxada vertical; carga ajustável × peso do corpo | igual, mas "usa peso livre" na barra fixa (corrigido) | certo |
+| Elevação lateral × desenvolvimento | isolado × composto | músculos certos; "dá mais apoio externo" na elevação (corrigido) | certo |
+| Supino reto × inclinado | mesma empurrada; muda a ênfase | resposta certa; cartão dizia "sem diferença marcante" (texto ajustado) | com ressalva |
+| Supino × rosca direta | sem relação | "funções diferentes" | certo |
+
+**Academias com diária e aula experimental.** Lista de 10 ofertas com fonte e data; não há fórmula.
+
+| Oferta | Conferida em | Situação hoje |
+|---|---|---|
+| NitroGym Tamboré, day use | 18/11 | não reconferida (site bloqueado aqui) |
+| Ironberg Alphaville, aula avulsa | 18/11 | não reconferida; o Guia Fitness diz "Day Pass comprado no site", a página diz "na recepção" |
+| BlackSheep, drop in | 13/11 | não reconferida; fonte é a tabela da rede, não da unidade |
+| Arena 18, experimental com o Montinho | 18/11 | informação própria |
+| Demais 6 (CrossFit Barueri, G13, BlackSheep, Tecfit, SIX, Fábrica Premium) | 13 a 18/11 | não reconferidas |
+
+**Para o Montinho decidir:**
+- Academias: reconferir as 10 ofertas nos sites oficiais (as datas têm 37 a 42 dias). Não dá para fazer daqui, porque os sites estão bloqueados pela rede deste ambiente.
+- Academias: o Guia Fitness Alphaville, que é a fonte declarada, hoje traz dados que esta página não mostra ou mostra diferente: preços (NitroGym R$ 90, Ironberg R$ 120, BlackSheep R$ 75), passe diário da Smart Fit a partir de R$ 24,90, aulas experimentais grátis no CrossFit Barueri e na G13, e o site oficial da Scelta. Alinhar as duas páginas depende de conferir na fonte oficial.
+- Comparador: a base de músculos não separa a parte de cima do peito, o braquial nem a lombar ("Costas" é um músculo só). Por isso a tabela de supino reto × inclinado e de rosca direta × martelo sai igual. Separar é mudança de cadastro.
+- Comparador: o bloco final "Não se compare" traz "nunca crie expectativa em cima dessa previsão", mas esta ferramenta não dá previsão. Proposta: uma variante do texto sem essa frase.
+- Comparador: frases sem fonte ("o músculo cresce no descanso", "leg press transfere pouco") e busca sem aviso quando não acha nada ("supno").
 
 ### 24/12/2026: Comparador de Whey e Substituidor de Exercícios
 

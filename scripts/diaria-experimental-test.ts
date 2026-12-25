@@ -26,6 +26,17 @@ ok("a página não fala em dieta", !/dieta|plano alimentar|cardápio/i.test(semC
 ok("a página não mostra valor em reais", !/R\$ ?\d/.test(semComentario));
 ok("a página não promete resultado", !/garantid|resultado garantido|em \d+ dias/i.test(semComentario));
 
+// Auditoria 25/12/2026
+{
+  const dias = (iso: string) => Math.floor((Date.now() - new Date(iso + "T12:00:00-03:00").getTime()) / 864e5);
+  const velhas = OFERTAS.filter((o) => dias(o.conferidaEm) > 90).map((o) => `${o.id} (${o.conferidaEm})`);
+  ok("nenhuma oferta com conferência de mais de 90 dias (reconferir na fonte oficial)", velhas.length === 0, velhas.join(", "));
+  ok("a data das diárias vem das diárias, não de todas as ofertas", /ULTIMA_DIARIA/.test(semComentario) && /dataTxt\(ULTIMA_DIARIA\)/.test(semComentario));
+  ok("a página avisa do horário de feriado e fim de ano", /feriado/.test(semComentario));
+  ok("lista de visitas não quebra com 0 ou 3 itens", /lista\(VISITAS\)/.test(semComentario) && !/VISITAS\.join\(" e "\)/.test(semComentario));
+  ok("sem generalização sem fonte", !/quase sempre sai mais em conta/.test(semComentario) && !/Em geral não precisa agendar/.test(semComentario));
+}
+
 console.log("================================================================");
 console.log(falhas ? `${falhas} TESTE(S) FALHARAM` : "TODOS OS TESTES PASSARAM");
 process.exit(falhas ? 1 : 0);

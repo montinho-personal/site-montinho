@@ -71,7 +71,7 @@ export default function DiariaExperimental() {
 
 
       <p aria-live="polite" className="text-sm text-gray-400 mt-6">
-        {lista.length === 0 ? "Nenhuma oferta com esse filtro." : `${lista.length} ${lista.length === 1 ? "oferta confirmada" : "ofertas confirmadas"}, com fonte e data.`}
+        {lista.length === 0 ? "Nenhuma oferta com esse filtro." : `${lista.length} ${lista.length === 1 ? "oferta" : "ofertas"}, cada uma com a fonte oficial e a data em que foi conferida.`}
       </p>
 
       {lista.length > 0 && (

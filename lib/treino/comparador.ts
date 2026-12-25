@@ -61,7 +61,7 @@ export const NOME_RELACAO: Record<Relacao, string> = {
 
 export const EXPLICA_RELACAO: Record<Relacao, string> = {
   "muito-semelhantes": "Mesmo movimento e mesmos músculos principais. As diferenças estão nos detalhes: equipamento, estabilidade e como a carga é ajustada.",
-  parecidos: "Mesmos músculos principais e movimento parecido, mas exigem coisas bem diferentes do corpo. Um não é cópia do outro.",
+  parecidos: "Músculos principais em comum e movimento igual ou parecido, mas exigem coisas bem diferentes do corpo. Um não é cópia do outro.",
   "mesmo-musculo": "Treinam o mesmo músculo de formas diferentes. Não são substitutos diretos, mas podem conviver no mesmo treino.",
   "funcoes-diferentes": "Eles têm funções distintas, então não são alternativas diretas. Dá para comparar os dados, mas a escolha entre eles não é do tipo \"um ou outro\".",
 };
@@ -103,7 +103,7 @@ export const equipamentoTexto = (l: Lado) => (l.p.precisa.length ? l.p.precisa.m
 /** Facilidade de progressão de carga: por tipo de resistência, não por "qualidade". */
 export function progressao(l: Lado): string {
   const q = l.p.precisa;
-  if (q.includes("maquina") || q.includes("polia") || q.includes("smith")) return "Muito prática: trocar o pino e repetir as mesmas condições";
+  if (q.includes("maquina") || q.includes("polia") || q.includes("smith")) return "Muito prática: ajustar o pino ou as anilhas e repetir as mesmas condições";
   if (q.includes("barra")) return "Boa: anilhas permitem saltos pequenos, mas depende de técnica e estabilidade";
   if (q.includes("halter")) return "Boa, com saltos de carga maiores entre um par e outro";
   if (q.includes("elastico")) return "Mais difícil de medir: a tensão muda com o elástico e o alongamento";
@@ -115,7 +115,7 @@ export interface Linha { criterio: string; a: string; b: string; igual: boolean 
 export function compareStructure(a: Lado, b: Lado): Linha[] {
   const tipo = (l: Lado) => (l.categoria === "composto" ? "Composto (mais de uma articulação)" : "Isolador (uma articulação)");
   const lados = (l: Lado) => (l.unilateral ? "Unilateral (um lado por vez)" : "Bilateral");
-  const cadeia = (l: Lado) => (l.p.cadeia === "fechada" ? "Pés ou mãos fixos (o corpo se move)" : "O peso se move, o corpo fica apoiado");
+  const cadeia = (l: Lado) => (l.p.cadeia === "fechada" ? "Pés ou mãos fixos (o corpo se move)" : "O peso se move; pés ou mãos não ficam fixos");
   const sec = (l: Lado) => (l.secundarios?.length ? l.secundarios.map(nomeMusculo).join(", ") : "Pequena participação de outros");
   const linhas: [string, (l: Lado) => string][] = [
     ["Músculos principais", (l) => l.primarios.map(nomeMusculo).join(", ")],
@@ -165,17 +165,22 @@ export function emComum(a: Lado, b: Lado): string[] {
 export function diferencas(l: Lado, o: Lado): string[] {
   const out: string[] = [];
   if (l.p.estabilidade > o.p.estabilidade) out.push("exige mais estabilização e controle do corpo");
-  if (l.p.estabilidade < o.p.estabilidade) out.push("dá mais apoio externo, com menos demanda de estabilização");
+  /* "Apoio externo" só quando existe apoio (máquina ou Smith); halter livre exige menos equilíbrio, mas não apoia. */
+  if (l.p.estabilidade < o.p.estabilidade) out.push(l.p.precisa.some((q) => q === "maquina" || q === "smith") ? "dá mais apoio externo, com menos demanda de estabilização" : "exige menos equilíbrio e estabilização");
   if (l.p.tecnica > o.p.tecnica) out.push("pede mais técnica para executar bem");
   if (l.p.tecnica < o.p.tecnica) out.push("é mais simples de aprender");
   if (l.categoria !== o.categoria) out.push(l.categoria === "composto" ? "envolve mais articulações e mais músculos ao mesmo tempo" : "concentra o esforço em uma articulação");
   if (!!l.unilateral !== !!o.unilateral) out.push(l.unilateral ? "trabalha um lado por vez, o que mostra diferenças entre os lados e leva mais tempo" : "trabalha os dois lados juntos, com mais carga total");
-  if (l.p.cadeia !== o.p.cadeia) out.push(l.p.cadeia === "fechada" ? "o corpo sustenta e move a carga" : "o tronco fica apoiado e o peso é que se move");
+  if (l.p.cadeia !== o.p.cadeia) out.push(l.p.cadeia === "fechada" ? "o corpo sustenta e move a carga" : "o peso é que se move, sem pés ou mãos fixos");
   const extra = compareMuscles(l, o)[l === o ? "soA" : "soA"];
   const so = l.primarios.filter((m) => !o.primarios.includes(m));
   if (so.length && extra) out.push(`tem ${so.map((m) => nomeMusculo(m).toLowerCase()).join(" e ")} como principal`);
-  if (BARRA_LIVRE(l) && !BARRA_LIVRE(o)) out.push("usa peso livre: a trajetória depende de você");
-  if (!BARRA_LIVRE(l) && BARRA_LIVRE(o)) out.push("a máquina ou a polia guiam o caminho e facilitam repetir a mesma execução");
+  /* "Peso livre" só com barra ou halter (barra fixa é peso do corpo); "guia o
+     caminho" só máquina e Smith (a polia não guia a trajetória). */
+  const PESO_LIVRE = (x: Lado) => BARRA_LIVRE(x) && x.p.precisa.some((q) => q === "barra" || q === "halter");
+  const GUIADO = (x: Lado) => x.p.precisa.some((q) => q === "maquina" || q === "smith");
+  if (PESO_LIVRE(l) && !BARRA_LIVRE(o)) out.push("usa peso livre: a trajetória depende de você");
+  if (!BARRA_LIVRE(l) && BARRA_LIVRE(o)) out.push(GUIADO(l) ? "a máquina guia o caminho e facilita repetir a mesma execução" : "a polia mantém a tensão e facilita ajustar a carga");
   if (l.p.padrao !== o.p.padrao) out.push(`o movimento é ${NOME_PADRAO[l.p.padrao]}`);
   return out;
 }
@@ -216,13 +221,13 @@ export function compareGoalSuitability(a: Lado, b: Lado, obj: Objetivo): string[
     }
     case "forca":
       return [
-        `Para ficar mais forte em um movimento, a regra é a especificidade: o próprio exercício, ou uma variação bem próxima, tende a transferir mais. Quer levantar mais no ${n(a)}? Treine ${n(a)}. O mesmo vale para ${n(b)}.`,
-        rel === "funcoes-diferentes" || rel === "mesmo-musculo" ? "Como os movimentos são diferentes, um não substitui o outro para ganhar força no movimento." : `O outro exercício pode fortalecer os mesmos músculos e ajudar, mas não ensina o mesmo movimento.`,
+        `Para ficar mais forte em um movimento, a regra é a especificidade: o próprio exercício, ou uma variação bem próxima, tende a transferir mais. Quer ficar mais forte em ${n(a)}? Treine ${n(a)}. O mesmo vale para ${n(b)}.`,
+        rel === "funcoes-diferentes" || rel === "mesmo-musculo" ? "Como os movimentos são diferentes, um não substitui o outro para ganhar força no movimento." : rel === "muito-semelhantes" ? "Como um é variação próxima do outro, o ganho de força tende a transferir bem entre os dois." : `O outro exercício pode fortalecer os mesmos músculos e ajudar, mas não ensina o mesmo movimento.`,
         "Ganhar músculo e ficar melhor em um movimento são objetivos diferentes: para o primeiro, os dois servem; para o segundo, a especificidade manda.",
       ];
     case "estabilidade":
       return difEst
-        ? [`Se o objetivo é desenvolver controle e estabilidade, ${n(maisEst)} exige mais disso. Menor estabilidade não quer dizer exercício pior: em ${n(menosEst)}, o apoio externo permite concentrar mais esforço no músculo-alvo.`]
+        ? [`Se o objetivo é desenvolver controle e estabilidade, ${n(maisEst)} exige mais disso. Menor estabilidade não quer dizer exercício pior: em ${n(menosEst)}, a menor exigência de equilíbrio permite concentrar mais esforço no músculo-alvo.`]
         : ["Os dois têm exigência de estabilidade parecida. A escolha aqui depende mais de equipamento e preferência."];
     case "progressao":
       return [`${cap(n(a))}: ${progressao(a).toLowerCase()}.`, `${cap(n(b))}: ${progressao(b).toLowerCase()}.`, "O exercício que você consegue repetir sempre do mesmo jeito é o mais fácil de acompanhar no papel."];
@@ -370,6 +375,8 @@ export function respostaRapida(a: Lado, b: Lado): string {
 /** "Precisa escolher só um?" */
 export function precisaEscolher(a: Lado, b: Lado): string {
   if (relacao(a, b) === "funcoes-diferentes") return "Não: eles fazem coisas diferentes e é comum os dois estarem no mesmo treino.";
+  /* Mesmo músculo com função diferente não é "parecido": o texto não pode contradizer a etiqueta. */
+  if (relacao(a, b) === "mesmo-musculo") return "Não: treinam o mesmo músculo com funções diferentes, não são substitutos diretos e podem estar no mesmo treino.";
   return "Não necessariamente. Exercícios parecidos podem coexistir na mesma programação, em momentos ou funções diferentes: um mais pesado no começo do treino, outro para completar o volume, ou alternando por fases.";
 }
 
@@ -377,7 +384,8 @@ export function precisaEscolher(a: Lado, b: Lado): string {
 export const temUmRM = (l: Lado) => l.categoria === "composto" && l.equipamento !== "peso-corporal";
 
 /** Termos que indicam pergunta de dor/lesão: a ferramenta não responde isso. */
-export const mencionaDor = (t: string) => /\b(dor|doi|lesao|lesionad|machuc|hernia|tendinit|condromalacia|lombalgia)/.test(normaliza(t));
+/** Palavra inteira: "dorsal", "dormir" e "dois" não são dor; "doendo", "machuquei" e "incômodo" são. */
+export const mencionaDor = (t: string) => /\b(dor(es)?|doi|doendo|doeu|dolorid\w*|lesao|lesoes|lesion\w*|machu[cq]\w*|incomod\w*|hernia|tendinit\w*|condromalacia|lombalgia)\b/.test(normaliza(t));
 
 /** Comparações populares (pares reais da base). */
 export const POPULARES: [string, string][] = [
@@ -439,7 +447,11 @@ export const ARTIGOS_COM_COMPARADOR: Record<string, [string, string]> = {
  * quando os DOIS lados são exercícios diferentes: na dúvida, nada.
  */
 export function detectaComparacao(pergunta: string): [string, string] | null {
-  const t = normaliza(pergunta).replace(/[?!.,;:()"]/g, " ").replace(/\s+/g, " ").trim();
+  /* Pergunta com dor ou lesão não vira comparação: a ferramenta não decide isso. */
+  if (mencionaDor(pergunta)) return null;
+  const t = normaliza(pergunta).replace(/[?!.,;:()"]/g, " ").replace(/[-_]/g, " ").replace(/×/g, " x ").replace(/\s+/g, " ").trim();
+  /* Mais de um conectivo ("supino ou crucifixo ou flexão") não é um par: na dúvida, nada. */
+  if ((t.match(/\s(?:ou|vs|versus|x)\s/g) ?? []).length > 1) return null;
   const m = t.match(/^(.*\S)\s+(?:ou|vs|versus|x)\s+(\S.*)$/);
   if (!m) return null;
   // Entre os candidatos que contêm todas as palavras, o de nome mais curto:
