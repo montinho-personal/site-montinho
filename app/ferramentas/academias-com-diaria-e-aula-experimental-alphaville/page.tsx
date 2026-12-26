@@ -71,7 +71,7 @@ const lista = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -
 const faq: ItemFAQ[] = [
   {
     question: "Tem academia com diária em Alphaville?",
-    answer: `Tem. Com fonte oficial, a ${NITRO.academia} tem day use de musculação, pago no local, e a ${IRON.academia} vende aula avulsa na recepção, no dia do treino. Para cross training, a rede da ${DROPIN.academia} publica aula avulsa (drop in); confirme na unidade. O valor é a consultar com cada academia.`,
+    answer: `Tem. Com fonte oficial, a ${NITRO.academia} tem day use de musculação, pago no local, e a ${IRON.academia} vende day pass (entrada avulsa) pelo site da unidade. Para cross training, a rede da ${DROPIN.academia} publica aula avulsa (drop in); confirme na unidade. O valor é a consultar com cada academia.`,
   },
   {
     question: "Como funciona a diária na academia?",
@@ -91,7 +91,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Tem day use na Smart Fit de Alphaville?",
-    answer: "Não foi possível confirmar. A central de ajuda da rede fala em passe diário, mas a regra e as unidades em que vale não foram confirmadas em fonte oficial, então a Smart Fit não entra na lista. Confirme no aplicativo da rede ou na recepção da unidade.",
+    answer: "Não foi possível confirmar. A regra do passe diário e as unidades em que vale não foram confirmadas em fonte oficial, então a Smart Fit não entra na lista. Confirme no aplicativo da rede ou na recepção da unidade.",
   },
   {
     question: "Onde fazer aula experimental de musculação em Alphaville?",
@@ -147,7 +147,7 @@ export default function DiariaExperimentalPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Tem academia com diária em Alphaville?</h2>
             <p className="text-gray-300 leading-relaxed mb-3">
               <strong className="text-white">
-                Tem. Para musculação, a {NITRO.academia} tem day use, pago no local, e a {IRON.academia} vende aula avulsa na recepção, no dia do treino. O valor é a consultar com cada academia.
+                Tem. Para musculação, a {NITRO.academia} tem day use, pago no local, e a {IRON.academia} vende day pass (entrada avulsa) pelo site da unidade. O valor é a consultar com cada academia.
               </strong>
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
@@ -185,7 +185,7 @@ export default function DiariaExperimentalPage() {
             </p>
             <ul className="text-gray-300 leading-relaxed space-y-2 list-disc pl-5">
               <li>Na {NITRO.academia}, o day use é pago direto no local e dá acesso a todas as áreas, com estacionamento incluso por até 3 horas.</li>
-              <li>Na {IRON.academia}, a aula avulsa é contratada no dia do treino, na recepção, sem agendamento.</li>
+              <li>Na {IRON.academia}, o day pass é comprado pelo site da unidade e vale uma diária, para usar em até 7 dias contando o da compra.</li>
               <li>Confirme se a entrada avulsa vale no horário em que você pretende chegar: o site das academias nem sempre diz.</li>
             </ul>
           </div>
@@ -253,8 +253,8 @@ export default function DiariaExperimentalPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>De onde vêm os dados</h2>
             <p className="text-gray-300 leading-relaxed">
-              <strong className="text-white">Cada oferta mostra a fonte oficial e a data em que foi conferida.</strong> A conferência nos sites das academias foi feita pelo{" "}
-              <a href={CONFERENCIA.url} className={ln} target="_blank" rel="noopener noreferrer">{CONFERENCIA.por}</a>, guia local que eu também mantenho, e a mais recente é de {dataTxt(ULTIMA)}. Lá a mesma lista tem filtro por data e hora de chegada. As academias citadas não pagam para aparecer. Valor e regra mudam sem aviso: confirme com a unidade antes de ir.
+              <strong className="text-white">Cada oferta mostra a fonte oficial e a data em que foi conferida.</strong> A leitura mais recente no site de cada academia é de {dataTxt(ULTIMA)}. O{" "}
+              <a href={CONFERENCIA.url} className={ln} target="_blank" rel="noopener noreferrer">{CONFERENCIA.por}</a>, guia local que eu também mantenho, fez a primeira conferência, e lá a mesma lista tem filtro por data e hora de chegada. As academias citadas não pagam para aparecer. Valor e regra mudam sem aviso: confirme com a unidade antes de ir.
             </p>
           </div>
 

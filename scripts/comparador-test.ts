@@ -2,7 +2,7 @@
  * Comparador de Exercícios.  npx tsx scripts/comparador-test.ts
  */
 import { readFileSync } from "fs";
-import { EDITORIAL, POPULARES, chavePar, compareGoalSuitability, compareStructure, diferencas, emComum, lado, mencionaDor, normalizePair, relacao, respostaRapida, buscaComparavel, type Lado } from "../lib/treino/comparador";
+import { enfase, EDITORIAL, POPULARES, chavePar, compareGoalSuitability, compareStructure, diferencas, emComum, lado, mencionaDor, normalizePair, relacao, respostaRapida, buscaComparavel, type Lado } from "../lib/treino/comparador";
 import { detectaComparacao } from "../lib/treino/comparador";
 import { HREF_POR_ARTIGO } from "../lib/ferramentas/relacionadas";
 import { ARTIGOS_COM_COMPARADOR } from "../lib/treino/comparador";
@@ -81,6 +81,15 @@ for (const [q, esp] of casos) { const r = detectaComparacao(q); check(`Pergunte:
   check("polia não 'guia o caminho'", !/guia o caminho/.test(txt("cross-over", "supino-reto-barra")), txt("cross-over", "supino-reto-barra"));
   check("remada curvada não tem 'tronco apoiado'", !/apoiado/.test(txt("remada-curvada", "barra-fixa")), txt("remada-curvada", "barra-fixa"));
   check("elevação lateral não tem 'apoio externo'", !/apoio externo/.test(txt("elevacao-lateral", "desenvolvimento-barra")), txt("elevacao-lateral", "desenvolvimento-barra"));
+  // Ênfase dentro do músculo (26/12/2026)
+  const linha = (x: string, y: string) => compareStructure(L(x), L(y)).find((r) => r.criterio === "Ênfase");
+  check("supino reto × inclinado: a tabela mostra a parte de cima do peito só no inclinado", /clavicular/.test(linha("supino-reto-barra", "supino-inclinado-barra")?.b ?? "") && linha("supino-reto-barra", "supino-inclinado-barra")?.igual === false);
+  check("rosca direta × martelo: bíceps × braquial", /Bíceps braquial/.test(linha("rosca-direta", "rosca-martelo")?.a ?? "") && /Braquial e braquiorradial/.test(linha("rosca-direta", "rosca-martelo")?.b ?? ""));
+  check("puxada × remada baixa: dorsais × meio das costas", /Dorsais/.test(enfase(L("puxada-frente")) ?? "") && /romboides/.test(enfase(L("remada-baixa")) ?? ""));
+  check("stiff e remada curvada registram a lombar; leg press não", /Lombar/.test(enfase(L("stiff")) ?? "") && /Lombar/.test(enfase(L("remada-curvada")) ?? "") && !/Lombar/.test(enfase(L("leg-press")) ?? ""));
+  check("par sem ênfase não ganha a linha", linha("leg-press", "cadeira-extensora") === undefined);
+  check("'principais diferenças' do inclinado cita a ênfase", /ênfase: parte de cima/.test(txt("supino-inclinado-barra", "supino-reto-barra")));
+  check("ênfase não usa percentual nem cita medição", ![...new Set(["supino-inclinado-barra", "supino-declinado", "rosca-martelo", "rosca-inversa", "puxada-frente", "remada-baixa", "stiff"].map((i) => enfase(L(i))))].some((e) => /%|EMG|eletromiogr/i.test(e ?? "")));
   const cmp = readFileSync("components/comparador/Comparador.tsx", "utf8");
   check("aviso de dor por campo", /dorCampo\.a \|\| dorCampo\.b/.test(cmp));
   check("aria-live só no resumo", !/space-y-7" aria-live="polite"/.test(cmp));

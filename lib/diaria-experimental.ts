@@ -9,10 +9,12 @@
  * experimental da Scelta) fica fora da lista e é citada no texto como não
  * confirmada.
  *
- * A conferência nas fontes oficiais foi feita pelo Guia Fitness Alphaville
- * (guiafitnessalphaville.com.br, site do Montinho) nas datas indicadas. Os
- * sites das academias não abrem no ambiente em que este arquivo foi escrito,
- * então a data é a da conferência do Guia, não uma segunda checagem.
+ * A primeira conferência foi a do Guia Fitness Alphaville
+ * (guiafitnessalphaville.com.br, site do Montinho). Em 26/12/2026 as ofertas
+ * foram relidas direto no site oficial de cada academia (o Montinho liberou
+ * os endereços no ambiente): a data de cada item é a dessa leitura. A central
+ * de ajuda da Smart Fit não abriu (verificação de navegador), então o passe
+ * diário continua fora da lista.
  *
  * Guia de academia não é local de atendimento: o único item que fala do
  * Montinho é o da Arena 18, marcado como atendimento dele.
@@ -70,7 +72,7 @@ export const OFERTAS: Oferta[] = [
     precisaAgendar: false,
     fonteNome: "Site oficial da NitroGym (página da unidade Tamboré)",
     fonteUrl: "https://nitrogymacademia.com.br/unidades/unidade-tambore",
-    conferidaEm: "2026-11-18",
+    conferidaEm: "2026-12-26",
     guia: "/blog/nitrogym-alphaville",
   },
   {
@@ -78,18 +80,18 @@ export const OFERTAS: Oferta[] = [
     academia: "Ironberg Alphaville",
     bairro: "Alphaville · Barueri",
     modo: "diaria",
-    tipo: "aula-avulsa",
-    rotulo: "Aula avulsa",
+    tipo: "diaria",
+    rotulo: "Day pass (entrada avulsa)",
     modalidade: "Musculação",
     musculacao: true,
     treino: true,
     preco: null,
     precoNota: "Valor a consultar",
-    como: "Contratada no dia do treino, na recepção da unidade. Não precisa agendar.",
+    como: "Comprado pelo site da unidade, com pagamento único. Vale uma diária, e o site dá 7 dias, contando o da compra, para usar. O site diz que o valor não é reembolsado.",
     precisaAgendar: false,
-    fonteNome: "Site oficial da Ironberg (planos e perguntas frequentes)",
-    fonteUrl: "https://www.ironberg.com.br/planos.html",
-    conferidaEm: "2026-11-18",
+    fonteNome: "Site oficial da Ironberg Alphaville (planos da unidade)",
+    fonteUrl: "https://alphaville.ironberg.com.br/",
+    conferidaEm: "2026-12-26",
     guia: "/blog/ironberg-alphaville",
   },
   {
@@ -104,11 +106,11 @@ export const OFERTAS: Oferta[] = [
     treino: true,
     preco: null,
     precoNota: "Valor a consultar",
-    como: "Consulte a unidade antes de ir.",
+    como: "O drop in está na tabela de planos da rede, sem dizer a unidade; a página de Alphaville não cita. Consulte a unidade antes de ir.",
     precisaAgendar: null,
     fonteNome: "Site oficial da Crosslift Blacksheep (tabela de planos da rede)",
     fonteUrl: "https://www.crossliftblacksheep.com.br/",
-    conferidaEm: "2026-11-13",
+    conferidaEm: "2026-12-26",
   },
 
   /* ── Testar antes de assinar ──────────────────────────────────────── */
@@ -142,11 +144,11 @@ export const OFERTAS: Oferta[] = [
     treino: true,
     preco: null,
     precoNota: "Valor a consultar",
-    como: "Aula separada da turma, para quem está começando. Agendada pelo site ou pelo WhatsApp da unidade.",
+    como: "Aula separada da turma, para quem está começando. Agendada pelo WhatsApp da unidade (os botões do site levam para lá).",
     precisaAgendar: true,
     fonteNome: "Site oficial do CrossFit Barueri",
     fonteUrl: "https://crossfitbarueri.com.br/",
-    conferidaEm: "2026-11-18",
+    conferidaEm: "2026-12-26",
     guia: "/blog/crossfit-barueri",
   },
   {
@@ -161,11 +163,11 @@ export const OFERTAS: Oferta[] = [
     treino: true,
     preco: null,
     precoNota: "Valor a consultar",
-    como: "Consulte a academia para marcar.",
-    precisaAgendar: null,
+    como: "O site diz que dá para agendar uma aula para conhecer a metodologia, o espaço e a equipe.",
+    precisaAgendar: true,
     fonteNome: "Site oficial da G13 Alphaville",
     fonteUrl: "https://g13alphaville.com.br/",
-    conferidaEm: "2026-11-17",
+    conferidaEm: "2026-12-26",
   },
   {
     id: "blacksheep-experimental",
@@ -174,16 +176,16 @@ export const OFERTAS: Oferta[] = [
     modo: "experimental",
     tipo: "aula-experimental",
     rotulo: "Aula experimental",
-    modalidade: "Cross training e treino no formato HYROX (não é musculação)",
+    modalidade: "Treino no formato HYROX (não é musculação)",
     musculacao: false,
     treino: true,
     preco: null,
     precoNota: "Valor a consultar",
     como: "Agendada pelo WhatsApp da unidade.",
     precisaAgendar: true,
-    fonteNome: "Site oficial da Crosslift Blacksheep (página Hybrid Alphaville)",
-    fonteUrl: "https://crossliftblacksheep.com.br/hybrid-alphaville/",
-    conferidaEm: "2026-11-13",
+    fonteNome: "Site oficial da Crosslift Blacksheep (página HYROX Alphaville)",
+    fonteUrl: "https://crossliftblacksheep.com.br/hyrox-alphaville/",
+    conferidaEm: "2026-12-26",
   },
   {
     id: "tecfit-experimental",
@@ -191,17 +193,17 @@ export const OFERTAS: Oferta[] = [
     bairro: "Alphaville · Barueri",
     modo: "experimental",
     tipo: "treino-experimental",
-    rotulo: "Treino experimental",
+    rotulo: "Experiência Tecfit (sessão de teste)",
     modalidade: "Eletroestimulação (não é musculação)",
     musculacao: false,
     treino: true,
     preco: null,
     precoNota: "Valor a consultar",
-    como: "Agendado pelo site da unidade.",
+    como: "Agendada pelo botão \"Agendar experiência\" no site da unidade.",
     precisaAgendar: true,
     fonteNome: "Site oficial da Tecfit (página da unidade Alphaville)",
     fonteUrl: "https://www.tecfitbrasil.com/unidades/alphaville",
-    conferidaEm: "2026-11-18",
+    conferidaEm: "2026-12-26",
   },
   {
     id: "six-visita",
@@ -219,7 +221,7 @@ export const OFERTAS: Oferta[] = [
     precisaAgendar: true,
     fonteNome: "Site oficial da SIX (página da unidade Alphaville)",
     fonteUrl: "https://sixwellnessclub.com/units/alphaville",
-    conferidaEm: "2026-11-18",
+    conferidaEm: "2026-12-26",
     guia: "/blog/six-alphaville",
   },
   {
@@ -234,19 +236,19 @@ export const OFERTAS: Oferta[] = [
     treino: false,
     preco: null,
     precoNota: "Valor a consultar",
-    como: "Agendada pelo site. O site não diz se a visita inclui treino.",
+    como: "Agendada pelo WhatsApp (os botões do site levam para lá). O site também tem o botão \"Agendar aula\", sem dizer se é experimental nem se é gratuita.",
     precisaAgendar: true,
     fonteNome: "Site oficial da Fábrica Premium Alphaville",
     fonteUrl: "https://fabricapremiumalphaville.com.br/",
-    conferidaEm: "2026-11-18",
+    conferidaEm: "2026-12-26",
     guia: "/blog/fabrica-premium-alphaville",
   },
 ];
 
 /** Ofertas que existem em alguma fonte, mas sem confirmação oficial: ficam fora da lista. */
 export const NAO_CONFIRMADAS = [
-  "Smart Fit (passe diário): a central de ajuda da rede fala do passe, mas regra, preço e unidades não foram confirmados.",
-  "Academia Scelta (aula experimental): vista só em rede social, sem modalidade nem preço confirmados.",
+  "Smart Fit (passe diário): regra, preço e unidades não foram confirmados em fonte oficial (a central de ajuda da rede não abriu na conferência de 26/12/2026).",
+  "Academia Scelta (aula experimental): o site oficial tem o botão de agendar aula experimental, mas não diz a modalidade nem o valor.",
 ] as const;
 
 export const brl = (n: number) => `R$ ${n.toLocaleString("pt-BR")}`;
