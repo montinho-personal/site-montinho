@@ -14,7 +14,8 @@ export type Equip = "micro-ondas" | "air-fryer" | "forno" | "fogao" | "liquidifi
 export type Marca = "sem-whey" | "sem-lactose" | "sem-ovo" | "sem-gluten" | "vegana" | "original";
 export type Objetivo = "proteina" | "leve" | "saciedade" | "menos-acucar" | "simples" | "original" | "gostoso";
 
-export type Ingrediente = { id: string; qtd: string; opcional?: boolean; troca?: string };
+/** `trocaAlergenos`: o que a troca sugerida traz de alérgeno; a tela esconde a troca de quem restringiu. */
+export type Ingrediente = { id: string; qtd: string; opcional?: boolean; troca?: string; trocaAlergenos?: string[] };
 export type Receita = {
   id: string;
   familia: string;
@@ -42,7 +43,7 @@ export const INGREDIENTES: Record<string, { nome: string; despensa?: boolean; al
   leite: { nome: "leite", despensa: true, alergenos: ["lactose"] },
   "leite-po": { nome: "leite em pó", alergenos: ["lactose"] },
   iogurte: { nome: "iogurte natural", alergenos: ["lactose"] },
-  "iogurte-grego": { nome: "iogurte grego/proteico", alergenos: ["lactose"] },
+  "iogurte-grego": { nome: "iogurte proteico natural (ou grego zero)", alergenos: ["lactose"] },
   cottage: { nome: "cottage", alergenos: ["lactose"] },
   "cream-cheese": { nome: "cream cheese", alergenos: ["lactose"] },
   whey: { nome: "whey protein", alergenos: ["lactose"] },
@@ -119,7 +120,7 @@ export const RECEITAS: Receita[] = [
     ingredientes: [{ id: "ovo", qtd: "1" }, { id: "pasta-amendoim", qtd: "15 g (1 col. sopa)" }, { id: "cacau", qtd: "15 g" }, { id: "whey", qtd: "15 g (chocolate)" }, { id: "banana", qtd: "30 g (meia pequena)" }, { id: "choc70", qtd: "picado, a gosto", opcional: true }],
     passos: ["Sem fermento: é isso que deixa denso.", "Misture tudo na caneca até ficar uma massa grossa.", "Micro-ondas 50–60 s. Tire ainda úmido no centro.", "Espere 2 minutos para firmar."],
     dica: "Passou do tempo, vira bolo. Menos é mais aqui." }),
-  R({ id: "brownie-air-fryer", familia: "brownie", nome: "Brownie de air fryer sem whey", tempoMin: 15, equip: "air-fryer",
+  R({ id: "brownie-air-fryer", familia: "brownie", nome: "Brownie de air fryer", tempoMin: 15, equip: "air-fryer",
     perfil: { chocolate: 5, docura: 4, densidade: 5, maciez: 3, umidade: 3, crocancia: 2 }, temperatura: "quente",
     marcas: ["sem-gluten"], forte: { gostoso: 3, saciedade: 2 },
     ingredientes: [{ id: "ovo", qtd: "2" }, { id: "banana", qtd: "1 madura" }, { id: "cacau", qtd: "3 col. sopa" }, { id: "whey", qtd: "30 g (chocolate)" }, { id: "pasta-amendoim", qtd: "2 col. sopa" }, { id: "choc70", qtd: "30 g picado" }],
@@ -183,7 +184,7 @@ export const RECEITAS: Receita[] = [
   R({ id: "cookie-air-fryer", familia: "cookie", nome: "Cookie de air fryer", tempoMin: 10, equip: "air-fryer",
     perfil: { crocancia: 4, maciez: 3, docura: 4, chocolate: 3, densidade: 3 }, temperatura: "quente",
     marcas: ["sem-gluten"], forte: { proteina: 2, gostoso: 3 },
-    ingredientes: [{ id: "aveia", qtd: "30 g" }, { id: "whey", qtd: "15 g (baunilha ou cookies)" }, { id: "pasta-amendoim", qtd: "15 g" }, { id: "ovo", qtd: "1 clara" }, { id: "choc70", qtd: "gotas ou picado" }, { id: "fermento", qtd: "1 pitada" }],
+    ingredientes: [{ id: "aveia", qtd: "30 g" }, { id: "whey", qtd: "15 g (baunilha ou cookies)" }, { id: "pasta-amendoim", qtd: "15 g" }, { id: "ovo", qtd: "1 clara" }, { id: "choc70", qtd: "10 g, em gotas ou picado" }, { id: "fermento", qtd: "1 pitada" }],
     passos: ["Misture até virar massa que dá para modelar.", "Faça 2 discos achatados e espete o chocolate.", "Air fryer 170 °C por 7–8 min.", "Ele endurece ao esfriar: tire ainda macio."] }),
   R({ id: "cookie-aveia-banana", familia: "cookie", nome: "Cookie de aveia e banana", tempoMin: 20, equip: "forno",
     perfil: { crocancia: 3, maciez: 4, docura: 3, chocolate: 2, densidade: 3 }, temperatura: "ambiente", aromas: ["canela"],
@@ -193,7 +194,7 @@ export const RECEITAS: Receita[] = [
   R({ id: "cookie-caneca", familia: "cookie", nome: "Cookie de caneca macio", tempoMin: 2, equip: "micro-ondas",
     perfil: { crocancia: 1, maciez: 5, docura: 4, chocolate: 3, densidade: 3 }, temperatura: "quente",
     marcas: ["sem-gluten"], forte: { proteina: 2, simples: 3 },
-    ingredientes: [{ id: "aveia", qtd: "25 g" }, { id: "whey", qtd: "15 g (baunilha)" }, { id: "pasta-amendoim", qtd: "10 g" }, { id: "leite", qtd: "2 col. sopa" }, { id: "choc70", qtd: "gotas" }],
+    ingredientes: [{ id: "aveia", qtd: "25 g" }, { id: "whey", qtd: "15 g (baunilha)" }, { id: "pasta-amendoim", qtd: "10 g" }, { id: "leite", qtd: "2 col. sopa" }, { id: "choc70", qtd: "10 g, em gotas" }],
     passos: ["Misture tudo na caneca e aperte no fundo.", "Micro-ondas 40–50 s.", "Coma de colher, quente."] }),
   // ── Sorvete
   R({ id: "nice-cream-chocolate", familia: "sorvete", nome: "Sorvete de banana com chocolate (nice cream)", tempoMin: 3, equip: "liquidificador",
@@ -265,12 +266,12 @@ export const RECEITAS: Receita[] = [
     perfil: { docura: 4, densidade: 5, crocancia: 2, cremosidade: 2, chocolate: 4 }, temperatura: "ambiente", aromas: ["amendoim"],
     marcas: ["sem-ovo", "sem-gluten"], forte: { gostoso: 3, saciedade: 2 },
     ingredientes: [{ id: "amendoim", qtd: "30 g moído", troca: "pasta de amendoim" }, { id: "leite-po", qtd: "20 g" }, { id: "whey", qtd: "20 g (baunilha)" }, { id: "choc70", qtd: "30 g para a casquinha" }],
-    passos: ["Misture amendoim, leite em pó e whey e enrole 4 bolinhas.", "Derreta o chocolate (20 s por vez) e passe as bolinhas.", "Geladeira 10 min para a casquinha firmar."] }),
+    passos: ["Misture amendoim, leite em pó e whey e enrole 4 bolinhas (2 por porção).", "Derreta o chocolate (20 s por vez) e passe as bolinhas.", "Geladeira 10 min para a casquinha firmar."] }),
   // ── Churros
   R({ id: "churros-air-fryer", familia: "churros", nome: "Churros de air fryer", tempoMin: 12, equip: "air-fryer",
     perfil: { crocancia: 4, docura: 4, maciez: 3, cobertura: 2, chocolate: 0 }, temperatura: "quente", aromas: ["canela"],
     marcas: ["sem-gluten"], forte: { gostoso: 3, original: 2, proteina: 1 },
-    ingredientes: [{ id: "tapioca", qtd: "1 tapioca pronta", troca: "pão de forma sem casca, enrolado" }, { id: "canela", qtd: "a gosto" }, { id: "acucar", qtd: "1 col. chá (só a casquinha)" }, { id: "doce-de-leite", qtd: "1 col. sopa" }, { id: "whey", qtd: "15 g (baunilha)" }, { id: "leite", qtd: "1–2 col. sopa" }],
+    ingredientes: [{ id: "tapioca", qtd: "1 tapioca pronta", troca: "pão de forma sem casca, enrolado", trocaAlergenos: ["gluten"] }, { id: "canela", qtd: "a gosto" }, { id: "acucar", qtd: "1 col. chá (só a casquinha)" }, { id: "doce-de-leite", qtd: "1 col. sopa" }, { id: "whey", qtd: "15 g (baunilha)" }, { id: "leite", qtd: "1–2 col. sopa" }],
     passos: ["Enrole a tapioca bem apertada e corte em palitos.", "Air fryer 180 °C por 6–8 min, até dourar.", "Passe na mistura de canela e açúcar ainda quente.", "Calda: doce de leite + whey + leite, mexidos até lisos. Mergulhe os churros."] }),
   R({ id: "banana-churros", familia: "churros", nome: "Banana churros", tempoMin: 10, equip: "air-fryer",
     perfil: { crocancia: 3, docura: 5, maciez: 4, cobertura: 4, chocolate: 0 }, temperatura: "quente", aromas: ["canela"],
@@ -281,7 +282,7 @@ export const RECEITAS: Receita[] = [
   R({ id: "cheesecake-pote", familia: "cheesecake", nome: "Cheesecake de pote", tempoMin: 4, equip: "nenhum",
     perfil: { cremosidade: 5, docura: 3, crocancia: 3, cobertura: 4, chocolate: 0 }, temperatura: "gelado", aromas: ["frutado", "baunilha"],
     marcas: ["sem-whey", "sem-ovo"], forte: { proteina: 2, gostoso: 3 },
-    ingredientes: [{ id: "iogurte-grego", qtd: "120 g", troca: "cottage batido" }, { id: "cream-cheese", qtd: "20 g" }, { id: "baunilha", qtd: "gotas" }, { id: "aveia", qtd: "2 col. sopa tostada (base)", troca: "granola" }, { id: "frutas-vermelhas", qtd: "por cima" }, { id: "adocante", qtd: "a gosto" }],
+    ingredientes: [{ id: "iogurte-grego", qtd: "120 g", troca: "cottage batido" }, { id: "cream-cheese", qtd: "20 g" }, { id: "baunilha", qtd: "gotas" }, { id: "aveia", qtd: "2 col. sopa tostada (base)", troca: "granola", trocaAlergenos: ["gluten", "castanhas"] }, { id: "frutas-vermelhas", qtd: "por cima" }, { id: "adocante", qtd: "a gosto" }],
     passos: ["Base: aveia crua ou granola. Se der, toste a aveia 2 min na frigideira seca, fica mais crocante.", "Misture iogurte, cream cheese, baunilha e adoçante.", "Monte: base, creme, frutas.", "Geladeira 15 min, se der."] }),
   R({ id: "cheesecake-caneca", familia: "cheesecake", nome: "Cheesecake de caneca assado", tempoMin: 4, esperaMin: 60, equip: "micro-ondas",
     perfil: { cremosidade: 4, docura: 3, crocancia: 0, cobertura: 3, chocolate: 0, maciez: 4 }, temperatura: "gelado", aromas: ["baunilha"],
@@ -294,7 +295,7 @@ export const RECEITAS: Receita[] = [
     marcas: ["sem-ovo", "sem-gluten"], forte: { proteina: 3, saciedade: 2, simples: 3 },
     ingredientes: [{ id: "leite", qtd: "200 ml gelado" }, { id: "whey", qtd: "30 g (chocolate)" }, { id: "banana-congelada", qtd: "1", troca: "banana + gelo" }, { id: "gelo", qtd: "3 pedras" }],
     passos: ["Bata tudo por 30 s.", "A banana congelada é o que dá cara de milkshake.", "Canudo grosso."] }),
-  R({ id: "milkshake-morango", familia: "milkshake", nome: "Milkshake de morango sem whey", tempoMin: 2, equip: "liquidificador",
+  R({ id: "milkshake-morango", familia: "milkshake", nome: "Milkshake de morango", tempoMin: 2, equip: "liquidificador",
     perfil: { cremosidade: 4, docura: 4, chocolate: 0 }, temperatura: "gelado", aromas: ["frutado"],
     marcas: ["sem-ovo", "sem-gluten"], forte: { leve: 2, simples: 3 },
     ingredientes: [{ id: "leite", qtd: "200 ml gelado" }, { id: "frutas-vermelhas", qtd: "1 xíc. congelada", troca: "morango + gelo" }, { id: "whey", qtd: "20 g (morango ou baunilha)" }, { id: "leite-po", qtd: "1 col. sopa" }, { id: "adocante", qtd: "a gosto" }],

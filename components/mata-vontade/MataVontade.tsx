@@ -10,7 +10,7 @@ import { INGREDIENTES, type Equip, type Objetivo } from "@/lib/mata-vontade/rece
 import { macrosDe } from "@/lib/mata-vontade/nutricao";
 import { FONTES } from "@/lib/mata-vontade/fontes";
 import { ouvir } from "@/components/voz/ModoVoz";
-import { alergenosDe, alvoDe, interpretar, recomendar, type Resultado } from "@/lib/mata-vontade/motor";
+import { alergenosDe, alvoDe, interpretar, recomendar, restricaoTemReceita, titulos, trocaPermitida, type Resultado } from "@/lib/mata-vontade/motor";
 
 /**
  * Montinho Mata a Vontade. Entende a vontade antes de tentar trocá-la:
@@ -48,7 +48,8 @@ const OBJETIVOS: { id: Objetivo; r: string }[] = [
   { id: "menos-acucar", r: "Menos açúcar adicionado" },
   { id: "simples", r: "Ingredientes mais simples" },
 ];
-const RESTRICOES = [{ id: "lactose", r: "Lactose" }, { id: "gluten", r: "Glúten" }, { id: "ovo", r: "Ovo" }, { id: "amendoim", r: "Amendoim" }, { id: "castanhas", r: "Castanhas" }, { id: "vegana", r: "Vegano" }];
+/* Lactose e vegano saíram enquanto nenhuma receita atende: o chip só zerava o resultado (auditoria de 26/12/2026). Voltam sozinhos quando houver receita. */
+const RESTRICOES = [{ id: "lactose", r: "Lactose" }, { id: "gluten", r: "Glúten" }, { id: "ovo", r: "Ovo" }, { id: "amendoim", r: "Amendoim" }, { id: "castanhas", r: "Castanhas" }, { id: "vegana", r: "Vegano" }].filter((x) => restricaoTemReceita(x.id));
 const VAGO_OPCOES = [{ f: "chocolate", r: "🍫 Chocolate" }, { f: "sorvete", r: "🍨 Cremoso e gelado" }, { f: "cookie", r: "🍪 Crocante" }, { f: "mousse", r: "🍓 Fruta / leve", aroma: "frutado", chip: "morango" }];
 const EQUIP_TXT: Record<Equip, string> = { "micro-ondas": "micro-ondas", "air-fryer": "air fryer", forno: "forno", fogao: "fogão", liquidificador: "liquidificador", nenhum: "sem equipamento" };
 const despensa = () => Object.entries(INGREDIENTES).filter(([, i]) => i.despensa).map(([id]) => id);
@@ -154,14 +155,16 @@ export default function MataVontade() {
     ir("como");
   }
 
-  const pedidoDe = (f: Familia) => ({ familia: f, chips: chips.filter((c) => f.chips.some((x) => x.id === c)), temperatura, aromas, tempoMax: tempo || undefined, equip, tenho, podeComprar: comprar, objetivo, restricoes });
+  /* A temperatura tocada num doce não derruba o outro: só vale para a família que tem aquele chip (ou quando há uma só). */
+  const pedidoDe = (f: Familia) => ({ familia: f, chips: chips.filter((c) => f.chips.some((x) => x.id === c)), temperatura: familias.length === 1 || f.chips.some((x) => x.temperatura === temperatura) ? temperatura : undefined, aromas, tempoMax: tempo || undefined, equip, tenho, podeComprar: comprar, objetivo, restricoes });
   const titObj = objetivo === "gostoso" ? "Outra opção" : OBJETIVOS.find((o) => o.id === objetivo)!.r;
 
   /** Uma vontade: melhor / mais rápido / objetivo. Várias: o melhor de cada uma, até três cartões. */
   function montar(): Item[] {
     if (familias.length === 1) {
       const f = familias[0]; const c = recomendar(pedidoDe(f), undefined, (r) => !!FONTES[r.id]);
-      return ([["Melhor match", c.melhor], ["Mais rápido", c.rapido], [titObj, c.estrategia]] as [string, Resultado | undefined][])
+      const t = titulos(c, objetivo, titObj);
+      return ([[t.melhor, c.melhor], [t.rapido, c.rapido], [t.estrategia, c.estrategia]] as [string, Resultado | undefined][])
         .filter(([, r]) => r).map(([titulo, r]) => ({ titulo, r: r!, f }));
     }
     const por = familias.map((f) => ({ f, c: recomendar(pedidoDe(f), undefined, (r) => !!FONTES[r.id]) })).filter((x) => x.c.melhor)
@@ -281,7 +284,7 @@ export default function MataVontade() {
           ))}
           <div className="flex gap-3 mt-6">
             <button type="button" className={btn} style={{ background: OURO }} onClick={() => ir("tempo")}>Continuar</button>
-            <button type="button" className="min-h-[48px] px-4 text-gray-300 hover:text-white" onClick={() => { setChips([]); ir("tempo"); }}>tanto faz</button>
+            <button type="button" className="min-h-[48px] px-4 text-gray-300 hover:text-white" onClick={() => { setChips([]); setAromas([]); setTemperatura(undefined); ir("tempo"); }}>tanto faz</button>
           </div>
         </div>
       )}
@@ -343,11 +346,11 @@ export default function MataVontade() {
             <button type="button" onClick={voltar} className="text-sm text-gray-300 hover:text-white min-h-[44px]">← voltar</button>
             <button type="button" onClick={recomecar} className="text-sm text-gray-400 hover:text-white min-h-[44px] shrink-0">outra vontade</button>
           </div>
-          <h2 tabIndex={-1} data-foco className="text-white text-xl mb-4 outline-none" style={h}>Vontade de {familias.map((f) => f.nome.toLowerCase()).join(familias.length > 2 ? ", " : " e ").replace(/, ([^,]*)$/, " e $1")}: achei isso para você</h2>
+          <h2 tabIndex={-1} data-foco className="text-white text-xl mb-4 outline-none" style={h}>Vontade de {familias.map((f) => f.nome.toLowerCase()).join(familias.length > 2 ? ", " : " e ").replace(/, ([^,]*)$/, " e $1")}{itens.length ? ": achei isso para você" : ""}</h2>
           {!itens.length ? (
             <div className={card}>
               <p className="text-white">Com o que você tem e o tempo que escolheu, ainda não tenho uma versão boa disso.</p>
-              <p className="text-gray-300 mt-2">Tente marcar &ldquo;posso comprar&rdquo;, aumentar o tempo ou tirar uma restrição. E às vezes o melhor é o original, numa porção que cabe.</p>
+              <p className="text-gray-300 mt-2">Tente marcar &ldquo;posso comprar&rdquo;, aumentar o tempo, marcar outro equipamento ou tirar uma restrição. E às vezes o melhor é o original, numa porção que cabe.</p>
               <button type="button" className={`${btn} mt-4`} style={{ background: OURO }} onClick={() => ir("casa")}>Ajustar</button>
             </div>
           ) : (
@@ -355,7 +358,7 @@ export default function MataVontade() {
               {itens.map(({ titulo, r, f }, i) => {
                 const pc = pedidoDe(f).chips;
                 return (
-                  <Cartao key={r.receita.id} titulo={titulo} r={r} destaque={i === 0} aberta={aberta === r.receita.id}
+                  <Cartao key={r.receita.id} restricoes={restricoes} titulo={titulo} r={r} destaque={i === 0} aberta={aberta === r.receita.id}
                     alvo={alvoDe({ familia: f, chips: pc }).alvo} pediu={pc} familia={f}
                     onAbrir={() => { const novo = aberta === r.receita.id ? null : r.receita.id; setAberta(novo); if (novo) trackEvent("mata_vontade_receita_aberta", { receita: novo, posicao: i + 1, match: r.match }); }}
                     nota={nota[r.receita.id]} onNota={(v) => { setNota({ ...nota, [r.receita.id]: v }); trackEvent("mata_vontade_feedback", { receita: r.receita.id, familia: f.id, nota: v }); }} />
@@ -364,7 +367,7 @@ export default function MataVontade() {
             </div>
           )}
 
-          <div className="border border-white/15 bg-gradient-to-b from-white/[0.06] to-transparent p-6 mt-8 relative">
+          {itens.length > 0 && <div className="border border-white/15 bg-gradient-to-b from-white/[0.06] to-transparent p-6 mt-8 relative">
             <div className="absolute top-0 left-0 h-[2px] w-16" style={{ background: OURO }} aria-hidden />
             <p className="text-white font-bold text-xl mb-2" style={h}>Gostou da troca?</p>
             <p className="text-gray-300 leading-relaxed mb-2">Não se compare com ninguém: cada pessoa tem a própria rotina, o próprio corpo e os próprios altos e baixos. Uma estratégia funciona melhor quando cabe na sua vida.</p>
@@ -375,14 +378,15 @@ export default function MataVontade() {
                 className={`${btn} inline-flex items-center`} style={{ background: OURO }}>Falar com o Montinho</a>
               <Link href="/consultoria" onClick={() => trackEvent("mata_vontade_cta", { destino: "consultoria" })} className="text-gray-300 text-sm underline underline-offset-4 hover:text-white min-h-[44px] inline-flex items-center">Conhecer a consultoria</Link>
             </div>
-          </div>
+          </div>}
         </div>
       )}
     </div>
   );
 }
 
-function Cartao({ titulo, r, destaque, aberta, onAbrir, alvo, pediu, familia, nota, onNota }: {
+function Cartao({ titulo, r, destaque, aberta, onAbrir, alvo, pediu, familia, nota, onNota, restricoes }: {
+  restricoes: string[];
   titulo: string; r: Resultado; destaque: boolean; aberta: boolean; onAbrir: () => void;
   alvo: Partial<Record<string, number>>; pediu: string[]; familia: Familia; nota?: string; onNota: (v: string) => void;
 }) {
@@ -405,7 +409,7 @@ function Cartao({ titulo, r, destaque, aberta, onAbrir, alvo, pediu, familia, no
           <p className="text-[11px] uppercase tracking-[0.2em]" style={{ color: OURO }}>{titulo}</p>
           <h3 className="text-white text-xl font-bold mt-1" style={h}>{rc.nome}</h3>
           <p className="text-gray-400 text-sm mt-1">
-            {rc.tempoMin} min{rc.esperaMin ? ` + ${rc.esperaMin >= 60 ? `${rc.esperaMin / 60} h` : `${rc.esperaMin} min`} de espera` : ""} · {EQUIP_TXT[rc.equip]} · {r.faltam.length ? `faltam ${r.faltam.length}` : `você tem ${temTudo} de ${temTudo}`}
+            {rc.tempoMin} min{rc.esperaMin ? ` + ${rc.esperaMin >= 60 ? `${rc.esperaMin / 60} h` : `${rc.esperaMin} min`} de espera` : ""} · {EQUIP_TXT[rc.equip]} · {r.faltam.length ? (r.faltam.length === 1 ? "falta 1" : `faltam ${r.faltam.length}`) : `você tem ${temTudo} de ${temTudo}`}
           </p>
         </div>
         <div className="text-right shrink-0">
@@ -448,7 +452,7 @@ function Cartao({ titulo, r, destaque, aberta, onAbrir, alvo, pediu, familia, no
               {rc.ingredientes.map((i) => (
                 <li key={i.id} className={r.faltam.includes(i.id) ? "text-amber-200" : "text-gray-300"}>
                   {r.faltam.includes(i.id) ? "○" : "●"} {INGREDIENTES[i.id].nome}: {i.qtd}{i.opcional ? " (opcional)" : ""}
-                  {i.troca && <span className="text-gray-400"> · troca: {i.troca}</span>}
+                  {trocaPermitida(i, restricoes) && <span className="text-gray-400"> · troca: {i.troca}</span>}
                 </li>
               ))}
             </ul>
@@ -469,7 +473,7 @@ function Cartao({ titulo, r, destaque, aberta, onAbrir, alvo, pediu, familia, no
             )}
           </div>
           {alerg.length > 0 && <p className="text-xs text-gray-400">Contém: {alerg.join(", ").replace("gluten", "glúten")}. Não garantimos ausência de traços.</p>}
-          <p className="text-xs text-gray-400">Receita em teste: proporções de partida, ainda em ajuste. Calorias e macros são estimativas por porção, sem os opcionais, calculadas com a Tabela TACO e rótulos; como referência de whey, uso a tabela de um concentrado com cerca de 80% de proteína (Growth). Variam com a marca e a quantidade.</p>
+          <p className="text-xs text-gray-400">Receita em teste: proporções de partida, ainda em ajuste. Calorias e macros são estimativas por porção, sem os opcionais, calculadas com a Tabela TACO, a base USDA FoodData Central e rótulos; como referência de whey, uso a tabela de um concentrado com cerca de 80% de proteína (Growth). O iogurte da conta é o proteico natural, com cerca de 10 g de proteína por 100 g: o grego tradicional tem mais calorias e menos proteína. Variam com a marca e a quantidade.</p>
           <div>
             <p className="text-white text-sm font-semibold mb-2">Fez? Matou a vontade?</p>
             <div className="flex flex-wrap gap-2">
