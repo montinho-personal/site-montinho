@@ -1,4 +1,4 @@
-import { blocoMissoesGta } from "./missoes-gta";
+import { blocoMissoesGta, chamadaMissoesGta } from "./missoes-gta";
 import type { BlogPost } from "./blog";
 import { kcalPorMinuto } from "./polichinelo";
 import { TIPOS as TIPOS_MUSCULACAO } from "./musculacao";
@@ -132,6 +132,8 @@ ${tabelaComparacao}
 <h2>Quanto gasta uma maratona de GTA 6?</h2>
 <p>Para ${P} kg, <strong>${HORAS_SESSAO} horas jogando sentado</strong> gastam cerca de ${dez(porHora(VG_PARADO.met) * HORAS_SESSAO)} kcal no total, mas só perto de <strong>${dez(EXTRA_SESSAO)} kcal a mais</strong> do que ficar parado o mesmo tempo. Esse extra das ${HORAS_SESSAO} horas é o que uma caminhada de uns ${Math.round(CAMINHADA_EQUIV_MIN)} minutos acrescenta.</p>
 <p>O problema da maratona não é o que ela deixa de gastar, é o que ela costuma trazer: refrigerante, lanche ao lado do controle, sono mais curto e um dia inteiro com o corpo parado. Uma pausa a cada hora para levantar, andar pela casa e alongar já quebra o tempo sentado. Veja <a href="/blog/como-sair-do-sedentarismo">como sair do sedentarismo</a>.</p>
+
+${chamadaMissoesGta("jogar-videogame-gasta-calorias")}
 
 <h2>Jogar videogame emagrece?</h2>
 <p>Jogar sentado, não: o gasto quase não muda. Jogos de movimento são outra história. Os de dança, fitness e realidade virtual em ritmo forte chegam a ${met1(VG_DANCA.met)} MET no Compêndio, perto de ${dez(porHora(VG_DANCA.met))} kcal por hora para ${P} kg, mais do que uma aula de musculação. Para quem não gosta de academia, podem ser uma porta de entrada para se mexer.</p>

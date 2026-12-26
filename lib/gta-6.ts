@@ -1,4 +1,4 @@
-import { blocoMissoesGta } from "./missoes-gta";
+import { blocoMissoesGta, chamadaMissoesGta } from "./missoes-gta";
 import type { BlogPost } from "./blog";
 
 /**
@@ -143,6 +143,8 @@ export const GTA_6_POSTS: BlogPost[] = [
 <p>Mais ou menos. Na missão <strong>Making Gainz</strong>, do capítulo 4, a Lucia treina na Ajax Gym com o Nate, um fisiculturista. No meio da sequência de treinos ele oferece esteroides, e aceitar ou recusar é a escolha da missão. Os guias do Game8 e da Game Rant concordam que aceitar deixa os desafios de botão mais fáceis. Eles discordam sobre o efeito no corpo da Lucia depois disso.</p>
 <p>Na vida real, a escolha não é de botão. No Brasil, o Conselho Federal de Medicina proíbe a prescrição de esteroides anabolizantes para ganho de massa muscular, estética ou desempenho esportivo (Resolução CFM nº 2.333/2023). Um personal trainer de verdade faz o oposto do Nate: ajusta carga, volume e descanso para você ganhar músculo sem atalho.</p>
 
+${chamadaMissoesGta("gta-6-tem-academia")}
+
 <h2>O que se sabe da academia do GTA 6</h2>
 <p>Antes do lançamento, na cobertura da prévia do jogo, veículos como <strong>LADbible</strong> e <strong>IBTimes UK</strong> descreveram o mesmo sistema:</p>
 <ul>
@@ -260,6 +262,8 @@ ${blocoMissoesGta("gta-6-tem-academia")}
 <p>Para adultos, não existe um número oficial de horas de jogo. A Organização Mundial da Saúde não fala em limite de videogame; fala em <strong>reduzir o tempo sentado</strong> e trocar parte dele por qualquer movimento, mesmo leve, além de 150 a 300 minutos de atividade moderada por semana e músculo trabalhado em pelo menos dois dias.</p>
 <p>Por isso, a pergunta que importa é menos "quantas horas" e mais "quanto tempo sem levantar". Quatro horas com pausas a cada partida são bem diferentes de quatro horas grudado na cadeira.</p>
 
+${chamadaMissoesGta("jogar-videogame-muito-tempo-faz-mal")}
+
 <h2>A pausa entre partidas (5 minutos)</h2>
 <p>Os estudos testaram pausas curtas, de 2 a 5 minutos a cada 20 a 30 minutos sentado. Ficar só em pé não teve o mesmo efeito que se mexer. Uma rotina simples para fazer entre uma partida e outra:</p>
 <ol>
@@ -374,6 +378,8 @@ ${blocoMissoesGta("jogar-videogame-muito-tempo-faz-mal")}
 <p>O Foco aumenta quanto tempo dura a câmera lenta na hora de mirar. Ele não sobe na academia: sobe com atividades que pedem pontaria e calma. Os guias de Game Rant, Game8 e Dot Esports citam o estande de tiro (o mais rápido, segundo eles), a sinuca, o golfe e a pesca.</p>
 <p>Na vida real não existe um atributo de foco que suba com sinuca. O que a Organização Mundial da Saúde lista entre os benefícios da atividade física regular é a melhora da saúde cognitiva, junto com sono e humor. Ou seja: o treino da academia, que no jogo não mexe no Foco, fora dele ajuda.</p>
 
+${chamadaMissoesGta("como-treinar-no-gta-6")}
+
 <h2>Janela de treino: o jogo cobra constância</h2>
 <p>O app mostra uma janela para Força e outra para Cardio. Treinar dentro dela faz o atributo subir; deixar as janelas passarem, uma atrás da outra, faz o nível cair.</p>
 <p>Essa é a parte que o GTA 6 acertou em cheio. O que muda um corpo não é o treino perfeito de um dia: é aparecer de novo na semana seguinte. A Organização Mundial da Saúde recomenda musculação pelo menos 2 dias por semana, e 150 a 300 minutos de atividade aeróbica moderada. Quantas vezes treinar cada músculo, na prática, está em <a href="/blog/frequencia-de-treino">frequência de treino</a>.</p>
@@ -473,6 +479,8 @@ ${blocoMissoesGta("como-treinar-no-gta-6")}
 
 <h2>Como emagrecer no GTA 6</h2>
 <p>É o caminho inverso: parar de ficar em superávit e treinar dentro das janelas do app Fitness. O cardio ajuda a queimar, e a força transforma o personagem, ganhando músculo, como lembra a GameSpot. Como os treinos funcionam, com os níveis de força, cardio e foco, está em <a href="/blog/como-treinar-no-gta-6">como treinar no GTA 6</a>.</p>
+
+${chamadaMissoesGta("como-engordar-e-emagrecer-no-gta-6")}
 
 <h2>No jogo x na vida real</h2>
 <p>O GTA 6 usa a lógica certa: comer acima do que se gasta faz o peso subir, comer abaixo faz descer. O que ele não faz é a conta de verdade.</p>
