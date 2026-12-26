@@ -90,6 +90,7 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | Y3 | O que não fazer depois do treino (e o que fazer) | a consultar | PAA de "como treinar no calor" ("O que não se deve fazer depois do treino?"), 25/11 | Nada no acervo com essa intenção (só `alongamento-antes-ou-depois-do-treino` e proteína). Pergunta ampla de iniciante; liga em recuperação, alongamento e hidratação. Pesquisa própria antes de escrever |
 | M21 | Fruta mais calórica: ranking das frutas por caloria (TACO), fresca e seca | — | PAA de "uva passa engorda" (10/12/2026) | O acervo não tem ranking de frutas por caloria; a TACO dá o dado. Linkar `uva-passa-engorda` e `melhores-frutas-para-emagrecer`. |
 | M22 | Suplementos para quem usa Mounjaro: o que tem evidência (whey, creatina) e o que não tem | — | PAA de "qual melhor whey para quem toma mounjaro" (11/12/2026) | O acervo tem whey e creatina separados, sem a visão geral que a PAA pede. Sem prescrição: o que cada um faz, com fonte, e o médico e o nutricionista decidem. |
+| M-mel | Benefícios da melancia (o que tem fonte e o que é exagero) | a consultar | outras pesquisas de "melancia engorda" (26/12) | O acervo só tem `melancia-engorda` e a ficha `melancia-crua`; quem ranqueia a busca principal são páginas de benefícios (Nav Dasa, Tua Saúde, Minha Vida). Só com fonte oficial para cada benefício. |
 
 ### Visão de IA de 16/12/2026 (rotina mensal)
 
