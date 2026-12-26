@@ -8,6 +8,7 @@ import CalculadoraPotencial from "@/components/potencial/CalculadoraPotencial";
 import {
   FONTES_POTENCIAL,
   FONTE_FFMI_MULHERES,
+  FONTE_HARTY,
   FONTE_KOURI,
   NIVEIS,
   NOTA_GORDURA_ALTA,
@@ -119,7 +120,7 @@ const faq: ItemFAQ[] = [
   {
     question: "Por que o FFMI é normalizado pela altura?",
     answer:
-      "Porque o FFMI bruto favorece quem é mais baixo: a altura entra ao quadrado no denominador, mas massa magra não cresce ao quadrado com a estatura. A correção de 6,3 × (1,80 − altura) põe todo mundo na mesma régua, que é a de um corpo de 1,80 m — e é assim que o estudo original fez.",
+      "Porque o FFMI bruto favorece quem é mais alto: a altura entra ao quadrado no denominador, mas massa magra não cresce ao quadrado com a estatura. A correção de 6,3 × (1,80 − altura) põe todo mundo na mesma régua, que é a de um corpo de 1,80 m — e é assim que o estudo original fez.",
   },
 ];
 
@@ -285,11 +286,12 @@ export default function PotencialNaturalPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               O estudo de 1995 é masculino, e repetir o número 25 para mulheres seria erro grosseiro. A
               referência feminina vem de outra literatura: {FONTE_FFMI_MULHERES.rotuloCurto}{" "}
-              {FONTE_FFMI_MULHERES.resumo}
+              {FONTE_FFMI_MULHERES.resumo} {FONTE_HARTY.rotuloCurto} {FONTE_HARTY.resumo}
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Por isso a calculadora usa {REFERENCIA_FFMI.mulher} como referência feminina e diz que a base é
-              diferente. Fingir simetria entre as duas seria dar à referência feminina uma solidez que ela ainda
+              A calculadora usa {REFERENCIA_FFMI.mulher} como referência feminina: é uma escolha desta página,
+              acima das médias das modalidades de força e abaixo do percentil 97,5, e não um número tirado direto
+              de um estudo. Fingir simetria entre as duas seria dar à referência feminina uma solidez que ela ainda
               não tem.
             </p>
           </div>
@@ -300,8 +302,10 @@ export default function PotencialNaturalPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               Um exemplo do tamanho do problema: o mesmo homem de 1,78 m e 75 kg tem FFMI normalizado{" "}
               {formataFFMI(calcula(1.78, 75, 12, "homem", "intermediario").ffmiNormalizado)} se a gordura for 12%
-              e {formataFFMI(calcula(1.78, 75, 20, "homem", "intermediario").ffmiNormalizado)} se for 20%. A
-              diferença entre esses dois números é maior que a diferença entre dois anos de treino bem feito.
+              e {formataFFMI(calcula(1.78, 75, 20, "homem", "intermediario").ffmiNormalizado)} se for 20%. São{" "}
+              {formataKg(calcula(1.78, 75, 12, "homem", "intermediario").massaMagra - calcula(1.78, 75, 20, "homem", "intermediario").massaMagra)}{" "}
+              de massa magra de diferença só por causa da medida: pelas taxas desta página, o que esse homem levaria
+              de 8 a 16 meses para ganhar treinando há 1 a 3 anos.
             </p>
             <p className="text-gray-300 leading-relaxed">{NOTA_GORDURA_ALTA}</p>
           </div>

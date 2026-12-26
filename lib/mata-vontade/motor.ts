@@ -4,7 +4,8 @@
  * scripts/mata-vontade-test.ts. A conta está documentada no Bloco 3.
  */
 import { FAMILIAS, SALGADOS, VAGAS, type Eixo, type Familia, type Perfil, type Temperatura } from "./familias";
-import { INGREDIENTES, RECEITAS, type Equip, type Objetivo, type Receita } from "./receitas";
+import { INGREDIENTES, RECEITAS, type Equip, type Ingrediente, type Objetivo, type Receita } from "./receitas";
+import { macrosDe } from "./nutricao";
 
 export const normaliza = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[-_]/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -45,16 +46,22 @@ export function interpretar(texto: string): Interpretacao {
   // Sinônimo logo depois de "de" é sabor, não o doce: "mousse de chocolate" é mousse.
   // Plural simples também conta ("bolos", "cookies").
   const tt = ` ${t.split(" ").map((p) => (p.length > 4 && p.endsWith("s") ? p.slice(0, -1) : p)).join(" ")} `;
-  const achados: { f: Familia; n: number; sabor: boolean }[] = [];
+  // Salgado dito com todas as letras vence sinônimo de doce ("biscoito salgado", "amendoim salgado").
+  if (/\bsalgad/.test(t)) return { tipo: "salgado" };
+  const achados: { f: Familia; n: number; sabor: boolean; at: number }[] = [];
   for (const f of FAMILIAS) for (const s of f.sinonimos) {
     const n = normaliza(s);
     for (const base of [` ${t} `, tt]) {
       const at = base.indexOf(` ${n} `);
-      if (at >= 0) { achados.push({ f, n: n.length, sabor: base.slice(0, at).endsWith(" de") }); break; }
+      if (at >= 0) { achados.push({ f, n: n.length, sabor: base.slice(0, at).endsWith(" de"), at }); break; }
     }
   }
+  // "vontade de", "pedaço de" e "pote de" não fazem do doce um sabor: o "de" só marca sabor quando vem depois de outro doce achado.
+  const primeiro = Math.min(...achados.map((a) => a.at));
+  for (const a of achados) if (a.sabor && a.at === primeiro) a.sabor = false;
   const nucleo = achados.some((a) => !a.sabor) ? achados.filter((a) => !a.sabor) : achados;
-  const melhor = nucleo.sort((a, b) => b.n - a.n)[0] ?? null;
+  // O doce é o que vem primeiro na frase ("bolo com chocolate" é bolo); na mesma posição, o sinônimo mais longo ("bolo de caneca" > "bolo").
+  const melhor = nucleo.sort((a, b) => a.at - b.at || b.n - a.n)[0] ?? null;
   const daFamilia = (f: Familia) => ({ ...extra, chips: [...new Set(extra.chips.map((c) => (c === "choc" && !f.chips.some((x) => x.id === "choc") ? "chocolatudo" : c)))].filter((c) => f.chips.some((x) => x.id === c)) });
   if (melhor) return { tipo: "familia", familia: melhor.f, ...daFamilia(melhor.f) };
   if (SALGADOS.some((s) => t.includes(normaliza(s)))) return { tipo: "salgado" };
@@ -75,7 +82,7 @@ export type Pedido = {
   temperatura?: Temperatura;
   aromas: string[];
   tempoMax?: number; // minutos de preparo
-  equip?: Equip[]; // o que a pessoa tem; vazio = não perguntado
+  equip?: Equip[]; // o que a pessoa tem; undefined = não perguntado; [] = não tem nenhum (só receita sem equipamento)
   tenho: string[]; // ingredientes que a pessoa tem
   podeComprar: boolean;
   objetivo: Objetivo;
@@ -120,7 +127,7 @@ const viola = (r: Receita, restr: string[]) => restr.some((x) => {
 
 export function pontuar(p: Pedido, r: Receita): Resultado | null {
   if (viola(r, p.restricoes)) return null;
-  if (p.equip?.length && r.equip !== "nenhum" && !ESSENCIAL_EQUIP[r.equip].some((e) => p.equip!.includes(e))) return null;
+  if (p.equip && r.equip !== "nenhum" && !ESSENCIAL_EQUIP[r.equip].some((e) => p.equip!.includes(e))) return null;
   if (p.tempoMax && r.tempoMin > p.tempoMax) return null;
   // Quem tem pouco tempo quer comer agora: nada que dependa de horas no congelador/geladeira.
   if (p.tempoMax && p.tempoMax <= 15 && (r.esperaMin ?? 0) > 15) return null;
@@ -139,7 +146,7 @@ export function pontuar(p: Pedido, r: Receita): Resultado | null {
   const faltam = essenciais.filter((i) => !p.tenho.includes(i.id));
   let penal = 0;
   for (const i of faltam) {
-    if (i.troca) penal += 2;
+    if (trocaPermitida(i, p.restricoes)) penal += 2;
     else if (p.podeComprar) penal += 3;
     else return null;
   }
@@ -149,19 +156,46 @@ export function pontuar(p: Pedido, r: Receita): Resultado | null {
   return { receita: r, match, faltam: faltam.map((i) => i.id), porque: porque(p, r, difs) };
 }
 
-const NOME_EIXO: Record<Eixo, string> = { chocolate: "chocolate", docura: "doçura", cremosidade: "cremosidade", crocancia: "crocância", maciez: "maciez", densidade: "textura densa", umidade: "umidade", cobertura: "cobertura" };
+const NOME_EIXO: Record<Eixo, string> = { chocolate: "no chocolate", docura: "na doçura", cremosidade: "na cremosidade", crocancia: "na crocância", maciez: "na maciez", densidade: "na textura densa", umidade: "na umidade", cobertura: "na cobertura" };
 
 function porque(p: Pedido, r: Receita, difs: { e: Eixo; d: number }[]): string {
   const pediu = p.chips.map((c) => p.familia.chips.find((x) => x.id === c)?.rotulo).filter(Boolean) as string[];
   const base = pediu.length ? `Você pediu ${p.familia.nome.toLowerCase()} ${pediu.join(", ")}.` : `Você pediu ${p.familia.nome.toLowerCase()}.`;
   if (r.marcas.includes("original")) return `${base} Às vezes o que mata a vontade é o próprio original — numa porção que cabe.`;
-  if (r.familia !== p.familia.id) return `${base} Essa é outra forma, mas entrega ${r.perfil.chocolate && r.perfil.chocolate >= 4 ? "o chocolate" : "a sensação"} que você procura.`;
+  if (r.familia !== p.familia.id) return `${base} Essa é outra forma, mas entrega ${r.perfil.chocolate && r.perfil.chocolate >= 4 && (alvoDe(p).alvo.chocolate ?? 0) >= 3 ? "o chocolate" : "a sensação"} que você procura.`;
   const pior = [...difs].sort((a, b) => b.d - a.d)[0];
   if (!pior || pior.d < 0.15) return `${base} Essa entrega exatamente isso.`;
-  return `${base} Essa chega perto; onde ela se afasta um pouco é na ${NOME_EIXO[pior.e]}.`;
+  return `${base} Essa chega perto; onde ela se afasta um pouco é ${NOME_EIXO[pior.e]}.`;
 }
 
-export type Cartoes = { melhor?: Resultado; rapido?: Resultado; estrategia?: Resultado; todos: Resultado[] };
+export type Cartoes = { melhor?: Resultado; rapido?: Resultado; estrategia?: Resultado; todos: Resultado[]; originalPrimeiro?: boolean };
+
+export const tempoTotal = (r: Receita) => r.tempoMin + (r.esperaMin ?? 0);
+
+/**
+ * Os títulos dos três cartões, sem contradizer o número que cada cartão
+ * mostra (auditoria de 26/12/2026): "Melhor match" só no maior match,
+ * "Mais rápido" só se for mais rápido que o primeiro, e "Mais proteína" /
+ * "Menos calorias" só se o cartão ganhar dos outros dois.
+ */
+export function titulos(c: Cartoes, objetivo: Objetivo, tituloObjetivo: string): { melhor: string; rapido: string; estrategia: string } {
+  const max = Math.max(0, ...c.todos.map((x) => x.match));
+  const melhor = c.originalPrimeiro ? "O original, na medida" : c.melhor && c.melhor.match >= max ? "Melhor match" : "Com vídeo da receita";
+  const rapido = c.melhor && c.rapido && tempoTotal(c.rapido.receita) < tempoTotal(c.melhor.receita) ? "Mais rápido" : "Outra opção";
+  let estrategia = tituloObjetivo;
+  const outros = [c.melhor, c.rapido].filter((x): x is Resultado => !!x);
+  if (c.estrategia && objetivo === "proteina" && outros.some((o) => (macrosDe(o.receita)?.p ?? 0) >= (macrosDe(c.estrategia!.receita)?.p ?? 0))) estrategia = "Outra opção";
+  if (c.estrategia && objetivo === "leve" && outros.some((o) => (macrosDe(o.receita)?.kcal ?? 1e9) <= (macrosDe(c.estrategia!.receita)?.kcal ?? 1e9))) estrategia = "Outra opção";
+  return { melhor, rapido, estrategia };
+}
+
+/** A troca sugerida só aparece se não trouxer o que a pessoa restringiu. */
+export const trocaPermitida = (i: Ingrediente, restricoes: string[]) => !!i.troca && !(i.trocaAlergenos ?? []).some((a) => restricoes.includes(a));
+
+/** Restrição que hoje não deixa nenhuma receita em nenhuma família não é oferecida como opção. */
+export function restricaoTemReceita(id: string, banco: Receita[] = RECEITAS): boolean {
+  return banco.some((r) => !viola(r, [id]));
+}
 
 export function recomendar(p: Pedido, banco: Receita[] = RECEITAS, prioriza: (r: Receita) => boolean = () => false): Cartoes {
   // Receitas com "veja como fazer" num portal vêm antes; dentro de cada grupo, o match decide.
@@ -171,15 +205,22 @@ export function recomendar(p: Pedido, banco: Receita[] = RECEITAS, prioriza: (r:
   const usados = new Set<string>();
   const pega = (x?: Resultado) => { if (x) usados.add(x.receita.id); return x; };
   // Vontade de produto + "o original": o original na medida vem primeiro.
-  const querOriginal = p.familia.produto && (p.chips.includes("original") || p.objetivo === "original");
+  // Quem tocou no chip "o original" quer o original em qualquer família que tenha esse chip (paçoca, doce de leite).
+  const querOriginal = p.chips.includes("original") || (!!p.familia.produto && p.objetivo === "original");
   const original = todos.find((x) => x.receita.marcas.includes("original") && x.receita.familia === p.familia.id);
   const melhor = pega(querOriginal && original ? original : todos[0]);
   const rapido = pega([...todos].filter((x) => !usados.has(x.receita.id) && x.match >= 75)
-    .sort((a, b) => pri(b) - pri(a) || a.receita.tempoMin - b.receita.tempoMin || b.match - a.match)[0]);
-  const alvoObj: Objetivo = p.objetivo === "original" && !querOriginal ? "original" : p.objetivo;
+    .sort((a, b) => tempoTotal(a.receita) - tempoTotal(b.receita) || pri(b) - pri(a) || b.match - a.match)[0]);
+  const alvoObj: Objetivo = p.objetivo;
+  // "Mais proteína" e "Menos calorias" são decididos pelo número que o cartão mostra, não pela nota dada à mão.
+  const porNumero = (a: Resultado, b: Resultado) => {
+    if (alvoObj === "proteina") return (macrosDe(b.receita)?.p ?? 0) - (macrosDe(a.receita)?.p ?? 0);
+    if (alvoObj === "leve") return (macrosDe(a.receita)?.kcal ?? 1e9) - (macrosDe(b.receita)?.kcal ?? 1e9);
+    return 0;
+  };
   const estrategia = pega(todos.filter((x) => !usados.has(x.receita.id) && x.match >= 65)
-    .sort((a, b) => pri(b) - pri(a) || Number(b.receita.familia === p.familia.id) - Number(a.receita.familia === p.familia.id) || (b.receita.forte[alvoObj] ?? 0) - (a.receita.forte[alvoObj] ?? 0) || b.match - a.match)[0]);
-  return { melhor, rapido, estrategia, todos };
+    .sort((a, b) => porNumero(a, b) || pri(b) - pri(a) || Number(b.receita.familia === p.familia.id) - Number(a.receita.familia === p.familia.id) || (b.receita.forte[alvoObj] ?? 0) - (a.receita.forte[alvoObj] ?? 0) || b.match - a.match)[0]);
+  return { melhor, rapido, estrategia, todos, originalPrimeiro: !!(querOriginal && original) };
 }
 
 export const alergenosDe = (r: Receita) =>

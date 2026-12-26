@@ -66,11 +66,27 @@ export const FONTE_KOURI: Fonte = {
 
 export const FONTE_FFMI_MULHERES: Fonte = {
   rotulo:
-    "Fields JB, Merrigan JJ, White JB, Jones MT. Normative fat-free mass index values for a diverse sample of collegiate female athletes. Journal of Sports Sciences, 2019",
-  rotuloCurto: "Fields et al. (2019)",
+    "Blue MNM, Hirsch KR, Pihoker AA, Trexler ET, Smith-Ryan AE. Normative fat-free mass index values for a diverse sample of collegiate female athletes. Journal of Sports Sciences, 2019",
+  rotuloCurto: "Blue et al. (2019)",
   url: "https://pubmed.ncbi.nlm.nih.gov/30893018/",
   resumo:
-    "levantou valores de referência de FFMI em atletas universitárias: a maioria das modalidades de força fica entre 20 e 22, e o percentil 97,5 do conjunto chega perto de 23,9.",
+    "mediu 266 atletas universitárias por DXA: FFMI médio de 16,9, com valores de 13,3 a 25,5.",
+};
+
+/*
+ * Corrigido na auditoria de 26/12/2026. A citação anterior dava outros
+ * autores ("Fields et al.") para o artigo de Blue, e atribuía a ele o
+ * percentil 97,5 de 23,9, que é de Harty et al. A frase "a maioria das
+ * modalidades de força fica entre 20 e 22" não está em nenhum dos dois
+ * resumos e saiu. A referência 22 continua (trocar é decisão do Montinho).
+ */
+export const FONTE_HARTY: Fonte = {
+  rotulo:
+    "Harty PS, Zabriskie HA, Stecker RA, Currier BS, Moon JM, Jagim AR, Kerksick CM. Upper and lower thresholds of fat-free mass index in a large cohort of female collegiate athletes. Journal of Sports Sciences, 2019",
+  rotuloCurto: "Harty et al. (2019)",
+  url: "https://pubmed.ncbi.nlm.nih.gov/31238804/",
+  resumo:
+    "mediu 372 atletas universitárias por DXA: FFMI médio de 18,8, com as médias mais altas no rúgbi (20,1) e no levantamento olímpico (19,7), e percentil 97,5 de 23,9.",
 };
 
 export const FONTE_ARAGON: Fonte = {
@@ -81,7 +97,7 @@ export const FONTE_ARAGON: Fonte = {
     "propõe taxas de ganho como percentual do peso corporal por mês, decrescentes com o tempo de treino: cerca de 1% a 1,5% no primeiro ano, 0,5% a 1% nos dois seguintes e 0,25% a 0,5% depois disso.",
 };
 
-export const FONTES_POTENCIAL: Fonte[] = [FONTE_KOURI, FONTE_FFMI_MULHERES, FONTE_ARAGON];
+export const FONTES_POTENCIAL: Fonte[] = [FONTE_KOURI, FONTE_FFMI_MULHERES, FONTE_HARTY, FONTE_ARAGON];
 
 /* ───────────────────────── Entradas ───────────────────────── */
 
@@ -252,6 +268,12 @@ export function calcula(alturaM: number, pesoKg: number, gorduraPct: number, sex
   const referencia = REFERENCIA_FFMI[sexo];
   const magraNaRef = massaMagraDeFFMI(referencia, alturaM);
   const falta = magraNaRef - magra;
+  /*
+   * A fronteira é a do número que a tela mostra: quem arredonda para
+   * "0,0 kg" está na referência. Antes, falta de 0,04 kg saía como
+   * "ainda cabem 0,0 kg" e "entre 0 meses e 0 meses" (auditoria 26/12/2026).
+   */
+  const chegou = falta < 0.05;
   const n = nivel(nivelId);
   const ganhoMensal = { min: pesoKg * n.taxa.min, max: pesoKg * n.taxa.max };
   return {
@@ -264,12 +286,12 @@ export function calcula(alturaM: number, pesoKg: number, gorduraPct: number, sex
     ffmiNormalizado: norm,
     referencia,
     faltaAteReferencia: falta,
-    naReferencia: falta <= 0,
+    naReferencia: chegou,
     ganhoMensal,
     /* O rápido vem do ganho máximo, e vice-versa: por isso as pontas se cruzam. */
     mesesAteReferencia:
-      falta > 0 ? { min: falta / ganhoMensal.max, max: falta / ganhoMensal.min } : null,
-    longe: falta > 0 && falta / ganhoMensal.max > HORIZONTE_MESES,
+      !chegou ? { min: falta / ganhoMensal.max, max: falta / ganhoMensal.min } : null,
+    longe: !chegou && falta / ganhoMensal.max > HORIZONTE_MESES,
     pesoNaReferencia: magraNaRef / (1 - gorduraPct / 100),
     gorduraAlta: gorduraPct > GORDURA_ALTA[sexo],
   };
@@ -318,6 +340,7 @@ export const formataFFMI = (v: number) => v.toLocaleString("pt-BR", { minimumFra
 
 export function formataMeses(m: number): string {
   const meses = Math.round(m);
+  if (meses < 1) return "menos de 1 mês";
   if (meses < 12) return `${meses} ${meses === 1 ? "mês" : "meses"}`;
   const anos = Math.floor(meses / 12);
   const resto = meses % 12;
@@ -325,10 +348,44 @@ export function formataMeses(m: number): string {
   return resto === 0 ? a : `${a} e ${resto} ${resto === 1 ? "mês" : "meses"}`;
 }
 
+/**
+ * A frase do prazo, já com as três travas da auditoria de 26/12/2026: a
+ * ponta lenta nunca passa do horizonte ("6 anos e 8 meses" virou "mais de
+ * cinco anos"), pontas que arredondam igual viram um valor só, e nada de
+ * "0 meses".
+ */
+export function fraseDoPrazo(m: { min: number; max: number }): string {
+  const a = formataMeses(m.min);
+  if (Math.round(m.max) > HORIZONTE_MESES) return `de ${a} a mais de cinco anos`;
+  const b = formataMeses(m.max);
+  if (a === b) return a.startsWith("menos") ? a : `cerca de ${a}`;
+  return a.startsWith("menos") ? `até ${b}` : `de ${a} a ${b}`;
+}
+
+/**
+ * Faixa de sanidade do FFMI normalizado. Fora dela a combinação de peso,
+ * altura e gordura não descreve um corpo (1,45 m, 250 kg e 3% dava 117,5
+ * com texto de elogio), e a tela pede para conferir os dados em vez de
+ * mostrar resultado. É trava de digitação, não classificação.
+ */
+export const FFMI_PLAUSIVEL = { min: 10, max: 32 } as const;
+export const ffmiPlausivel = (v: number) => v >= FFMI_PLAUSIVEL.min && v <= FFMI_PLAUSIVEL.max;
+
+export const MSG_IMPLAUSIVEL =
+  "Essa combinação de peso, altura e gordura dá um número que não descreve um corpo real. Confira os três campos: o erro mais comum é o percentual de gordura.";
+
 /* ───────────────────────── Textos fixos ───────────────────────── */
 
 export const NOTA_NAO_E_PAREDE =
   "A referência não é uma parede. Ela é o teto observado numa amostra de 1995, com a gordura estimada por dobras cutâneas — e os fisiculturistas da era pré-esteroide ficavam acima dela. Chegar perto significa que o ganho vai ficar lento, não que ele acabou.";
+
+/** A referência feminina vem de outra literatura: a nota não pode falar de 1995 nem de fisiculturistas. */
+export const NOTA_NAO_E_PAREDE_MULHER =
+  "A referência não é uma parede. Para mulheres ela vem de levantamentos com atletas, uma base menor e mais recente que a masculina, e há atletas medidas acima dela. Chegar perto significa que o ganho vai ficar lento, não que ele acabou.";
+
+/** Para quem não está no nível do meio: a frase sobre "ritmo de intermediário" não se aplica. */
+export const NOTA_TEMPO_OTIMISTA_AVANCADO =
+  "O tempo projetado é um piso, não uma previsão: ele supõe que você continua ganhando no ritmo de hoje, e esse ritmo segue caindo conforme você avança.";
 
 export const NOTA_GORDURA_ESTIMADA =
   "O percentual de gordura é a entrada mais frágil desta conta: balança de bioimpedância erra fácil cinco pontos, e cinco pontos mudam o resultado o bastante para trocar a sua leitura. Se o número veio de uma balança de academia, trate tudo aqui como ordem de grandeza.";

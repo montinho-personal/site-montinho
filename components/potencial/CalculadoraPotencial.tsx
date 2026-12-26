@@ -18,6 +18,11 @@ import {
   NOTA_NAO_PRESCREVE,
   NOTA_TAXAS_OTIMISTAS,
   NOTA_TEMPO_OTIMISTA,
+  NOTA_TEMPO_OTIMISTA_AVANCADO,
+  NOTA_NAO_E_PAREDE_MULHER,
+  MSG_IMPLAUSIVEL,
+  ffmiPlausivel,
+  fraseDoPrazo,
   PESO_MAX,
   PESO_MIN,
   alturaValida,
@@ -66,7 +71,9 @@ const chip = (ativo: boolean) =>
   `px-4 py-2.5 border text-sm font-semibold transition-colors min-h-[44px] ${
     ativo ? "border-[#BA9E50] bg-[#BA9E50]/[0.08] text-white" : "border-white/20 text-gray-300 hover:border-white/40 hover:text-white"
   }`;
-const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: d });
+/* Acima disto o número passou do que as fontes mediram: 25,0 entre os não usuários de Kouri (com folga de arredondamento) e 25,5, o maior valor de Blue. */
+const ACIMA_DO_MEDIDO = { homem: 26, mulher: 25.5 } as const;
+const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export default function CalculadoraPotencial({ placement }: { placement: string }) {
   const [sexo, setSexo] = useState<Sexo>("homem");
@@ -86,7 +93,11 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
   const pesoOk = pesoValido(peso);
   const gorduraOk = gorduraValida(gordura);
 
-  const resultado = alturaOk && pesoOk && gorduraOk ? calcula(altura, peso, gordura, sexo, nivelId) : null;
+  const bruto = alturaOk && pesoOk && gorduraOk ? calcula(altura, peso, gordura, sexo, nivelId) : null;
+  const implausivel = bruto !== null && !ffmiPlausivel(bruto.ffmiNormalizado);
+  const resultado = bruto && !implausivel ? bruto : null;
+  const notaTempo = nivelId === "intermediario" ? NOTA_TEMPO_OTIMISTA : NOTA_TEMPO_OTIMISTA_AVANCADO;
+  const prazo = resultado?.mesesAteReferencia ? fraseDoPrazo(resultado.mesesAteReferencia) : null;
   const lei = resultado ? leitura(resultado) : null;
   const niv = nivelDe(nivelId);
 
@@ -153,10 +164,10 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
           <label htmlFor={idc("altura")} className="block text-gray-300 text-sm font-medium mb-2">Altura</label>
           <div className="flex items-center gap-3">
             <input id={idc("altura")} type="text" inputMode="decimal" autoComplete="off" placeholder="1,75" value={alturaTexto}
-              onChange={(e) => setAlturaTexto(e.target.value)} className={`w-28 ${campo}`} aria-describedby={idc("altura-ajuda")} />
+              onChange={(e) => setAlturaTexto(e.target.value)} className={`w-28 ${campo}`} aria-describedby={idc("altura-ajuda")} aria-invalid={alturaTexto.trim() !== "" && !alturaOk} />
             <span className="text-gray-300 text-lg">m</span>
           </div>
-          <p id={idc("altura-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
+          <p id={idc("altura-ajuda")} role="status" className="text-gray-400 text-sm mt-2 min-h-[20px]">
             {alturaTexto.trim() !== "" && !alturaOk ? `Use algo entre ${fmt(ALTURA_MIN, 2)} e ${fmt(ALTURA_MAX, 2)} m.` : ""}
           </p>
         </div>
@@ -164,10 +175,10 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
           <label htmlFor={idc("peso")} className="block text-gray-300 text-sm font-medium mb-2">Peso</label>
           <div className="flex items-center gap-3">
             <input id={idc("peso")} type="text" inputMode="decimal" autoComplete="off" placeholder="75" value={pesoTexto}
-              onChange={(e) => setPesoTexto(e.target.value)} className={`w-28 ${campo}`} aria-describedby={idc("peso-ajuda")} />
+              onChange={(e) => setPesoTexto(e.target.value)} className={`w-28 ${campo}`} aria-describedby={idc("peso-ajuda")} aria-invalid={pesoTexto.trim() !== "" && !pesoOk} />
             <span className="text-gray-300 text-lg">kg</span>
           </div>
-          <p id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
+          <p id={idc("peso-ajuda")} role="status" className="text-gray-400 text-sm mt-2 min-h-[20px]">
             {pesoTexto.trim() !== "" && !pesoOk ? `Entre ${PESO_MIN} e ${PESO_MAX} kg.` : ""}
           </p>
         </div>
@@ -175,10 +186,10 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
           <label htmlFor={idc("gordura")} className="block text-gray-300 text-sm font-medium mb-2">Gordura corporal</label>
           <div className="flex items-center gap-3">
             <input id={idc("gordura")} type="text" inputMode="decimal" autoComplete="off" placeholder={sexo === "homem" ? "15" : "25"} value={gorduraTexto}
-              onChange={(e) => setGorduraTexto(e.target.value)} className={`w-28 ${campo}`} aria-describedby={idc("gordura-ajuda")} />
+              onChange={(e) => setGorduraTexto(e.target.value)} className={`w-28 ${campo}`} aria-describedby={idc("gordura-ajuda")} aria-invalid={gorduraTexto.trim() !== "" && !gorduraOk} />
             <span className="text-gray-300 text-lg">%</span>
           </div>
-          <p id={idc("gordura-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
+          <p id={idc("gordura-ajuda")} role="status" className="text-gray-400 text-sm mt-2 min-h-[20px]">
             {gorduraTexto.trim() !== "" && !gorduraOk ? `Entre ${GORDURA_MIN}% e ${GORDURA_MAX}%.` : ""}
           </p>
         </div>
@@ -201,6 +212,9 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
       </div>
 
       <div aria-live="polite">
+        {implausivel && (
+          <p className="text-gray-300 leading-relaxed border-l-2 pl-4 max-w-2xl" style={{ borderColor: "#BA9E50" }}>{MSG_IMPLAUSIVEL}</p>
+        )}
         {resultado && lei && (
           <div className="border-t border-white/10 pt-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-4" style={{ color: "#BA9E50" }}>Seu resultado</p>
@@ -212,11 +226,11 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
                   {resultado.naReferencia ? formataKg(resultado.massaMagra) : formataKg(resultado.faltaAteReferencia)}
                 </p>
                 <p className="text-gray-400 text-sm mt-1">
-                  {resultado.naReferencia ? "de massa magra hoje" : "de massa magra até a referência"}
+                  {resultado.naReferencia ? "hoje" : "de massa magra até a referência"}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
-                <p className="text-gray-400 text-xs mb-1">Seu FFMI</p>
+                <p className="text-gray-400 text-xs mb-1">Seu FFMI (normalizado)</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>{formataFFMI(resultado.ffmiNormalizado)}</p>
                 <p className="text-gray-400 text-sm mt-1">referência: {resultado.referencia}</p>
               </div>
@@ -234,16 +248,19 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
               {lei === "na-referencia" ? (
                 <>
                   Com {formataKg(resultado.massaMagra)} de massa magra a {fmt(resultado.alturaM, 2)} m, o seu FFMI está{" "}
-                  <strong className="text-white">na faixa de referência ou acima dela</strong>. Isso coloca você entre as
-                  pessoas mais musculosas que a literatura mediu sem uso de esteroides — e, na prática, significa que
-                  daqui para frente o ganho será medido em gramas por mês, não em quilos.
+                  <strong className="text-white">na faixa de referência ou acima dela</strong>.{" "}
+                  {resultado.ffmiNormalizado > ACIMA_DO_MEDIDO[resultado.sexo]
+                    ? "É um número acima do que as amostras usadas aqui registraram, e nesse caso o mais comum é o percentual de gordura estar subestimado: vale conferir a medida antes de tirar conclusão."
+                    : `${resultado.sexo === "mulher"
+                        ? "Isso coloca você na parte de cima do que os levantamentos com atletas mulheres registram"
+                        : "Isso coloca você entre as pessoas mais musculosas que a literatura mediu sem uso de esteroides"} — e, na prática, significa que daqui para frente o ganho tende a ser bem mais lento que o ritmo do seu nível.`}
                 </>
               ) : lei === "perto" ? (
                 <>
                   Você está <strong className="text-white">perto da faixa de referência</strong>: faltam cerca de{" "}
                   {formataKg(resultado.faltaAteReferencia)} de massa magra, o que levaria você a algo em torno de{" "}
                   {formataKg(resultado.pesoNaReferencia)} mantendo o mesmo percentual de gordura. É a região em que o
-                  ganho fica lento de verdade e a paciência passa a valer mais que o programa.
+                  ganho costuma ficar mais lento do que o ritmo do nível sugere, e a paciência passa a valer mais que o programa.
                 </>
               ) : lei === "caminho" ? (
                 <>
@@ -266,14 +283,12 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
                 {resultado.longe ? (
                   <>
                     No ritmo de hoje, chegar lá levaria <strong className="text-white">mais de cinco anos</strong> — e é
-                    por isso que a ferramenta para de contar aqui. {NOTA_TEMPO_OTIMISTA}
+                    por isso que a ferramenta para de contar aqui. {notaTempo}
                   </>
                 ) : (
                   <>
-                    No ritmo do seu nível, isso levaria entre{" "}
-                    <strong className="text-white">{formataMeses(resultado.mesesAteReferencia.min)}</strong> e{" "}
-                    <strong className="text-white">{formataMeses(resultado.mesesAteReferencia.max)}</strong>.{" "}
-                    {NOTA_TEMPO_OTIMISTA}
+                    No ritmo do seu nível, isso levaria <strong className="text-white">{prazo}</strong>.{" "}
+                    {notaTempo}
                   </>
                 )}
               </p>
@@ -285,7 +300,7 @@ export default function CalculadoraPotencial({ placement }: { placement: string 
               </p>
             )}
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>
-              {NOTA_NAO_E_PAREDE}
+              {resultado.sexo === "mulher" ? NOTA_NAO_E_PAREDE_MULHER : NOTA_NAO_E_PAREDE}
             </p>
             {lei === "na-referencia" && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">{NOTA_NAO_PRESCREVE}</p>

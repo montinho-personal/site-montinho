@@ -15,6 +15,7 @@ import {
   ALTURA_MAX, ALTURA_MIN, GORDURA_ALTA,
   alturaValida, calcula, ffmi, ffmiNormalizado, formataKg, formataMeses, gorduraValida, leitura,
   massaMagra, massaMagraDeFFMI, nivel, parseAltura, pesoValido, tabelaPorAltura,
+  fraseDoPrazo, ffmiPlausivel, parseNumero, formataFFMI, NOTA_NAO_E_PAREDE_MULHER,
 } from "../lib/potencial";
 import { ARTIGOS_COM_CALCULADORA as ARTIGOS_PROTEINA } from "../lib/proteina";
 import { ARTIGOS_COM_CALCULADORA_VOLUME, ARTIGOS_COM_LINK_VOLUME } from "../lib/treino/volume";
@@ -162,8 +163,34 @@ ok("CTA centralizado e por leitura", /<PosResultado[\s\S]*ferramenta="potencial"
 ok("aria-live", /aria-live="polite"/.test(comp));
 ok("um H1", (tool.match(/<h1[\s>]/g) ?? []).length === 1);
 ok("duas tabelas em HTML", (tool.match(/<table/g) ?? []).length >= 2);
-ok("três fontes com URL", FONTES_POTENCIAL.length === 3 && FONTES_POTENCIAL.every((f) => /^https?:\/\//.test(f.url)));
+ok("quatro fontes com URL", FONTES_POTENCIAL.length === 4 && /Blue MNM/.test(FONTES_POTENCIAL[1].rotulo) && !/Fields/.test(JSON.stringify(FONTES_POTENCIAL)) && FONTES_POTENCIAL.every((f) => /^https?:\/\//.test(f.url)));
 ok("formatação", formataKg(63.749) === "63,7 kg" && formataMeses(14) === "1 ano e 2 meses" && formataMeses(12) === "1 ano");
+
+/* ── Auditoria de 26/12/2026 ── */
+{
+  const beira = calcula(1.8, 92, 12, "homem", "avancado");
+  ok("falta que arredonda para 0,0 kg já é 'na referência' (sem '0 meses')", beira.naReferencia && beira.mesesAteReferencia === null && leitura(beira) === "na-referencia");
+  const quase = calcula(1.8, 95, 15, "homem", "avancado");
+  ok("pontas que arredondam igual viram um valor só", fraseDoPrazo(quase.mesesAteReferencia!) === "cerca de 1 mês");
+  ok("menos de meio mês não vira '0 meses'", formataMeses(0.3) === "menos de 1 mês");
+  const lento = calcula(1.78, 75, 15, "homem", "avancado");
+  ok("ponta lenta acima de cinco anos não ganha número", !lento.longe && fraseDoPrazo(lento.mesesAteReferencia!) === "de 3 anos e 4 meses a mais de cinco anos");
+  ok("exemplo da página: 1 ano e 8 meses a 3 anos e 4 meses", fraseDoPrazo(calcula(1.78, 75, 15, "homem", "intermediario").mesesAteReferencia!) === "de 1 ano e 8 meses a 3 anos e 4 meses");
+  ok("combinação absurda não vira resultado", !ffmiPlausivel(calcula(1.45, 250, 3, "homem", "iniciante").ffmiNormalizado) && !ffmiPlausivel(calcula(2.1, 35, 60, "homem", "iniciante").ffmiNormalizado) && ffmiPlausivel(calcula(1.78, 75, 15, "homem", "iniciante").ffmiNormalizado) && ffmiPlausivel(calcula(1.8, 100, 10, "homem", "iniciante").ffmiNormalizado));
+  ok("a tela usa a trava de plausibilidade", /ffmiPlausivel\(bruto\.ffmiNormalizado\)/.test(comp) && /MSG_IMPLAUSIVEL/.test(comp));
+  ok("mulher não recebe a nota do estudo masculino de 1995", !/1995|fisiculturistas/.test(NOTA_NAO_E_PAREDE_MULHER) && /sexo === "mulher" \? NOTA_NAO_E_PAREDE_MULHER/.test(comp));
+  const m = calcula(1.65, 62, 22, "mulher", "intermediario");
+  ok("mulher 62 kg, 1,65 m, 22%: 48,4 kg de magra, FFMI 18,7, faltam 9,0 kg", formataKg(m.massaMagra) === "48,4 kg" && formataFFMI(m.ffmiNormalizado) === "18,7" && formataKg(m.faltaAteReferencia) === "9,0 kg");
+  ok("entrada: vírgula, ponto, cm, lixo", parseNumero("82,5") === 82.5 && parseNumero("82.5") === 82.5 && parseNumero("80kg") === null && parseNumero("1e2") === null && parseAltura("175") === 1.75 && parseAltura("1.75") === 1.75);
+  ok("altura sempre com duas casas (2,10 e 1,80)", /minimumFractionDigits: d/.test(comp));
+  ok("erro de campo é anunciado", (comp.match(/aria-invalid=/g) ?? []).length === 3 && (comp.match(/-ajuda"\)\} role="status"/g) ?? []).length === 3);
+  ok("FFMI bem acima da referência não recebe o elogio (pede para conferir a gordura)", /ACIMA_DO_MEDIDO = \{ homem: 26, mulher: 25\.5 \}/.test(comp) && /percentual de gordura estar subestimado/.test(comp) && !/gramas por mês, não em quilos/.test(comp));
+  ok("prazo curto sem 'cerca de menos de'", fraseDoPrazo({ min: 0.1, max: 0.2 }) === "menos de 1 mês" && fraseDoPrazo({ min: 0.4, max: 1.2 }) === "até 1 mês");
+  ok("mulher magra plausível (1,75 m, 45 kg, 30%) não cai na trava", ffmiPlausivel(calcula(1.75, 45, 30, "mulher", "avancado").ffmiNormalizado));
+  ok("FAQ: o FFMI bruto favorece quem é mais alto", /FFMI bruto favorece quem é mais alto/.test(tool));
+  ok("rótulo diz que o FFMI é o normalizado", /Seu FFMI \(normalizado\)/.test(comp));
+  ok("frase dos 'dois anos' saiu (6 kg são 8 a 16 meses no modelo)", !/dois anos de treino bem feito/.test(tool) && Math.abs(calcula(1.78, 75, 12, "homem", "intermediario").massaMagra - calcula(1.78, 75, 20, "homem", "intermediario").massaMagra - 6) < 1e-9);
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

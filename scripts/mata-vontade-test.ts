@@ -1,4 +1,4 @@
-import { alergenosDe, interpretar, recomendar, pontuar, type Pedido } from "../lib/mata-vontade/motor";
+import { alergenosDe, interpretar, recomendar, pontuar, restricaoTemReceita, tempoTotal, titulos, trocaPermitida, type Pedido } from "../lib/mata-vontade/motor";
 import { FAMILIAS } from "../lib/mata-vontade/familias";
 import { RECEITAS, INGREDIENTES } from "../lib/mata-vontade/receitas";
 import { GRAMAS, macrosDe } from "../lib/mata-vontade/nutricao";
@@ -113,5 +113,52 @@ ok(/mata-a-vontade/.test(readFileSync("app/sitemap.ts", "utf8")), "no sitemap");
 ok(/mata-a-vontade/.test(readFileSync("lib/ferramentas/catalogo.ts", "utf8")), "no catálogo");
 ok(!/magnesio|magnésio|deficiencia de|deficiência de/i.test(readFileSync("components/mata-vontade/MataVontade.tsx", "utf8")), "sem diagnóstico no componente");
 
+// ── Auditoria de 26/12/2026 ──
+{
+  const comVideo = (r: { id: string }) => !!FONTES[r.id];
+  const todosEquip: Pedido["equip"] = ["micro-ondas", "air-fryer", "forno", "fogao", "liquidificador"];
+  const fid = (t: string) => { const r = interpretar(t); return r.tipo === "familia" ? r.familia.id : r.tipo; };
+  ok(fid("vontade de mousse de chocolate") === "mousse" && fid("to com vontade de pudim de chocolate") === "pudim", "'vontade de X de chocolate' é X, não chocolate");
+  ok(fid("bolo com chocolate") === "bolo-chocolate" && fid("sorvete com chocolate") === "sorvete" && fid("pacoca de colher com chocolate") === "pacoca", "o doce é o que vem primeiro na frase");
+  ok(fid("bolo de caneca") === "bolo-caneca" && fid("chocolate") === "chocolate" && fid("mousse de chocolate") === "mousse", "sinônimo mais longo e sabor continuam valendo");
+  ok(fid("biscoito salgado") === "salgado" && fid("amendoim salgado") === "salgado", "'salgado' vence sinônimo de doce");
+  const cmp = readFileSync("components/mata-vontade/MataVontade.tsx", "utf8");
+  ok(/\.filter\(\(x\) => restricaoTemReceita\(x\.id\)\)/.test(cmp), "chip de restrição só aparece se alguma receita atende");
+  ok(["gluten", "ovo", "amendoim", "castanhas"].every((x) => restricaoTemReceita(x)), "glúten, ovo, amendoim e castanhas têm receita");
+  const churros = RECEITAS.find((r) => r.id === "churros-air-fryer")!.ingredientes.find((i) => i.id === "tapioca")!;
+  const granola = RECEITAS.find((r) => r.id === "cheesecake-pote")!.ingredientes.find((i) => i.id === "aveia")!;
+  ok(!trocaPermitida(churros, ["gluten"]) && trocaPermitida(churros, []) && !trocaPermitida(granola, ["castanhas"]), "troca com o alérgeno restrito não aparece");
+  ok(/trocaPermitida\(i, restricoes\) &&/.test(cmp), "a tela usa trocaPermitida");
+  ok(RECEITAS.every((r) => !/sem whey/i.test(r.nome) || !r.ingredientes.some((i) => i.id === "whey")), "nome 'sem whey' só em receita sem whey");
+  for (const f of ["pacoca", "doce-de-leite"]) {
+    const c = recomendar(base({ familia: fam(f), chips: ["original"], equip: todosEquip }), undefined, comVideo);
+    ok(!!c.melhor?.receita.marcas.includes("original") && titulos(c, "gostoso", "x").melhor === "O original, na medida", `${f}: chip 'original' traz o original no 1º cartão`);
+  }
+  ok(recomendar(base({ familia: fam("bolo-caneca"), equip: [] })).todos.every((x) => x.receita.equip === "nenhum"), "sem equipamento marcado, só receita sem equipamento");
+  let titulosOk = true;
+  for (const f of FAMILIAS) for (const o of ["gostoso", "proteina", "leve"] as const) {
+    const c = recomendar(base({ familia: f, objetivo: o, equip: todosEquip }), undefined, comVideo);
+    const t = titulos(c, o, "OBJ");
+    const max = Math.max(...c.todos.map((x) => x.match));
+    if (t.melhor === "Melhor match" && c.melhor!.match < max) titulosOk = false;
+    if (t.rapido === "Mais rápido" && tempoTotal(c.rapido!.receita) >= tempoTotal(c.melhor!.receita)) titulosOk = false;
+    if (t.estrategia === "OBJ" && c.estrategia && o !== "gostoso") for (const x of [c.melhor!, c.rapido].filter(Boolean)) {
+      if (o === "proteina" && macrosDe(x!.receita)!.p >= macrosDe(c.estrategia.receita)!.p) titulosOk = false;
+      if (o === "leve" && macrosDe(x!.receita)!.kcal <= macrosDe(c.estrategia.receita)!.kcal) titulosOk = false;
+    }
+  }
+  ok(titulosOk, "título de cartão nunca contradiz o número do cartão (15 famílias × 3 objetivos)");
+  const p1 = pontuar(base({ familia: fam("bolo-chocolate"), chips: ["chocolatudo"] }), RECEITAS.find((r) => r.id === "bolo-chocolate-forma")!);
+  ok(!/ é na (no|na) | na chocolate/.test(p1?.porque ?? "") , "sem 'é na chocolate'", p1?.porque);
+  const p2 = pontuar(base({ familia: fam("pudim") }), RECEITAS.find((r) => r.id === "mousse-iogurte-grego")!);
+  ok(!/o chocolate que você procura/.test(p2?.porque ?? ""), "não promete chocolate a quem pediu pudim", p2?.porque);
+  ok(RECEITAS.every((r) => r.ingredientes.every((i) => i.opcional || !GRAMAS[r.id]?.g[i.id] || i.id !== "choc70" || /\d/.test(i.qtd))), "chocolate que entra na conta tem quantidade na receita");
+  ok(/proteico/.test(INGREDIENTES["iogurte-grego"].nome) && /grego tradicional tem mais calorias/.test(cmp), "o iogurte da conta é nomeado como proteico");
+  ok(/\{itens\.length > 0 && <div[^>]*>\s*<div[^>]*aria-hidden \/>\s*<p[^>]*>Gostou da troca\?/.test(cmp) && /itens\.length \? ": achei isso para você" : ""/.test(cmp), "sem receita, não há 'achei isso' nem 'Gostou da troca?'");
+  ok(/USDA/.test(cmp), "a nota de fonte cita o USDA, usado em parte dos ingredientes");
+  ok(/r\.faltam\.length === 1 \? "falta 1"/.test(cmp), "'falta 1' no singular");
+  const pg = readFileSync("app/ferramentas/mata-a-vontade/page.tsx", "utf8");
+  ok(!/aparece no terceiro cartão/.test(pg) && !/de 60 a 90 segundos/.test(pg), "FAQ não promete posição de cartão nem tempo que as receitas não usam");
+}
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\nTODOS OS TESTES PASSARAM");
 process.exit(falhas ? 1 : 0);
