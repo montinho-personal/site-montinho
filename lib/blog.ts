@@ -135,6 +135,7 @@ import { MACARRAO_ENGORDA_POSTS } from "./macarrao-engorda";
 import { METABOLICO_APARELHOS_POSTS } from "./metabolico-aparelhos";
 import { SUPINO_MAQUINA_ABDOMINAL_SUPRA_POSTS } from "./supino-maquina-abdominal-supra";
 import { ROSCA_INVERSA_OBLIQUO_POSTS } from "./rosca-inversa-obliquo";
+import { PONTE_GLUTEO_FARMER_WALK_POSTS } from "./ponte-gluteo-farmer-walk";
 import { VIDEOGAME_CALORIAS_POSTS } from "./videogame-calorias";
 import { GTA_6_POSTS } from "./gta-6";
 import { DIRIGIR_GOLFE_POSTS } from "./dirigir-golfe";
@@ -193,6 +194,7 @@ export const blogPosts = ([
   ...METABOLICO_APARELHOS_POSTS,
   ...SUPINO_MAQUINA_ABDOMINAL_SUPRA_POSTS,
   ...ROSCA_INVERSA_OBLIQUO_POSTS,
+  ...PONTE_GLUTEO_FARMER_WALK_POSTS,
   ...VIDEOGAME_CALORIAS_POSTS,
   ...GTA_6_POSTS,
   ...DIRIGIR_GOLFE_POSTS,
