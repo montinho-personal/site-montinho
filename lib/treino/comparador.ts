@@ -112,6 +112,40 @@ export function progressao(l: Lado): string {
 
 export interface Linha { criterio: string; a: string; b: string; igual: boolean }
 
+/**
+ * Ênfase dentro do músculo (decisão do Montinho, 26/12/2026).
+ *
+ * A base de músculos é propositalmente grossa: "peitoral", "bíceps" e
+ * "costas" são um item cada, porque é assim que a calculadora de volume
+ * conta as séries. Só que isso deixava a tabela de supino reto × inclinado
+ * e de rosca direta × martelo idêntica dos dois lados, enquanto a resposta
+ * dizia que a ênfase muda. Esta camada vale só para o comparador e descreve
+ * a função anatômica (qual porção ou músculo o ângulo e a pegada favorecem),
+ * sem percentual e sem citar medição.
+ */
+const LOMBAR_SUSTENTA = new Set([
+  "stiff", "stiff-halter", "stiff-elastico", "levantamento-terra", "terra-sumo", "terra-unilateral", "good-morning",
+  "hiperextensao", "remada-curvada", "remada-pronada", "remada-cavalinho", "agachamento-livre",
+]);
+export function enfase(l: Lado): string | null {
+  const id = l.id;
+  const partes: string[] = [];
+  if (l.primarios.includes("peitoral")) {
+    if (/inclinad/.test(id) && id !== "flexao-inclinada" || id === "cross-over-baixo") partes.push("Parte de cima do peitoral (porção clavicular)");
+    else if (id === "supino-declinado") partes.push("Parte de baixo do peitoral");
+    else if (/^supino-reto/.test(id)) partes.push("Peitoral por inteiro");
+  }
+  if (id === "rosca-martelo") partes.push("Braquial e braquiorradial (pegada neutra)");
+  else if (id === "rosca-inversa" || id === "rosca-inversa-polia") partes.push("Braquiorradial e extensores do punho (pegada pronada)");
+  else if (l.primarios.includes("biceps") && /^rosca-/.test(id)) partes.push("Bíceps braquial (pegada supinada)");
+  if (l.primarios.includes("costas")) {
+    if (l.p.padrao === "puxada-vertical") partes.push("Dorsais (latíssimo do dorso)");
+    else if (l.p.padrao === "puxada-horizontal") partes.push("Meio das costas (romboides e trapézio médio), com os dorsais");
+  }
+  if (LOMBAR_SUSTENTA.has(id)) partes.push("Lombar (eretores da espinha) sustenta o tronco");
+  return partes.length ? partes.join("; ") : null;
+}
+
 export function compareStructure(a: Lado, b: Lado): Linha[] {
   const tipo = (l: Lado) => (l.categoria === "composto" ? "Composto (mais de uma articulação)" : "Isolador (uma articulação)");
   const lados = (l: Lado) => (l.unilateral ? "Unilateral (um lado por vez)" : "Bilateral");
@@ -129,6 +163,8 @@ export function compareStructure(a: Lado, b: Lado): Linha[] {
     ["Equipamento", equipamentoTexto],
     ["Apoio", cadeia],
   ];
+  /* A linha de ênfase só entra quando ao menos um dos lados tem ênfase registrada. */
+  if (enfase(a) || enfase(b)) linhas.splice(1, 0, ["Ênfase", (l) => enfase(l) ?? "Sem ênfase particular registrada"]);
   return linhas.map(([criterio, f]) => ({ criterio, a: f(a), b: f(b), igual: f(a) === f(b) }));
 }
 
@@ -164,6 +200,8 @@ export function emComum(a: Lado, b: Lado): string[] {
 /** "Principais diferenças": o que só um dos lados tem, em relação ao outro. */
 export function diferencas(l: Lado, o: Lado): string[] {
   const out: string[] = [];
+  const el = enfase(l);
+  if (el && el !== enfase(o)) out.push(`ênfase: ${el.charAt(0).toLowerCase()}${el.slice(1)}`);
   if (l.p.estabilidade > o.p.estabilidade) out.push("exige mais estabilização e controle do corpo");
   /* "Apoio externo" só quando existe apoio (máquina ou Smith); halter livre exige menos equilíbrio, mas não apoia. */
   if (l.p.estabilidade < o.p.estabilidade) out.push(l.p.precisa.some((q) => q === "maquina" || q === "smith") ? "dá mais apoio externo, com menos demanda de estabilização" : "exige menos equilíbrio e estabilização");
