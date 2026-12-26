@@ -182,7 +182,7 @@ export const ARTIGO_DO_EXERCICIO: Record<string, string> = {
   "agachamento-livre": "como-fazer-agachamento-livre-corretamente", "agachamento-frontal": "como-fazer-agachamento-frontal", "agachamento-goblet": "como-fazer-agachamento-goblet",
   "agachamento-hack": "como-fazer-hack-squat", "leg-press": "como-fazer-leg-press", "leg-press-45": "como-fazer-leg-press", "cadeira-extensora": "como-fazer-cadeira-extensora",
   afundo: "como-fazer-afundo-passadas", passada: "como-fazer-afundo-passadas", "cadeira-flexora": "como-fazer-cadeira-flexora", "mesa-flexora": "como-fazer-leg-curl-femoral",
-  "hip-thrust": "como-fazer-hip-thrust", "terra-sumo": "levantamento-terra-sumo",
+  "hip-thrust": "como-fazer-hip-thrust", "ponte-gluteo": "ponte-de-gluteo", "farmers-walk": "farmer-walk", "terra-sumo": "levantamento-terra-sumo",
   "supino-declinado": "supino-declinado", "triceps-banco": "triceps-no-banco", "triceps-coice": "triceps-coice", "rosca-21": "rosca-21",
   "prancha-lateral": "prancha-lateral", "abdominal-bicicleta": "abdominal-bicicleta", "abducao-quadril": "como-fazer-abducao-quadril-maquina", hiperextensao: "como-fazer-extensao-lombar",
 };

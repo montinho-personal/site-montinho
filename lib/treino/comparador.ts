@@ -474,6 +474,9 @@ export const ARTIGOS_COM_COMPARADOR: Record<string, [string, string]> = {
   "abdominal-supra": ["abdominal-supra", "abdominal-infra"],
   "rosca-inversa": ["rosca-inversa", "rosca-martelo"],
   "abdominal-obliquo": ["abdominal-bicicleta", "rotacao-tronco"],
+  /* Ponte de glúteo e farmer walk (26/12/2026). */
+  "ponte-de-gluteo": ["ponte-gluteo", "hip-thrust"],
+  "farmer-walk": ["farmers-walk", "encolhimento"],
 };
 
 // ── Pergunte ao Montinho ──────────────────────────────────────────────────

@@ -42,8 +42,8 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | ~~M7~~ | ~~Abdominal bicicleta~~ publicado em 08/12 como `abdominal-bicicleta` | 18.100 | idem | Sem artigo. |
 | ~~M8~~ | ~~Rosca 21~~ publicado em 08/12 como `rosca-21` | 14.800 | idem | Sem artigo. |
 | ~~M9~~ | ~~Tríceps coice~~ publicado em 08/12 como `triceps-coice` | 14.800 | idem | Sem artigo. |
-| M10 | Ponte de glúteo | 12.100 | idem | Sem artigo; diferente da elevação pélvica (no chão, sem banco). Linkar `elevacao-pelvica` e `como-fazer-hip-thrust`. |
-| M11 | Farmer walk (caminhada do fazendeiro) | 9.900 | idem | Sem artigo. |
+| ~~M10~~ | ~~Ponte de glúteo~~ publicado em 26/12 como `ponte-de-gluteo` | 12.100 | — | — |
+| ~~M11~~ | ~~Farmer walk (caminhada do fazendeiro)~~ publicado em 26/12 como `farmer-walk` | 9.900 | — | — |
 | M12 | Supino fechado | 5.400 | idem | Sem artigo. |
 | M13 | Good morning | 5.400 | idem | Sem artigo. |
 | M14 | Rosca de punho | 5.400 | idem | Sem artigo. |
@@ -91,6 +91,7 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | M21 | Fruta mais calórica: ranking das frutas por caloria (TACO), fresca e seca | — | PAA de "uva passa engorda" (10/12/2026) | O acervo não tem ranking de frutas por caloria; a TACO dá o dado. Linkar `uva-passa-engorda` e `melhores-frutas-para-emagrecer`. |
 | M22 | Suplementos para quem usa Mounjaro: o que tem evidência (whey, creatina) e o que não tem | — | PAA de "qual melhor whey para quem toma mounjaro" (11/12/2026) | O acervo tem whey e creatina separados, sem a visão geral que a PAA pede. Sem prescrição: o que cada um faz, com fonte, e o médico e o nutricionista decidem. |
 | M-mel | Benefícios da melancia (o que tem fonte e o que é exagero) | a consultar | outras pesquisas de "melancia engorda" (26/12) | O acervo só tem `melancia-engorda` e a ficha `melancia-crua`; quem ranqueia a busca principal são páginas de benefícios (Nav Dasa, Tua Saúde, Minha Vida). Só com fonte oficial para cada benefício. |
+| M23 | Avanço andando (walking lunge): como fazer, com halteres e passada longa ou curta | a consultar | autocompletar de "farmer walk" ("farmer walking lunge"), 26/12 | Conferir antes: o acervo tem artigos de avanço e afundo; só vale se a versão andando não estiver coberta. |
 
 ### Visão de IA de 16/12/2026 (rotina mensal)
 

@@ -3145,3 +3145,25 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 
 **Proposta de título e descrição (esperando aprovação):** ver a resposta ao Montinho de 26/12.
 
+## 26/12/2026 — artigos novos `ponte-de-gluteo` e `farmer-walk` (M10 e M11 da pauta)
+
+Pesquisa no SerpApi (celular, São Paulo): "ponte de glúteo", "farmer walk" e "caminhada do fazendeiro". Evidência em `docs/seo/serp/ponte-de-gluteo-farmer-walk-2026-12-26.json`.
+
+**Formato:** as três buscas são dominadas por vídeo e rede social (YouTube, Instagram, TikTok, Reddit, Facebook); texto, só ge, Physitrack, The Strength Clinic, RepBro, Gymaholic e MuscleWiki. Concorrência fraca em texto, mas o texto sozinho disputa com vídeo. Sem mapa: não é busca local.
+
+### `ponte-de-gluteo`
+- **Autocompletar:** ✅ unilateral, no chão / no solo / no colchonete, isométrica, com halter / com peso / com barra, para que serve, e elevação pélvica, com mini band, com marcha, como fazer.
+- **PAA:** ✅ diferença entre ponte e elevação pélvica (H2 com tabela), o que substitui (H2 e FAQ), em casa (FAQ), com peso (FAQ).
+- **Outras pesquisas:** ✅ no banco e hip thrust (link para `como-fazer-hip-thrust`), com uma perna, em casa. ❌ "ponte de glúteos em pé": não é este exercício; não cabe.
+- **Visão de IA:** define como "exercício de peso corporal que fortalece os glúteos", passo a passo em 4 itens, músculos, erros (pés longe, lombar). Cita GymLife, Abril, ge, YouTube e TikTok. O lead e o passo a passo respondem do mesmo jeito.
+
+### `farmer-walk`
+- **Autocompletar:** ✅ com halteres, para que serve, unilateral (suitcase carry), tradução, como fazer, pesado, leve, músculos trabalhados, antebraço, benefícios, com kettlebell, quantos minutos, em casa. ❌ "farmer walking lunge": é o avanço andando, outro exercício (pauta). ❌ crossfit: citado só pelo HYROX; não abri seção.
+- **PAA:** ✅ para que serve, como fazer, o que substitui, tradução de farmer carry, em casa, quanto tempo dura, com halteres.
+- **Outras pesquisas:** ✅ em português / outro nome, substituição, caminhada do fazendeiro. ❌ "Cbum farmer walk": pessoa; não cabe.
+- **Visão de IA:** define, lista músculos primários (antebraço, trapézio) e secundários, passo a passo em 5 itens, volume (3 a 6 séries de 10 a 20 m), HYROX (200 m; 16, 24 e 32 kg) e variações. Cita YouTube, The Strength Clinic, Welltrainer, TotalPass, RepBro. O artigo traz os mesmos blocos; o dado do HYROX vem do regulamento oficial.
+
+**Ferramenta (decisão obrigatória):** Comparador de Exercícios nos dois (`ponte-gluteo` × `hip-thrust`; `farmers-walk` × `encolhimento`), em `ARTIGOS_COM_COMPARADOR`. O mapa de treino aponta os dois exercícios para os artigos.
+
+**Ficou de fora:** vale artigo (a conferir no acervo): avanço andando (M23). Não cabe: ponte em pé, Cbum.
+
