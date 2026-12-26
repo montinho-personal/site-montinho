@@ -3102,3 +3102,46 @@ Evidência: `docs/seo/serp/estacoes-do-hyrox-2026-12-20.json`. SerpApi, celular,
 - Antes: "A meta é 1,6 a 2 g por kg de peso — 128 a 160 g para quem tem 80 kg...".
 - Agora: "Quanto de proteína por dia para quem usa Mounjaro, pela referência da ISSN, e quais alimentos têm mais proteína em pouco volume. Veja como calcular a sua meta."
 - Mesma linha de base do título (4.081 impressões, 11 cliques, posição 12,1), medida junto em 20/01/2027.
+
+## 26/12/2026 — revisão de `melancia-engorda` (fila vazia; escolhido pelo Search Console)
+
+**Por que este:** 28 dias até 25/12: 9.002 impressões, 9 cliques, CTR 0,10%, posição 8,8. Evidência em `docs/seo/serp/melancia-engorda-2026-12-26.json` (celular, São Paulo). A cota do SerpApi voltou em 26/12.
+
+**Formato:** primeira página de texto, com 2 vídeos do YouTube e 2 posts do Instagram entre os 9 primeiros. Concorrentes fracos nessas posições (rede social); os fortes são Nav Dasa, Growth, Tua Saúde e Minha Vida, todos com foco em benefícios. O site está em 9º.
+
+**Autocompletar:**
+- ✅ engorda ou emagrece, ou não, a barriga, na dieta, à noite, na gravidez, quantas calorias tem, mito ou verdade: já cobertos.
+- ✅ "engorda muito" e "se comer muito": FAQ nova.
+- ❌ engorda cachorro, engorda porco: não cabe (animal).
+
+**As pessoas também perguntam:**
+- ✅ "Quem está de dieta pode comer melancia à vontade?": H2 e FAQ novos.
+- ✅ "Quanta melancia posso comer por dia?": já coberto.
+- ✅ "Quantas calorias tem 1k de melancia?": linha de 1 kg na tabela e FAQ nova.
+- ✅ "Qual é a fruta que menos engorda?": H2 e FAQ novos, com a tabela da TACO que já estava no artigo.
+
+**Outras pessoas pesquisaram:**
+- ✅ à noite, a barriga, engorda ou emagrece, suco de melancia: já cobertos.
+- ✅ "Melancia emagrece 8 kg": H2 e FAQ novos (nenhuma fruta faz perder um número certo de quilos).
+- ❌ benefícios da melancia (5, 7, para o homem, para a mulher, para o intestino, benefícios e malefícios), vitaminas da melancia: outro assunto, vai para a pauta.
+
+**Visão de IA:**
+- Abre com "Não, a melancia não engorda por si só", 30 a 33 kcal por 100 g, mais de 90% de água, e o superávit do dia.
+- Depois uma lista de calorias por porção com os mesmos números do artigo (150 g: 49 kcal; 200 g: 65; 500 g: 163) e cuidados (excesso, suco, pouca fibra, glicemia).
+- Cita Nav Dasa, YouTube, Instagram, Growth, **o site** e Tua Saúde.
+- O lead do artigo já responde do mesmo jeito; não mexi nele.
+
+**O que mudou no texto** (`updatedAt` 26/12):
+- Linha de 1 kg na tabela de calorias.
+- Seções novas: "Pode comer melancia à vontade na dieta?", "Qual é a fruta que menos engorda?" e "Dieta da melancia emagrece 8 kg?".
+- 5 FAQs novas: 1 kg, à vontade, se comer muito, fruta que menos engorda, 8 kg.
+- Sem dado novo de fora: tudo sai da TACO e do IBGE que o artigo já citava.
+
+**Ficou de fora:**
+- Vale um artigo: "benefícios da melancia" (várias buscas relacionadas; o acervo só tem a ficha `melancia-crua` e o `melancia-engorda`). Só com fonte oficial para cada benefício.
+- Não cabe: melancia para cachorro e porco.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 5 itens que sobram seguem sem fonte acessível daqui (o site da Ironberg agora abre, mas a linha da academia mais cara depende também de Bodytech, Bio Ritmo e Bluefit).
+
+**Proposta de título e descrição (esperando aprovação):** ver a resposta ao Montinho de 26/12.
+

@@ -412,7 +412,7 @@ export const PIPOCA_MANGA_MELANCIA_POSTS: BlogPost[] = [
       "Quantas calorias tem a melancia por fatia e pedaço, quanto de água e açúcar, melancia à noite, na dieta, com diabetes e comparada com outras frutas.",
     category: "Nutrição",
     date: "2026-11-11",
-    updatedAt: "2026-11-17",
+    updatedAt: "2026-12-26",
     readTime: "6 min",
     author: "Montinho",
     tags: ["melancia", "frutas", "calorias", "dieta", "emagrecimento"],
@@ -463,6 +463,31 @@ export const PIPOCA_MANGA_MELANCIA_POSTS: BlogPost[] = [
           "Para a maioria das pessoas, de 1 a 2 fatias (200 a 400 g) por dia cabem bem. Meio quilo tem perto de 163 kcal.",
       },
       {
+        question: "Quantas calorias tem 1 kg de melancia?",
+        answer:
+          "Perto de 326 kcal, pela TACO (33 kcal em 100 g, valor arredondado). É a polpa: a casca não entra na conta.",
+      },
+      {
+        question: "Quem está de dieta pode comer melancia à vontade?",
+        answer:
+          "Ela é leve, mas tem calorias: 1 kg soma perto de 326 kcal. À vontade, todo dia, entra na conta como qualquer comida. Quanto cabe na sua dieta é com o nutricionista.",
+      },
+      {
+        question: "Melancia engorda se comer muito?",
+        answer:
+          "Só se o total do dia passar do seu gasto. Com melancia isso exige muita fruta: meio quilo tem perto de 163 kcal.",
+      },
+      {
+        question: "Qual é a fruta que menos engorda?",
+        answer:
+          "Entre as frutas comparadas aqui, pela TACO, o melão (29 kcal em 100 g), o morango (30) e a melancia (33) são as de menos calorias.",
+      },
+      {
+        question: "Dieta da melancia emagrece 8 kg?",
+        answer:
+          "Nenhuma fruta faz perder um número certo de quilos. O que emagrece é gastar mais do que come por semanas; a melancia só ajuda por ter poucas calorias.",
+      },
+      {
         question: "Melancia engorda a barriga?",
         answer:
           "Não. Nenhum alimento leva gordura para um lugar escolhido; ela sai e entra no corpo todo, pelo total do dia. Se a barriga estufa depois de muita melancia, é inchaço, não gordura.",
@@ -505,10 +530,11 @@ export const PIPOCA_MANGA_MELANCIA_POSTS: BlogPost[] = [
 <tr><td><strong>1 fatia (200 g)</strong></td><td><strong>cerca de 65 kcal</strong></td><td>16 g</td></tr>
 <tr><td>1 porção do IBGE (296 g)</td><td>cerca de 97 kcal</td><td>24 g</td></tr>
 <tr><td>500 g</td><td>cerca de 163 kcal</td><td>41 g</td></tr>
+<tr><td>1 kg</td><td>cerca de 326 kcal</td><td>81 g</td></tr>
 <tr><td>100 g</td><td>33 kcal</td><td>8,1 g</td></tr>
 </tbody>
 </table>
-<p>Valores da TACO, a Tabela Brasileira de Composição de Alimentos, com as porções da tabela de medidas do IBGE (o meio quilo é exemplo nosso). Você vai encontrar a ficha da melancia no fim do artigo.</p>
+<p>Valores da TACO, a Tabela Brasileira de Composição de Alimentos, com as porções da tabela de medidas do IBGE (o meio quilo e o quilo são exemplos nossos, só da polpa, sem a casca). Você vai encontrar a ficha da melancia no fim do artigo.</p>
 
 <h2>Tabela nutricional da melancia</h2>
 <table>
@@ -565,6 +591,15 @@ export const PIPOCA_MANGA_MELANCIA_POSTS: BlogPost[] = [
 
 <h2>Quanta melancia comer por dia?</h2>
 <p>Para a maioria das pessoas, <strong>1 a 2 fatias por dia</strong> (200 a 400 g) cabem bem. Mesmo meio quilo soma perto de 163 kcal, e 1 kg, perto de 326. Engorda se comer muito? Só se o total do dia passar do seu gasto, e com melancia isso exige muita fruta. Para saber quantas calorias cabem no seu dia, use a <a href="/ferramentas/calculadora-deficit-calorico">Calculadora de Déficit Calórico</a>.</p>
+
+<h2>Pode comer melancia à vontade na dieta?</h2>
+<p>Ela é leve, mas não é livre: <strong>1 kg de melancia soma perto de 326 kcal</strong>. Um dia de exagero não muda nada. À vontade todo dia, entra na conta como qualquer outro alimento. Quanto cabe na sua dieta é assunto para o nutricionista.</p>
+
+<h2>Qual é a fruta que menos engorda?</h2>
+<p>Entre as frutas da tabela acima, as de menos calorias em 100 g são o <strong>melão (29 kcal)</strong>, o <strong>morango (30)</strong> e a <strong>melancia (33)</strong>. As três são quase só água. Na prática, a fruta que menos engorda é a que você come no lugar de algo mais calórico.</p>
+
+<h2>Dieta da melancia emagrece 8 kg?</h2>
+<p>Nenhuma fruta faz perder um número certo de quilos. O que emagrece é gastar mais do que come, por semanas, e a melancia só ajuda nisso por ter poucas calorias. Comer só melancia por dias não é um plano que dê para manter. Veja <a href="/blog/quantas-calorias-tem-1kg-de-gordura">quantas calorias tem 1 kg de gordura</a> para entender a conta.</p>
 
 <h2>Não se compare</h2>
 <p>Tem gente que come melancia todo dia e emagrece, e gente que come só fruta e não sai do lugar. A diferença está no resto do dia, no gasto e na história de cada um. Cada um tem a própria genética, rotina e história, com altos e baixos. O que muda o seu corpo é um jeito de comer que dê para manter, com a fruta que você gosta dentro.</p>
