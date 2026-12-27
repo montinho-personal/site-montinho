@@ -3202,3 +3202,25 @@ Pesquisa no SerpApi (celular, São Paulo): "ponte de glúteo", "farmer walk" e "
 
 **Título e descrição:** sem proposta nova (o título foi trocado em 20/11 com base nas mesmas buscas).
 
+## 27/12/2026 — artigos novos `treinar-duas-vezes-por-dia` e `cansaco-depois-do-treino` (X4 e X1 da pauta)
+
+Pesquisa no SerpApi (celular, São Paulo). Evidência em `docs/seo/serp/duas-vezes-cansaco-2026-12-27.json`.
+
+### `treinar-duas-vezes-por-dia`
+- **Formato:** texto domina (YoPRO, UOL VivaBem, IstoÉ, Hipertrofia.org, Boa Forma), com um Reddit e um Instagram. Dois desses textos são de 2018. Sem visão de IA.
+- **Autocompletar:** ✅ hipertrofia, emagrece, músculos diferentes, faz mal / é ruim, é bom, na academia, dá (mais) resultado, posso, musculação, Smart Fit (FAQ: depende do plano, sem afirmar regra), jiu-jitsu (exemplo na lista).
+- **PAA:** ✅ manhã e noite, cardio 2x no dia, 2x por dia na academia. "Sinais de que o treino foi bom" foi para o outro artigo.
+- **Outras pesquisas:** ✅ caminhar duas vezes ao dia, dois treinos diferentes no mesmo dia, cardio duas vezes. ❌ duas vezes por semana (já tem `treinar-2-vezes-por-semana-da-resultado`, linkado).
+
+### `cansaco-depois-do-treino`
+- **Formato:** texto (UOL, GZH, Einstein, Smart Fit, Veja Saúde, dois consultórios) e um Reddit.
+- **Autocompletar:** ✅ é normal, muito / excessivo / extremo, nas pernas, sono, academia, musculação.
+- **PAA:** ✅ malhar com o músculo dolorido, sinais de treino bom, repor energia (sem prescrever alimentação). ❌ quantas vezes por semana (já coberto no acervo).
+- **Outras pesquisas:** ✅ como diminuir, sono excessivo, dormir depois do treino (engorda, é bom), overtraining (seção curta e link), febre. ❌ sono durante o treino (pauta M28, com o sono pós-treino).
+- **Visão de IA:** define a fadiga, o que é normal, causas, como aliviar e sinais de alerta (urina escura). Cita Clínica Pace, Smart Fit, Alice, Unimed, Einstein e Bluefit.
+
+**Fontes:** 8 estudos conferidos no PubMed e o Guia de Atividade Física do Ministério da Saúde (PDF). CDC, MedlinePlus, OMS e Einstein não abrem neste ambiente.
+
+**Ferramenta:** Calculadora de Volume (link) no primeiro; o segundo está em `ARTIGOS_SEM_FERRAMENTA`, com o motivo.
+
+**Pauta:** M28 (sono e treino) entrou; P1 riscado, porque `personal-trainer-vale-a-pena` já existe.
