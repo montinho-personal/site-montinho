@@ -33,12 +33,13 @@ export type AlemId = (typeof ALEM)[number]["id"];
 export const SUBIDAS = [0.5, 1, 1.5, 2, 3] as const;
 
 export const PERIODOS = [
-  { id: "1d", rotulo: "1 dia", dias: 1 },
-  { id: "2d", rotulo: "2 dias", dias: 2 },
-  { id: "fds", rotulo: "Fim de semana", dias: 2 },
-  { id: "3-4d", rotulo: "3–4 dias", dias: 3.5 },
-  { id: "1s", rotulo: "1 semana", dias: 7 },
-  { id: "mais", rotulo: "Mais tempo", dias: 14 },
+  /* `em` e `dos` montam as frases ("+2,0 kg em 1 semana", "beliscos de 1 semana"): antes saía "desses fim de semana". */
+  { id: "1d", rotulo: "1 dia", dias: 1, em: "em 1 dia", dos: "do dia" },
+  { id: "2d", rotulo: "2 dias", dias: 2, em: "em 2 dias", dos: "desses 2 dias" },
+  { id: "fds", rotulo: "Fim de semana", dias: 2, em: "num fim de semana", dos: "do fim de semana" },
+  { id: "3-4d", rotulo: "3–4 dias", dias: 3.5, em: "em 3 a 4 dias", dos: "desses 3 a 4 dias" },
+  { id: "1s", rotulo: "1 semana", dias: 7, em: "em 1 semana", dos: "dessa semana" },
+  { id: "mais", rotulo: "Mais tempo", dias: 14, em: "em cerca de 2 semanas", dos: "dessas 2 semanas (a conta usa 14 dias)" },
 ] as const;
 export type PeriodoId = (typeof PERIODOS)[number]["id"];
 

@@ -50,7 +50,13 @@ export async function desenharCard(formato: Formato, titulo: string, blocos: Blo
   for (const b of blocos) {
     if (b.tipo === "espaco") { y += 36 * esc; continue; }
     if (b.tipo === "rotulo") { ctx.fillStyle = "#9ca3af"; ctx.font = `500 ${30 * esc}px ${sans}`; ctx.fillText(b.texto.toUpperCase(), L, y); y += 52 * esc; continue; }
-    if (b.tipo === "valor") { ctx.fillStyle = "#fff"; ctx.font = `700 ${54 * esc}px ${sans}`; ctx.fillText(`${b.emoji ? b.emoji + " " : ""}${b.texto}`, L, y); y += 86 * esc; continue; }
+    if (b.tipo === "valor") {
+      /* Texto longo ("+2,0 kg na balança = +2,0 kg de gordura") saía cortado no formato story: agora quebra em linhas. */
+      ctx.fillStyle = "#fff"; ctx.font = `700 ${54 * esc}px ${sans}`;
+      const ls = quebra(ctx, `${b.emoji ? b.emoji + " " : ""}${b.texto}`, larg);
+      for (const l of ls) { ctx.fillText(l, L, y); y += 66 * esc; }
+      y += 20 * esc; continue;
+    }
     if (b.tipo === "grande") { ctx.fillStyle = OURO; ctx.font = `700 ${110 * esc}px ${serif}`; ctx.fillText(b.texto, L, y + 40 * esc); y += 160 * esc; continue; }
     if (b.tipo === "emojis") { ctx.font = `${90 * esc}px ${sans}`; ctx.fillText(b.texto, L, y + 40 * esc); y += 140 * esc; continue; }
     ctx.fillStyle = "#e5e7eb"; ctx.font = `italic 600 ${48 * esc}px ${serif}`;

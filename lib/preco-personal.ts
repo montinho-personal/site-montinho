@@ -47,6 +47,9 @@ export const FONTE_PACOTE = {
   rotulo: "faixa informada pelo Montinho, que atende na região",
 } as const;
 
+/** O piso do online é um valor, não uma faixa. */
+export const FONTE_PISO_ONLINE = "valor informado pelo Montinho, que atende na região";
+
 export const PACOTE_AULA: Record<LocalId, Faixa> = {
   alphaville: [50, 300],
   tambore: [50, 300],
@@ -93,30 +96,43 @@ export interface Local {
   ref: RefId;
   /** Texto que aparece na tela quando o recorte usa uma referência mais ampla. Fallback nunca é silencioso. */
   aviso: string | null;
+  /** O aviso fala só do teto do online: não aparece em resultado presencial (auditoria de 27/12/2026). */
+  avisoSoOnline?: boolean;
+  /** "em Alphaville", "no Centro de Barueri", "na Aldeia da Serra". */
+  em: string;
 }
 
 export const LOCAIS: Local[] = [
-  { id: "alphaville", nome: "Alphaville", ref: "alphaville", aviso: null },
+  { id: "alphaville", nome: "Alphaville", ref: "alphaville", aviso: null, em: "em Alphaville" },
   {
     id: "tambore",
     nome: "Tamboré",
     ref: "barueri",
+    avisoSoOnline: true,
+    em: "em Tamboré",
     aviso: "Teto do online: Tamboré não tem faixa própria na referência do Personal por Perto, então o resultado usa a de Barueri.",
   },
   {
     id: "aldeia-da-serra",
     nome: "Aldeia da Serra",
     ref: "santana-de-parnaiba",
+    avisoSoOnline: true,
+    em: "na Aldeia da Serra",
     aviso: "Teto do online: Aldeia da Serra não tem faixa própria na referência do Personal por Perto, então o resultado usa a de Santana de Parnaíba.",
   },
   {
     id: "barueri-centro",
     nome: "Centro de Barueri",
     ref: "barueri",
+    em: "no Centro de Barueri",
     aviso: "As faixas são da cidade de Barueri inteira, não só do centro.",
   },
-  { id: "santana-de-parnaiba", nome: "Santana de Parnaíba", ref: "santana-de-parnaiba", aviso: null },
+  { id: "santana-de-parnaiba", nome: "Santana de Parnaíba", ref: "santana-de-parnaiba", aviso: null, em: "em Santana de Parnaíba" },
 ];
+
+/** O aviso do local que cabe neste resultado: o do teto do online não entra no presencial. */
+export const avisoDe = (r: { local: Local; formato: Formato }): string | null =>
+  r.local.aviso && !(r.local.avisoSoOnline && r.formato.presencial) ? r.local.aviso : null;
 
 export interface Formato {
   id: FormatoId;
@@ -195,9 +211,9 @@ export function calcular(localId: LocalId, formatoId: FormatoId, freq: Frequenci
   const origemRef = `${FONTE_REFERENCIA.rotulo} do ${FONTE_REFERENCIA.nome} para ${ref.nome}, não é pesquisa de preços`;
 
   if (!formato.presencial) {
-    memoria.push(`Piso do acompanhamento online: ${brl(ref.online[0])} por mês (${FONTE_PACOTE.rotulo}; não é pesquisa com amostra).`);
+    memoria.push(`Piso do acompanhamento online: ${brl(ref.online[0])} por mês (${FONTE_PISO_ONLINE}; não é pesquisa com amostra).`);
     memoria.push(`Teto: ${brl(ref.online[1])} por mês (${origemRef}).`);
-    memoria.push("Online é cobrado por mês, não por aula: a frequência escolhida não muda a faixa.");
+    memoria.push("Online é cobrado por mês, não por aula: não há frequência a escolher.");
     return { local, formato, ref, freq, sessoes, mensal: ref.online, avulsa: null, avulsaDoMontinho: false, aulaNoPacote: null, memoria };
   }
 
@@ -205,10 +221,14 @@ export function calcular(localId: LocalId, formatoId: FormatoId, freq: Frequenci
   const min = aula[0] * sessoes;
   const max = aula[1] * sessoes;
   const mensal: Faixa = [arredondar(min), arredondar(max)];
-  memoria.push(`Aula dentro do pacote em ${local.nome}: ${faixaTxt(aula)} (${FONTE_PACOTE.rotulo}; não é pesquisa com amostra).`);
-  memoria.push(`Sessões por mês: ${freq} × 52 ÷ 12 = ${((freq * 52) / 12).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}, arredondado para ${sessoes}.`);
+  memoria.push(`Aula dentro do pacote ${local.em}: ${faixaTxt(aula)} (${FONTE_PACOTE.rotulo}; não é pesquisa com amostra).`);
+  const exatas = (freq * 52) / 12;
+  memoria.push(Number.isInteger(exatas)
+    ? `Sessões por mês: ${freq} × 52 ÷ 12 = ${sessoes}.`
+    : `Sessões por mês: ${freq} × 52 ÷ 12 = ${exatas.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}, arredondado para ${sessoes}.`);
   memoria.push(`Faixa mensal: ${brl(aula[0])} × ${sessoes} = ${brl(min)} e ${brl(aula[1])} × ${sessoes} = ${brl(max)}.`);
-  memoria.push("Arredondamento: dezena mais próxima até R$ 1.000, cinquentena acima.");
+  /* Só entra na conta quando muda algum valor: com as faixas de hoje, nunca muda. */
+  if (mensal[0] !== min || mensal[1] !== max) memoria.push(`Arredondamento (dezena mais próxima até R$ 1.000, cinquentena acima): ${faixaTxt(mensal)}.`);
   const avulsa = avulsaDe(local.id);
   const doMontinho = avulsaDoMontinho(local.id);
   memoria.push(`Aula avulsa, fora de pacote: ${faixaTxt(avulsa)} (${doMontinho ? `${FONTE_PACOTE.rotulo}; não é pesquisa com amostra` : origemRef}).`);
