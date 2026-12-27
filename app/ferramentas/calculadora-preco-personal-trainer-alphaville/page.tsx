@@ -78,7 +78,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto custa um personal trainer 3 vezes por semana?",
-    answer: `Três vezes por semana dão cerca de ${A3.sessoes} aulas no mês (3 × 52 ÷ 12). Com a aula dentro do pacote entre ${faixaTxt(AULA_ALPHA)} em Alphaville, a faixa mensal fica de ${faixaTxt(A3.mensal)}. Em Barueri e Santana de Parnaíba, com a aula entre ${faixaTxt(AULA_BARUERI)}, fica de ${faixaTxt(calcular("barueri-centro", "condominio", 3).mensal)}.`,
+    answer: `Três vezes por semana dão cerca de ${A3.sessoes} aulas no mês (3 × 52 ÷ 12). Com a aula dentro do pacote de ${faixaTxt(AULA_ALPHA)} em Alphaville, a faixa mensal fica de ${faixaTxt(A3.mensal)}. Em Barueri e Santana de Parnaíba, com a aula de ${faixaTxt(AULA_BARUERI)}, fica de ${faixaTxt(calcular("barueri-centro", "condominio", 3).mensal)}.`,
   },
   {
     question: "Quanto custa uma aula com personal trainer?",
@@ -90,7 +90,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto custa personal trainer online?",
-    answer: `A faixa é de ${faixaTxt(ALPHA.online)} por mês para Alphaville, ${faixaTxt(REFERENCIAS.barueri.online)} para Barueri e ${faixaTxt(REFERENCIAS["santana-de-parnaiba"].online)} para Santana de Parnaíba: o piso é informado pelo Montinho e o teto vem da referência editorial do Personal por Perto. O online não é cobrado por aula: você paga o planejamento, os ajustes e o acompanhamento a distância.`,
+    answer: `A faixa é de ${faixaTxt(ALPHA.online)} por mês para Alphaville e de ${faixaTxt(REFERENCIAS.barueri.online)} para Barueri e Santana de Parnaíba: o piso é informado pelo Montinho e o teto vem da referência editorial do Personal por Perto. O online não é cobrado por aula: você paga o planejamento, os ajustes e o acompanhamento a distância.`,
   },
   {
     question: "Personal no condomínio custa mais caro?",

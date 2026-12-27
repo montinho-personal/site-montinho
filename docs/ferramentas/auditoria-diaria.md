@@ -63,8 +63,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 52 | `/ferramentas/academias-com-diaria-e-aula-experimental-alphaville` | 37 | 0 | 25/12/2026 | Sem conta para refazer. Dados íntegros (10 ofertas, todas com fonte e data; 6 guias existem; contador igual à lista nos 4 filtros). Os sites oficiais das academias estão bloqueados neste ambiente: nenhum dado foi reconferido na fonte. 7 correções de texto: "confirmadas até 18 de novembro" incluía a BlackSheep, de 13/11 (a data agora sai das diárias); contador "ofertas confirmadas" virou "ofertas com fonte e data de conferência"; aviso de horário de feriado e fim de ano; BlackSheep como "a rede publica; confirme na unidade"; "em geral não precisa agendar", "o plano quase sempre sai mais em conta" e "leve documento" sem fonte; "esta lista não mostra preço" ao lado do "Grátis" da Arena 18; lista de visitas que quebraria com 0 ou 3 itens. Teste novo: falha se uma conferência passar de 90 dias. |
 | 53 | `/ferramentas/potencial-natural` | 28 | 3 | 26/12/2026 | Contas certas (21 casos do avaliador e 20 do QA, todos iguais à tela; coeficiente 6,3 e os números de Kouri conferidos no PubMed). 16 correções: citação feminina com os autores errados (é Blue et al.; o percentil 23,9 é de Harty et al.) e frase "20 a 22" sem respaldo, FAQ invertido ("favorece quem é mais baixo"), "0,0 kg" e "0 meses", prazo de 6 anos e 8 meses, FFMI 117 com elogio, nota de 1995 para mulher, "dois anos de treino", "2,1 m". Pendente de decisão: referência feminina 22, taxa sobre o peso total, link da fonte das taxas |
 | 54 | `/ferramentas/mata-a-vontade` | 20 | 0 | 26/12/2026 | Contas certas (29 receitas somadas à mão pela nutricionista e as 40 pelo revisor: nenhuma acima de 10%). 19 correções: 2 receitas "sem whey" com whey, chips Lactose e Vegano que zeravam tudo, troca com o alérgeno restrito, títulos dos cartões contra os números, "original" de paçoca e doce de leite, equipamento desmarcado, "mousse de chocolate" virando chocolate, "é na chocolate", chocolate sem gramatura, iogurte nomeado como proteico. Pendente de decisão: vídeo antes do match, whey desmarcado por padrão, fator da tapioca, receitas sem lactose |
-| 55 | `/ferramentas/beliscometro` | 11 | 0 |  |  |
-| 56 | `/ferramentas/calculadora-preco-personal-trainer-alphaville` | 11 | 0 |  |  |
+| 55 | `/ferramentas/beliscometro` | 11 | 0 | 27/12/2026 | Contas certas (29 alimentos refeitos à mão pela nutricionista, 26 valores conferidos contra a base TACO pelo revisor, nenhum acima de 10%; capítulo da balança conferido em 6 cenários). 22 correções: rótulos "1 pedaço(s)" e número solto, item com 0 g chegando ao resultado, "Antes 760 · Depois 680 · Diferença −75", opção que dava "−0", semana diferente de dia × 7, toque duplo que respondia a pergunta 6, perfil "automático" para quem respondeu "Não", "desses fim de semana", "0,0 kg", cartão cortado, "12.5 ml". Pendente de decisão: refrigerante e suco pela TACO, peso da fatia de pizza, CTA "reduzir sem cortar nada", botão do WhatsApp sobre a ferramenta no celular |
+| 56 | `/ferramentas/calculadora-preco-personal-trainer-alphaville` | 11 | 0 | 27/12/2026 | Contas certas nas 100 combinações (local × formato × frequência), refeitas à mão e iguais à tela. 9 correções de texto: aviso do "teto do online" em resultado presencial, "13, arredondado para 13", linha de arredondamento que nunca agia, "em Centro de Barueri", piso chamado de "faixa", "entre R$ 50 a R$ 300", resultado atrás do cabeçalho no celular. Pendente de decisão (preço): a referência do Personal por Perto hoje mostra avulsa de R$ 40 a 250 em Barueri e Santana (a página cita R$ 90 a 220) e faixa própria para Tamboré e Aldeia |
 | 57 | `/ferramentas/massa-magra-glp1` | 1 | 0 |  |  |
 | 58 | `/ferramentas/calculadora-calorias-atividades` | 0 | 0 |  |  |
 | 59 | `/ferramentas/calculadora-calorias-zumba` | 0 | 0 |  |  |
@@ -1128,3 +1128,38 @@ Espera decisão: referência feminina 22 (sem estudo que a dê; a página agora 
 Corrigido: nomes "sem whey" em receitas com whey; chips Lactose e Vegano só aparecem se houver receita (hoje não há); `trocaPermitida` (pão sob glúten, granola sob castanhas); `titulos` ("Melhor match" só no maior match, senão "Com vídeo da receita"; "Mais rápido" só se for mais rápido; "Mais proteína" e "Menos calorias" decididos e rotulados pelo número do cartão); chip "o original" em paçoca e doce de leite; equipamento todo desmarcado filtra; temperatura de um doce não derruba o outro; `interpretar` ("vontade de mousse de chocolate" é mousse, "bolo com chocolate" é bolo, "biscoito salgado" é salgado); "é na chocolate"; "o chocolate que você procura" para quem não pediu chocolate; "falta 1"; "tanto faz" limpa aroma e temperatura; vazio sem "achei isso" nem CTA e citando equipamento; chocolate com gramatura nos dois cookies; iogurte nomeado como proteico, com aviso sobre o grego comum; nota de fonte cita o USDA; FAQ (terceiro cartão, 60 a 90 s).
 
 Espera decisão: receita com vídeo antes do maior match (regra travada por teste); whey desmarcado por padrão (sem "posso comprar", as 15 famílias ficam vazias); criar receitas sem lactose e veganas; fator da tapioca (fécula seca para tapioca pronta, cerca de 35 kcal a mais nos churros); cottage e cream cheese sem marca declarada; "bolo de cenoura" cai em bolo de chocolate; link compartilhado não reabre o resultado e diz "Calculei aqui"; fechamento escrito à mão em vez de `FECHAMENTO_COMPARACAO`; chips de mesmo id entre famílias.
+
+### 27/12/2026 — Beliscômetro e Calculadora de Preço de Personal
+
+**Beliscômetro** (`lib/beliscometro/`, teste `scripts/beliscometro-test.ts`). Nutricionista sem ver o código, QA no site no ar e revisor.
+
+| Alimento e medida | Esperado (TACO × gramas, à mão) | Tela |
+|---|---|---|
+| Chocolate, 2 quadradinhos (10 g; 539,6) | 54 | ≈ 55 |
+| Pão de queijo, 1 médio (30 g; 363,1) | 109 | ≈ 110 |
+| Amendoim, punhado médio (30 g; 605,8) | 182 | ≈ 180 |
+| Cerveja, 1 lata (350 ml; 40,7) | 143 | ≈ 140 |
+| Pizza, 1 pedaço (100 g; USDA 266) | 266 | ≈ 270 |
+| Presunto, 1 fatia (15 g; 93,7), menor caso | 14 | ≈ 15 |
+| Destilado, 1 dose (50 ml; 215,7) | 108 | ≈ 110 |
+| 5 itens somados (QA): dia 760 | semana 5.320 | 5.290 (agora 5.320) |
+| Simulador (QA): antes 760, depois 680 | −80 | −75 (agora −80) |
+
+Corrigido: `unidades` com substantivo no singular e no plural ("1 brigadeiro", "5 ou mais brigadeiros", "2 pedaços"); campo livre vazio, zero ou letra volta para a medida padrão, aceita vírgula e arredonda, rótulo em pt-BR ("3.000 ml"); `arred` nunca devolve 0 para linha com alimento; semana exibida = dia exibido × 7; diferença do simulador = antes exibido − depois exibido; opção sem efeito não é oferecida; etapa nova ignora toque por 450 ms; perfil "variado" quando nenhuma resposta aponta padrão, e "só um" só com episódios pequenos; "não tenho horário" fora do horário campeão e do insight; insight próprio para um item só e para itens grandes; "nunca pensei nisso" com frase própria; "menos de 1" episódio por dia; linha do tempo sem parênteses aninhados; nota de arredondamento no total. Capítulo 2: frases de período (`em`, `dos`), mesmas kcal do capítulo 1, "menos de 0,01 kg" em vez de "0,0". Cartão: bloco `valor` quebra em linhas. Página: "TACO e, quando o alimento não existe nela, USDA". "Suco" virou "Suco natural de laranja" (é o que a TACO mede).
+
+Espera decisão: refrigerante 34 kcal/100 ml pela TACO (rótulo das colas fica perto de 42); peso de 1 pedaço de pizza (100 g) e do brigadeiro (15 g); "castanhas" como caju e "bolo" como bolo de chocolate; destilado em ml tratado como g e "caipirinha" caindo na dose pura; receita do brigadeiro (385) não registrada; período "fim de semana" do capítulo 2 usa a média diária × 2; itens em dobro (batata do prato de alguém nas duas listas); botão "QUERO REDUZIR SEM CORTAR NADA" e "criar uma estratégia" num resultado só de comida (regra de não passar dieta); botão flutuante do WhatsApp cobrindo botões no celular; total abaixo da dobra; sem "voltar" no capítulo 2; busca ("coca" acha paçoca); gramas das medidas não aparecem na tela.
+
+**Calculadora de preço** (`lib/preco-personal.ts`, teste `scripts/preco-personal-test.ts`). Conferente sem ver o código, QA (100 combinações) e revisor.
+
+| Caso | Esperado | Tela |
+|---|---|---|
+| Alphaville, condomínio, 3× | 13 aulas; R$ 650 a 3.900 | igual |
+| Alphaville, 1× | 4 aulas; R$ 200 a 1.200 | igual |
+| Alphaville, 5× | 22 aulas; R$ 1.100 a 6.600 | igual |
+| Barueri, academia, 1× (cai em 1.000) | R$ 160 a 1.000 | igual |
+| Santana de Parnaíba, 4× | 17 aulas; R$ 680 a 4.250 | igual |
+| Online, Alphaville, 1× e 5× | R$ 110 a 550 nas duas | igual |
+
+Corrigido: `avisoDe` (o aviso do teto do online não aparece no presencial de Tamboré e Aldeia); memória sem "13, arredondado para 13" e sem a linha de arredondamento quando ela não muda nada; "no Centro de Barueri"; piso do online como "valor informado"; online sem "frequência escolhida" e sem a ressalva de aula de 30 e 60 minutos; nota de que pacote e avulsa de origens diferentes não se comparam; FAQ ("de R$ 50 a R$ 300", faixa de Barueri e Santana dita uma vez); resultado com margem para o cabeçalho fixo e rótulo de região; evento do online sem frequência.
+
+Espera decisão (é preço, não mexi): conferi em 27/12 no site do Personal por Perto e a base de lá traz aula avulsa de R$ 40 a 250 para Barueri e Santana (a página cita R$ 90 a 220 dessa fonte) e teto do online de R$ 540 para Tamboré e R$ 550 para Aldeia da Serra (a página diz que eles não têm faixa própria e usa R$ 500). Em Barueri e Santana o teto da aula no pacote (R$ 250) fica acima do teto da avulsa (R$ 220), contra a frase "o pacote costuma sair mais em conta". O artigo `quanto-custa-personal-trainer-alphaville` repete os mesmos números. Também: link compartilhado não leva a seleção; "piso de R$ 110" é o único valor pontual da página.

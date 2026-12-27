@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { ALIMENTOS, CATEGORIAS, POR_ID, buscar, type Alimento } from "@/lib/beliscometro/alimentos";
 import {
-  CONTA, DICAS_SEM_CORTAR, FAZENDO, FREQUENCIAS, MOMENTO, MOMENTOS, PERFIS, arred, calcular, simular,
+  CONTA, DICAS_SEM_CORTAR, FAZENDO, FREQUENCIAS, MOMENTO, MOMENTOS, PERFIS, arred, calcular, diferencaExibida, episodiosTxt, mudancaTemEfeito, semanaExibida, simular,
   type FrequenciaId, type Item, type Mudanca, type Respostas,
 } from "@/lib/beliscometro/motor";
 import { compartilharImagem, desenharCard, type Formato } from "@/lib/beliscometro/card";
@@ -79,7 +79,11 @@ export default function Beliscometro({ preset }: { preset?: { momentos?: string[
     topo.current?.querySelector<HTMLElement>("[data-foco]")?.focus({ preventScroll: true });
   }, [etapa, qIdx]);
 
+  /* Dois toques seguidos no mesmo ponto respondiam a pergunta seguinte sozinhos: a etapa nova ignora toques por 450 ms. */
+  const mudouEm = useRef(0);
+  const recente = () => Date.now() - mudouEm.current < 450;
   const ir = (e: Etapa) => {
+    mudouEm.current = Date.now();
     if (etapa !== "inicio") setHist((x) => [...x, etapa as Etapa]);
     setEtapa(e);
     if (PASSOS.includes(e)) trackEvent("beliscometro_step_complete", { etapa: PASSOS.indexOf(e) });
@@ -234,9 +238,13 @@ export default function Beliscometro({ preset }: { preset?: { momentos?: string[
             <div className={`border px-4 py-3 ${qItem.medidaId === "livre" ? "border-[#BA9E50]" : "border-white/15"}`}>
               <label className="flex items-center gap-3 text-sm text-gray-200">
                 Sei informar:
-                <input type="number" inputMode="numeric" min={1} max={3000} value={qItem.medidaId === "livre" ? qItem.gramasLivres ?? "" : ""}
-                  onChange={(e) => setItem(qAlim.id, { medidaId: "livre", gramasLivres: Math.min(3000, Math.max(0, Number(e.target.value) || 0)) })}
-                  className="w-24 min-h-[40px] bg-black border border-white/20 px-2 text-white" aria-label={`Quantidade de ${qAlim.nome} em ${qAlim.categoria === "bebidas" ? "ml" : "gramas"}`} />
+                <input type="text" inputMode="numeric" maxLength={6} value={qItem.medidaId === "livre" ? qItem.gramasLivres ?? "" : ""}
+                  onChange={(e) => {
+                    /* Vazio, zero ou letra voltam para a medida padrão: item com 0 g sumia do resultado sem aviso. Vírgula e ponto valem como decimal e arredondam. */
+                    const v = Math.round(Number(e.target.value.trim().replace(",", ".")));
+                    setItem(qAlim.id, v > 0 ? { medidaId: "livre", gramasLivres: Math.min(3000, v) } : { medidaId: qAlim.padrao, gramasLivres: undefined });
+                  }}
+                  className="w-24 min-h-[44px] bg-black border border-white/20 px-2 text-white" aria-label={`Quantidade de ${qAlim.nome} em ${qAlim.categoria === "bebidas" ? "ml" : "gramas"}`} />
                 {qAlim.categoria === "bebidas" ? "ml" : "g"}
               </label>
             </div>
@@ -273,7 +281,7 @@ export default function Beliscometro({ preset }: { preset?: { momentos?: string[
         <div className={card}>
           {titulo("Quando você belisca, normalmente está fazendo outra coisa?")}
           <div className="grid gap-2">
-            {FAZENDO.map((f) => <Opcao grande key={f.id} ativo={fazendo === f.id} onClick={() => { setFazendo(f.id); setTimeout(() => ir("conta"), 180); }}>{f.rotulo}</Opcao>)}
+            {FAZENDO.map((f) => <Opcao grande key={f.id} ativo={fazendo === f.id} onClick={() => { if (recente()) return; setFazendo(f.id); mudouEm.current = Date.now(); setTimeout(() => ir("conta"), 180); }}>{f.rotulo}</Opcao>)}
           </div>
         </div>
       )}
@@ -282,7 +290,7 @@ export default function Beliscometro({ preset }: { preset?: { momentos?: string[
         <div className={card}>
           {titulo("Você normalmente considera esses alimentos quando pensa no que comeu durante o dia?")}
           <div className="grid gap-2">
-            {CONTA.map((c) => <Opcao grande key={c.id} ativo={conta === c.id} onClick={() => { setConta(c.id); setTimeout(verResultado, 180); }}>{c.rotulo}</Opcao>)}
+            {CONTA.map((c) => <Opcao grande key={c.id} ativo={conta === c.id} onClick={() => { if (recente()) return; setConta(c.id); mudouEm.current = Date.now(); setTimeout(verResultado, 180); }}>{c.rotulo}</Opcao>)}
           </div>
         </div>
       )}
@@ -385,7 +393,7 @@ function Resultado({ respostas, res, mudanca, setMudanca, semCortar, setSemCorta
         </div>
         <div className="border border-white/15 p-4 text-center">
           <p className="text-xs uppercase tracking-[0.15em] text-gray-400">Por semana</p>
-          <p className="text-4xl font-bold text-white mt-1" style={h}>≈ <Contador valor={res.kcalSemana} /></p>
+          <p className="text-4xl font-bold text-white mt-1" style={h}>≈ <Contador valor={semanaExibida(res.kcalDia)} /></p>
           <p className="text-gray-400 text-sm">kcal</p>
         </div>
         <p className="col-span-2 text-gray-300 text-sm leading-relaxed">Isso não significa que você precise eliminar esses alimentos. O objetivo é enxergar o que antes passava despercebido.</p>
@@ -397,14 +405,15 @@ function Resultado({ respostas, res, mudanca, setMudanca, semCortar, setSemCorta
           {linhaDoTempo.map(({ l, m }) => (
             <li key={l.alimento.id} className="pl-5 pb-4 relative">
               <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full" style={{ background: OURO }} aria-hidden />
-              <p className="text-xs text-gray-500 tabular-nums">{m.hora} · {m.rotulo.toLowerCase()}</p>
-              <p className="text-white flex justify-between gap-3"><span><span aria-hidden>{l.alimento.emoji}</span> {l.alimento.nome} <span className="text-gray-500 text-sm">({l.rotuloMedida}{l.porDia !== 1 ? `, ${FREQUENCIAS.find((f) => f.id === l.item.frequencia)!.rotulo.toLowerCase()}` : ""})</span></span>
+              <p className="text-xs text-gray-500 tabular-nums">{m.hora} · {m.rotulo}</p>
+              <p className="text-white flex justify-between gap-3"><span><span aria-hidden>{l.alimento.emoji}</span> {l.alimento.nome} <span className="text-gray-500 text-sm">· {l.rotuloMedida}{l.porDia !== 1 ? `, ${FREQUENCIAS.find((f) => f.id === l.item.frequencia)!.rotulo.toLowerCase()}` : ""}</span></span>
                 <span className="text-gray-300 tabular-nums shrink-0">≈ {fmt(l.kcalDia)} kcal</span></p>
             </li>
           ))}
         </ol>
         <p className="text-gray-300 border-t border-white/10 pt-3 flex justify-between"><strong className="text-white">👻 Calorias fantasmas</strong><strong className="tabular-nums" style={{ color: OURO }}>≈ {fmt(res.kcalDia)} kcal/dia</strong></p>
-        <p className="text-white mt-4" style={h}>Separadamente, talvez nenhum deles parecesse importante. Juntos, contam outra história.</p>
+        <p className="text-gray-500 text-xs mt-2">Valores arredondados e já com a frequência: a soma das linhas pode diferir um pouco do total.</p>
+        {res.linhas.length > 1 && <p className="text-white mt-4" style={h}>Separadamente, talvez nenhum deles parecesse importante. Juntos, contam outra história.</p>}
       </section>
 
       {res.podio.length > 1 && (
@@ -437,7 +446,7 @@ function Resultado({ respostas, res, mudanca, setMudanca, semCortar, setSemCorta
             ["Seu belisco nº 1", res.podio[0] ? `${res.podio[0].alimento.emoji} ${res.podio[0].alimento.nome}` : "—"],
             ["Horário campeão", res.momentoCampeao ? `${res.momentoCampeao.emoji} ${res.momentoCampeao.rotulo}` : "—"],
             ["O que você menos percebia", res.menosPercebido ? `${res.menosPercebido.alimento.emoji} ${res.menosPercebido.alimento.nome}` : "—"],
-            ["Episódios por dia", `≈ ${Math.max(1, Math.round(res.episodiosDia))}`],
+            ["Episódios por dia", episodiosTxt(res.episodiosDia)],
           ].map(([k, v]) => (
             <div key={k} className="border border-white/10 p-3 bg-white/[0.03]">
               <p className="text-[11px] uppercase tracking-[0.12em] text-gray-400">{k}</p>
@@ -450,11 +459,11 @@ function Resultado({ respostas, res, mudanca, setMudanca, semCortar, setSemCorta
       <section className={sec}>
         {titulo("E se você mudasse apenas UMA coisa?", "Escolha um item e veja a diferença. É simulação, não ordem.")}
         <div className="space-y-3">
-          {res.podio.map((l) => (
+          {res.podio.filter((l) => (["porcao-menor", "menos-vezes"] as const).some((tipo) => mudancaTemEfeito(respostas, { alimentoId: l.alimento.id, tipo }))).map((l) => (
             <div key={l.alimento.id}>
               <p className="text-gray-200 text-sm mb-1.5"><span aria-hidden>{l.alimento.emoji}</span> {l.alimento.nome}</p>
               <div className="flex flex-wrap gap-2">
-                {([["porcao-menor", "Porção menor"], ["menos-vezes", "Menos vezes"]] as const).map(([tipo, r]) => {
+                {([["porcao-menor", "Porção menor"], ["menos-vezes", "Menos vezes"]] as const).filter(([tipo]) => mudancaTemEfeito(respostas, { alimentoId: l.alimento.id, tipo })).map(([tipo, r]) => {
                   const ativo = mudanca?.alimentoId === l.alimento.id && mudanca.tipo === tipo;
                   return <Opcao key={tipo} ativo={ativo} onClick={() => { const m = ativo ? null : { alimentoId: l.alimento.id, tipo }; setMudanca(m); if (m) trackEvent("beliscometro_simulation", { alimento: m.alimentoId, tipo }); }}>{r}</Opcao>;
                 })}
@@ -466,7 +475,7 @@ function Resultado({ respostas, res, mudanca, setMudanca, semCortar, setSemCorta
           <div className="mt-4 border border-white/15 p-4 grid grid-cols-3 gap-2 text-center" aria-live="polite">
             <div><p className="text-xs text-gray-400">Antes</p><p className="text-white text-xl font-bold tabular-nums">{fmt(sim.antes)}</p></div>
             <div><p className="text-xs text-gray-400">Depois</p><p className="text-xl font-bold tabular-nums" style={{ color: OURO }}><Contador valor={sim.depois} /></p></div>
-            <div><p className="text-xs text-gray-400">Diferença</p><p className="text-white text-xl font-bold tabular-nums">−{fmt(sim.antes - sim.depois)}</p></div>
+            <div><p className="text-xs text-gray-400">Diferença</p><p className="text-white text-xl font-bold tabular-nums">−{diferencaExibida(sim).toLocaleString("pt-BR")}</p></div>
             <p className="col-span-3 text-gray-400 text-xs">kcal/dia estimadas · {sim.descricao} · mantendo todo o resto igual</p>
           </div>
         )}

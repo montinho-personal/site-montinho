@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const appSchema = aplicativoSchema({
   nome: "Beliscômetro",
-  descricao: "Estima as calorias dos pequenos consumos ao longo do dia (beliscos), mostra o perfil de belisco e simula ajustes, com valores da Tabela TACO. Inclui o módulo “O que a balança não conta”.",
+  descricao: "Estima as calorias dos pequenos consumos ao longo do dia (beliscos), mostra o perfil de belisco e simula ajustes, com valores da Tabela TACO e, quando o alimento não existe nela, da USDA. Inclui o módulo “O que a balança não conta”.",
   caminho: CAMINHO,
   categoria: "HealthApplication",
 });
@@ -92,7 +92,7 @@ export default function BeliscometroPage() {
       <section className="py-14 border-t border-white/10">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 space-y-5 text-gray-300 leading-relaxed">
           <h2 className="text-2xl sm:text-3xl font-bold text-white" style={h}>O que é o Beliscômetro?</h2>
-          <p>É uma ferramenta que reúne os pequenos consumos do dia — o pão de queijo do escritório, o punhado de amendoim, a batata do prato de alguém — e mostra quanto eles somam juntos. Você responde em medidas do dia a dia (“1 punhado”, “2 quadradinhos”), e as calorias vêm da Tabela TACO.</p>
+          <p>É uma ferramenta que reúne os pequenos consumos do dia — o pão de queijo do escritório, o punhado de amendoim, a batata do prato de alguém — e mostra quanto eles somam juntos. Você responde em medidas do dia a dia (“1 punhado”, “2 quadradinhos”), e as calorias vêm da Tabela TACO e, quando o alimento não existe nela, da USDA.</p>
 
           <h2 className="text-2xl sm:text-3xl font-bold text-white pt-4" style={h}>Por que é tão fácil esquecer os pequenos alimentos?</h2>
           <p>Porque quase nunca são uma “refeição”. Acontecem em pé, de passagem, com a atenção em outra coisa — e o que a gente não registra, a gente não lembra. Os mais fáceis de subestimar são os densos em energia e pequenos no volume: amendoim, castanhas, chocolate, queijo, biscoito, além de bebidas como cerveja, refrigerante e café adoçado.</p>

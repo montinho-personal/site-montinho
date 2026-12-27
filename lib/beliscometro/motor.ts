@@ -8,7 +8,7 @@
  */
 import { POR_ID, type Alimento, type Tag } from "./alimentos";
 
-export type Perfil = "automatico" | "social" | "passagem" | "noturno" | "so-um" | "compartilhado";
+export type Perfil = "automatico" | "social" | "passagem" | "noturno" | "so-um" | "compartilhado" | "variado";
 
 export type Momento = { id: string; rotulo: string; emoji: string; hora: string; perfil?: Perfil; frase?: string };
 
@@ -85,12 +85,21 @@ export function linhaDe(item: Item): Linha {
   const gramas = gramasDe(item);
   const kcalEpisodio = (gramas * alimento.kcal100) / 100;
   const porDia = porDiaDe(item.frequencia);
-  const rotuloMedida = item.medidaId === "livre" ? `${gramas} ${alimento.categoria === "bebidas" ? "ml" : "g"}` : alimento.medidas.find((m) => m.id === item.medidaId)?.rotulo ?? "";
+  const rotuloMedida = item.medidaId === "livre" ? `${gramas.toLocaleString("pt-BR")} ${alimento.categoria === "bebidas" ? "ml" : "g"}` : alimento.medidas.find((m) => m.id === item.medidaId)?.rotulo ?? "";
   return { item, alimento, gramas, kcalEpisodio, porDia, kcalDia: kcalEpisodio * porDia, rotuloMedida };
 }
 
 /** Arredonda para exibir: dezena acima de 100, cinco abaixo. Nunca finge precisão. */
-export const arred = (n: number) => (n >= 100 ? Math.round(n / 10) * 10 : Math.round(n / 5) * 5);
+export const arred = (n: number) => (n >= 100 ? Math.round(n / 10) * 10 : n > 0 ? Math.max(5, Math.round(n / 5) * 5) : 0);
+
+/** A semana que a tela mostra é o dia exibido × 7, para os dois números lado a lado fecharem. */
+export const semanaExibida = (kcalDia: number) => arred(kcalDia) * 7;
+
+/** Episódios por dia, sem inventar "1" para quem belisca só no fim de semana. */
+export function episodiosTxt(n: number): string {
+  if (n <= 0) return "—";
+  return n < 0.75 ? "menos de 1" : `≈ ${Math.round(n)}`;
+}
 
 export type Resultado = {
   linhas: Linha[];
@@ -111,7 +120,9 @@ export function calcular(r: Respostas): Resultado {
   const podio = [...linhas].sort((a, b) => b.kcalDia - a.kcalDia).slice(0, 3);
   const perfil = perfilDe(r, linhas);
   const momentos = r.momentos.map((m) => MOMENTO[m]).filter(Boolean);
-  const momentoCampeao = momentos.find((m) => m.perfil === perfil && m.id !== "outro") ?? momentos.find((m) => m.id !== "outro");
+  // "Outro" e "não tenho horário" não são um horário: não viram "horário campeão".
+  const comHora = momentos.filter((m) => m.id !== "outro" && m.id !== "sem-horario");
+  const momentoCampeao = comHora.find((m) => m.perfil === perfil) ?? comHora[0];
   // "O que você menos percebia": o disfarçado de maior peso; senão, o menor episódio que mais se repete.
   const disfarcado = [...linhas].filter((l) => l.alimento.categoria === "disfarcados").sort((a, b) => b.kcalDia - a.kcalDia)[0];
   const menosPercebido = disfarcado ?? [...linhas].sort((a, b) => b.porDia - a.porDia || a.kcalEpisodio - b.kcalEpisodio)[0];
@@ -121,7 +132,7 @@ export function calcular(r: Respostas): Resultado {
 const TEM_TAG = (l: Linha, t: Tag) => l.alimento.tags?.includes(t);
 
 export function perfilDe(r: Respostas, linhas: Linha[]): Perfil {
-  const p: Record<Perfil, number> = { automatico: 0, social: 0, passagem: 0, noturno: 0, "so-um": 0, compartilhado: 0 };
+  const p: Record<Perfil, number> = { automatico: 0, social: 0, passagem: 0, noturno: 0, "so-um": 0, compartilhado: 0, variado: 0 };
   for (const id of r.momentos) { const m = MOMENTO[id]; if (m?.perfil) p[m.perfil] += 2; }
   const f = FAZENDO.find((x) => x.id === r.fazendo);
   if (f && "perfil" in f) p[f.perfil as Perfil] += 3;
@@ -132,7 +143,11 @@ export function perfilDe(r: Respostas, linhas: Linha[]): Perfil {
   // "Só um": vários episódios pequenos.
   const pequenos = linhas.filter((l) => l.kcalEpisodio < 120).length;
   if (linhas.length >= 4 && pequenos >= linhas.length * 0.6) p["so-um"] += 4;
+  // O texto do "só um" fala de episódios pequenos: com episódio grande na maioria, o momento sozinho não dá esse perfil.
+  if (linhas.length > 0 && pequenos < linhas.length * 0.6) p["so-um"] = 0;
   const ordem: Perfil[] = ["automatico", "noturno", "social", "passagem", "compartilhado", "so-um"];
+  // Nenhuma resposta apontou padrão: não inventa um (antes caía em "automático" para quem respondeu "Não").
+  if (ordem.every((k) => p[k] === 0)) return "variado";
   return ordem.reduce((best, k) => (p[k] > p[best] ? k : best), ordem[0]);
 }
 
@@ -147,6 +162,8 @@ export const PERFIS: Record<Perfil, { nome: string; emoji: string; texto: string
     comecar: "Planejar o que vai comer à noite, em vez de decidir na hora, costuma ser o ponto de partida mais fácil." },
   "so-um": { nome: "Belisco do “só um”", emoji: "☝️", texto: "Seus episódios são pequenos — um quadradinho, uma bolacha, um pedacinho — mas aparecem várias vezes.",
     comecar: "Juntar os “só um” num momento planejado do dia costuma satisfazer mais do que espalhar ao longo dele." },
+  variado: { nome: "Belisco variado", emoji: "🔀", texto: "Suas respostas não apontam um padrão só: os beliscos aparecem em momentos e de jeitos diferentes.",
+    comecar: "Reparar por dois ou três dias em quando eles acontecem costuma mostrar o padrão que hoje não aparece." },
   compartilhado: { nome: "Belisco compartilhado", emoji: "🍟", texto: "A batata do outro, o resto do prato das crianças, a garfada da sobremesa alheia: comida que nunca foi do seu prato.",
     comecar: "Se a vontade é de batata, pedir a sua porção — do tamanho que você quer — costuma ser mais honesto com a vontade do que ir pegando." },
 };
@@ -157,13 +174,18 @@ function insightDe(r: Respostas, linhas: Linha[], perfil: Perfil, momentos: Mome
   const out: string[] = [];
   const top = [...linhas].sort((a, b) => b.kcalDia - a.kcalDia)[0];
   const soma = linhas.reduce((s, l) => s + l.kcalDia, 0);
-  if (top && soma > 0 && top.kcalDia / soma < 0.5) out.push("O que mais chamou atenção no seu resultado não foi nenhum alimento sozinho. Foram os vários pequenos episódios ao longo do dia.");
+  const pequenos = linhas.filter((l) => l.kcalEpisodio < 120).length;
+  if (linhas.length === 1 && top) out.push(`Todo o total vem de um item só: ${top.alimento.nome.toLowerCase()}. Ajustar a porção ou a frequência dele já muda o quadro.`);
+  else if (top && soma > 0 && top.kcalDia / soma < 0.5) out.push(pequenos >= linhas.length * 0.6
+    ? "O que mais chamou atenção no seu resultado não foi nenhum alimento sozinho. Foram os vários pequenos episódios ao longo do dia."
+    : "Nenhum alimento sozinho responde por mais da metade do total: ele vem da soma de vários episódios.");
   else if (top) out.push(`Um item concentra boa parte do total: ${top.alimento.nome.toLowerCase()}. Às vezes ajustar uma coisa só já muda bastante o quadro.`);
   // Começa pelos momentos do perfil vencedor: é ali que o padrão aparece.
   const ord = [...momentos.filter((m) => m.perfil === perfil), ...momentos.filter((m) => m.perfil !== perfil)];
-  const frases = ord.map((m) => m.frase).filter((f): f is string => !!f).slice(0, 2);
+  const frases = ord.filter((m) => m.id !== "sem-horario").map((m) => m.frase).filter((f): f is string => !!f).slice(0, 2);
   if (frases.length) out.push(`Seu padrão parece acontecer principalmente ${lista(frases)}. Esse é provavelmente o melhor lugar para começar a observar.`);
-  if (r.conta === "quase-nunca" || r.conta === "nunca-pensei") out.push("Você mesmo disse que quase não conta esses alimentos quando pensa no que comeu. É exatamente por isso que eles somam sem aparecer.");
+  if (r.conta === "quase-nunca") out.push("Você disse que quase não conta esses alimentos quando pensa no que comeu. É exatamente por isso que eles somam sem aparecer.");
+  if (r.conta === "nunca-pensei") out.push("Você disse que nunca tinha pensado em contar esses alimentos. É exatamente por isso que eles somam sem aparecer.");
   if (r.fazendo === "nunca-reparei") out.push("Você disse que nunca reparou se está fazendo outra coisa ao beliscar. Repare na próxima vez: só perceber já muda bastante coisa.");
   out.push(PERFIS[perfil].comecar);
   return out;
@@ -196,6 +218,15 @@ export function simular(r: Respostas, m: Mudanca): { antes: number; depois: numb
       : `${a.nome}: ${linhaDe(it).rotuloMedida}`;
   return { antes, depois: calcular(novo).kcalDia, descricao };
 }
+
+/** Uma mudança só é oferecida se muda o número que a tela mostra (sem "Antes 5 · Depois 5 · −0"). */
+export function mudancaTemEfeito(r: Respostas, m: Mudanca): boolean {
+  const s = simular(r, m);
+  return arred(s.depois) < arred(s.antes);
+}
+
+/** A diferença exibida é a dos dois números exibidos: "760 · 680 · −80", não "−75". */
+export const diferencaExibida = (s: { antes: number; depois: number }) => arred(s.antes) - arred(s.depois);
 
 export const DICAS_SEM_CORTAR = [
   { emoji: "🍽️", titulo: "Sirva, não pegue do pacote", texto: "Uma porção no prato tem fim. O pacote não tem." },

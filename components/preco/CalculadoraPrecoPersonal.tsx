@@ -5,6 +5,8 @@ import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import {
   FONTE_PACOTE,
+  FONTE_PISO_ONLINE,
+  avisoDe,
   FONTE_REFERENCIA,
   FORMATOS,
   FREQUENCIAS,
@@ -43,7 +45,7 @@ export default function CalculadoraPrecoPersonal() {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setRes(calcular(local, formato, freq));
-    trackEvent("preco_personal_completed", { local, formato, frequencia: freq });
+    trackEvent("preco_personal_completed", { local, formato, ...(online ? {} : { frequencia: freq }) });
     setTimeout(() => resRef.current?.focus(), 50);
   }
 
@@ -89,7 +91,7 @@ export default function CalculadoraPrecoPersonal() {
       </form>
 
       {res && (
-        <div ref={resRef} tabIndex={-1} aria-live="polite" className="mt-6 border-t border-white/10 pt-6 outline-none" data-testid="resultado-preco-personal">
+        <div ref={resRef} tabIndex={-1} role="region" aria-label="Resultado" aria-live="polite" className="scroll-mt-24 mt-6 border-t border-white/10 pt-6 outline-none" data-testid="resultado-preco-personal">
           <p className="text-sm text-gray-400">
             {res.local.nome} · {res.formato.nome.toLowerCase()}{res.formato.presencial ? ` · ${res.freq}× por semana (≈ ${res.sessoes} aulas no mês)` : ""}
           </p>
@@ -110,7 +112,7 @@ export default function CalculadoraPrecoPersonal() {
             </dl>
           )}
 
-          {res.local.aviso && <p role="note" className="mt-4 border-l-2 border-[#BA9E50] pl-3 text-sm text-gray-200">{res.local.aviso}</p>}
+          {avisoDe(res) && <p role="note" className="mt-4 border-l-2 border-[#BA9E50] pl-3 text-sm text-gray-200">{avisoDe(res)}</p>}
 
           <p className="text-gray-300 text-sm leading-relaxed mt-4"><strong className="text-white">{res.formato.nome}:</strong> {res.formato.nota}</p>
 
@@ -122,8 +124,8 @@ export default function CalculadoraPrecoPersonal() {
           </details>
 
           <p className="text-gray-500 text-xs mt-4">
-            {res.formato.presencial ? (res.avulsaDoMontinho ? <>A aula dentro do pacote e a aula avulsa são {FONTE_PACOTE.rotulo}. </> : <>A aula dentro do pacote é {FONTE_PACOTE.rotulo}. A aula avulsa é {FONTE_REFERENCIA.rotulo} do portal {FONTE_REFERENCIA.nome}. </>) : <>O piso do online é {FONTE_PACOTE.rotulo}; o teto é {FONTE_REFERENCIA.rotulo} do portal {FONTE_REFERENCIA.nome}. </>}
-            Nenhuma faixa é pesquisa de preços com amostra nem o valor de um profissional específico, e elas não distinguem aula de 30 e de 60 minutos, aula em dupla nem experiência do profissional.
+            {res.formato.presencial ? (res.avulsaDoMontinho ? <>A aula dentro do pacote e a aula avulsa são {FONTE_PACOTE.rotulo}. </> : <>A aula dentro do pacote é {FONTE_PACOTE.rotulo}. A aula avulsa é {FONTE_REFERENCIA.rotulo} do portal {FONTE_REFERENCIA.nome}. Como vêm de origens diferentes, as duas faixas não se comparam ponta a ponta. </>) : <>O piso do online é {FONTE_PISO_ONLINE}; o teto é {FONTE_REFERENCIA.rotulo} do portal {FONTE_REFERENCIA.nome}. </>}
+            Nenhuma faixa é pesquisa de preços com amostra nem o valor de um profissional específico{res.formato.presencial ? ", e elas não distinguem aula de 30 e de 60 minutos, aula em dupla nem experiência do profissional" : ""}.
           </p>
 
           <div className="mt-6 border border-white/15 p-4">

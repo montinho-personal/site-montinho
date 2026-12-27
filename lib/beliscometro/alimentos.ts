@@ -44,9 +44,13 @@ export const CATEGORIAS: { id: Categoria; nome: string; emoji: string }[] = [
 ];
 
 const un = (id: string, rotulo: string, g: number): Medida => ({ id, rotulo, gramas: g });
-/** Contagem de unidades: "1", "2", "3", "4+" (4+ conta como 4). */
-const unidades = (g: number, ns: number[], sufixo = "") =>
-  ns.map((n, i) => un(String(n), `${n}${i === ns.length - 1 && ns.length > 3 ? "+" : ""}${sufixo}`, n * g));
+/**
+ * Contagem de unidades com o substantivo: "1 brigadeiro", "2 brigadeiros",
+ * "5 ou mais brigadeiros" (a última conta como o número mínimo). Antes saía
+ * só "1", "5+" e "1 pedaço(s)" (auditoria de 27/12/2026).
+ */
+const unidades = (g: number, ns: number[], singular: string, plural: string) =>
+  ns.map((n, i) => un(String(n), `${n}${i === ns.length - 1 && ns.length > 3 ? " ou mais" : ""} ${n === 1 ? singular : plural}`, n * g));
 
 /** Mistura arroz + feijão (TACO, cozidos, meio a meio): comida de panela provada ou sobrada. */
 const ARROZ_FEIJAO = Math.round((128 + 76) / 2);
@@ -57,7 +61,7 @@ export const ALIMENTOS: Alimento[] = [
     medidas: [un("1q", "1 quadradinho", 5), un("2q", "2 quadradinhos", 10), un("4q", "4 quadradinhos", 20), un("meia", "meia barra", 45), un("barra", "barra inteira (90 g)", 90)] },
   { id: "brigadeiro", nome: "Brigadeiro", emoji: "🟤", cor: "#4a2c1d", categoria: "doces", kcal100: 385, padrao: "1",
     fonte: "Receita com ingredientes TACO (leite condensado, manteiga, achocolatado), rendimento ≈ 25 unid. de 15 g",
-    medidas: unidades(15, [1, 2, 3, 5]) },
+    medidas: unidades(15, [1, 2, 3, 5], "brigadeiro", "brigadeiros") },
   { id: "bolo", nome: "Bolo", emoji: "🍰", cor: "#d9a066", categoria: "doces", kcal100: 410, fonte: "TACO: bolo pronto de chocolate", padrao: "media",
     medidas: [un("fina", "fatia fina", 40), un("media", "fatia média", 60), un("grande", "fatia grande", 90)] },
   { id: "doce-de-leite", nome: "Doce de leite", emoji: "🍯", cor: "#b5763a", categoria: "doces", kcal100: 306, fonte: "TACO: doce de leite cremoso", padrao: "sopa",
@@ -67,19 +71,19 @@ export const ALIMENTOS: Alimento[] = [
   { id: "sorvete", nome: "Sorvete", emoji: "🍨", cor: "#f1d9c4", categoria: "doces", kcal100: 207, fonte: "USDA FoodData Central (SR Legacy): ice cream, vanilla", padrao: "1",
     medidas: [un("colher", "algumas colheradas", 30), un("1", "1 bola", 65), un("pote", "um potinho (≈ 200 ml)", 110), un("2", "2 bolas", 130)] },
   { id: "bala", nome: "Bala", emoji: "🍬", cor: "#e86a92", categoria: "doces", kcal100: 394, fonte: "USDA FoodData Central (SR Legacy): candies, hard", padrao: "3",
-    medidas: unidades(5, [1, 3, 5, 10]) },
+    medidas: unidades(5, [1, 3, 5, 10], "bala", "balas") },
   { id: "pacoca", nome: "Paçoca", emoji: "🥜", cor: "#c99a5b", categoria: "doces", kcal100: 487, fonte: "TACO: paçoca de amendoim", padrao: "1",
-    medidas: unidades(20, [1, 2, 3, 4]) },
+    medidas: unidades(20, [1, 2, 3, 4], "paçoca", "paçocas") },
 
   // ── Salgados
   { id: "pao-de-queijo", nome: "Pão de queijo", emoji: "🧀", cor: "#e8c26e", categoria: "salgados", kcal100: 363, fonte: "TACO: pão de queijo assado", padrao: "2",
-    medidas: unidades(30, [1, 2, 3, 4], " (médio)") },
+    medidas: unidades(30, [1, 2, 3, 4], "pão de queijo médio", "pães de queijo médios") },
   { id: "salgadinho-festa", nome: "Salgadinho de festa", emoji: "🥟", cor: "#c8873e", categoria: "salgados", kcal100: 283, fonte: "TACO: coxinha de frango frita (unidade de festa ≈ 20 g)", padrao: "5", sinonimos: ["coxinha", "risole", "kibe", "salgado"],
-    medidas: unidades(20, [3, 5, 8, 10, 15]) },
+    medidas: unidades(20, [3, 5, 8, 10, 15], "salgadinho", "salgadinhos") },
   { id: "batata-frita", nome: "Batata frita", emoji: "🍟", cor: "#f2c14e", categoria: "salgados", kcal100: 267, fonte: "TACO: batata inglesa frita", padrao: "punhado",
     medidas: [un("algumas", "algumas do prato de alguém", 30), un("punhado", "pequeno punhado", 50), un("meia", "meia porção", 75), un("pequena", "porção pequena", 100), un("media", "porção média", 150)] },
   { id: "pizza", nome: "Pizza", emoji: "🍕", cor: "#e2683c", categoria: "salgados", kcal100: 266, fonte: "USDA FoodData Central (SR Legacy): pizza, cheese, regular crust", padrao: "1",
-    medidas: unidades(100, [1, 2, 3, 4], " pedaço(s)") },
+    medidas: unidades(100, [1, 2, 3, 4], "pedaço", "pedaços") },
   { id: "queijo", nome: "Queijo", emoji: "🧀", cor: "#f4d35e", categoria: "salgados", kcal100: 330, fonte: "TACO: queijo mozarela; fatia de 20 g (POF/IBGE)", padrao: "1", sinonimos: ["mussarela", "muçarela"],
     medidas: [un("pedacinho", "um pedacinho", 10), un("1", "1 fatia", 20), un("2", "2 fatias", 40), un("4", "4 fatias", 80)] },
   { id: "salame", nome: "Salame", emoji: "🥓", cor: "#a63d40", categoria: "salgados", kcal100: 398, fonte: "TACO: salame", padrao: "3",
@@ -89,7 +93,7 @@ export const ALIMENTOS: Alimento[] = [
   { id: "pao", nome: "Pão", emoji: "🥖", cor: "#d4a15f", categoria: "salgados", kcal100: 300, fonte: "TACO: pão francês; unidade de 50 g (POF/IBGE)", padrao: "meio", sinonimos: ["pão francês", "pãozinho"],
     medidas: [un("pedaco", "um pedaço", 15), un("meio", "meio pão", 25), un("1", "1 pão", 50), un("2", "2 pães", 100)] },
   { id: "torrada", nome: "Torrada", emoji: "🍞", cor: "#c58b4c", categoria: "salgados", kcal100: 377, fonte: "TACO: torrada de pão francês", padrao: "3",
-    medidas: unidades(8, [1, 3, 5, 8]) },
+    medidas: unidades(8, [1, 3, 5, 8], "torrada", "torradas") },
 
   // ── Petiscos
   { id: "amendoim", nome: "Amendoim", emoji: "🥜", cor: "#b98b52", categoria: "petiscos", kcal100: 606, fonte: "TACO: amendoim torrado salgado; punhado 30 g e pacote 50 g (POF/IBGE)", padrao: "medio",
@@ -101,24 +105,24 @@ export const ALIMENTOS: Alimento[] = [
   { id: "chips", nome: "Batata chips", emoji: "🥔", cor: "#e9b949", categoria: "petiscos", kcal100: 543, fonte: "TACO: batata frita tipo chips industrializada", padrao: "punhado", sinonimos: ["salgadinho de pacote"],
     medidas: [un("punhado", "1 punhado", 15), un("pequeno", "pacote pequeno", 45), un("meio", "meio pacote grande", 60), un("grande", "pacote grande", 120)] },
   { id: "biscoito-salgado", nome: "Biscoito salgado", emoji: "🧂", cor: "#d6b47a", categoria: "petiscos", kcal100: 432, fonte: "TACO: biscoito salgado cream cracker", padrao: "3", sinonimos: ["cream cracker", "bolacha salgada"],
-    medidas: unidades(6, [1, 3, 6, 9]) },
+    medidas: unidades(6, [1, 3, 6, 9], "biscoito", "biscoitos") },
   { id: "petisco-bar", nome: "Petisco de bar", emoji: "🍢", cor: "#9c4a2f", categoria: "petiscos", kcal100: 280, fonte: "TACO: linguiça de porco frita (referência de petisco frito)", padrao: "algumas", sinonimos: ["calabresa", "porção", "linguiça"],
     medidas: [un("algumas", "algumas rodelas/pedaços", 30), un("dividida", "parte de uma porção dividida", 80), un("muita", "boa parte da porção", 150)] },
 
   // ── Bebidas
   { id: "cerveja", nome: "Cerveja", emoji: "🍺", cor: "#e3a72f", categoria: "bebidas", kcal100: 41, fonte: "TACO: cerveja pilsen", padrao: "lata",
-    medidas: [un("copo", "1 copo americano", 190), un("lata", "1 lata", 350), un("2", "2 latas", 700), un("3", "3 latas", 1050), un("4", "4+ latas", 1400)] },
+    medidas: [un("copo", "1 copo americano", 190), un("lata", "1 lata", 350), un("2", "2 latas", 700), un("3", "3 latas", 1050), un("4", "4 ou mais latas", 1400)] },
   { id: "refrigerante", nome: "Refrigerante", emoji: "🥤", cor: "#7a1e1e", categoria: "bebidas", kcal100: 34, fonte: "TACO: refrigerante tipo cola", padrao: "copo",
     medidas: [un("copo", "1 copo (200 ml)", 200), un("lata", "1 lata", 350), un("600", "garrafa de 600 ml", 600)] },
-  { id: "suco", nome: "Suco", emoji: "🧃", cor: "#f39c12", categoria: "bebidas", kcal100: 33, fonte: "TACO: suco de laranja-pera", padrao: "copo",
+  { id: "suco", nome: "Suco natural de laranja", emoji: "🧃", cor: "#f39c12", categoria: "bebidas", kcal100: 33, fonte: "TACO: suco de laranja-pera", padrao: "copo",
     medidas: [un("copo", "1 copo (200 ml)", 200), un("grande", "copo grande (300 ml)", 300), un("2", "2 copos", 400)] },
   { id: "cafe-adocado", nome: "Café adoçado", emoji: "☕", cor: "#6f4e37", categoria: "bebidas", kcal100: 44, padrao: "1",
     fonte: "TACO: café (infusão) + açúcar refinado, 1 colher de chá (≈ 5 g) por xícara de 50 ml",
-    medidas: unidades(55, [1, 2, 3, 4], " xícara(s)") },
+    medidas: unidades(55, [1, 2, 3, 4], "xícara", "xícaras") },
   { id: "vinho", nome: "Vinho", emoji: "🍷", cor: "#6d1a36", categoria: "bebidas", kcal100: 85, fonte: "USDA FoodData Central (SR Legacy): wine, table, red", padrao: "1",
-    medidas: unidades(150, [1, 2, 3], " taça(s)") },
+    medidas: unidades(150, [1, 2, 3], "taça", "taças") },
   { id: "destilado", nome: "Destilado", emoji: "🥃", cor: "#c27c0e", categoria: "bebidas", kcal100: 216, fonte: "TACO: aguardente de cana", padrao: "1", sinonimos: ["cachaça", "caipirinha", "whisky", "vodka", "dose"],
-    medidas: unidades(50, [1, 2, 3, 4], " dose(s)") },
+    medidas: unidades(50, [1, 2, 3, 4], "dose", "doses") },
 
   // ── Beliscos que não parecem beliscos
   { id: "provar-cozinhando", nome: "Provar a comida enquanto cozinha", emoji: "🥄", cor: "#8d6e63", categoria: "disfarcados", kcal100: ARROZ_FEIJAO, tags: ["cozinhando"], padrao: "3",

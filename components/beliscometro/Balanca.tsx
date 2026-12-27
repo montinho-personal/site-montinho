@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { ALTURA_MAX, ALTURA_MIN, IDADE_ADULTA, IDADE_MAX, IDADE_MIN, NIVEIS, PESO_MAX, PESO_MIN, arredondaKcal, formataFaixa, type Sexo } from "@/lib/calorias";
+import { arred as arredBelisco } from "@/lib/beliscometro/motor";
 import { ALEM, ENQUETE, FATORES, FATOR_CICLO, KCAL_POR_KG, PERIODOS, SUBIDAS, equivalenteBeliscos, gastoDe, perspectiva, type AlemId, type PeriodoId } from "@/lib/beliscometro/balanca";
 import { compartilharImagem, desenharCard, type Formato } from "@/lib/beliscometro/card";
 
@@ -17,6 +18,10 @@ const OURO = "#BA9E50";
 const AZUL = "#5aa9e6";
 const h = { fontFamily: "var(--font-titulo), Georgia, serif" } as const;
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
+/* As calorias dos beliscos usam o mesmo arredondamento do capítulo 1: antes 54 kcal virava "55" lá e "50" aqui. */
+const kcBelisco = (n: number) => arredBelisco(n).toLocaleString("pt-BR");
+/* Quilos pequenos não viram "0,0": abaixo de 0,01 kg a tela diz "menos de 0,01". */
+const kgPeq = (n: number) => (n <= 0 ? "0" : n < 0.005 ? "menos de 0,01" : n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 const SEXOS: { id: Sexo; r: string }[] = [{ id: "masculino", r: "Masculino" }, { id: "feminino", r: "Feminino" }, { id: "nao_informado", r: "Prefiro não informar" }];
 
@@ -197,7 +202,7 @@ export default function Balanca({ kcalBeliscos }: { kcalBeliscos?: number }) {
           </div>
 
           <div className={card}>
-            <H2>No seu caso: +{kg(subiu)} kg em {PERIODOS.find((x) => x.id === periodo)!.rotulo.toLowerCase()}</H2>
+            <H2>No seu caso: +{kg(subiu)} kg {PERIODOS.find((x) => x.id === periodo)!.em}</H2>
             <p className="text-gray-300 mt-3">Para que fosse tudo gordura: ≈ <strong className="text-white">{kc(persp.superavit)} kcal de superávit</strong>{dias > 1 ? <> — cerca de <strong className="text-white">{kc(persp.superavitPorDia)} kcal a mais por dia</strong></> : null}.</p>
             <p className="text-gray-300 mt-2">Com o seu gasto, isso seria um consumo teórico próximo de <strong style={{ color: AZUL }}>≈ {formataFaixa(persp.consumoPorDia)} kcal {dias > 1 ? "por dia, durante todo o período" : "naquele dia"}</strong>.</p>
             <p className="text-white mt-4">Uma elevação rápida e grande na balança dificilmente deve ser interpretada automaticamente como a mesma quantidade de gordura. Isso não quer dizer que nada mudou — quer dizer que a balança mistura várias coisas.</p>
@@ -208,12 +213,12 @@ export default function Balanca({ kcalBeliscos }: { kcalBeliscos?: number }) {
               <H2>Percebe a diferença?</H2>
               <div className="grid grid-cols-3 gap-2 mt-4 text-center">
                 <div><p className="text-xs text-gray-400 uppercase">A balança mostrou</p><p className="text-white text-2xl font-bold" style={h}>+{kg(subiu)} kg</p></div>
-                <div><p className="text-xs text-gray-400 uppercase">Calorias fantasmas</p><p className="text-white text-2xl font-bold" style={h}>≈ {kc(kcalBeliscos!)}</p><p className="text-xs text-gray-400">kcal/dia</p></div>
-                <div><p className="text-xs text-gray-400 uppercase">Equivalente teórico</p><p className="text-2xl font-bold" style={{ ...h, color: OURO }}>{eq.kg.max === 0 ? "≈ 0" : eq.kg.min === eq.kg.max ? `≈ ${kg(eq.kg.max)}` : `${kg(eq.kg.min)}–${kg(eq.kg.max)}`}</p><p className="text-xs text-gray-400">kg no período</p></div>
+                <div><p className="text-xs text-gray-400 uppercase">Calorias fantasmas</p><p className="text-white text-2xl font-bold" style={h}>≈ {kcBelisco(kcalBeliscos!)}</p><p className="text-xs text-gray-400">kcal/dia</p></div>
+                <div><p className="text-xs text-gray-400 uppercase">Equivalente teórico</p><p className="text-2xl font-bold" style={{ ...h, color: OURO }}>{eq.kg.max === 0 ? "≈ 0" : eq.kg.max < 0.005 ? "< 0,01" : eq.kg.min === eq.kg.max ? `≈ ${kgPeq(eq.kg.max)}` : eq.kg.min < 0.005 ? `até ${kgPeq(eq.kg.max)}` : `${kgPeq(eq.kg.min)}–${kgPeq(eq.kg.max)}`}</p><p className="text-xs text-gray-400">kg no período</p></div>
               </div>
               <p className="text-gray-300 text-sm mt-4">{alem === "substituiram"
                 ? "Você disse que os beliscos substituíram outras comidas. Nesse caso, eles não seriam calorias a mais — e o equivalente teórico fica perto de zero."
-                : `Se as calorias dos beliscos ${dias > 1 ? `desses ${PERIODOS.find((x) => x.id === periodo)!.rotulo.toLowerCase()}` : "do dia"} fossem ${alem === "sim" ? "inteiramente" : "em parte ou inteiramente"} um excedente além do seu gasto — uma hipótese simplificada —, elas corresponderiam energeticamente a ${eq.kg.min === eq.kg.max ? `cerca de ${kg(eq.kg.max)} kg` : `algo entre ${kg(eq.kg.min)} e ${kg(eq.kg.max)} kg`}. Na vida real, a resposta do corpo é mais complexa.`}</p>
+                : `Se as calorias dos beliscos ${PERIODOS.find((x) => x.id === periodo)!.dos} fossem ${alem === "sim" ? "inteiramente" : "em parte ou inteiramente"} um excedente além do seu gasto — uma hipótese simplificada —, elas corresponderiam energeticamente a ${eq.kg.max < 0.005 ? "menos de 0,01 kg" : eq.kg.min === eq.kg.max ? `cerca de ${kgPeq(eq.kg.max)} kg` : eq.kg.min < 0.005 ? `até ${kgPeq(eq.kg.max)} kg` : `algo entre ${kgPeq(eq.kg.min)} e ${kgPeq(eq.kg.max)} kg`}. Na vida real, a resposta do corpo é mais complexa.`}</p>
               <p className="text-white mt-3" style={h}>O peso da balança e a gordura corporal não são a mesma coisa.</p>
             </div>
           )}

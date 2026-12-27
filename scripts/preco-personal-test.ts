@@ -26,7 +26,7 @@ ok("aula avulsa: R$ 100 a 350 em Alphaville, Tamboré e Aldeia; R$ 90 a 220 em B
 ok("Barueri 2×: R$ 360 a R$ 2.250 por mês", calcular("barueri-centro", "academia", 2).mensal.join() === "360,2250");
 ok("fallback nunca é silencioso", LOCAIS.filter((l) => l.id !== l.ref).every((l) => !!l.aviso && l.aviso.includes(REFERENCIAS[l.ref].nome)));
 ok("local com faixa própria não leva aviso", LOCAIS.filter((l) => l.id === l.ref).every((l) => l.aviso === null));
-ok("a memória diz de onde vem cada número", todos.every((r) => r.memoria[0].includes("informada pelo Montinho") && r.memoria.filter((m) => /R\$ \d.* a R\$|Teto:/.test(m) && !m.startsWith("Faixa mensal")).every((m) => m.includes("informada pelo Montinho") || m.includes("referência editorial"))));
+ok("a memória diz de onde vem cada número", todos.every((r) => /informad[ao] pelo Montinho/.test(r.memoria[0]) && r.memoria.filter((m) => /R\$ \d.* a R\$|Teto:/.test(m) && !m.startsWith("Faixa mensal")).every((m) => m.includes("informada pelo Montinho") || m.includes("referência editorial"))));
 
 const fontes = ["app/ferramentas/calculadora-preco-personal-trainer-alphaville/page.tsx", "components/preco/CalculadoraPrecoPersonal.tsx"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const semComentario = fontes.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -37,5 +37,31 @@ ok("a página não cita academia como local confirmado além da Arena 18", !/Iro
 ok("o cálculo não chama servidor", !/fetch\(|"use server"|\/api\//.test(fs.readFileSync("components/preco/CalculadoraPrecoPersonal.tsx", "utf8") + fs.readFileSync("lib/preco-personal.ts", "utf8")));
 
 console.log("================================================================");
+// ── Auditoria de 27/12/2026 ──
+{
+  const { avisoDe } = require("../lib/preco-personal");
+  const comp2 = require("fs").readFileSync("components/preco/CalculadoraPrecoPersonal.tsx", "utf8");
+  ok("aviso do teto do online não aparece no presencial de Tamboré e Aldeia", ["tambore", "aldeia-da-serra"].every((l) => avisoDe(calcular(l as never, "condominio", 3)) === null && /Teto do online/.test(avisoDe(calcular(l as never, "online", 3)) ?? "")));
+  ok("aviso de Barueri (cidade inteira) continua em todos os formatos", !!avisoDe(calcular("barueri-centro", "academia", 2)) && !!avisoDe(calcular("barueri-centro", "online", 2)));
+  ok("a tela usa avisoDe", /avisoDe\(res\) &&/.test(comp2) && !/res\.local\.aviso/.test(comp2));
+  const mem = (l: string, f: string, n: number) => calcular(l as never, f as never, n as never).memoria.join(" | ");
+  ok("3× por semana: '= 13.' sem 'arredondado para 13'", /3 × 52 ÷ 12 = 13\./.test(mem("alphaville", "condominio", 3)) && !/arredondado para 13/.test(mem("alphaville", "condominio", 3)));
+  ok("4× por semana: '17,3, arredondado para 17'", /17,3, arredondado para 17/.test(mem("alphaville", "condominio", 4)));
+  let semArred = true;
+  for (const l of ["alphaville", "tambore", "aldeia-da-serra", "barueri-centro", "santana-de-parnaiba"]) for (const n of [1, 2, 3, 4, 5]) if (/Arredondamento/.test(mem(l, "academia", n))) semArred = false;
+  ok("linha de arredondamento só aparece quando muda algum valor (hoje, nunca)", semArred);
+  ok("arredondar: 995, 1.004, 1.025 e 1.074", arredondar(995) === 1000 && arredondar(1004) === 1000 && arredondar(1025) === 1050 && arredondar(1074) === 1050 && arredondar(994) === 990);
+  ok("memória diz 'no Centro de Barueri'", /no Centro de Barueri/.test(mem("barueri-centro", "academia", 1)) && !/em Centro de Barueri/.test(mem("barueri-centro", "academia", 1)));
+  ok("piso do online é 'valor', não 'faixa'", /valor informado pelo Montinho/.test(mem("alphaville", "online", 1)) && !/frequência escolhida/.test(mem("alphaville", "online", 1)));
+  let cresce = true;
+  for (const l of ["alphaville", "barueri-centro"]) for (const f of ["condominio", "academia", "domicilio"]) for (const n of [1, 2, 3, 4]) {
+    const a = calcular(l as never, f as never, n as never).mensal, b = calcular(l as never, f as never, (n + 1) as never).mensal;
+    if (!(b[0] > a[0] && b[1] > a[1])) cresce = false;
+  }
+  ok("piso e teto crescem de 1× a 5×, em todos os formatos presenciais", cresce);
+  ok("evento do online não leva frequência", comp2.includes("...(online ? {} : { frequencia: freq })"));
+  ok("resultado com margem para o cabeçalho fixo e rótulo de região", /role="region" aria-label="Resultado"/.test(comp2) && /scroll-mt-24/.test(comp2));
+}
+
 console.log(falhas ? `${falhas} TESTE(S) FALHARAM` : "TODOS OS TESTES PASSARAM");
 process.exit(falhas ? 1 : 0);
