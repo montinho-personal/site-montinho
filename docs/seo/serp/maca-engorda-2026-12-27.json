@@ -1,0 +1,152 @@
+{
+ "busca": "maçã engorda",
+ "data": "2026-12-27",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "maçã engorda ou emagrece",
+  "maçã engorda à noite",
+  "maçã engorda cachorro",
+  "maçã engorda sim ou não",
+  "maçã engorda muito",
+  "maca engorda na dieta",
+  "maça engorda mito ou verdade",
+  "maçã engorda trinca ferro",
+  "maçã engorda google",
+  "maçã engorda se comer muito",
+  "maçã engorda ou ajuda emagrecer",
+  "maçã engorda na geladeira"
+ ],
+ "perguntas": [
+  "Pode comer 2 maçãs por dia?",
+  "Quem está de dieta pode comer maçã?",
+  "É bom comer maçã à noite?",
+  "Quantas maçãs devo comer por dia para emagrecer?"
+ ],
+ "outras_pesquisas": [
+  "Maçã engorda à noite",
+  "Banana engorda",
+  "Maçã emagrece",
+  "Maçã engorda cachorro",
+  "Laranja engorda",
+  "Quantas maçãs Devemos comer por dia",
+  "Pera engorda",
+  "Banana maçã engorda",
+  "Maçã benefícios",
+  "Malefícios da maçã",
+  "Uva engorda",
+  "Mamão engorda"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "[Início do texto destacado] Não, a maçã não engorda por si só [Fim do texto destacado] — o ganho de peso depende do excesso calórico total da sua dieta ao longo do dia.",
+   "Em média, uma porção de cerca de 150 g com casca tem por volta de 96 kcal (e variedades comuns no Brasil, como Fuji ou Argentina, ficam na faixa de 56 a 63 kcal por porção menor/equivalente), além de fibras como a pectina que ajudam na saciedade.",
+   "O que pesa contra (quando pode atrapalhar)",
+   "- Excesso de quantidade: comer várias unidades além do que o seu corpo gasta soma calorias e carboidratos.",
+   "- Preparos e acompanhamentos: sucos concentrados, compotas, doces ou coberturas perdem parte do efeito de saciedade e elevam o valor calórico.",
+   "- Tirar a casca: boa parte das fibras fica nela, o que reduz o controle de saciedade e a resposta glicêmica.",
+   "Como encaixar no dia a dia",
+   "- Prefira a fruta inteira e bem higienizada, mantendo a casca.",
+   "- Combine com fonte de proteína ou gordura boa (como iogurte, queijo, castanhas ou sementes) se quiser segurar a fome por mais tempo.",
+   "- Use como troca para doces ou ultraprocessados quando a ideia for reduzir calorias.",
+   "Se você quiser ajustar isso à sua rotina, me diga:",
+   "- Seu objetivo principal (emagrecer, manter peso ou ganhar massa)",
+   "- Quantas maçãs costuma comer por dia e em qual horário",
+   "Com isso, posso sugerir combinações de lanche e porções que encaixem melhor no seu dia."
+  ],
+  "fontes": [
+   {
+    "fonte": "YouTube",
+    "titulo": "Maçã Engorda ou Emagrece? [DICAS e CUIDADOS]",
+    "endereco": "https://www.youtube.com/watch?t=26&v=lczLmW-Z2tI"
+   },
+   {
+    "fonte": "ge",
+    "titulo": "Maçã não engorda e oferece benefícios antes, durante e após o treino | Ge",
+    "endereco": "https://ge.globo.com/eu-atleta/nutricao/noticia/maca-nao-engorda-e-oferece-beneficios-antes-durante-e-apos-o-treino.ghtml"
+   },
+   {
+    "fonte": "UOL",
+    "titulo": "Comer essa fruta antes de dormir pode ajudar emagrecer e mais",
+    "endereco": "https://www.uol.com.br/vivabem/noticias/redacao/2025/06/10/comer-essa-fruta-antes-de-dormir-pode-ajudar-a-emagrecer-e-muito-mais.htm"
+   },
+   {
+    "fonte": "Droga Raia",
+    "titulo": "Maçã em jejum emagrece? Saiba mais sobre a tendência - Mais Saúde",
+    "endereco": "https://www.drogaraia.com.br/blog/alimentacao/emagrecimento-saudavel/maca-em-jejum-emagrece"
+   },
+   {
+    "fonte": "Instagram",
+    "titulo": "Maçã NÃO Engorda! O Erro está no Contexto! Emagrecimento é ...",
+    "endereco": "https://www.instagram.com/reel/DUTBTcFEblM/"
+   },
+   {
+    "fonte": "Tua Saúde",
+    "titulo": "12 benefícios da maçã e como consumir (com receitas) - Tua Saúde",
+    "endereco": "https://www.tuasaude.com/beneficios-da-maca-para-a-saude/"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "Mitos e Verdades: comer maçã realmente emagrece?",
+    "endereco": "https://www.youtube.com/watch?t=247&v=RkKsYMZi8tY"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "7 ERROS ao COMER MAÇÃ - NÃO FAÇA MAIS ISSO!",
+    "endereco": "https://www.youtube.com/watch?v=SR7eASznbf8"
+   },
+   {
+    "fonte": "YouTube",
+    "titulo": "1 MAÇÃ é um BOM LANCHE? O que você PRECISA SABER!",
+    "endereco": "https://www.youtube.com/watch?v=hITTNSpsqjU"
+   }
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Maçã Engorda ou Emagrece? [DICAS e CUIDADOS]",
+   "endereco": "https://www.youtube.com/watch?v=lczLmW-Z2tI"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Maçã não engorda e oferece benefícios antes, durante e após o treino",
+   "endereco": "https://ge.globo.com/eu-atleta/nutricao/noticia/maca-nao-engorda-e-oferece-beneficios-antes-durante-e-apos-o-treino.ghtml"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Existem muitos mitos sobre a maçã. Que engorda, que é tudo igual, que não tem benefício ...",
+   "endereco": "https://www.instagram.com/p/DaYVuhXDn9g/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "12 benefícios da maçã e como consumir (com receitas)",
+   "endereco": "https://www.tuasaude.com/beneficios-da-maca-para-a-saude/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Maçã em jejum emagrece? Saiba mais sobre a tendência - Mais Saúde",
+   "endereco": "https://www.drogaraia.com.br/blog/alimentacao/emagrecimento-saudavel/maca-em-jejum-emagrece"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Mitos e Verdades: comer maçã realmente emagrece?",
+   "endereco": "https://www.youtube.com/watch?v=RkKsYMZi8tY"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Comer essa fruta antes de dormir pode ajudar a emagrecer e muito mais",
+   "endereco": "https://www.uol.com.br/vivabem/noticias/redacao/2025/06/10/comer-essa-fruta-antes-de-dormir-pode-ajudar-a-emagrecer-e-muito-mais.htm"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Maçã NÃO Engorda! O Erro está no Contexto! Emagrecimento é Estratégia, não Exclusão! Salve esse post! Seu Metabolismo agradece!",
+   "endereco": "https://www.instagram.com/reel/DUTBTcFEblM/"
+  },
+  {
+   "posicao": 9,
+   "titulo": "7 ERROS ao COMER MAÇÃ - NÃO FAÇA MAIS ISSO!",
+   "endereco": "https://www.youtube.com/watch?v=SR7eASznbf8"
+  }
+ ]
+}

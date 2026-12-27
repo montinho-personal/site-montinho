@@ -92,6 +92,9 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | M22 | Suplementos para quem usa Mounjaro: o que tem evidência (whey, creatina) e o que não tem | — | PAA de "qual melhor whey para quem toma mounjaro" (11/12/2026) | O acervo tem whey e creatina separados, sem a visão geral que a PAA pede. Sem prescrição: o que cada um faz, com fonte, e o médico e o nutricionista decidem. |
 | M-mel | Benefícios da melancia (o que tem fonte e o que é exagero) | a consultar | outras pesquisas de "melancia engorda" (26/12) | O acervo só tem `melancia-engorda` e a ficha `melancia-crua`; quem ranqueia a busca principal são páginas de benefícios (Nav Dasa, Tua Saúde, Minha Vida). Só com fonte oficial para cada benefício. |
 | M23 | Avanço andando (walking lunge): como fazer, com halteres e passada longa ou curta | a consultar | autocompletar de "farmer walk" ("farmer walking lunge"), 26/12 | Conferir antes: o acervo tem artigos de avanço e afundo; só vale se a versão andando não estiver coberta. |
+| M25 | Uva engorda? | a consultar | outras pesquisas de "maçã engorda" (27/12) | O acervo só tem `uva-passa-engorda`; a uva fresca não tem artigo. |
+| M26 | Mamão engorda? | a consultar | idem | Sem artigo; a TACO tem papaia e formosa. |
+| M27 | Pera engorda? | a consultar | idem | Sem artigo; a TACO tem pera williams e park. |
 
 ### Visão de IA de 16/12/2026 (rotina mensal)
 
