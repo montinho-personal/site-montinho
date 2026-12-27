@@ -352,7 +352,7 @@ ${NAO_SE_COMPARE("pão de queijo")}
       "Quantas calorias tem a maçã por unidade e fatia, fuji ou argentina, com casca, à noite, na dieta e comparada com banana, pera e manga.",
     category: "Nutrição",
     date: "2026-11-15",
-    updatedAt: "2026-11-19",
+    updatedAt: "2026-12-27",
     readTime: "5 min",
     author: "Montinho",
     tags: ["maca", "frutas", "calorias", "fibra", "dieta"],
@@ -403,6 +403,31 @@ ${NAO_SE_COMPARE("pão de queijo")}
           "A que você come no lugar de um lanche mais calórico e consegue manter. A maçã é uma boa candidata por ter poucas calorias e dar trabalho para comer, mas nenhuma fruta emagrece sozinha: o que decide é o total do dia. A comparação entre as frutas está em melhores frutas para emagrecer.",
       },
       {
+        question: "Pode comer 2 maçãs por dia?",
+        answer:
+          "Pode. Duas maçãs fuji médias somam perto de 167 kcal e 4 g de fibra, pela TACO. Cabem na maioria dos dias, junto com outras frutas.",
+      },
+      {
+        question: "Quantas maçãs devo comer por dia para emagrecer?",
+        answer:
+          "Não existe um número de maçãs que emagreça. O que emagrece é gastar mais do que come; a maçã ajuda quando entra no lugar de algo mais calórico.",
+      },
+      {
+        question: "Maçã engorda se comer muito?",
+        answer:
+          "Só se o total do dia passar do seu gasto. Cinco maçãs médias somam perto de 416 kcal: dá para exagerar, mas exige bastante fruta.",
+      },
+      {
+        question: "Maçã em jejum emagrece?",
+        answer:
+          "O horário não muda as calorias da maçã. Em jejum, depois do almoço ou à noite, uma unidade média tem perto de 83 kcal.",
+      },
+      {
+        question: "Banana-maçã engorda?",
+        answer:
+          "Banana-maçã é uma banana, não uma maçã. Pela TACO, tem 87 kcal em 100 g, mais que a maçã fuji (55,5) e menos que a banana prata (98).",
+      },
+      {
         question: "Quantas maçãs posso comer por dia?",
         answer:
           "Para a maioria das pessoas, uma ou duas por dia cabem bem, junto com outras frutas.",
@@ -438,6 +463,7 @@ ${NAO_SE_COMPARE("pão de queijo")}
 <thead><tr><th>Fruta (100 g, crua)</th><th>Calorias</th></tr></thead>
 <tbody>
 <tr><td>Banana prata</td><td>98 kcal</td></tr>
+<tr><td>Banana-maçã</td><td>87 kcal</td></tr>
 <tr><td>Manga Palmer</td><td>73 kcal</td></tr>
 <tr><td>Maçã argentina</td><td>62,5 kcal</td></tr>
 <tr><td><strong>Maçã fuji</strong></td><td><strong>55,5 kcal</strong></td></tr>
@@ -463,13 +489,19 @@ ${NAO_SE_COMPARE("pão de queijo")}
 <p>A que você come no lugar de um lanche mais calórico, e consegue manter na rotina. A maçã é uma boa candidata: tem poucas calorias por unidade e dá trabalho para comer, o que ajuda a não exagerar. Mas nenhuma fruta emagrece sozinha. A comparação entre as frutas, com calorias e fibra de cada uma, está em <a href="/blog/melhores-frutas-para-emagrecer">melhores frutas para emagrecer</a>.</p>
 
 <h2>Quantas maçãs comer por dia?</h2>
-<p>Para a maioria das pessoas, <strong>uma ou duas por dia</strong> cabem bem, junto com outras frutas. Para saber quantas calorias cabem no seu dia, use a <a href="/ferramentas/calculadora-deficit-calorico">Calculadora de Déficit Calórico</a>.</p>
+<p>Para a maioria das pessoas, <strong>uma ou duas por dia</strong> cabem bem, junto com outras frutas. Duas maçãs fuji médias somam perto de <strong>167 kcal</strong> e 4 g de fibra. Não existe um número de maçãs que emagreça: ela ajuda quando entra no lugar de algo mais calórico. E engorda se comer muito? Só se o total do dia passar do seu gasto; cinco maçãs médias somam perto de 416 kcal. Para saber quantas calorias cabem no seu dia, use a <a href="/ferramentas/calculadora-deficit-calorico">Calculadora de Déficit Calórico</a>.</p>
+
+<h2>Maçã em jejum emagrece?</h2>
+<p>O horário não muda as calorias. Em jejum, depois do almoço ou à noite, uma maçã média tem perto de 83 kcal. O que conta é o total do dia.</p>
+
+<h2>Banana-maçã engorda?</h2>
+<p>Apesar do nome, banana-maçã é uma banana. Pela TACO, tem <strong>87 kcal em 100 g</strong>: mais que a maçã fuji (55,5) e menos que a banana prata (98). Veja <a href="/blog/banana-engorda">banana engorda?</a>.</p>
 
 ${NAO_SE_COMPARE("maçã")}
 
 <h2>Fontes</h2>
 <ul>
-<li>${TACO}: maçã fuji e argentina com casca, banana prata, manga Palmer, pera williams, laranja-pera, melancia</li>
+<li>${TACO}: maçã fuji e argentina com casca, banana-maçã, banana prata, manga Palmer, pera williams, laranja-pera, melancia</li>
 <li>${IBGE} (unidade, fatia e porção de maçã)</li>
 </ul>
 

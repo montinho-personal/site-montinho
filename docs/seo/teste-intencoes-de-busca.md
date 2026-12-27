@@ -3167,3 +3167,38 @@ Pesquisa no SerpApi (celular, São Paulo): "ponte de glúteo", "farmer walk" e "
 
 **Ficou de fora:** vale artigo (a conferir no acervo): avanço andando (M23). Não cabe: ponte em pé, Cbum.
 
+## 27/12/2026 — revisão de `maca-engorda` (fila vazia; escolhido pelo Search Console)
+
+**Por que este:** 28 dias até 25/12: 7.814 impressões, 8 cliques, CTR 0,10%, posição 10,3. Já tinha sido revisado em 19/11 (título trocado em 20/11), mas sem evidência salva; agora está em `docs/seo/serp/maca-engorda-2026-12-27.json` (celular, São Paulo).
+
+**Formato:** texto e vídeo misturados: 4 vídeos do YouTube e 2 posts do Instagram entre os 9 primeiros; texto de ge, Tua Saúde, Droga Raia e UOL. O site não aparece entre os 9.
+
+**Autocompletar:**
+- ✅ engorda ou emagrece, à noite, sim ou não, na dieta, mito ou verdade, ou ajuda a emagrecer: já cobertos.
+- ✅ "engorda muito" e "se comer muito": FAQ nova e frase na seção de quantidade.
+- ❌ engorda cachorro, engorda trinca-ferro: animal; não cabe. ❌ "engorda na geladeira": sem sentido para a página.
+
+**As pessoas também perguntam:**
+- ✅ "Pode comer 2 maçãs por dia?": FAQ nova (167 kcal, pela TACO).
+- ✅ "Quantas maçãs devo comer por dia para emagrecer?": FAQ nova.
+- ✅ "Quem está de dieta pode comer maçã?" e "É bom comer maçã à noite?": já cobertos.
+
+**Outras pessoas pesquisaram:**
+- ✅ à noite, maçã emagrece, quantas maçãs por dia, banana engorda (link): já cobertos.
+- ✅ "Banana maçã engorda": H2, FAQ e linha na tabela (87 kcal em 100 g, TACO).
+- ❌ laranja, pera, uva e mamão engorda: outros alimentos; laranja já estava na pauta (4b), os outros entraram. ❌ benefícios e malefícios da maçã: outro assunto.
+
+**Visão de IA:**
+- Abre com "Não, a maçã não engorda por si só" e o excesso calórico do dia; cita 96 kcal em 150 g com casca e 56 a 63 kcal por 100 g.
+- Lista o que atrapalha (quantidade, suco e doce, tirar a casca) e como encaixar.
+- Cita YouTube, ge, UOL, Droga Raia, Instagram e Tua Saúde; não cita o site.
+- "Maçã em jejum" aparece entre os que ranqueiam (Droga Raia): entrou como H2 e FAQ, sem número novo.
+
+**O que mudou no texto** (`updatedAt` 27/12): H2 "Maçã em jejum emagrece?" e "Banana-maçã engorda?"; banana-maçã na tabela de frutas; 5 FAQs novas; a seção de quantidade ganhou as contas de 2 e de 5 maçãs. Só TACO e IBGE, que o artigo já citava.
+
+**Ficou de fora:** valem artigo: uva, mamão e pera engorda (M25 a M27 na pauta; laranja já era a 4b). Não cabe: animais, geladeira.
+
+**Viram seção (2 por dia):** nenhum aplicado; os 5 itens que sobram seguem sem fonte acessível daqui.
+
+**Título e descrição:** sem proposta nova (o título foi trocado em 20/11 com base nas mesmas buscas).
+
