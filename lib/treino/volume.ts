@@ -504,6 +504,8 @@ export const ARTIGOS_COM_CALCULADORA_VOLUME: string[] = [
  * leitores sem furar a regra.
  */
 export const ARTIGOS_COM_LINK_VOLUME: string[] = [
+  /* 27/12/2026: dividir em duas sessões não muda o total; a conta que sobra é quantas séries cada músculo soma na semana. */
+  "treinar-duas-vezes-por-dia",
   /* "CrossFit dá massa muscular?": a conta que sobra é quantas séries cada músculo recebe na semana do box. */
   "crossfit-da-massa-muscular",
   /* 68 links internos: o erro de volume mal distribuído é um dos sete. */
