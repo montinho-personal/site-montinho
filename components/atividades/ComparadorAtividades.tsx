@@ -20,6 +20,7 @@ import {
   minutosValidos,
   parseNumero,
   pesoValido,
+  posicaoDe,
 } from "@/lib/atividades";
 
 /**
@@ -40,7 +41,7 @@ const chip = (ativo: boolean) =>
   }`;
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
-const dec = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+const dec = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 
 export default function ComparadorAtividades({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -50,7 +51,9 @@ export default function ComparadorAtividades({ placement }: { placement: string 
 
   const peso = parseNumero(pesoTexto);
   const pesoOk = pesoValido(peso);
-  const minutos = parseNumero(minutosTexto);
+  /* Inteiro antes da conta: "7,5" mostrava "8 minutos" com o gasto de 7,5. */
+  const minutosLidos = parseNumero(minutosTexto);
+  const minutos = minutosLidos === null ? null : Math.round(minutosLidos);
   const minutosOk = minutosValidos(minutos);
   const linhas = pesoOk && minutosOk ? comparaAtividades(minutos, peso) : null;
 
@@ -96,11 +99,11 @@ export default function ComparadorAtividades({ placement }: { placement: string 
           <label htmlFor={idc("peso")} className="block text-gray-300 text-sm font-medium mb-2">Quanto você pesa?</label>
           <div className="flex items-center gap-3">
             <input id={idc("peso")} type="text" inputMode="decimal" autoComplete="off" placeholder="70" value={pesoTexto}
-              onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("peso-ajuda")} />
+              onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-invalid={pesoTexto.trim() !== "" && !pesoOk} aria-describedby={idc("peso-ajuda")} />
             <span className="text-gray-300 text-lg">kg</span>
           </div>
-          <p id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-            {pesoTexto.trim() !== "" && !pesoOk ? `Confira o peso informado (entre ${PESO_MIN} e ${PESO_MAX} kg).` : ""}
+          <p role="status" id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
+            {pesoTexto.trim() !== "" && !pesoOk ? `Digite só o número, entre ${PESO_MIN} e ${PESO_MAX} kg.` : ""}
           </p>
         </div>
         <div>
@@ -115,11 +118,11 @@ export default function ComparadorAtividades({ placement }: { placement: string 
           </div>
           <div className="flex items-center gap-3">
             <input id={idc("min")} type="text" inputMode="numeric" autoComplete="off" placeholder="60" value={minutosTexto}
-              onChange={(e) => setMinutosTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("min-ajuda")} />
+              onChange={(e) => setMinutosTexto(e.target.value)} className={`w-32 ${campo}`} aria-invalid={minutosTexto.trim() !== "" && !minutosOk} aria-describedby={idc("min-ajuda")} />
             <span className="text-gray-300 text-lg">minutos</span>
           </div>
-          <p id={idc("min-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-            {minutosTexto.trim() !== "" && !minutosOk ? `Use um valor entre ${MINUTOS_MIN} e ${MINUTOS_MAX} minutos.` : ""}
+          <p role="status" id={idc("min-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
+            {minutosTexto.trim() !== "" && !minutosOk ? `Digite só o número, entre ${MINUTOS_MIN} e ${MINUTOS_MAX} minutos.` : ""}
           </p>
         </div>
       </div>
@@ -144,12 +147,12 @@ export default function ComparadorAtividades({ placement }: { placement: string 
                 <tbody>
                   {linhas.map((l, i) => (
                     <tr key={l.id} className="border-b border-white/10">
-                      <td className="py-2.5 pr-3 text-gray-500 tabular-nums">{i + 1}</td>
-                      <td className="py-2.5 pr-3">
-                        <Link href={l.href} onClick={() => trackEvent("activity_tool_click", { placement, activity: l.id })} className={`text-white font-medium ${ln}`}>
-                          {l.nome}
+                      <td className="py-2.5 pr-3 text-gray-500 tabular-nums">{posicaoDe(linhas, i)}º</td>
+                      <td className="pr-3">
+                        <Link href={l.href} onClick={() => trackEvent("activity_tool_click", { placement, activity: l.id })} className="flex min-h-[48px] flex-col justify-center py-1.5">
+                          <span className={`text-white font-medium ${ln}`}>{l.nome}</span>
+                          <span className="block text-gray-400 text-xs">{l.ritmo}</span>
                         </Link>
-                        <span className="block text-gray-500 text-xs">{l.ritmo}</span>
                       </td>
                       <td className="py-2.5 pr-3 tabular-nums text-gray-400">{metF(l.met)}</td>
                       <td className="py-2.5 tabular-nums text-white font-semibold whitespace-nowrap">≈ {kc(l.kcal)} kcal</td>

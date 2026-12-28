@@ -42,7 +42,7 @@ import { metCorrida } from "./corrida";
 import { RITMOS as RITMOS_CAMINHADA } from "./caminhada";
 import { FAIXAS_RUA } from "./bicicleta";
 import { ESFORCOS as ESFORCOS_ELIPTICO } from "./eliptico";
-import { MET_AULA as MET_AULA_SPINNING } from "./spinning";
+import { FONTE_COMPENDIO_SPINNING, MET_AULA as MET_AULA_SPINNING } from "./spinning";
 import { JOGOS } from "./futebol";
 import { AULAS as AULAS_BOXE } from "./boxe";
 import { MET_ALTO as MET_ZUMBA_SALTO } from "./zumba";
@@ -62,10 +62,25 @@ export const FONTE_COMPENDIO_ATIVIDADES: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2024)",
   url: "https://pacompendium.com/adult-compendium/",
   resumo:
-    "reúne o custo energético medido de centenas de atividades em METs, por esporte e por faixa de esforço. É a fonte dos valores de cada calculadora que este comparador reúne.",
+    "reúne o custo energético medido de centenas de atividades em METs, por esporte e por faixa de esforço. É a fonte da maior parte dos valores deste comparador.",
 };
 
-export const FONTES_ATIVIDADES: Fonte[] = [FONTE_COMPENDIO_ATIVIDADES, FONTE_ACSM, FONTE_HALL];
+export const FONTE_COMPENDIO_2011: Fonte = {
+  rotulo: FONTE_COMPENDIO_SPINNING.rotulo,
+  rotuloCurto: "Compêndio de Atividades Físicas (2011)",
+  url: FONTE_COMPENDIO_SPINNING.url,
+  resumo: "é a edição anterior, de onde vêm os valores de spinning, CrossFit e zumba.",
+};
+
+/**
+ * As linhas em que o MET usado NÃO é o da edição de 2024 (conferido em
+ * pacompendium.com em 28/12/2026). Trocar o valor é decisão do Montinho;
+ * dizer de onde ele vem, não.
+ */
+export const NOTA_EDICOES =
+  "Spinning, CrossFit e zumba usam os valores da edição de 2011. A de 2024 traz 9,0 METs para a aula de spinning, 7,5 para o circuito vigoroso (o Compêndio não tem CrossFit) e 6,5 para a aula de zumba. O polichinelo em ritmo moderado também não está na tabela: 5,5 é o ponto médio entre a calistenia leve (3,5) e a vigorosa (7,5). E o forró usa o valor da dança de salão rápida.";
+
+export const FONTES_ATIVIDADES: Fonte[] = [FONTE_COMPENDIO_ATIVIDADES, FONTE_COMPENDIO_2011, FONTE_ACSM, FONTE_HALL];
 
 /* ───────────────────────── As atividades comparadas ───────────────────────── */
 
@@ -136,6 +151,13 @@ export function comparaAtividades(minutos: number, pesoKg: number): LinhaCompara
   }).sort((x, y) => y.kcal - x.kcal);
 }
 
+/** A posição de cada linha; gastos iguais na tela dividem a mesma posição. */
+export const posicaoDe = (linhas: readonly { kcal: number }[], i: number) =>
+  linhas.filter((l) => arredondaKcal(l.kcal) > arredondaKcal(linhas[i].kcal)).length + 1;
+
+/** O mesmo, descontando o que a pessoa gastaria parada (1 MET). */
+export const minutosLiquidosParaUmQuilo = (met: number, pesoKg: number) => KCAL_POR_KG_GORDURA / kcalPorMinuto(met - 1, pesoKg);
+
 /** Quanto tempo de cada atividade para gastar 7.700 kcal, o de um quilo de gordura. */
 export const minutosParaUmQuilo = (met: number, pesoKg: number) => KCAL_POR_KG_GORDURA / kcalPorMinuto(met, pesoKg);
 
@@ -145,7 +167,7 @@ export const NOTA_ESTIMATIVA =
   "É uma estimativa. Duas pessoas do mesmo peso gastam diferente na mesma aula — muda com condicionamento, técnica e o quanto cada uma se entrega.";
 
 export const NOTA_BRUTO =
-  "O número é bruto: inclui o que você gastaria parado nesse tempo. O que a atividade acrescenta ao seu dia é um pouco menor.";
+  "O número é bruto: inclui o que você gastaria parado nesse tempo. O que a atividade acrescenta ao seu dia é menor: perto de um quarto a menos na caminhada e de um décimo a menos na corda.";
 
 export const NOTA_SEGURANCA =
   "Se você tem dor articular, alguma lesão ou condição cardiovascular, comece com menos tempo e converse com quem acompanha você.";

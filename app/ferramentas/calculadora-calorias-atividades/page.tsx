@@ -11,11 +11,13 @@ import {
   FONTE_COMPENDIO_ATIVIDADES,
   FONTE_HALL,
   KCAL_POR_KG_GORDURA,
+  NOTA_EDICOES,
   NOTA_SEM_PERDA_LOCALIZADA,
   PESO_PADRAO,
   arredondaKcal,
   comparaAtividades,
   formataTempo,
+  minutosLiquidosParaUmQuilo,
   minutosParaUmQuilo,
 } from "@/lib/atividades";
 
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
 const appSchema = aplicativoSchema({
   nome: "Comparador de Calorias por Atividade",
   descricao:
-    "Compara o gasto calórico estimado de quinze atividades físicas no mesmo tempo, a partir do peso corporal, com os METs do Compêndio de Atividades Físicas, e aponta a calculadora própria de cada uma.",
+    "Compara o gasto calórico estimado de quinze atividades físicas no mesmo tempo, a partir do peso corporal, com METs do Compêndio de Atividades Físicas (edições de 2011 e 2024) e a equação da ACSM para a corrida, e aponta a calculadora própria de cada uma.",
   caminho: CAMINHO,
   categoria: "HealthApplication",
 });
@@ -78,7 +80,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Esse número inclui o que eu gastaria parado?",
-    answer: `Inclui — é gasto bruto, como em qualquer tabela de METs. Em 60 minutos, ${PESO_PADRAO} kg gastam cerca de ${kc(CMP[0].kcal - CMP[0].kcalLiquida)} kcal só de existir; o que a atividade acrescenta ao dia é o gasto menos isso. A calculadora de cada atividade mostra os dois.`,
+    answer: `Inclui — é gasto bruto, como em qualquer tabela de METs. Em 60 minutos, ${PESO_PADRAO} kg gastam cerca de ${kc(CMP[0].kcal - CMP[0].kcalLiquida)} kcal só de existir; o que a atividade acrescenta ao dia é o gasto menos isso. Quase todas as calculadoras próprias mostram os dois.`,
   },
   {
     question: "Por que cada atividade tem uma calculadora própria?",
@@ -87,11 +89,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto tempo de atividade para perder 1 kg?",
-    answer: `Um quilo de gordura guarda cerca de ${KCAL_POR_KG_GORDURA.toLocaleString("pt-BR")} kcal. Para ${PESO_PADRAO} kg, seriam uns ${formataTempo(minutosParaUmQuilo(PRIMEIRA.met, PESO_PADRAO))} de ${PRIMEIRA.nome.toLowerCase()} ou ${formataTempo(minutosParaUmQuilo(ULTIMA.met, PESO_PADRAO))} de ${ULTIMA.nome.toLowerCase()} — em tese. O corpo não responde de forma linear, e é por isso que o déficit da semana, e não uma atividade, decide.`,
+    answer: `Um quilo de gordura guarda cerca de ${KCAL_POR_KG_GORDURA.toLocaleString("pt-BR")} kcal. Para ${PESO_PADRAO} kg, seriam uns ${formataTempo(minutosParaUmQuilo(PRIMEIRA.met, PESO_PADRAO))} de ${PRIMEIRA.nome.toLowerCase()} ou ${formataTempo(minutosParaUmQuilo(ULTIMA.met, PESO_PADRAO))} de ${ULTIMA.nome.toLowerCase()} — em tese. Descontando o que você gastaria parado, sobem para ${formataTempo(minutosLiquidosParaUmQuilo(PRIMEIRA.met, PESO_PADRAO))} e ${formataTempo(minutosLiquidosParaUmQuilo(ULTIMA.met, PESO_PADRAO))}. O corpo não responde de forma linear, e é por isso que o déficit da semana, e não uma atividade, decide.`,
   },
   {
     question: "Como calcular o gasto calórico por atividade?",
-    answer: `Pela fórmula do MET: kcal por minuto = MET × 3,5 × peso em kg ÷ 200. O MET de cada atividade vem do Compêndio de Atividades Físicas. Para ${PESO_PADRAO} kg numa atividade de 8 METs: 8 × 3,5 × ${PESO_PADRAO} ÷ 200 ≈ ${(8 * 3.5 * PESO_PADRAO / 200).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} kcal por minuto, cerca de ${kc(8 * 3.5 * PESO_PADRAO / 200 * 60)} kcal por hora. O comparador desta página faz a conta para 15 atividades de uma vez.`,
+    answer: `Pela fórmula do MET: kcal por minuto = MET × 3,5 × peso em kg ÷ 200. O MET vem do Compêndio de Atividades Físicas, e o da corrida, da equação da ACSM. Para ${PESO_PADRAO} kg numa atividade de 8 METs: 8 × 3,5 × ${PESO_PADRAO} ÷ 200 ≈ ${(8 * 3.5 * PESO_PADRAO / 200).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} kcal por minuto, cerca de ${kc(8 * 3.5 * PESO_PADRAO / 200 * 60)} kcal por hora. O comparador desta página faz a conta para 15 atividades de uma vez.`,
   },
   {
     question: "Quantas calorias queima 20 minutos de exercício?",
@@ -99,7 +101,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Musculação queima quantas calorias?",
-    answer: "Por hora, menos que a maior parte das atividades desta tabela, porque metade do treino é pausa entre séries. O valor da musculação para quem quer emagrecer está em outro lugar: ela preserva o músculo enquanto a balança desce, e é isso que define como o corpo fica no fim.",
+    answer: "Por hora, menos que a maior parte das atividades desta tabela, porque boa parte do treino é pausa entre séries. O valor da musculação para quem quer emagrecer está em outro lugar: ela preserva o músculo enquanto a balança desce, e é isso que define como o corpo fica no fim.",
   },
   {
     question: "É muito gastar 2 mil calorias por dia?",
@@ -202,7 +204,8 @@ export default function ComparadorAtividadesPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               Um quilo de gordura guarda cerca de {KCAL_POR_KG_GORDURA.toLocaleString("pt-BR")} kcal. Para {PESO_PADRAO} kg, isso daria algo como{" "}
               <strong className="text-white">{formataTempo(minutosParaUmQuilo(PRIMEIRA.met, PESO_PADRAO))}</strong> de {PRIMEIRA.nome.toLowerCase()} ou{" "}
-              <strong className="text-white">{formataTempo(minutosParaUmQuilo(ULTIMA.met, PESO_PADRAO))}</strong> de {ULTIMA.nome.toLowerCase()}.
+              <strong className="text-white">{formataTempo(minutosParaUmQuilo(ULTIMA.met, PESO_PADRAO))}</strong> de {ULTIMA.nome.toLowerCase()}. Esse é o gasto bruto: descontando o que você gastaria parado, sobem para{" "}
+              {formataTempo(minutosLiquidosParaUmQuilo(PRIMEIRA.met, PESO_PADRAO))} e {formataTempo(minutosLiquidosParaUmQuilo(ULTIMA.met, PESO_PADRAO))}.
             </p>
             <div className="border-l-2 pl-4 mb-4" style={{ borderColor: "#BA9E50" }}>
               <p className="text-gray-300 leading-relaxed">
@@ -222,11 +225,13 @@ export default function ComparadorAtividadesPage() {
               <p>kcal/min = MET × 3,5 × peso (kg) ÷ 200</p>
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Os METs vêm do {FONTE_COMPENDIO_ATIVIDADES.rotuloCurto}, que {FONTE_COMPENDIO_ATIVIDADES.resumo} Nenhum valor mora nesta página:
+              A maior parte dos METs vem do {FONTE_COMPENDIO_ATIVIDADES.rotuloCurto}, que {FONTE_COMPENDIO_ATIVIDADES.resumo} Nenhum valor mora nesta página:
               cada linha importa o MET da calculadora própria da atividade, no ritmo que a representa, para que o comparador nunca discorde da
-              ferramenta que ele aponta. A corrida usa a equação da ACSM a {10} km/h. Os números são{" "}
+              ferramenta que ele aponta. A corrida usa a equação da ACSM a 10 km/h, que dá 10,5 METs; pela tabela de 2024 seriam 9,3, e ela ficaria
+              empatada com a escada, atrás do jiu-jitsu. Os números são{" "}
               <strong className="text-white">brutos</strong>: incluem o que você gastaria parado.
             </p>
+            <p className="text-gray-300 leading-relaxed mb-4">{NOTA_EDICOES}</p>
             <p className="text-gray-400 text-sm leading-relaxed">
               Revisado em 24 de setembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal trainer em Alphaville.
               Estimativas de gasto energético, não orientação médica.

@@ -366,14 +366,14 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     },
     nenhuma: {
       interpretacao:
-        "Sem treino de força e sem proteína suficiente, você está na faixa mais alta de perda de massa magra que a literatura descreve — e é também a situação em que mais dá para melhorar.",
+        "Sem treino de força regular e com pouca proteína, você está na faixa mais alta de perda de massa magra desta conta — e é também a situação em que mais dá para melhorar.",
       pergunta: "Quer que eu monte o treino de força que protege essa massa?",
-      pedido: "Estou emagrecendo com medicação, sem treino de força, e queria proteger minha massa muscular.",
+      pedido: "Estou emagrecendo com medicação, sem treino de força regular, e queria proteger minha massa muscular.",
     },
     parcial: {
       interpretacao:
-        "Você já tem metade da proteção no lugar. A outra metade é o que separa a sua faixa atual da mais baixa possível.",
-      pergunta: "Quer que eu te ajude a fechar a outra metade?",
+        "Você já tem parte da proteção no lugar. O que falta é o que separa a sua faixa atual da mais baixa possível.",
+      pergunta: "Quer que eu te ajude a completar o que falta?",
       pedido: "Estou emagrecendo com medicação e queria ajuda para completar a proteção da massa muscular.",
     },
     completa: {
