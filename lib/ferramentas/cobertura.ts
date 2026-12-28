@@ -41,6 +41,7 @@ export const DATA_DA_REGRA = "2026-08-29";
  * artigo cabe numa ferramenta.
  */
 export const ARTIGOS_SEM_FERRAMENTA: Record<string, string> = {
+  "sao-silvestre-2026-horario-onde-assistir": "Horário, transmissão e premiação da prova: o leitor quer um fato, não uma conta. O registro do Previsor está no teto de oito, então o texto leva um link para ele.",
   "cansaco-depois-do-treino": "Triagem de cansaço pós-treino: o leitor sai sabendo o que é normal, o que ajustar e quando procurar um médico, sem número a calcular.",
   "treinar-de-ressaca": "Decisão de treinar ou descansar no dia seguinte à bebida: o leitor sai com um critério por sintoma, não com um número a calcular.",
   "metas-de-treino-para-2027": "Guia de como escrever a meta de treino do ano: frequência, plano mínimo e o que acompanhar; os prazos de resultado já são linkados para os simuladores.",
