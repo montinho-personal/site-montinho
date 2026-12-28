@@ -13,7 +13,7 @@ import type { BlogPost } from "./blog";
  * Não canibaliza "primeira-sao-silvestre-dicas" (que fala da véspera numa
  * linha) nem "alimentacao-para-hyrox": este é só a comida e a água da prova
  * de 15 km, com o horário de largada de 2026 (pelotão geral a partir das
- * 8h08, pelo regulamento, já citado em lib/sao-silvestre-2026.ts).
+ * 6h15 às 7h25, antecipada em 28/12 por causa do calor; ver lib/sao-silvestre-2026.ts).
  *
  * Números das mesmas diretrizes do artigo de Hyrox: carboidrato de 1 a 4 g/kg
  * de 1 a 4 h antes, 30 a 60 g/h em esforço de 1 a 2,5 h, carb loading só
@@ -45,11 +45,12 @@ export const ALIMENTACAO_SAO_SILVESTRE_POSTS: BlogPost[] = [
     title: "O Que Comer Antes da São Silvestre: Véspera, Café e Prova",
     metaTitle: "O Que Comer Antes da São Silvestre: Véspera e Café da Manhã",
     metaDescription:
-      "O que jantar na véspera da São Silvestre, que horas tomar café com a largada às 8h08, quanta água e carboidrato pelo seu peso e se vale levar gel.",
+      "O que jantar na véspera da São Silvestre, que horas tomar café com a largada antecipada para 6h15, quanta água e carboidrato pelo seu peso e se vale levar gel.",
     excerpt:
-      "Jantar da véspera, café da manhã com a largada às 8h08, quanta água e carboidrato pelo seu peso, gel, cafeína e o que comer depois dos 15 km.",
+      "Jantar da véspera, café da manhã com a largada antecipada, quanta água e carboidrato pelo seu peso, gel, cafeína e o que comer depois dos 15 km.",
     category: "Nutrição",
     date: "2026-10-29",
+    updatedAt: "2026-12-28",
     readTime: "6 min",
     author: "Montinho",
     tags: ["São Silvestre", "São Silvestre 2026", "o que comer antes da corrida", "alimentação corrida", "corrida de rua"],
@@ -57,7 +58,7 @@ export const ALIMENTACAO_SAO_SILVESTRE_POSTS: BlogPost[] = [
       {
         question: "O que comer antes da São Silvestre?",
         answer:
-          "Um café da manhã com carboidrato de fácil digestão de 2 a 4 horas antes da largada: pão com mel ou geleia, tapioca, banana, aveia. Com o pelotão geral largando a partir das 8h08, isso dá café entre 4h30 e 6h. Pouca fibra, pouca gordura e nada que você nunca comeu antes de correr.",
+          "Um café da manhã com carboidrato de fácil digestão de 2 a 4 horas antes da largada: pão com mel ou geleia, tapioca, banana, aveia. Com o pelotão geral largando das 6h15 às 7h25, isso dá café entre 3h30 e 5h, conforme o seu pelotão. Se não der, coma menos e mais perto da largada. Pouca fibra, pouca gordura e nada que você nunca comeu antes de correr.",
       },
       {
         question: "Qual o melhor alimento antes da corrida?",
@@ -105,7 +106,7 @@ export const ALIMENTACAO_SAO_SILVESTRE_POSTS: BlogPost[] = [
           "Nas primeiras horas, uma refeição com carboidrato e proteína, como arroz, batata ou pão com frango, carne, ovos ou iogurte, e água até a urina voltar à cor clara. Depois é Réveillon: aproveite.",
       },
     ],
-    content: `<p><strong>O que comer antes da São Silvestre?</strong> Um jantar normal na véspera, com carboidrato e sem exagero, e um café da manhã leve de 2 a 4 horas antes da largada. Em 2026, o pelotão geral larga a partir das <strong>8h08</strong>, então o café fica entre 4h30 e 6h. A regra que vale mais do que qualquer quantidade: no dia 31 você come o que já testou nos treinos.</p>
+    content: `<p><strong>O que comer antes da São Silvestre?</strong> Um jantar normal na véspera, com carboidrato e sem exagero, e um café da manhã leve de 2 a 4 horas antes da largada. Em 2026, as largadas foram <a href="/blog/sao-silvestre-2026-horario-onde-assistir">antecipadas por causa do calor</a>: o pelotão geral sai das <strong>6h15 às 7h25</strong>, então o café fica entre 3h30 e 5h, conforme o seu pelotão. A regra que vale mais do que qualquer quantidade: no dia 31 você come o que já testou nos treinos.</p>
 
 <h2>Resposta direta</h2>
 <ul>
@@ -116,8 +117,14 @@ export const ALIMENTACAO_SAO_SILVESTRE_POSTS: BlogPost[] = [
 <li><strong>Nada novo:</strong> comida, gel, café e suplemento do dia 31 são os mesmos dos treinos longos.</li>
 </ul>
 
-<h2>Que horas tomar café com a largada às 8h08</h2>
-<p>Pelo regulamento de 2026, o pelotão geral larga a partir das 8h08, em ondas pelo pace informado na inscrição, e a orientação é chegar pelo menos 45 minutos antes. Contando o deslocamento até a Paulista, o café da manhã de 2 a 4 horas antes cai entre <strong>4h30 e 6h</strong>. Quem não consegue comer tão cedo pode fazer uma refeição menor, mais perto da saída de casa, e completar com uma banana.</p>
+<h2>Que horas tomar café com a largada antecipada</h2>
+<p>A organização antecipou as largadas em 28 de dezembro, por causa do calor. A orientação é chegar pelo menos 45 minutos antes. O café 2 horas antes da largada fica assim:</p>
+<table><thead><tr><th>Pelotão</th><th>Largada</th><th>Café até</th></tr></thead><tbody>
+<tr><td>Azul (par e ímpar)</td><td>6h15 e 6h25</td><td>cerca de 4h15</td></tr>
+<tr><td>Verde (par e ímpar)</td><td>6h40 e 6h50</td><td>cerca de 4h40</td></tr>
+<tr><td>Vermelho (par e ímpar)</td><td>7h10 e 7h25</td><td>cerca de 5h10</td></tr>
+</tbody></table>
+<p>Não consegue comer tão cedo? Faça uma refeição menor, cerca de 1 hora antes da largada, com algo que você já testou, como uma banana ou pão com mel. Nesse caso, capriche no jantar da véspera e durma mais cedo.</p>
 <p>Treine esse horário: faça pelo menos dois treinos longos acordando cedo e comendo o mesmo café que vai comer no dia 31. É o jeito mais simples de descobrir o que o seu estômago aceita.</p>
 
 <h2>O que comer no café da manhã da prova</h2>
