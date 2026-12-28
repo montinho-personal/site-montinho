@@ -27,6 +27,10 @@ import type { BlogPost } from "./blog";
  *   soja 884 (10 g: 88); sardinha em conserva em óleo 285 (50 g: 143); acém
  *   moído cozido 212 (100 g: 212); ovo cozido 146, unidade de 45 g pela POF
  *   (66 kcal).
+ * - Sopa (28/12/2026, exemplo nosso de panela para 4 pratos, pesos crus):
+ *   macarrão 80 g (297), peito de frango 200 g (238), batata 200 g (129),
+ *   cenoura 100 g (34), óleo 10 g (88) = 786 kcal e 56 g de proteína; por
+ *   prato, 197 kcal e 14 g. Com 160 g de macarrão: 1.083, 271 por prato.
  * - 1 kg de gordura ≈ 7.700 kcal (KCAL_POR_KG_GORDURA do site).
  *
  * Ferramenta: cartão de link da Calculadora de Déficit (ARTIGOS_COM_LINK_DEFICIT)
@@ -50,6 +54,7 @@ export const MACARRAO_ENGORDA_POSTS: BlogPost[] = [
       "Quantas calorias tem o macarrão, se engorda mais que arroz, à noite, quantos quilos um prato engorda, o peso de cada molho e acompanhamento e como montar um prato que cabe no dia.",
     category: "Nutrição",
     date: "2026-11-16",
+    updatedAt: "2026-12-28",
     readTime: "7 min",
     author: "Montinho",
     tags: ["macarrao", "calorias", "carboidrato", "arroz", "dieta"],
@@ -88,6 +93,11 @@ export const MACARRAO_ENGORDA_POSTS: BlogPost[] = [
         question: "Miojo engorda mais que macarrão comum?",
         answer:
           "Por grama, sim. O macarrão instantâneo seco tem 436 kcal e 17,2 g de gordura em 100 g, contra 371 kcal e 1,3 g do macarrão comum cru, porque é pré-frito. Também tem muito sódio: 1.516 mg em 100 g, sem contar o tempero do sachê.",
+      },
+      {
+        question: "Sopa de macarrão engorda?",
+        answer:
+          "Em geral é mais leve que o prato de macarrão, porque leva muita água e legume. Uma panela para 4 pratos com 80 g de macarrão, 200 g de frango, batata, cenoura e 10 g de óleo dá cerca de 197 kcal por prato, pela TACO. Com o dobro de macarrão, perto de 271 kcal.",
       },
       {
         question: "Macarrão com sardinha engorda?",
@@ -152,6 +162,22 @@ export const MACARRAO_ENGORDA_POSTS: BlogPost[] = [
 <h2>Miojo engorda mais?</h2>
 <p>Por grama, sim. O macarrão instantâneo é pré-frito: seco, tem <strong>436 kcal e 17,2 g de gordura</strong> em 100 g, contra 371 kcal e 1,3 g do macarrão comum cru. E tem muito sódio: 1.516 mg em 100 g, sem contar o tempero do sachê. Dá para comer de vez em quando; como base da semana, o macarrão comum sai na frente.</p>
 
+<h2>Sopa de macarrão engorda?</h2>
+<p>Costuma ser mais leve que o prato de macarrão, porque boa parte da tigela é água e legume. A conta depende da receita. Uma panela para 4 pratos, com pesos crus (exemplo nosso):</p>
+<table>
+<thead><tr><th>Ingrediente cru</th><th>Calorias</th></tr></thead>
+<tbody>
+<tr><td>80 g de macarrão</td><td>cerca de 297 kcal</td></tr>
+<tr><td>200 g de peito de frango sem pele</td><td>cerca de 238 kcal</td></tr>
+<tr><td>200 g de batata</td><td>cerca de 129 kcal</td></tr>
+<tr><td>100 g de cenoura</td><td>cerca de 34 kcal</td></tr>
+<tr><td>10 g de óleo</td><td>cerca de 88 kcal</td></tr>
+<tr><td><strong>Panela inteira</strong></td><td><strong>cerca de 786 kcal</strong></td></tr>
+<tr><td><strong>1 dos 4 pratos</strong></td><td><strong>cerca de 197 kcal e 14 g de proteína</strong></td></tr>
+</tbody>
+</table>
+<p>Com o dobro de macarrão, o prato vai para perto de 271 kcal. O que pesa na sopa é o mesmo do prato seco: muita massa, óleo no refogado, queijo e creme por cima. Se a ideia é viver de sopa por uma semana, veja antes <a href="/blog/sopa-emagrece">dieta da sopa emagrece?</a>.</p>
+
 <h2>Macarrão integral ou de arroz?</h2>
 <p>A TACO não traz nenhum dos dois, então a resposta está no rótulo de cada pacote, pelo peso cru. Compare com os 371 kcal em 100 g do macarrão comum e olhe também a fibra. O de arroz serve para quem não come glúten; ser de arroz não o torna mais leve por si só.</p>
 
@@ -170,7 +196,7 @@ export const MACARRAO_ENGORDA_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li>${TACO}: macarrão de trigo cru, macarrão de trigo cru com ovos, macarrão instantâneo, macarrão com molho à bolonhesa, arroz tipo 1 cru, molho de tomate industrializado, queijo parmesão, creme de leite, óleo de soja, sardinha em conserva em óleo, acém moído cozido, ovo cozido</li>
+<li>${TACO}: macarrão de trigo cru, macarrão de trigo cru com ovos, macarrão instantâneo, macarrão com molho à bolonhesa, arroz tipo 1 cru, molho de tomate industrializado, queijo parmesão, creme de leite, óleo de soja, sardinha em conserva em óleo, acém moído cozido, ovo cozido, peito de frango sem pele cru, batata-inglesa crua, cenoura crua</li>
 <li>${IBGE} (unidade de ovo)</li>
 </ul>
 
