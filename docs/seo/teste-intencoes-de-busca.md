@@ -3224,3 +3224,15 @@ Pesquisa no SerpApi (celular, São Paulo). Evidência em `docs/seo/serp/duas-vez
 **Ferramenta:** Calculadora de Volume (link) no primeiro; o segundo está em `ARTIGOS_SEM_FERRAMENTA`, com o motivo.
 
 **Pauta:** M28 (sono e treino) entrou; P1 riscado, porque `personal-trainer-vale-a-pena` já existe.
+
+## 28/12/2026 — artigo novo `sao-silvestre-2026-horario-onde-assistir` (varredura da São Silvestre)
+
+Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28.json` (celular, São Paulo).
+
+- **Autocompletar ("são silvestre 2026"):** ✅ horário, quantos km, data. Inscrição, valor, kit, medalha e retirada já têm página. ❌ Campo Grande, logo, Ticket Sports.
+- **PAA:** ✅ as quatro (que horas, quem transmite, quantos km, como é a largada).
+- **Outras pesquisas:** ✅ horário, km, 42 km. Percurso, kit e inscrição já têm página. ❌ São Silvestre 2027 (cedo).
+- **Visão de IA:** largadas a partir das 7h25, Globo e Gazeta previstas, grade sem confirmação, e a discussão sobre o calor. Cita o site oficial, Atleta Pro, Revista Oeste, Olympics.com e Instagram.
+- **Quem ranqueia:** site oficial, Instagram, Esportividade, Olympics.com e Atleta Pro.
+- **Dados:** regulamento e site oficial lidos pela busca (não abrem direto daqui). Bloqueios da CET: uma fonte só, não publiquei.
+- **Pendente:** decisão da organização sobre antecipar a largada (28/12, 18h).

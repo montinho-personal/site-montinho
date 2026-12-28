@@ -225,6 +225,7 @@ export default function PrevisorSaoSilvestrePage() {
           <div>
             <h3 className="text-xl font-bold text-white mb-3" style={h}>Leia também</h3>
             <ul className="space-y-2 text-gray-300">
+              <li><Link href="/blog/sao-silvestre-2026-horario-onde-assistir" className={ln}>São Silvestre 2026: horário de cada largada e onde assistir</Link></li>
               <li><Link href="/blog/inscricao-sao-silvestre-2026" className={ln}>Inscrição da São Silvestre 2026: data, preço e como se inscrever</Link></li>
               <li><Link href="/blog/corrida-para-iniciantes" className={ln}>Corrida para iniciantes: como começar sem se machucar</Link></li>
               <li><Link href="/blog/corrida-e-musculacao" className={ln}>Corrida e musculação: como combinar</Link></li>
