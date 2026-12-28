@@ -3236,3 +3236,29 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 - **Quem ranqueia:** site oficial, Instagram, Esportividade, Olympics.com e Atleta Pro.
 - **Dados:** regulamento e site oficial lidos pela busca (não abrem direto daqui). Bloqueios da CET: uma fonte só, não publiquei.
 - **Pendente:** decisão da organização sobre antecipar a largada (28/12, 18h).
+
+## 28/12/2026 — revisão de `creatina-para-quem-usa-mounjaro` (fila vazia; escolhido pelo Search Console)
+
+**Por que este:** 28 dias: 3.252 impressões, 5 cliques, CTR 0,15%, posição 9,5. A pesquisa anterior (14/10) era do Answer the Public. Evidência em `docs/seo/serp/creatina-para-quem-usa-mounjaro-2026-12-28.json` (celular, São Paulo).
+
+**Formato:** 9 orgânicos, 5 do Instagram; os outros são loja (Complete Bari), blog de nutricionista, Sapo (Portugal) e este site em 8º. Concorrência fraca.
+
+**Search Console:** a maior busca é "quem toma moujaro pode tomar creatina" (385 impressões), depois "qual a melhor creatina para quem toma mounjaro" (89).
+
+**Autocompletar:** ✅ pode, juntos, atrapalha, com whey, faz mal, engorda, para que serve com Mounjaro. ❌ "creatina ou mounjaro" (não são alternativas).
+
+**PAA:** ✅ usar juntos; ✅ interfere no efeito; ✅ o que não pode tomar junto (FAQ curto, pela bula, remetendo ao médico). ❌ quais suplementos usar (M22).
+
+**Outras pesquisas:** ✅ melhor creatina, corta o efeito, whey e creatina, tirzepatida, horário, como tomar, engorda (link). ❌ creatina para que serve (outro artigo).
+
+**Visão de IA:** abre com "Sim, pode; não corta nem atrapalha", lista mecanismo, dose de 3 a 5 g, enjoo, balança e rins, e diz que falta estudo da dupla. Cita Instagram, Sapo e Complete Bari; não cita o site no texto principal.
+
+**Correções de fato:** o link de "Buford 2007" abria um estudo com células (PMID 17652429) e o de "Brose 2003" abria outro autor (12701815). O texto tratava como provado que a creatina preserva músculo com Mounjaro; não há ensaio clínico (Ostojic 2026). Saíram "suplemento mais importante", "recomendaria para praticamente qualquer pessoa" e "plano de treino e suplementação". Os mesmos links errados foram corrigidos em `mounjaro-faz-perder-musculos` (que dizia que Brose estudou restrição energética; não estudou) e em `como-evitar-perder-massa-muscular-retatrutida`.
+
+**Entrou:** resposta direta no lead, H2 "corta o efeito", "qual a melhor", "whey e creatina", "rins", tabela de prioridade, "Não se compare", fontes e 9 FAQs. `updatedAt` 28/12 nos três.
+
+**Limite:** a bula foi lida pelo trecho que a busca mostra do site da Lilly; a página não abre daqui.
+
+**Viram seção (2 por dia):** `corte-de-peso-ufc` (jiu-jitsu, CBJJ) e `macarrao-engorda` (sopa de macarrão, TACO).
+
+**Título e descrição:** proposta enviada ao Montinho, sem troca.

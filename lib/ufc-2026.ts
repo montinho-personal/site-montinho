@@ -1268,7 +1268,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
       "O que os lutadores fazem na semana da pesagem, as categorias de peso do UFC e por que corte de peso não é emagrecimento.",
     category: "Treinamento",
     date: "2026-09-29",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-28",
     readTime: "8 min",
     author: "Montinho Personal Trainer",
     tags: ["UFC", "corte de peso", "categorias de peso", "MMA", "desidratação"],
@@ -1299,6 +1299,14 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <h2>Quanto peso um lutador perde e recupera</h2>
 <p>A revisão de Matthews e colegas (2019) reuniu 16 estudos com mais de 4 mil atletas de boxe, judô, MMA, taekwondo e luta olímpica. As maiores variações foram no MMA: <strong>7,4 kg perdidos</strong> antes da pesagem (cerca de 10%) e <strong>7,4 kg recuperados</strong> depois (11,7%). O tempo de recuperação nos estudos variou de 3 a 32 horas, e é por isso que o MMA, com pesagem na véspera, tem os maiores cortes.</p>
 <p>Há casos bem acima da média. O próprio UFC contou que o brasileiro Gleison Tibau chegou a perder 21 kg na semana da luta e a recuperar 15 kg entre a pesagem e o octógono (UFC, 2014).</p>
+
+<h2>Corte de peso no jiu-jitsu: por que é diferente do MMA</h2>
+<p>No jiu-jitsu não existe a noite para recuperar. Pela regra da CBJJ, a confederação ligada à IBJJF, o atleta se pesa <strong>com kimono, imediatamente antes da primeira luta</strong>, e tem <strong>uma única chance</strong>. Quem passa do limite da categoria é desclassificado na hora.</p>
+<table><thead><tr><th></th><th>UFC</th><th>Jiu-jitsu (CBJJ e IBJJF)</th></tr></thead><tbody>
+<tr><td>Quando pesa</td><td>Na véspera</td><td>Logo antes da primeira luta</td></tr>
+<tr><td>Se passar</td><td>Pode ter mais uma hora; a luta pode virar peso casado</td><td>Uma tentativa só; desclassificado</td></tr>
+</tbody></table>
+<p>Na prática, quem desidrata para bater o peso luta desidratado. Por isso, no jiu-jitsu, faz mais sentido competir na categoria do seu peso de treino, com o kimono já somado (o Flashscore cita de 1 a 2 kg). Nas provas sem kimono, a pesagem é com o uniforme sem kimono e a tabela de pesos é outra. Confira sempre o regulamento do evento.</p>
 
 <h2>Para que serve o corte de peso</h2>
 <p>A ideia é lutar contra adversários menores. Quem pesa 80 kg no dia a dia e bate 70,3 kg na balança entra no octógono, no dia seguinte, bem mais pesado que o limite da categoria. Segundo a mesma revisão, com a recuperação depois da pesagem os atletas conseguem competir com o peso de <strong>até três categorias acima</strong> daquela em que pesaram. O problema é que, se todo mundo corta, a vantagem some e sobra só o risco.</p>
@@ -1337,6 +1345,8 @@ export const UFC_2026_POSTS: BlogPost[] = [
 <ul>
 <li><a href="https://www.ufc.com.br/news/entendendo-categorias-peso-pesagem-ufc" target="_blank" rel="noopener noreferrer">UFC (2022). Entendendo as categorias de peso e a pesagem do UFC</a></li>
 <li><a href="https://www.ufc.com.br/news/confira-como-funciona-o-corte-de-peso-de-um-lutador-do-ufc" target="_blank" rel="noopener noreferrer">UFC (2014). Confira como funciona o corte de peso de um lutador do UFC</a></li>
+<li><a href="https://cbjj.com.br/weigh-ins" target="_blank" rel="noopener noreferrer">CBJJ. Pesagem</a></li>
+<li><a href="https://www.flashscore.com.br/noticias/categorias-de-peso-do-jiu-jitsu-explicadas-como-elas-funcionam/MNAurlKt/" target="_blank" rel="noopener noreferrer">Flashscore. Quais são as categorias de peso no jiu-jitsu?</a></li>
 <li><a href="https://doi.org/10.1123/ijsnem.2018-0165" target="_blank" rel="noopener noreferrer">Matthews JJ et al. (2019). The Magnitude of Rapid Weight Loss and Rapid Weight Gain in Combat Sport Athletes Preparing for Competition: A Systematic Review. Int J Sport Nutr Exerc Metab.</a></li>
 <li><a href="https://doi.org/10.1123/ijsnem.2018-0029" target="_blank" rel="noopener noreferrer">Kasper AM et al. (2019). Case Study: Extreme Weight Making Causes Relative Energy Deficiency, Dehydration, and Acute Kidney Injury in a Male Mixed Martial Arts Athlete. Int J Sport Nutr Exerc Metab.</a></li>
 <li><a href="https://doi.org/10.1123/ijsnem.2018-0087" target="_blank" rel="noopener noreferrer">Murugappan KR et al. (2019). Case Study: Fatal Exertional Rhabdomyolysis Possibly Related to Drastic Weight Cutting. Int J Sport Nutr Exerc Metab.</a></li>
@@ -1350,6 +1360,7 @@ export const UFC_2026_POSTS: BlogPost[] = [
       { question: "Qual peso o Charles do Bronx luta?", answer: "Peso-leve (até 70,3 kg). Foi nessa categoria que ele enfrentou Diego Lopes no UFC 335, em dezembro de 2026." },
       { question: "Quais são as categorias de peso do UFC?", answer: "Masculino: mosca (56,7 kg), galo (61,2), pena (65,8), leve (70,3), meio-médio (77,1), médio (83,9), meio-pesado (93) e pesado (120,2). Feminino: palha (52,2), mosca (56,7) e galo (61,2)." },
       { question: "Corte de peso emagrece?", answer: "Não. O que sai é principalmente água, que volta assim que a pessoa bebe e come. Fazer sem acompanhamento é perigoso: há casos descritos de lesão nos rins e até de morte." },
+      { question: "Como é a pesagem no jiu-jitsu?", answer: "Pela CBJJ, com kimono, imediatamente antes da primeira luta e com uma única chance. Quem passa do limite da categoria é desclassificado. Por isso não há tempo de recuperar a água, como no MMA, em que a pesagem é na véspera." },
       { question: "Como fazer corte de peso?", answer: "É uma prática de atleta profissional, com equipe médica e nutricionista, e mesmo assim tem risco. Para emagrecer, o caminho é déficit calórico moderado, musculação e tempo." },
     ],
   },

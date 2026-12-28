@@ -10220,6 +10220,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
     excerpt: "A resposta direta é: sim, sem as medidas certas, o Mounjaro pode fazer você perder músculo. Mas isso não é inevitável. Entenda por quê e o que fazer.",
     category: "Saúde",
     date: "2026-06-26",
+    updatedAt: "2026-12-28",
     readTime: "9 min",
     author: "Montinho",
     tags: ["mounjaro", "tirzepatida", "perda de músculo", "composição corporal", "GLP-1", "GIP", "emagrecimento saudável"],
@@ -10314,7 +10315,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 
 <h3>4. Uso de Creatina</h3>
 
-<p>A creatina auxilia na manutenção de força e volume muscular durante períodos de déficit. O estudo de <a href="https://pubmed.ncbi.nlm.nih.gov/12701815/" target="_blank" rel="noopener noreferrer">Brose et al. (2003)</a> mostrou benefícios da creatina em preservação de massa magra mesmo em contextos de restrição energética. É um suplemento simples, barato e com evidência sólida.</p>
+<p>A creatina auxilia na manutenção de força e volume muscular durante períodos de déficit. O estudo de <a href="https://pubmed.ncbi.nlm.nih.gov/12560406/" target="_blank" rel="noopener noreferrer">Brose et al. (2003)</a> mostrou mais ganho de massa magra e de força com creatina em pessoas acima de 65 anos que faziam musculação. Nenhum ensaio clínico testou ainda a creatina em quem emagrece com esses remédios, então ela é um apoio ao treino, não uma garantia. Veja <a href="/blog/creatina-para-quem-usa-mounjaro">creatina para quem usa Mounjaro</a>.</p>
 
 <h3>5. Qualidade do Sono</h3>
 
@@ -10919,8 +10920,8 @@ RIR 3 = parou com 3 reps sobrando.</p>
       "A creatina é segura, barata e amplamente estudada. Para quem usa Mounjaro e treina em déficit calórico, ela pode ser a diferença entre preservar ou perder massa muscular. Veja os fatos.",
     category: "Saúde",
     date: "2026-06-26",
-    updatedAt: "2026-10-14",
-    readTime: "9 min",
+    updatedAt: "2026-12-28",
+    readTime: "7 min",
     author: "Montinho",
     tags: [
       "creatina",
@@ -10933,44 +10934,49 @@ RIR 3 = parou com 3 reps sobrando.</p>
     ],
     faq: [
       {
-        question: "Posso tomar creatina enquanto uso Mounjaro?",
+        question: "Quem toma Mounjaro pode tomar creatina?",
         answer:
-          "Sim. Não há contraindicação conhecida entre creatina e tirzepatida (Mounjaro). A creatina é um suplemento de segurança bem estabelecida, e seu uso durante o tratamento com GLP-1 pode ajudar a preservar força e massa muscular durante o déficit calórico acelerado.",
+          "Pode, na maioria dos casos. A creatina age no músculo e o Mounjaro age no apetite e na glicose, e não há interação conhecida entre os dois. Só que nenhum ensaio clínico testou a dupla até agora, então o aval é do médico que acompanha o tratamento, principalmente se você tem doença nos rins.",
       },
       {
-        question: "A creatina causa retenção de líquido e atrapalha ver o resultado na balança?",
+        question: "Creatina corta ou atrapalha o efeito do Mounjaro?",
         answer:
-          "A creatina causa retenção de água intramuscular — ou seja, dentro das células musculares, não subcutânea. Isso pode aumentar o peso em 0,5 a 2 kg nas primeiras semanas, mas não causa inchaço visível. Na verdade, esse efeito tende a deixar os músculos mais cheios e definidos visualmente.",
-      },
-      {
-        question: "Qual a dose recomendada de creatina?",
-        answer:
-          "A dose de manutenção recomendada é de 3 a 5 g por dia, tomada consistentemente. Não é necessário fazer a fase de saturação (20 g/dia por 5-7 dias) — ela acelera o processo em cerca de uma semana, mas ao final de 4 semanas os níveis musculares são equivalentes.",
-      },
-      {
-        question: "Qual o melhor horário para tomar creatina?",
-        answer:
-          "O horário não é crítico. Estudos mostram que tomar creatina perto do treino (antes ou depois) pode ter leve vantagem, mas a consistência diária é muito mais importante do que o timing exato. Tome no horário que for mais fácil de lembrar.",
-      },
-      {
-        question: "Creatina faz mal para os rins?",
-        answer:
-          "Em pessoas sem doença renal preexistente, a creatina nas doses recomendadas (3-5 g/dia) é segura para os rins, conforme extensamente documentado na literatura científica. Se você tem histórico de problema renal, consulte seu médico antes de usar.",
-      },
-      {
-        question: "Creatina atrapalha o efeito do Mounjaro?",
-        answer:
-          "O Mounjaro age no apetite e no controle da glicose; a creatina age no músculo, ajudando na força durante o treino. O que costuma confundir é a balança: nas primeiras semanas a creatina puxa água para dentro do músculo, e o peso pode subir um pouco ou parar de cair por um tempo, sem que seja gordura. Por isso vale acompanhar também medidas e roupas. Quem decide se a creatina entra no seu caso é o médico que acompanha o tratamento.",
+          "Não há evidência disso. O que confunde é a balança: na primeira semana, a creatina leva água para dentro do músculo e o peso pode subir um pouco ou parar de cair. Não é gordura. Acompanhe também medidas e roupas.",
       },
       {
         question: "Qual a melhor creatina para quem toma Mounjaro ou tirzepatida?",
         answer:
-          "Não existe creatina específica para quem usa Mounjaro. A forma mais estudada é a creatina monohidratada, a mesma usada por qualquer pessoa, nas doses de 3 a 5 g por dia. Versões mais caras ou com outros nomes não mostraram vantagem sobre ela.",
+          "A monohidratada pura, a mesma de qualquer pessoa. É a forma mais estudada, e as versões mais caras não mostraram vantagem. Não existe creatina específica para quem usa Mounjaro.",
       },
       {
-        question: "Quem toma Mounjaro pode tomar whey e creatina juntos?",
+        question: "Quanto de creatina tomar por dia?",
         answer:
-          "Os dois têm papéis diferentes: o whey ajuda a bater a meta de proteína do dia, que costuma ficar baixa quando o apetite cai; a creatina ajuda na força do treino. Tomar os dois no mesmo dia é comum. O que mais protege o músculo durante o emagrecimento continua sendo a musculação com carga que sobe e proteína suficiente, com o aval do médico e do nutricionista que acompanham você.",
+          "A dose usada nos estudos é de 3 a 5 g por dia, todos os dias, sem precisar de fase de saturação. Quem usa Mounjaro tem um motivo a mais para pular a saturação: dose de 10 g de uma vez aumentou a diarreia num estudo com atletas.",
+      },
+      {
+        question: "Quem toma Mounjaro pode tomar whey e creatina?",
+        answer:
+          "Pode, e um não substitui o outro: o whey ajuda a chegar à meta de proteína quando o apetite cai, e a creatina ajuda no treino de força. Podem ir no mesmo copo. O que mais protege o músculo continua sendo a musculação com carga que sobe e a proteína do dia.",
+      },
+      {
+        question: "Creatina com Mounjaro engorda ou incha?",
+        answer:
+          "Não aumenta a gordura. Num estudo de 2025, quem tomou 5 g por dia ganhou em média cerca de 0,5 kg a mais de massa magra em 7 dias, antes de começar o treino, provavelmente água no músculo. Não é gordura nem barriga.",
+      },
+      {
+        question: "Creatina faz mal para os rins de quem usa Mounjaro?",
+        answer:
+          "Em pessoas saudáveis e na dose usual, os estudos não mostram dano aos rins. Mas a creatina pode aumentar um pouco a creatinina no exame de sangue: avise o médico que você toma. Quem tem doença renal, ou está com vômito e diarreia fortes pelo remédio, só deve usar se o médico liberar.",
+      },
+      {
+        question: "O que não pode tomar junto com Mounjaro?",
+        answer:
+          "Quem responde é o médico, com a sua lista de remédios na mão. A bula pede atenção com insulina e sulfonilureias, pelo risco de hipoglicemia, e com remédios de via oral, porque o Mounjaro atrasa o esvaziamento do estômago; quem usa anticoncepcional oral precisa conversar sobre outro método. Creatina não aparece nessa lista.",
+      },
+      {
+        question: "Qual o melhor horário para tomar creatina usando Mounjaro?",
+        answer:
+          "O que você lembrar todos os dias. Se o remédio dá enjoo, tomar junto de uma refeição costuma ser mais confortável.",
       },
     ],
     faqSchema: [
@@ -10981,99 +10987,56 @@ RIR 3 = parou com 3 reps sobrando.</p>
       { question: "Pré-treino faz mal?", answer: "Pré-treinos com cafeína em doses moderadas (3–6mg/kg) são seguros para adultos saudáveis e melhoram performance de força e resistência. O problema está no uso excessivo e na dependência. Pessoas com sensibilidade cardiovascular devem consultar médico antes do uso." }
     ],
     content: `
-<p>Se existe um suplemento que eu recomendaria para praticamente qualquer pessoa que treina em déficit calórico, é a creatina. E quando falamos de pessoas que usam Mounjaro — onde o déficit calórico é acelerado e a supressão de apetite é intensa — essa recomendação fica ainda mais forte.</p>
-
-
-
-
-
+<p><strong>Quem toma Mounjaro pode tomar creatina?</strong> Pode, na maioria dos casos. Ela não corta o efeito do remédio: o Mounjaro (tirzepatida) age no apetite e na glicose, e a creatina age no músculo. Nos estudos, a dose é de <strong>3 a 5 g por dia</strong> de creatina monohidratada. Ela ajuda no treino, mas não substitui a musculação nem a proteína, e quem tem doença nos rins precisa do aval do médico antes.</p>
 
 <figure style="margin:2rem 0">
   <img src="/blog-images/creatina-para-quem-usa-mounjaro.webp" alt="Creatina para quem usa Mounjaro: 3 a 5g por dia ajudam a manter força e desempenho durante o emagrecimento acelerado" title="Creatina Para Quem Usa Mounjaro — Montinho Personal Trainer" width="1672" height="941" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;"/>
-  <figcaption style="text-align:center;color:#9ca3af;font-size:0.875rem;margin-top:0.5rem">Creatina no Mounjaro: força e desempenho preservados no déficit.</figcaption>
+  <figcaption style="text-align:center;color:#9ca3af;font-size:0.875rem;margin-top:0.5rem">Creatina com Mounjaro: apoio ao treino de força, com o aval do médico.</figcaption>
 </figure>
-<p>Mas eu sei que surgem dúvidas: "não vou inchar?", "não vai interferir com o remédio?", "não é perigoso para os rins?". Neste artigo vou responder essas perguntas com base na ciência e te explicar por que a creatina pode ser o suplemento mais importante para você nessa fase.</p>
 
-<h2>O que é a creatina e como ela funciona?</h2>
+<h2>Creatina e Mounjaro: pode tomar juntos?</h2>
+<p>Não há interação conhecida entre os dois. Mas vale saber até onde a ciência foi: um artigo de 2026 na revista <em>Clinical Nutrition</em> resume que <strong>nenhum ensaio clínico testou a creatina durante o emagrecimento com remédios da família do GLP-1</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/42800365/" target="_blank" rel="noopener noreferrer">Ostojic e Galyean, 2026</a>). A ideia de que ela ajuda a proteger o músculo nessa fase faz sentido, mas ainda é uma hipótese.</p>
+<p>O que existe é o estudo da creatina em quem treina, e ali o resultado é bom. Uma revisão de 2025 sobre suplementos para quem usa esses remédios cita a creatina como apoio para a força, <strong>sempre junto com o treino de força</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/41368199/" target="_blank" rel="noopener noreferrer">Johnson e colegas, 2025</a>).</p>
 
-<p>A creatina é um composto nitrogenado produzido naturalmente pelo corpo (a partir dos aminoácidos arginina, glicina e metionina) e também encontrado em carnes e peixes. Ela se armazena principalmente nos músculos na forma de fosfocreatina e serve como reserva rápida de energia para contrações musculares de alta intensidade.</p>
+<h2>Creatina corta o efeito do Mounjaro?</h2>
+<p>Não há evidência disso. A dúvida nasce na balança. Num estudo de 2025, quem tomou 5 g de creatina por dia ganhou, em média, cerca de <strong>0,5 kg a mais de massa magra em 7 dias</strong>, antes mesmo de começar a treinar. Os autores atribuem o efeito à água que a creatina leva para o músculo (<a href="https://pubmed.ncbi.nlm.nih.gov/40292479/" target="_blank" rel="noopener noreferrer">Desai e colegas, 2025</a>).</p>
+<p>Se você começa a creatina no meio do tratamento, o peso pode parar de cair por uns dias. Não é gordura e não é o remédio falhando. Olhe também a cintura e as roupas. A explicação completa está em <a href="/blog/creatina-engorda">creatina engorda?</a>.</p>
 
-<p>Quando você treina pesado — levanta pesos, faz sprints, executa movimentos explosivos — os primeiros 8 a 10 segundos de energia vêm do sistema fosfagênio, que depende de fosfocreatina. Quanto mais fosfocreatina você tiver estocada, mais rápida é a recuperação entre séries e maior a capacidade de manter a intensidade no treino.</p>
+<h2>Vale a pena para quem usa Mounjaro?</h2>
+<p>Vale mais para quem já treina força. O apetite cai, a comida diminui e o treino perde qualidade: a carga trava, as repetições somem. A creatina ajuda a repor a energia das séries curtas e pesadas, e é esse treino que dá ao corpo o motivo para manter o músculo.</p>
+<table>
+<thead><tr><th>Prioridade</th><th>O que faz pelo músculo</th></tr></thead>
+<tbody>
+<tr><td>1. Musculação com carga que sobe</td><td>É o sinal para manter o músculo</td></tr>
+<tr><td>2. Proteína suficiente no dia</td><td>É o material; com pouco apetite, costuma faltar</td></tr>
+<tr><td>3. Creatina</td><td>Ajuda a render no treino; sem os dois de cima, muda pouco</td></tr>
+</tbody>
+</table>
+<p>Em pessoas com mais de 65 anos que fizeram musculação por 14 semanas, o grupo que tomou 5 g por dia ganhou mais massa magra e mais força em alguns testes do que o grupo sem creatina (<a href="https://pubmed.ncbi.nlm.nih.gov/12560406/" target="_blank" rel="noopener noreferrer">Brose e colegas, 2003</a>). Já no estudo de 2025, com adultos de cerca de 31 anos, o ganho de massa magra durante as 12 semanas de treino foi igual com e sem creatina. Nenhum dos dois foi feito com gente emagrecendo com remédio.</p>
+<p>Para a parte da proteína, veja <a href="/blog/proteina-para-quem-usa-mounjaro">proteína para quem usa Mounjaro</a>; para o treino, <a href="/blog/melhor-treino-para-quem-usa-mounjaro">melhor treino para quem usa Mounjaro</a>.</p>
 
-<p>A suplementação com creatina aumenta as reservas musculares de fosfocreatina em cerca de 20-40% acima dos níveis basais, o que se traduz em ganhos reais de força e volume de treino.</p>
+<h2>Qual a melhor creatina para quem toma Mounjaro?</h2>
+<p>A <strong>monohidratada pura</strong>, a mesma de qualquer pessoa. É a forma mais estudada, e as versões mais caras não se mostraram melhores (<a href="https://pubmed.ncbi.nlm.nih.gov/33557850/" target="_blank" rel="noopener noreferrer">Antonio e colegas, 2021</a>). Não existe creatina feita para quem usa Mounjaro ou tirzepatida. No rótulo, procure um produto só de creatina, sem açúcar nem mistura de pré-treino.</p>
 
-<h2>A evidência científica é sólida</h2>
+<h2>Como tomar creatina usando Mounjaro</h2>
+<ul>
+<li><strong>Dose:</strong> os estudos usam de 3 a 5 g por dia, inclusive nos dias sem treino. Quem ajusta para o seu caso é o médico ou o nutricionista.</li>
+<li><strong>Pule a saturação.</strong> Não é obrigatória: a dose diária enche o estoque do mesmo jeito, só que mais devagar. E dose grande de uma vez pesa no intestino: num estudo com jogadores de futebol, 10 g de uma só vez deram diarreia em 55,6% deles, contra 35% com placebo; divididos em duas doses de 5 g, não houve diferença (<a href="https://pubmed.ncbi.nlm.nih.gov/18373286/" target="_blank" rel="noopener noreferrer">Ostojic e Ahmetovic, 2008</a>). O Mounjaro já costuma mexer com o estômago.</li>
+<li><strong>Horário:</strong> o que você lembrar. Se há enjoo, junto de uma refeição costuma ser mais confortável. Mais em <a href="/blog/melhor-horario-para-tomar-creatina">melhor horário para tomar creatina</a>.</li>
+<li><strong>Uma novidade por vez.</strong> Se a creatina entra na mesma semana em que a dose do remédio muda, fica difícil saber de onde veio o enjoo.</li>
+</ul>
 
-<p>A creatina é um dos suplementos mais estudados da história. Uma posição oficial da <em>International Society of Sports Nutrition</em> publicada por <a href="https://pubmed.ncbi.nlm.nih.gov/17652429/" target="_blank" rel="noopener noreferrer">Buford e colaboradores em 2007</a> concluiu que a creatina monohidratada é a forma mais eficaz e segura de suplementação de creatina disponível.</p>
+<h2>Pode tomar whey e creatina com Mounjaro?</h2>
+<p>Pode, e podem ir no mesmo copo. O whey ajuda a fechar a proteína do dia quando a comida não desce; a creatina ajuda no treino. Se for escolher só um, olhe primeiro se falta proteína. Veja <a href="/blog/whey-protein-para-quem-usa-mounjaro">whey para quem usa Mounjaro</a>.</p>
 
-<p>Um estudo de <a href="https://pubmed.ncbi.nlm.nih.gov/12701815/" target="_blank" rel="noopener noreferrer">Brose e colaboradores (2003)</a> mostrou que a suplementação de creatina combinada com treino de resistência em adultos mais velhos resultou em maior ganho de massa magra e força comparado ao treino sozinho — exatamente o efeito que queremos em quem usa Mounjaro e está perdendo peso.</p>
-
-<p>Para usuários de Mounjaro especificamente, o benefício é duplo: a creatina ajuda a manter o desempenho no treino mesmo quando as calorias disponíveis são baixas, e contribui para preservar a massa muscular durante a perda de peso acelerada.</p>
-
-<h2>Por que a creatina é especialmente útil com Mounjaro?</h2>
-
-<p>Quando você usa Mounjaro, ocorrem duas coisas simultaneamente que colocam sua massa muscular em risco:</p>
-
-<ol>
-  <li><strong>Déficit calórico intenso:</strong> O corpo passa a usar músculo como fonte de energia com mais facilidade</li>
-  <li><strong>Baixa ingestão proteica:</strong> A supressão de apetite frequentemente compromete a quantidade de proteína consumida</li>
-</ol>
-
-<p>A creatina não resolve o problema da proteína (para isso, veja nosso artigo sobre <a href="/blog/proteina-para-quem-usa-mounjaro">proteína para quem usa Mounjaro</a>), mas ela age em outro mecanismo: <strong>mantém a qualidade do treino</strong>. E sem um estímulo de treino adequado, nem a proteína mais cara do mundo vai preservar seus músculos.</p>
-
-<p>Leia também: <a href="/blog/como-preservar-massa-muscular-durante-emagrecimento">como preservar massa muscular durante o emagrecimento</a> para o quadro completo.</p>
-
-<h2>A questão da retenção de água</h2>
-
-<p>Essa é a maior dúvida que recebo sobre creatina. "Vou inchar?" A resposta curta é: <strong>não da forma que você está imaginando</strong>.</p>
-
-<p>A creatina causa retenção de água <em>intramuscular</em> — ou seja, dentro das células musculares. Esse água não aparece embaixo da pele, não causa "inchaço" visível, e na verdade tende a deixar os músculos mais volumosos e cheios. É diferente da retenção hídrica subcutânea causada por excesso de sódio, por exemplo.</p>
-
-<p>Nas primeiras 1-2 semanas de uso, você pode ver um aumento de 0,5 a 2 kg na balança. Esse peso é água intramuscular, não gordura. Para quem está usando Mounjaro e acompanhando obsessivamente o número na balança, isso pode parecer frustrante — mas é um sinal de que o suplemento está funcionando.</p>
-
-<blockquote>
-  <p>Se o objetivo é perder gordura e preservar músculo, a creatina é aliada, não inimiga. O número na balança não é o único indicador de progresso.</p>
-</blockquote>
-
-<h2>Como usar creatina durante o tratamento com Mounjaro</h2>
-
-<h3>Dose recomendada</h3>
-<p>A dose de manutenção é <strong>3 a 5 g por dia</strong>, todos os dias — inclusive nos dias sem treino. A consistência diária é o que importa para manter as reservas musculares elevadas.</p>
-
-<p>Você pode optar por fazer uma fase de saturação (20 g/dia divididos em 4 doses por 5-7 dias) para atingir os níveis máximos mais rapidamente, mas não é obrigatório. Após 4 semanas de uso com 3-5 g/dia, os resultados são equivalentes.</p>
-
-<h3>Qual tipo de creatina usar</h3>
-<p>Creatina monohidratada. Ponto. É a mais estudada, a mais barata e a mais eficaz. Produtos "avançados" como creatina etil éster, Kre-Alkalyn ou creatina tamponada não apresentam benefícios superiores na literatura científica.</p>
-
-<h3>Horário de uso</h3>
-<p>O horário tem importância secundária. Tomar perto do treino (pré ou pós) pode ter uma leve vantagem metabólica, mas o mais importante é a dose diária consistente. Se você treinar às 18h e preferir tomar a creatina de manhã porque é mais fácil de lembrar, tudo bem.</p>
-
-<h3>Devo tomar com o estômago vazio ou junto com comida?</h3>
-<p>Com comida é preferível, pois a insulina liberada após uma refeição facilita a captação de creatina pelos músculos. Mas com Mounjaro suprimindo o apetite, você pode tomar com qualquer pequena refeição ou shake proteico.</p>
-
-<h2>É seguro combinar creatina com Mounjaro?</h2>
-
-<p>Sim. Não há estudos mostrando interação negativa entre creatina e tirzepatida (o princípio ativo do Mounjaro). A creatina não afeta os mecanismos GLP-1/GIP que o Mounjaro ativa, e tampouco interfere na eliminação do medicamento pelo organismo.</p>
-
-<p>Como sempre, se você tiver condições de saúde específicas, consulte seu médico antes de iniciar qualquer suplementação.</p>
-
-<h2>Maximize o resultado: creatina + treino + proteína</h2>
-
-<p>A creatina isolada não faz milagres. O protocolo que realmente preserva massa muscular durante o uso de Mounjaro é a combinação de três pilares:</p>
-
-<ol>
-  <li><strong>Treino de força regular</strong> — o estímulo para o músculo se manter</li>
-  <li><strong>Proteína adequada</strong> — o material de construção</li>
-  <li><strong>Creatina</strong> — o suporte ao desempenho no treino</li>
-</ol>
-
-<p>Veja mais sobre o treino ideal em <a href="/blog/melhor-treino-para-quem-usa-mounjaro">melhor treino para quem usa Mounjaro</a> e sobre a importância do volume de treino em <a href="/blog/volume-de-treino-ideal">volume de treino ideal</a>.</p>
-
-<p>Pesquisas como a de <a href="https://pubmed.ncbi.nlm.nih.gov/27433992/" target="_blank" rel="noopener noreferrer">Schoenfeld e colaboradores (2016)</a> confirmam que o volume de treino (número de séries e repetições) é um dos principais determinantes da hipertrofia muscular — e a creatina ajuda a sustentar esse volume mesmo quando as reservas calóricas são baixas.</p>
-
-<h2>Quer ajuda para montar seu protocolo completo?</h2>
-
-<p>Se você está usando Mounjaro e quer um plano estruturado de treino e suplementação para perder gordura sem sacrificar músculo, posso te ajudar. Acesse a página de <a href="/consultoria">consultoria online</a> e veja como funciona.</p>
+<h2>Creatina, rins e Mounjaro: o cuidado que importa</h2>
+<p>Em pessoas saudáveis e na dose usual, os estudos não mostram dano aos rins. Uma meta-análise de 2025 encontrou um pequeno aumento da <strong>creatinina</strong> no sangue, sem queda na filtração dos rins (<a href="https://pubmed.ncbi.nlm.nih.gov/41199218/" target="_blank" rel="noopener noreferrer">Naeini e colegas, 2025</a>). Como a creatinina é justamente o exame que o médico olha, <strong>avise que você toma creatina</strong> antes de colher.</p>
+<p>O outro lado é o remédio. A <a href="https://uspl.lilly.com/mounjaro/mounjaro.html#pi" target="_blank" rel="noopener noreferrer">bula americana do Mounjaro</a> alerta para lesão aguda nos rins em pessoas que se desidrataram com náusea, vômito ou diarreia. Fale com o médico antes de usar creatina se você:</p>
+<ul>
+<li>tem doença renal ou já teve alteração no exame;</li>
+<li>está com vômito ou diarreia fortes;</li>
+<li>toma outros remédios de uso contínuo.</li>
+</ul>
 
 <div class="yt-embed">
 
@@ -11081,11 +11044,27 @@ RIR 3 = parou com 3 reps sobrando.</p>
 <div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/ul6Xi60zPeY?rel=0" title="Melhor treino para quem usa Mounjaro — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>
 </div>
 
-<h2>Leia também:</h2>
+<h2>Não se compare</h2>
+<p>Tem quem comece o Mounjaro e a creatina juntos e veja a balança voar, e quem passe duas semanas no mesmo número. Cada um tem a própria genética, rotina e história, com altos e baixos. O que fica é um treino que você consiga manter durante o tratamento e depois dele.</p>
+<p>Se você usa Mounjaro e quer um treino que caminhe junto com o plano do seu médico e do seu nutricionista, conheça a <a href="/consultoria">consultoria online</a>.</p>
+
+<h2>Fontes</h2>
 <ul>
-  <li><a href="/blog/creatina-para-hipertrofia">Creatina para hipertrofia: tudo que você precisa saber</a></li>
-  <li><a href="/blog/proteina-para-quem-usa-mounjaro">Quanto de proteína consumir usando Mounjaro</a></li>
-  <li><a href="/blog/musculacao-durante-uso-de-mounjaro">Musculação durante o uso de Mounjaro</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/42800365/" target="_blank" rel="noopener noreferrer">Ostojic SM, Galyean S (2026). Creatine for glucagon-like peptide-1-associated muscle loss. Clinical Nutrition.</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41368199/" target="_blank" rel="noopener noreferrer">Johnson BVB et al. (2025). Dietary supplement considerations during GLP-1 receptor agonist treatment: a narrative review. Obesity Pillars.</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/40292479/" target="_blank" rel="noopener noreferrer">Desai I et al. (2025). The Effect of Creatine Supplementation on Lean Body Mass with and Without Resistance Training. Nutrients.</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/33557850/" target="_blank" rel="noopener noreferrer">Antonio J et al. (2021). Common questions and misconceptions about creatine supplementation. J Int Soc Sports Nutr.</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/41199218/" target="_blank" rel="noopener noreferrer">Naeini EK et al. (2025). Effect of creatine supplementation on kidney function: a systematic review and meta-analysis. BMC Nephrology.</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/12560406/" target="_blank" rel="noopener noreferrer">Brose A et al. (2003). Creatine supplementation enhances isometric strength and body composition improvements following strength exercise training in older adults. J Gerontol A.</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/18373286/" target="_blank" rel="noopener noreferrer">Ostojic SM, Ahmetovic Z (2008). Gastrointestinal distress after creatine supplementation in athletes. Res Sports Med.</a></li>
+<li><a href="https://uspl.lilly.com/mounjaro/mounjaro.html#pi" target="_blank" rel="noopener noreferrer">bula americana do Mounjaro</a> (Eli Lilly)</li>
+</ul>
+
+<h2>Leia também</h2>
+<ul>
+<li><a href="/blog/creatina-engorda">Creatina engorda?</a></li>
+<li><a href="/blog/creatina-para-hipertrofia">Creatina para hipertrofia</a></li>
+<li><a href="/blog/musculacao-durante-uso-de-mounjaro">Musculação durante o uso de Mounjaro</a></li>
 </ul>
 `,
   },
@@ -11682,7 +11661,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
       "A Retatrutida é o agonista triplo mais potente disponível e pode causar perda de peso acima de 20%. Sem as estratégias certas, boa parte dessa perda vem dos músculos. Veja o protocolo completo para preservar cada grama de massa magra.",
     category: "Emagrecimento",
     date: "2026-06-26",
-    updatedAt: "2026-07-28",
+    updatedAt: "2026-12-28",
     readTime: "11 min",
     author: "Montinho",
     tags: [
@@ -11791,7 +11770,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 
 <h3>Pilar 3: Creatina Monoidratada</h3>
 
-<p>A creatina é o suplemento com maior evidência científica para preservação da força e da massa muscular em situações de restrição. A pesquisa de <a href="https://pubmed.ncbi.nlm.nih.gov/17652429/" target="_blank" rel="noopener noreferrer">Buford et al. (2007)</a> pelo ISSN confirma sua eficácia e segurança. No contexto da Retatrutida, onde o aporte calórico e a energia disponível estão reduzidos, a creatina ajuda a manter a capacidade de produzir força durante o treino.</p>
+<p>A creatina é um dos suplementos mais estudados para força e massa muscular em quem treina. A posição da Sociedade Internacional de Nutrição Esportiva (<a href="https://pubmed.ncbi.nlm.nih.gov/17908288/" target="_blank" rel="noopener noreferrer">Buford et al., 2007</a>) confirma a eficácia para o treino de força e a segurança em pessoas saudáveis; em quem emagrece com esses remédios, ainda não há ensaio clínico. No contexto da Retatrutida, onde o aporte calórico e a energia disponível estão reduzidos, a creatina ajuda a manter a capacidade de produzir força durante o treino.</p>
 
 <p>Protocolo sugerido: 3 a 5 g de creatina monoidratada por dia, sem necessidade de fase de saturação. Consulte também o artigo sobre <a href="/blog/creatina-para-quem-usa-retatrutida">creatina para quem usa Retatrutida</a> para mais detalhes.</p>
 
