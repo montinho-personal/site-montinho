@@ -18,21 +18,26 @@ const FONTES_SS = `<h2>Fontes</h2>
 
 /*
  * Horários, aviso do calor e premiação ficam em constantes porque aparecem em
- * mais de uma página: a organização se pronuncia sobre a antecipação em
- * 28/12, às 18h. Se mudar, troque aqui (e os FAQs, que são texto fixo, e o
- * tempo limite do Previsor).
+ * mais de uma página. Em 28/12 a organização antecipou as largadas por causa do
+ * calor (Agência Brasil e Metrópoles, grades iguais linha por linha; o portão
+ * de chegada às 10h25 vem do Metrópoles e do Esportividade). Os horários do
+ * regulamento (7h25, 8h08, 12h50) não valem mais.
  * Os dados vieram do regulamento e do site oficial lidos pela busca: o site
  * não abre direto no ambiente de publicação.
  */
-const AVISO_HORARIO_SS = `<blockquote><p><strong>Atenção: o horário pode mudar por causa do calor.</strong> A CBAt pediu para antecipar todas as largadas em duas horas, e a organização ficou de se pronunciar em 28 de dezembro, às 18h. Os horários desta página são os do regulamento. Esta página é atualizada assim que sair a decisão. Última verificação: 28 de dezembro de 2026, de manhã.</p></blockquote>`;
+const AVISO_HORARIO_SS = `<blockquote><p><strong>Mudou: as largadas foram antecipadas por causa do calor.</strong> A organização anunciou em 28 de dezembro. A primeira sai às <strong>5h50</strong> e o pelotão geral, de <strong>6h15 a 7h25</strong>, conforme a cor e o número. Ignore os horários antigos do regulamento e do seu material de inscrição.</p></blockquote>`;
 
-const TABELA_LARGADAS_SS = `<table><thead><tr><th>Pelotão</th><th>Largada (regulamento)</th></tr></thead><tbody>
-<tr><td>Cadeirantes</td><td>7h25</td></tr>
-<tr><td>Elite feminina</td><td>7h40</td></tr>
-<tr><td>Elite masculina</td><td>8h05</td></tr>
-<tr><td>Demais atletas com deficiência</td><td>8h06</td></tr>
-<tr><td>Premium</td><td>8h07</td></tr>
-<tr><td><strong>Pelotão geral</strong></td><td><strong>a partir das 8h08, em ondas</strong></td></tr>
+const TABELA_LARGADAS_SS = `<table><thead><tr><th>Pelotão</th><th>Nova largada</th></tr></thead><tbody>
+<tr><td>Cadeirantes</td><td><strong>5h50</strong></td></tr>
+<tr><td>Elite feminina</td><td><strong>6h</strong></td></tr>
+<tr><td>Elite masculina</td><td><strong>6h10</strong></td></tr>
+<tr><td>Premium e atletas com deficiência</td><td><strong>6h13</strong></td></tr>
+<tr><td>Azul, número par</td><td><strong>6h15</strong></td></tr>
+<tr><td>Azul, número ímpar</td><td><strong>6h25</strong></td></tr>
+<tr><td>Verde, número par</td><td><strong>6h40</strong></td></tr>
+<tr><td>Verde, número ímpar</td><td><strong>6h50</strong></td></tr>
+<tr><td>Vermelho, número par</td><td><strong>7h10</strong></td></tr>
+<tr><td>Vermelho, número ímpar</td><td><strong>7h25</strong></td></tr>
 </tbody></table>`;
 
 const PREMIACAO_SS = `<p>O 1º lugar recebe <strong>R$ 66 mil</strong>, com valores iguais para homens e mulheres. Só a categoria Elite A tem prêmio em dinheiro:</p>
@@ -51,9 +56,9 @@ export const SAO_SILVESTRE_2026_POSTS: BlogPost[] = [
     title: "São Silvestre 2026: horário de cada largada e onde assistir",
     metaTitle: "São Silvestre 2026: Horário da Largada e Onde Assistir",
     metaDescription:
-      "Que horas é a São Silvestre 2026, em 31/12: a largada de cada pelotão, quem transmite, o pedido para antecipar por causa do calor e a premiação.",
+      "Que horas é a São Silvestre 2026, em 31/12: a largada de cada pelotão, já com a antecipação por causa do calor, quem transmite e até que horas dá para terminar.",
     excerpt:
-      "Os horários de largada da 101ª São Silvestre por pelotão, a possível antecipação por causa do calor, quem transmite, até que horas dá para largar e quanto ganha o campeão.",
+      "Os horários de largada da 101ª São Silvestre por pelotão, já antecipados por causa do calor, quem transmite, até que horas dá para largar e quanto ganha o campeão.",
     category: "Corrida",
     tipo: "noticia",
     date: "2026-12-28",
@@ -62,22 +67,22 @@ export const SAO_SILVESTRE_2026_POSTS: BlogPost[] = [
     tags: ["São Silvestre", "São Silvestre 2026", "horário da São Silvestre", "onde assistir", "corrida de rua"],
     content: `<img src="/blog-images/sao-silvestre-2026-horario-onde-assistir-capa.webp" alt="Capa: São Silvestre 2026. Horário e onde assistir. Ilustração de um relógio e uma televisão" title="São Silvestre 2026: horário e onde assistir — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;margin:0 0 1.5rem;" />
 ${AVISO_HORARIO_SS}
-<p>A <strong>101ª São Silvestre</strong> é na <strong>quinta-feira, 31 de dezembro de 2026</strong>, de manhã, na Avenida Paulista, em São Paulo. Pelo regulamento, a primeira largada é às <strong>7h25</strong> e o pelotão geral sai <strong>a partir das 8h08</strong>.</p>
+<p>A <strong>101ª São Silvestre</strong> é na <strong>quinta-feira, 31 de dezembro de 2026</strong>, de manhã, na Avenida Paulista, em São Paulo. A primeira largada é às <strong>5h50</strong>, a elite sai às <strong>6h</strong> (feminina) e <strong>6h10</strong> (masculina), e o pelotão geral, entre <strong>6h15 e 7h25</strong>.</p>
 
 <h2>Que horas é a São Silvestre 2026?</h2>
 ${TABELA_LARGADAS_SS}
-<p>Horários de Brasília, pelo regulamento oficial. No pelotão geral, a sua onda depende do ritmo que você informou na inscrição; a orientação chega por e-mail e fica no site oficial. Chegue com pelo menos <strong>45 minutos de antecedência</strong>.</p>
+<p>Horários de Brasília, anunciados em 28 de dezembro. No pelotão geral, olhe a <strong>cor</strong> e se o seu <strong>número é par ou ímpar</strong>. O regulamento pede chegar com pelo menos <strong>45 minutos de antecedência</strong>: quem sai às 6h15 precisa estar lá por volta das 5h30. Confira antes como vai chegar à Paulista nesse horário.</p>
 
-<h2>A São Silvestre vai mudar de horário por causa do calor?</h2>
-<p>É possível. A Confederação Brasileira de Atletismo (CBAt) recomendou em 27 de dezembro que <strong>todas as largadas sejam antecipadas em duas horas</strong>, e disse aceitar no mínimo uma hora e meia. O motivo é a previsão de calor forte em São Paulo no dia da prova, com máxima perto de 35 °C. Corredores também pediram a mudança nas redes sociais.</p>
-<p>Até a manhã de 28 de dezembro, a organização não tinha anunciado alteração. O pronunciamento estava previsto para as 18h desse dia. Confira o site oficial antes de sair de casa.</p>
+<h2>Por que a São Silvestre mudou de horário?</h2>
+<p>Por causa do calor. A Confederação Brasileira de Atletismo (CBAt) pediu em 27 de dezembro que as largadas fossem antecipadas em duas horas, e corredores fizeram o mesmo pedido nas redes sociais. No dia seguinte, a organização anunciou a mudança. Segundo a nota, o objetivo é reduzir a exposição dos participantes ao calor.</p>
+<p>A primeira largada passou das 7h25 para as 5h50, e o pelotão geral, que começaria às 8h08, agora começa às 6h15.</p>
 
 <h2>Quem vai transmitir a São Silvestre 2026?</h2>
-<p>A <strong>TV Gazeta</strong> aparece como responsável pela transmissão no site oficial da prova, e a <strong>TV Globo</strong> como emissora licenciada. O horário em que cada uma entra no ar e a exibição pela internet não tinham sido confirmados até 28 de dezembro.</p>
-<p>Quer ver a elite? Ligue antes da largada feminina. As duas provas de elite são as primeiras a chegar.</p>
+<p>A <strong>TV Gazeta</strong> aparece como responsável pela transmissão no site oficial da prova, e a <strong>TV Globo</strong> como emissora licenciada. O horário em que cada uma entra no ar e a exibição pela internet não tinham sido confirmados até a noite de 28 de dezembro.</p>
+<p>Quer ver a elite? Ligue antes das <strong>6h</strong>, a nova largada feminina; a masculina sai às 6h10. As duas provas de elite são as primeiras a chegar.</p>
 
 <h2>Até que horas dá para largar e terminar?</h2>
-<p>Pelo regulamento, a última largada programada é às <strong>9h30</strong>, o acesso fecha às <strong>9h50</strong> e a prova termina às <strong>12h50</strong> para todos os pelotões. São 3 horas contadas a partir das 9h50. Se as largadas forem antecipadas, esses horários também podem mudar.</p>
+<p>A última largada é às <strong>7h25</strong> e a chegada fecha às <strong>10h25</strong>: são 3 horas depois do último pelotão. Quem sai antes tem um pouco mais de tempo. O novo horário em que fecha o acesso à largada não apareceu nas notícias que consultamos, então não conte com atraso.</p>
 <p>Para saber se você cabe no limite, use o <a href="/ferramentas/previsor-sao-silvestre">Previsor da São Silvestre</a>.</p>
 
 <h2>Quanto ganha o campeão da São Silvestre 2026?</h2>
@@ -92,6 +97,7 @@ ${PREMIACAO_SS}
 
 <h2>Se você vai correr no calor</h2>
 <ul>
+<li>Reveja o café da manhã: com a largada mais cedo, ele também muda. Veja <a href="/blog/o-que-comer-antes-da-sao-silvestre">o que comer antes da São Silvestre</a>.</li>
 <li>Beba água em todos os postos, mesmo sem sede.</li>
 <li>Saia mais devagar do que o planejado. No calor, o mesmo ritmo custa mais.</li>
 <li>Roupa leve, boné e protetor solar.</li>
@@ -104,19 +110,20 @@ ${PREMIACAO_SS}
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.saosilvestre.com.br/regulamento/" target="_blank" rel="noopener noreferrer">Regulamento oficial da 101ª São Silvestre</a>: largadas, tempo máximo e premiação</li>
+<li><a href="https://www.saosilvestre.com.br/regulamento/" target="_blank" rel="noopener noreferrer">Regulamento oficial da 101ª São Silvestre</a>: tempo máximo, antecedência e premiação</li>
+<li><a href="https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/sao-silvestre-antecipa-largada-por-causa-do-calor-veja-novos-horarios" target="_blank" rel="noopener noreferrer">Agência Brasil</a>, <a href="https://www.metropoles.com/sao-paulo/sao-silvestre-antecipa-largadas-por-alerta-de-calor-extremo-veja-horarios" target="_blank" rel="noopener noreferrer">Metrópoles</a> e <a href="https://esportividade.com.br/sao-silvestre-2026-horarios-de-largada-sao-antecipados-devido-ao-calor/" target="_blank" rel="noopener noreferrer">Esportividade</a>: novos horários, em 28/12</li>
 <li><a href="https://www.saosilvestre.com.br/" target="_blank" rel="noopener noreferrer">São Silvestre — site oficial</a>: emissoras</li>
 <li><a href="https://www.terra.com.br/vida-e-estilo/partiu-correr/calor-leva-cbat-a-cobrar-antecipacao-da-largada-da-ss-organizacao-se-pronuncia-nesta-segunda,92b89923eb46a1ad064f1e3853988194abei9dns.html" target="_blank" rel="noopener noreferrer">Terra</a>, <a href="https://revistaoeste.com/brasil/corredores-pedem-mudanca-no-horario-da-sao-silvestre-por-causa-do-calor/" target="_blank" rel="noopener noreferrer">Revista Oeste</a> e <a href="https://jornaldebrasilia.com.br/torcida/sao-silvestre-pode-ter-mudancas-na-programacao-devido-ao-calor-intenso-em-sao-paulo/" target="_blank" rel="noopener noreferrer">Jornal de Brasília</a>: pedido de antecipação por causa do calor</li>
 <li><a href="https://abcagora.com.br/2026/12/27/sao-silvestre-atletas-retirada-kits/" target="_blank" rel="noopener noreferrer">ABC Agora</a> e <a href="https://www.jwave.com.br/2026/12/sao-silvestre-2026-confirma-elite-brasileira-para-a-101a-edicao-da-corrida/" target="_blank" rel="noopener noreferrer">JWave</a>: elite brasileira</li>
 </ul>`,
     faq: [
-      { question: "Que horas vai ser a São Silvestre em 2026?", answer: "Pelo regulamento, a primeira largada é às 7h25 (cadeirantes), a elite feminina sai às 7h40, a masculina às 8h05 e o pelotão geral a partir das 8h08, em 31 de dezembro. Há um pedido para antecipar por causa do calor: confira o site oficial." },
-      { question: "Quem vai transmitir a São Silvestre 2026?", answer: "O site oficial lista a TV Gazeta na transmissão e a TV Globo como emissora licenciada. Os horários da grade não tinham sido confirmados até 28 de dezembro." },
-      { question: "Como será a largada da São Silvestre 2026?", answer: "Em pelotões: cadeirantes, elite feminina, elite masculina, demais atletas com deficiência, Premium e, por último, o geral, dividido em ondas pelo ritmo informado na inscrição." },
-      { question: "A São Silvestre 2026 vai mudar de horário?", answer: "A CBAt pediu para antecipar as largadas em duas horas por causa do calor. Até a manhã de 28 de dezembro a organização não tinha anunciado mudança; o pronunciamento estava previsto para as 18h." },
+      { question: "Que horas vai ser a São Silvestre em 2026?", answer: "Em 31 de dezembro, com as largadas antecipadas por causa do calor: cadeirantes às 5h50, elite feminina às 6h, elite masculina às 6h10, Premium e atletas com deficiência às 6h13 e pelotão geral das 6h15 às 7h25, conforme a cor e o número par ou ímpar." },
+      { question: "Quem vai transmitir a São Silvestre 2026?", answer: "O site oficial lista a TV Gazeta na transmissão e a TV Globo como emissora licenciada. Os horários da grade não tinham sido confirmados até a noite de 28 de dezembro. A elite feminina larga às 6h e a masculina às 6h10." },
+      { question: "Como será a largada da São Silvestre 2026?", answer: "Em pelotões: cadeirantes, elite feminina, elite masculina, Premium e atletas com deficiência, e depois o geral por cor (azul, verde e vermelho), primeiro os números pares e em seguida os ímpares." },
+      { question: "A São Silvestre 2026 vai mudar de horário?", answer: "Já mudou. Em 28 de dezembro, a organização antecipou as largadas por causa do calor, depois do pedido da CBAt e de corredores. A primeira passou das 7h25 para as 5h50." },
       { question: "Quantos km tem a São Silvestre 2026?", answer: "15 km, com largada e chegada na Avenida Paulista. Não é uma maratona, que tem 42 km." },
       { question: "Quanto ganha quem vence a São Silvestre 2026?", answer: "R$ 66 mil, o mesmo valor no masculino e no feminino, pelo regulamento. O prêmio em dinheiro vai do 1º ao 5º lugar da Elite A." },
-      { question: "Até que horas posso terminar a São Silvestre?", answer: "Pelo regulamento, a prova fecha às 12h50 para todos os pelotões. Se as largadas forem antecipadas, esse horário também pode mudar." },
+      { question: "Até que horas posso terminar a São Silvestre?", answer: "Até as 10h25, quando fecha a chegada. São 3 horas depois da última largada, às 7h25." },
     ],
   },
   {
@@ -178,7 +185,7 @@ ${PREMIACAO_SS}
 <h2>Horários da largada</h2>
 ${AVISO_HORARIO_SS}
 ${TABELA_LARGADAS_SS}
-<p>O pelotão geral sai em ondas definidas pelo ritmo (pace) informado na inscrição. A orientação de cada onda chega por e-mail a cada inscrito e fica no site oficial. O regulamento pede que o atleta chegue à largada com pelo menos <strong>45 minutos de antecedência</strong>.</p>
+<p>O pelotão geral sai em ondas: olhe a cor do seu pelotão e se o seu número é par ou ímpar. O regulamento pede que o atleta chegue à largada com pelo menos <strong>45 minutos de antecedência</strong>.</p>
 <p>Quem transmite, até que horas dá para terminar e a premiação estão em <a href="/blog/sao-silvestre-2026-horario-onde-assistir">horário e onde assistir à São Silvestre 2026</a>.</p>
 
 <h2>Dá tempo de treinar até 31 de dezembro?</h2>
@@ -205,7 +212,7 @@ ${FONTES_SS}`,
       { question: "Quando é a São Silvestre 2026?", answer: "Na quinta-feira, 31 de dezembro de 2026, pela manhã, em São Paulo, com largada e chegada na Avenida Paulista." },
       { question: "Tem sorteio para a São Silvestre?", answer: "Não. Em 2026 a inscrição foi por venda direta, enquanto houve vagas." },
       { question: "Ainda tem vaga para a São Silvestre 2026?", answer: "Em 22 de outubro de 2026, o site oficial exibia o aviso de inscrições esgotadas. Não compre vaga por fora: a organização alerta para golpes com Pix para pessoa física e vendas por WhatsApp ou Telegram." },
-      { question: "Que horas larga a São Silvestre 2026?", answer: "Pelo regulamento, o pelotão geral larga a partir das 8h08, em ondas definidas pelo pace informado na inscrição. É preciso chegar com pelo menos 45 minutos de antecedência. Há um pedido para antecipar as largadas por causa do calor: confira o site oficial." },
+      { question: "Que horas larga a São Silvestre 2026?", answer: "O pelotão geral larga das 6h15 às 7h25: azul (6h15 par, 6h25 ímpar), verde (6h40 par, 6h50 ímpar) e vermelho (7h10 par, 7h25 ímpar). As largadas foram antecipadas em 28 de dezembro por causa do calor. Chegue com pelo menos 45 minutos de antecedência." },
     ],
   },
   {
@@ -218,7 +225,7 @@ ${FONTES_SS}`,
       "Três planos de 13 semanas até 31 de dezembro — para completar, para sair dos 5 km e para baixar o tempo — com o treino de força que segura a subida da Brigadeiro.",
     category: "Treinamento",
     date: "2026-09-29",
-    updatedAt: "2026-10-22",
+    updatedAt: "2026-12-28",
     readTime: "9 min",
     author: AUTOR,
     tags: ["São Silvestre", "São Silvestre 2026", "treino de corrida", "15 km", "corrida de rua", "plano de treino"],
@@ -298,7 +305,7 @@ ${FONTES_SS}`,
 <ul>
 <li>Não teste nada novo: nem tênis, nem roupa, nem comida.</li>
 <li>Faça um ou dois treinos curtos e leves; o condicionamento já está construído.</li>
-<li>Na véspera, jante o que você já está acostumado e durma cedo: em 2026, o pelotão geral larga a partir das 8h08, e o regulamento pede chegada 45 minutos antes.</li>
+<li>Na véspera, jante o que você já está acostumado e durma cedo: em 2026, as largadas foram antecipadas por causa do calor, e o pelotão geral sai <a href="/blog/sao-silvestre-2026-horario-onde-assistir">das 6h15 às 7h25</a>. O regulamento pede chegada 45 minutos antes.</li>
 <li>Na largada, comece mais devagar do que dá vontade. São 15 km, e a parte difícil é no fim.</li>
 </ul>
 <p>Datas de retirada do kit e horários de 2026 saem no regulamento; o <a href="/blog/inscricao-sao-silvestre-2026">guia da inscrição</a> é atualizado quando forem divulgados.</p>
@@ -475,7 +482,7 @@ ${FONTES_SS}`,
       "Guia para quem vai estrear na São Silvestre: preparação, véspera, o que levar, largada no pelotão, descida, Brigadeiro e o pós-prova.",
     category: "Treinamento",
     date: "2026-09-29",
-    updatedAt: "2026-10-22",
+    updatedAt: "2026-12-28",
     readTime: "7 min",
     author: AUTOR,
     tags: ["São Silvestre", "São Silvestre 2026", "primeira corrida", "iniciante", "dicas de corrida", "15 km"],
@@ -499,7 +506,7 @@ ${FONTES_SS}`,
 <li>Coma o que você está acostumado; nada de testar comida nova. O jantar, o café da manhã e a água pelo seu peso estão em <a href="/blog/o-que-comer-antes-da-sao-silvestre">o que comer antes da São Silvestre</a>.</li>
 <li>Beba água ao longo do dia.</li>
 <li>Separe tudo à noite: número de peito com chip, roupa, tênis, documento.</li>
-<li>Durma cedo. Em 2026, o pelotão geral larga a partir das 8h08, em ondas pelo pace da inscrição, e o regulamento pede chegada 45 minutos antes.</li>
+<li>Durma cedo. Em 2026, as largadas foram antecipadas por causa do calor: o pelotão geral sai <a href="/blog/sao-silvestre-2026-horario-onde-assistir">das 6h15 às 7h25</a>, conforme a cor e o número, e o regulamento pede chegada 45 minutos antes.</li>
 </ul>
 
 <h2>O que levar e o que vestir</h2>
@@ -646,7 +653,7 @@ ${FONTES_SS}`,
 <tr><td>26, 27, 28 e 29 de dezembro</td><td>9h às 20h</td></tr>
 <tr><td>30 de dezembro</td><td>9h às 18h</td></tr>
 </tbody></table>
-<p>A organização confirmou que a retirada segue igual, mesmo com a discussão sobre <a href="/blog/sao-silvestre-2026-horario-onde-assistir">antecipar a largada por causa do calor</a>. Não há retirada no dia da prova. Quem deixar para 30/12 pega o dia mais curto e, normalmente, a fila maior.</p>
+<p>O que mudou foi a largada, <a href="/blog/sao-silvestre-2026-horario-onde-assistir">antecipada por causa do calor</a>: o pelotão geral sai das 6h15 às 7h25. Não há retirada no dia da prova. Quem deixar para 30/12 pega o dia mais curto e, normalmente, a fila maior.</p>
 
 <h2>Onde retirar o kit</h2>
 <p>No prédio da <strong>Fundação Bienal de São Paulo</strong> (Pavilhão Ciccillo Matarazzo), dentro do Parque Ibirapuera, onde acontece a Expo São Silvestre.</p>
@@ -723,7 +730,7 @@ ${PREMIACAO_SS}
 
 <h2>Como consultar o seu resultado</h2>
 <p>O resultado individual, com o tempo líquido do chip (contado a partir do momento em que você cruza o tapete da largada, não do tiro), sai no site oficial da prova depois da chegada. Tenha à mão o número de peito ou o nome usado na inscrição.</p>
-<p>Pelo regulamento de 2026, o tempo máximo de prova é de 3 horas contadas a partir das 9h50: a prova fecha às 12h50 para todos os pelotões. Há um pedido para antecipar as largadas por causa do calor, o que pode mudar esse horário: veja <a href="/blog/sao-silvestre-2026-horario-onde-assistir">horário e onde assistir</a>.</p>
+<p>Com as largadas antecipadas por causa do calor, a chegada fecha às <strong>10h25</strong>, 3 horas depois da última largada (7h25). A elite feminina sai às 6h e a masculina às 6h10: veja <a href="/blog/sao-silvestre-2026-horario-onde-assistir">horário e onde assistir</a>.</p>
 
 <h2>Quando e onde é a São Silvestre 2026?</h2>
 <p>Na <strong>quinta-feira, 31 de dezembro de 2026</strong>, pela manhã, em São Paulo: 15 km com largada e chegada na Avenida Paulista. O trajeto trecho a trecho está em <a href="/blog/percurso-sao-silvestre">percurso da São Silvestre</a>, e a retirada do kit em <a href="/blog/retirada-kit-sao-silvestre-2026">retirada do kit</a>. Para saber o seu tempo provável, use o previsor abaixo.</p>
@@ -736,7 +743,7 @@ ${FONTES_SS}`,
       { question: "Quem ganhou a São Silvestre 2026?", answer: "A prova é em 31 de dezembro de 2026. Os vencedores do masculino e do feminino entram nesta página no dia, com fonte oficial ou de dois veículos." },
       { question: "Quanto tempo fez o ganhador da São Silvestre?", answer: "Em 2025, Muse Gizachew (Etiópia) venceu em 44min28s e Sisilia Panga (Tanzânia) em 51min08s. O recorde é de 42min59s no masculino e 48min35s no feminino." },
       { question: "Como ver o meu resultado da São Silvestre?", answer: "O resultado individual, com o tempo líquido do chip, sai no site oficial da prova depois da chegada. Use o número de peito ou o nome da inscrição." },
-      { question: "Qual o tempo máximo da São Silvestre 2026?", answer: "Pelo regulamento de 2026, 3 horas contadas a partir das 9h50, para todos os pelotões: a prova fecha às 12h50." },
+      { question: "Qual o tempo máximo da São Silvestre 2026?", answer: "3 horas depois da última largada. Com a antecipação por causa do calor, o último pelotão sai às 7h25 e a chegada fecha às 10h25." },
     ],
   },
 ];

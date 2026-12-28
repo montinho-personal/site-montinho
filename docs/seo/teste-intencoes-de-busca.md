@@ -3262,3 +3262,10 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 **Viram seção (2 por dia):** `corte-de-peso-ufc` (jiu-jitsu, CBJJ) e `macarrao-engorda` (sopa de macarrão, TACO).
 
 **Título e descrição:** proposta enviada ao Montinho, sem troca.
+
+## 28/12/2026 — São Silvestre: largadas antecipadas (decisão da organização)
+
+- Fontes: Agência Brasil (16h47) e Metrópoles (16h26), lidas na íntegra e com grades iguais linha por linha. Chegada às 10h25: Metrópoles, e Esportividade pelo resumo da busca. Site oficial não abre daqui.
+- Mudou em: `sao-silvestre-2026-horario-onde-assistir`, `inscricao-sao-silvestre-2026`, `retirada-kit-sao-silvestre-2026`, `resultado-sao-silvestre-2026`, `treino-sao-silvestre-13-semanas`, `primeira-sao-silvestre-dicas`, `o-que-comer-antes-da-sao-silvestre` (café da manhã refeito) e Previsor.
+- Descrições: duas citavam horário ou pedido que deixaram de valer e foram corrigidas (horário e o que comer). Correção de fato, não teste de título.
+- Sem confirmação, não publicado: horário da transmissão na TV, fechamento do acesso à largada, metrô (uma fonte só diz que a Consolação fecha às 10h).

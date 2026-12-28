@@ -82,7 +82,7 @@ export default function PrevisorSaoSilvestre() {
             <p className="text-3xl sm:text-4xl font-bold text-white mt-2" aria-live="polite">{fmtFaixa(res.faixa)}</p>
             <p className="text-gray-300 mt-2">Pace médio de {fmtPaceFaixa(res.paceFaixa)}</p>
             {passaDoLimite(res.faixa) && (
-              <p className="text-[#BA9E50] text-sm mt-3">Atenção: o tempo máximo da prova é de 3 horas, contadas a partir das 9h50, e esta faixa passa disso. Pelo regulamento, a medalha de conclusão é para quem termina dentro do tempo limite.</p>
+              <p className="text-[#BA9E50] text-sm mt-3">Atenção: a chegada fecha às 10h25, 3 horas depois da última largada (7h25), e esta faixa passa de 3 horas. Pelo regulamento, a medalha de conclusão é para quem termina dentro do tempo limite.</p>
             )}
             <p className="text-gray-400 text-sm mt-3">Num percurso plano, sem aglomeração, a conta daria {formataRelogio(res.planoSeg)}. A faixa acima soma a subida da Brigadeiro e a largada cheia — uma margem estimada, não medida.</p>
           </section>
