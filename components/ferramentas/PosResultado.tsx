@@ -204,7 +204,15 @@ export default function PosResultado({ ferramenta, categoria = "padrao", resumo 
           ))}
       </div>
 
-      {whats && (
+      {/* No GLP-1 a mensagem cita a medicação e os quilos perdidos: o aviso
+          padrão ("nem nada de saúde") seria falso, então ela diz o que vai. */}
+      {ferramenta === "glp1" && (whats || bloco.secundaria?.destino === "whatsapp") && (
+        <p className="text-gray-500 text-xs leading-relaxed mt-4">
+          A mensagem do WhatsApp já vem escrita com os quilos perdidos, a estimativa e que você emagrece com medicação. Você revisa antes de
+          enviar e pode apagar o que não quiser contar.
+        </p>
+      )}
+      {whats && ferramenta !== "glp1" && (
         <p className="text-gray-500 text-xs leading-relaxed mt-4">
           Abre o WhatsApp com o nome da ferramenta e o seu resultado já escritos — você revisa antes de enviar. Não vai peso, idade nem nada de saúde.
         </p>

@@ -13,6 +13,7 @@ import {
   FONTE_STEP1,
   FONTE_SURMOUNT1,
   NOTA_ESTIMATIVA,
+  NOTA_FAIXA_PROTEGIDA,
   NOTA_MEDICA,
   NOTA_NAO_E_TUDO_MUSCULO,
   NOTA_PROTEINA_APETITE,
@@ -82,7 +83,7 @@ const faq: ItemFAQ[] = [
   {
     question: "O Mounjaro faz perder músculo?",
     answer:
-      "Todo emagrecimento reduz massa magra, com ou sem medicação — a diferença é quanto. Nos ensaios em que ninguém orientou treino nem dieta, a massa magra ficou entre 25% e 40% do peso perdido. Com treino de força regular e proteína adequada, a literatura de preservação descreve faixas de 5% a 15%. A medicação não tem um efeito próprio de destruir músculo: ela produz um déficit grande e rápido, e é o déficit sem proteção que cobra.",
+      "Todo emagrecimento reduz massa magra, com ou sem medicação — a diferença é quanto. Nos ensaios, que tiveram orientação de dieta e atividade física mas não um programa de treino de força, a massa magra ficou entre 25% e 40% do peso perdido. Com treino de força, uma metanálise de 2026 achou 17,5% em quem emagreceu sem medicação; esta calculadora estima de 5% a 15% quando entram treino regular e proteína na meta. Na mesma metanálise, a fração com medicação foi parecida com a de quem emagreceu só com mudança de estilo de vida: o que pesa é o déficit grande sem proteção.",
   },
   {
     question: "Mounjaro perde massa muscular ou só gordura?",
@@ -98,7 +99,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Como recuperar massa muscular depois do Mounjaro?",
-    answer: "Do mesmo jeito que se ganha músculo em qualquer fase: musculação com progressão de carga, proteína suficiente e um pouco mais de comida quando o peso estabilizar. Quem treinou durante o tratamento recupera mais rápido, porque perdeu menos.",
+    answer: "Do mesmo jeito que se ganha músculo em qualquer fase: musculação com progressão de carga, proteína suficiente e um pouco mais de comida quando o peso estabilizar. Quem treinou durante o tratamento costuma ter menos a recuperar.",
   },
   {
     question: "Existe um remédio novo que emagrece sem perder massa magra?",
@@ -163,8 +164,8 @@ export default function MassaMagraGLP1Page() {
           <Compartilhar contexto="tool" titulo="Calculadora de Massa Magra no GLP-1" caminho={CAMINHO} local="tool_top" ferramenta="glp1" aparencia="discreto" className="mb-5" />
           <p className="text-gray-300 text-lg leading-relaxed">
             Quem emagrece com Mounjaro, Ozempic, tirzepatida ou retatrutida faz sempre a mesma pergunta: quanto
-            disso é músculo? Aqui está a faixa que os ensaios clínicos mostram — e quanto ela encolhe com treino
-            de força e proteína.
+            disso é músculo? Aqui está a faixa que os ensaios com tirzepatida e semaglutida mostram — e quanto ela pode encolher
+            com treino de força e proteína.
           </p>
         </div>
       </section>
@@ -185,8 +186,8 @@ export default function MassaMagraGLP1Page() {
               Esta é a parte que quase nenhum texto sobre o assunto diz, e ela muda como se lê qualquer número
               daqui. <strong className="text-white">Massa magra</strong>, no exame, é tudo o que não é gordura:
               músculo, sim, mas também água, glicogênio, órgãos — e o tecido de suporte da própria gordura, que
-              some junto com ela. {FONTE_ABE.rotuloCurto} mostrou justamente isso: perder gordura reduz massa
-              magra automaticamente, sem que um grama de músculo tenha sido perdido.
+              some junto com ela. {FONTE_ABE.rotuloCurto} mostrou justamente isso: perder gordura já reduz
+              a massa magra do exame, e descontar essa parte faz a perda diminuir muito ou até sumir.
             </p>
             <p className="text-gray-300 leading-relaxed">
               Por isso ninguém emagrece só de gordura, nem com medicação nem sem ela. A regra clássica, de muito
@@ -202,8 +203,8 @@ export default function MassaMagraGLP1Page() {
             </h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Dois ensaios grandes fizeram DXA numa subamostra e publicaram a composição do peso perdido —
-              importante: em pessoas que <em>não</em> receberam orientação de treino de força nem de dieta rica em
-              proteína.
+              importante: com orientação de dieta e atividade física, mas <em>sem</em> um programa de treino de
+              força.
             </p>
             <div className="overflow-x-auto mb-3">
               <table className="w-full text-sm border-collapse">
@@ -268,12 +269,13 @@ export default function MassaMagraGLP1Page() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Em números: quem perde 10 kg sem treino de força e sem proteína suficiente tende a perder{" "}
+              Em números: quem perde 10 kg sem treino de força regular e com pouca proteína tende a perder{" "}
               {formataFaixaKg(EX.massaMagra)} de massa magra; com as duas proteções no lugar, a mesma perda custaria{" "}
               {formataFaixaKg(EX_PROTEGIDO.massaMagra)}. A diferença — algo perto de{" "}
               <strong className="text-white">{formataKg(EX.massaMagra.max - EX_PROTEGIDO.massaMagra.max)}</strong> no
               pior caso — é o que está em jogo.
             </p>
+            <p className="text-gray-400 text-sm leading-relaxed mt-4">{NOTA_FAIXA_PROTEGIDA}</p>
           </div>
 
           <div>

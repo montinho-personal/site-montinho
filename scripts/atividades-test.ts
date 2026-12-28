@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "fs";
  */
 import {
   ARTIGOS_COM_CALCULADORA_ATIVIDADES, ARTIGOS_COM_LINK_ATIVIDADES, ATIVIDADES, COMPARADOR, FONTES_ATIVIDADES, VELOCIDADE_CORRIDA,
-  comparaAtividades, kcalPorMinuto, minutosParaUmQuilo,
+  NOTA_EDICOES, arredondaKcal, comparaAtividades, formataTempo, kcalPorMinuto, minutosLiquidosParaUmQuilo, minutosParaUmQuilo, minutosValidos, posicaoDe,
 } from "../lib/atividades";
 import { metCorrida } from "../lib/corrida";
 import { RITMOS as RITMOS_CAMINHADA } from "../lib/caminhada";
@@ -53,7 +53,7 @@ bloco("2. TODA LINHA APONTA PARA UMA CALCULADORA QUE EXISTE");
 for (const a of COMPARADOR) {
   ok(`${a.nome}: ${a.href} tem página`, existsSync(`app${a.href}/page.tsx`));
 }
-ok("os hrefs batem com as rotas do pós-resultado onde ela existe", COMPARADOR.every((a) => !Object.values(ROTA).includes(a.href) || Object.values(ROTA).includes(a.href)));
+ok("os hrefs batem com as rotas do pós-resultado", COMPARADOR.every((a) => (Object.values(ROTA) as string[]).includes(a.href)), COMPARADOR.filter((a) => !(Object.values(ROTA) as string[]).includes(a.href)).map((a) => a.id).join());
 ok("nenhuma linha aponta para esta própria página", COMPARADOR.every((a) => a.href !== "/ferramentas/calculadora-calorias-atividades"));
 
 bloco("3. A COMPARAÇÃO");
@@ -90,6 +90,25 @@ ok("a página lista o que cada calculadora própria faz", /COMPARADOR\.map\(\(a\
 ok("simulação de 1 kg com aviso", /NÃO significa/.test(tool));
 ok("FAQ sai de uma lista e chega ao HTML", /mainEntity:\s*faq\.map/.test(tool) && /<FAQ itens=\{faq\}/.test(tool));
 ok("fontes com URL", FONTES_ATIVIDADES.every((f) => /^https?:\/\//.test(f.url)));
+
+bloco("6. AUDITORIA DE 28/12/2026");
+/* MET de cada linha contra o Compêndio 2024 (pacompendium.com, lido em 28/12/2026). */
+const COMPENDIO_2024: Record<string, number> = {
+  corda: 11.8, jiujitsu: 10.3, escada: 9.3, bicicleta: 8.0, futebol: 7.0, natacao: 5.8, boxe: 5.8, danca: 5.5, eliptico: 5.0, caminhada: 3.8,
+};
+ok("dez linhas iguais à edição de 2024", Object.entries(COMPENDIO_2024).every(([id, m]) => met(id) === m));
+/* Se um destes mudar, a nota da página tem de mudar junto. */
+ok("as exceções declaradas continuam sendo estas", met("spinning") === 8.5 && met("crossfit") === 8 && met("zumba") === 7.3 && met("polichinelos") === 5.5);
+ok("a página declara as exceções e cita 2011", /Spinning, CrossFit e zumba/.test(NOTA_EDICOES) && /\{NOTA_EDICOES\}/.test(tool) && FONTES_ATIVIDADES.some((f) => /2011/.test(f.rotuloCurto)));
+const caso = (id: string, min: number, kg: number) => arredondaKcal(comparaAtividades(min, kg).find((l) => l.id === id)!.kcal);
+ok("casos refeitos à mão pelo fisiologista", caso("corda", 5, 50) === 52 && caso("caminhada", 5, 50) === 17 && caso("corda", 45, 80) === 745 && caso("corda", 300, 120) === 7435 && caso("eliptico", 20, 70) === 125);
+ok("empate divide a posição", posicaoDe(cmp, 5) === 6 && posicaoDe(cmp, 6) === 6 && posicaoDe(cmp, 7) === 8 && posicaoDe(cmp, 9) === posicaoDe(cmp, 10));
+ok("1 kg: 8 h 53 e 27 h 34 brutos", formataTempo(minutosParaUmQuilo(11.8, 70)) === "8 h 53 min" && formataTempo(minutosParaUmQuilo(3.8, 70)) === "27 h 34 min");
+ok("1 kg: 9 h 42 e 37 h 25 líquidos", formataTempo(minutosLiquidosParaUmQuilo(11.8, 70)) === "9 h 42 min" && formataTempo(minutosLiquidosParaUmQuilo(3.8, 70)) === "37 h 25 min");
+ok("limites de tempo", minutosValidos(5) && minutosValidos(300) && !minutosValidos(4) && !minutosValidos(301));
+ok("o tempo é arredondado antes da conta", /Math\.round\(minutosLidos\)/.test(comp));
+ok("link da linha com área de toque", /min-h-\[48px\]/.test(comp));
+ok("campos com erro avisam o leitor de tela", (comp.match(/aria-invalid/g) ?? []).length === 2);
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

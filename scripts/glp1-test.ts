@@ -15,7 +15,7 @@ import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_GLP1, CENARIOS, FONTES_GLP1, FRACAO_MASSA_MAGRA, PROTEINA_ALVO, PROTEINA_MINIMA,
   PROTEINA_ALVO_MAX, PROTEINA_SUFICIENTE,
-  calcula, formataFaixaKg, formataKg, jaProtegido, perdaValida, pesoValido, protecaoDe, proteinaValida,
+  calcula, formataDiferenca, formataFaixaKg, formataKg, formataPct, jaProtegido, perdaValida, pesoValido, protecaoDe, proteinaValida,
 } from "../lib/glp1";
 import { ARTIGOS_COM_LINK_CONCENTRACAO } from "../lib/concentracao/artigos";
 import { ARTIGOS_COM_CALCULADORA as ARTIGOS_PROTEINA } from "../lib/proteina";
@@ -130,7 +130,7 @@ ok("nada é gravado no navegador", !/localStorage|sessionStorage/.test(comp));
 ok("o resumo do WhatsApp não leva o peso", !/resumoWhats[\s\S]{0,200}peso/.test(comp));
 
 bloco("7. FONTES, REGISTROS E PÁGINA");
-ok("cinco fontes, todas com URL", FONTES_GLP1.length === 5 && FONTES_GLP1.every((f) => /^https?:\/\//.test(f.url)));
+ok("seis fontes, todas com URL", FONTES_GLP1.length === 6 && FONTES_GLP1.every((f) => /^https?:\/\//.test(f.url)));
 ok("cita STEP-1 e SURMOUNT-1", FONTES_GLP1.some((f) => /STEP/.test(f.rotuloCurto)) && FONTES_GLP1.some((f) => /SURMOUNT/.test(f.rotuloCurto)));
 ok("cita a fonte de que massa magra não é só músculo", FONTES_GLP1.some((f) => /Abe/.test(f.rotuloCurto)));
 ok("três cenários publicados", CENARIOS.length === 3 && CENARIOS.every((c) => c.comoEstar.length > 10));
@@ -160,6 +160,42 @@ ok("kg formatado com uma casa", formataKg(2.53) === "2,5 kg");
 /* "2 a 2,2 g" fica torto ao lado de "1,6": as metas de proteína têm uma casa. */
 ok("as metas de proteína aparecem com uma casa decimal",
   !/PROTEINA_(ALVO|ALVO_MAX|SUFICIENTE)\.toLocaleString\("pt-BR"\)/.test(comp + tool));
+
+bloco("8. AUDITORIA DE 28/12/2026");
+{
+  /* Dois links abriam artigos sem relação (Ryder e um de stent). Conferidos no PubMed. */
+  const pmids = FONTES_GLP1.map((f) => f.url.match(/(\d+)\/$/)?.[1]).sort().join();
+  ok("PMIDs travados", pmids === ["33567185", "39996356", "41877354", "24447775", "30706656", "39265590"].sort().join(), pmids);
+  ok("ninguém diz que os ensaios não orientaram dieta", !/ninguém orientou/i.test(todos));
+  ok("a faixa de 5% a 15% é declarada como estimativa", /NOTA_FAIXA_PROTEGIDA/.test(comp) && /NOTA_FAIXA_PROTEGIDA/.test(tool) && !/literatura de preservação (leva|descreve)/.test(comp + tool));
+  /* Quem digita o piso exibido chegou lá. */
+  const noPiso = calcula(100, 90.1, "regular", 144);
+  ok("90,1 kg com 144 g, o piso exibido, é completa", noPiso.protecao === "completa" && noPiso.faltaProteinaG === 0);
+  ok("143 g ainda não", calcula(100, 90, "regular", 143).protecao === "parcial" && calcula(100, 90, "regular", 143).faltaProteinaG === 1);
+  let zero = 0, soma = 0, dif = 0, n = 0;
+  for (let ini = 60; ini <= 300; ini += 7) for (let d = 10; d <= ini * 6; d += 13) {
+    const at = Math.round(ini * 10 - d) / 10;
+    if (at < 30) continue;
+    for (const t of ["nenhum", "leve", "regular"] as const) for (const g of [50, Math.round(at * 1.3), Math.round(at * 1.6), 200]) {
+      const x = calcula(ini, at, t, g); n++;
+      if (t === "regular" && x.protecao !== "completa" && x.faltaProteinaG === 0) zero++;
+      if (!perto(x.massaMagra.min + x.gordura.max, x.perda, 1e-6) || !perto(x.massaMagra.max + x.gordura.min, x.perda, 1e-6)) soma++;
+      if (x.ganhoAoProteger.min > x.ganhoAoProteger.max) dif++;
+    }
+  }
+  ok(`${n} combinações: nenhum "mais 0 g"`, zero === 0, String(zero));
+  ok("magra + gordura fecham a perda com os números exibidos", soma === 0, String(soma));
+  ok("a diferença nunca sai invertida", dif === 0, String(dif));
+  ok("0,45 vira 0,5, não 0,4", calcula(39, 36, "regular", 100).massaMagra.max === 0.5);
+  ok("perda abaixo de 1 kg é recusada, 1 kg passa", !perdaValida(95, 94.95) && !perdaValida(70, 69.1) && perdaValida(90.1, 89.1));
+  ok("0,3% não vira 0%", formataPct(100 / 300) === "0,3%");
+  ok("pontas iguais viram \"cerca de\"", formataDiferenca({ min: 0.3, max: 0.3 }) === "cerca de 0,3 kg");
+  ok("proteína abaixo de 1 g é recusada, como a mensagem diz", !proteinaValida(0.5) && proteinaValida(1));
+  ok("o evento espera a digitação parar", /setTimeout/.test(comp) && /\{estavel && <PosResultado/.test(comp));
+  ok("campos com erro avisam o leitor de tela", (comp.match(/aria-invalid/g) ?? []).length === 3);
+  const pos = readFileSync("components/ferramentas/PosResultado.tsx", "utf8");
+  ok("o aviso do WhatsApp não nega que a medicação vai na mensagem", /whats && ferramenta !== "glp1"/.test(pos));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

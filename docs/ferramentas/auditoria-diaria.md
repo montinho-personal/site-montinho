@@ -65,8 +65,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 54 | `/ferramentas/mata-a-vontade` | 20 | 0 | 26/12/2026 | Contas certas (29 receitas somadas à mão pela nutricionista e as 40 pelo revisor: nenhuma acima de 10%). 19 correções: 2 receitas "sem whey" com whey, chips Lactose e Vegano que zeravam tudo, troca com o alérgeno restrito, títulos dos cartões contra os números, "original" de paçoca e doce de leite, equipamento desmarcado, "mousse de chocolate" virando chocolate, "é na chocolate", chocolate sem gramatura, iogurte nomeado como proteico. Pendente de decisão: vídeo antes do match, whey desmarcado por padrão, fator da tapioca, receitas sem lactose |
 | 55 | `/ferramentas/beliscometro` | 11 | 0 | 27/12/2026 | Contas certas (29 alimentos refeitos à mão pela nutricionista, 26 valores conferidos contra a base TACO pelo revisor, nenhum acima de 10%; capítulo da balança conferido em 6 cenários). 22 correções: rótulos "1 pedaço(s)" e número solto, item com 0 g chegando ao resultado, "Antes 760 · Depois 680 · Diferença −75", opção que dava "−0", semana diferente de dia × 7, toque duplo que respondia a pergunta 6, perfil "automático" para quem respondeu "Não", "desses fim de semana", "0,0 kg", cartão cortado, "12.5 ml". Pendente de decisão: refrigerante e suco pela TACO, peso da fatia de pizza, CTA "reduzir sem cortar nada", botão do WhatsApp sobre a ferramenta no celular |
 | 56 | `/ferramentas/calculadora-preco-personal-trainer-alphaville` | 11 | 0 | 27/12/2026 | Contas certas nas 100 combinações (local × formato × frequência), refeitas à mão e iguais à tela. 9 correções de texto: aviso do "teto do online" em resultado presencial, "13, arredondado para 13", linha de arredondamento que nunca agia, "em Centro de Barueri", piso chamado de "faixa", "entre R$ 50 a R$ 300", resultado atrás do cabeçalho no celular. Pendente de decisão (preço): a referência do Personal por Perto hoje mostra avulsa de R$ 40 a 250 em Barueri e Santana (a página cita R$ 90 a 220) e faixa própria para Tamboré e Aldeia |
-| 57 | `/ferramentas/massa-magra-glp1` | 1 | 0 |  |  |
-| 58 | `/ferramentas/calculadora-calorias-atividades` | 0 | 0 |  |  |
+| 57 | `/ferramentas/massa-magra-glp1` | 1 | 0 | 28/12/2026 | Conta central certa. 16 correções: 2 links de estudo errados (e um autor), "ninguém orientou treino nem dieta" (falso), 5% a 15% apresentado como número da literatura, "mais 0 g de proteína", perda abaixo de 1 kg, soma que não fechava por 0,1 kg, evento gravado no primeiro dígito, aviso de privacidade que contradizia a mensagem do WhatsApp. Pendente de decisão: a faixa de 5% a 15%, os cortes de proteína, a base do peso e o título |
+| 58 | `/ferramentas/calculadora-calorias-atividades` | 0 | 0 | 28/12/2026 | Contas certas (195 valores do fisiologista e 10 tabelas do QA iguais à tela). 9 correções: METs de 2011 creditados ao Compêndio de 2024, polichinelo interpolado sem aviso, tempo para 1 kg só em gasto bruto, minuto decimal, empate com posições diferentes, links de 18 px no celular. Pendente de decisão: trocar spinning, CrossFit e zumba para os valores de 2024 |
 | 59 | `/ferramentas/calculadora-calorias-zumba` | 0 | 0 |  |  |
 | 60 | `/ferramentas/calculadora-peso-classic-physique` | 0 | 0 |  |  |
 | 61 | `/ferramentas/zonas-de-frequencia-cardiaca` | 0 | 0 |  |  |
@@ -1128,6 +1128,40 @@ Espera decisão: referência feminina 22 (sem estudo que a dê; a página agora 
 Corrigido: nomes "sem whey" em receitas com whey; chips Lactose e Vegano só aparecem se houver receita (hoje não há); `trocaPermitida` (pão sob glúten, granola sob castanhas); `titulos` ("Melhor match" só no maior match, senão "Com vídeo da receita"; "Mais rápido" só se for mais rápido; "Mais proteína" e "Menos calorias" decididos e rotulados pelo número do cartão); chip "o original" em paçoca e doce de leite; equipamento todo desmarcado filtra; temperatura de um doce não derruba o outro; `interpretar` ("vontade de mousse de chocolate" é mousse, "bolo com chocolate" é bolo, "biscoito salgado" é salgado); "é na chocolate"; "o chocolate que você procura" para quem não pediu chocolate; "falta 1"; "tanto faz" limpa aroma e temperatura; vazio sem "achei isso" nem CTA e citando equipamento; chocolate com gramatura nos dois cookies; iogurte nomeado como proteico, com aviso sobre o grego comum; nota de fonte cita o USDA; FAQ (terceiro cartão, 60 a 90 s).
 
 Espera decisão: receita com vídeo antes do maior match (regra travada por teste); whey desmarcado por padrão (sem "posso comprar", as 15 famílias ficam vazias); criar receitas sem lactose e veganas; fator da tapioca (fécula seca para tapioca pronta, cerca de 35 kcal a mais nos churros); cottage e cream cheese sem marca declarada; "bolo de cenoura" cai em bolo de chocolate; link compartilhado não reabre o resultado e diz "Calculei aqui"; fechamento escrito à mão em vez de `FECHAMENTO_COMPARACAO`; chips de mesmo id entre famílias.
+
+### 28/12/2026 — Massa Magra no GLP-1 e Calorias por Atividade
+
+Especialistas: avaliador físico e fisiologista do exercício (sem ver o código), QA (computador e iPhone 13, cópia local; o site no ar barrou parte dos arquivos com a verificação de robô) e revisor de código.
+
+**Massa Magra no GLP-1** (`lib/glp1.ts`, teste `scripts/glp1-test.ts`). Fontes conferidas no PubMed em 28/12.
+
+| Caso | Esperado | Tela |
+|---|---|---|
+| 100 → 90 kg, sem treino, 90 g | magra 2,5 a 4,0; gordura 6,0 a 7,5; faltam 54 g | igual |
+| 100 → 90 kg, 3×, 144 g | 0,5 a 1,5 kg | igual |
+| 100 → 90,1 kg, 3×, 144 g (piso exibido) | completa | parcial e "mais 0 g" (agora completa) |
+| 60 → 58,7 kg, sem treino, 50 g | diferença 0,2 a 0,3 kg | "0,3 e 0,3" (agora 0,2 e 0,3) |
+| 39 → 36 kg, 3×, meta | máximo 0,5 kg | 0,4 (agora 0,5) |
+| 95 → 94,95 kg | não estimar | "0,0 a 0,0 kg" (agora avisa) |
+
+Corrigido: PMIDs de Abe (30706656; o antigo abria estudo com adolescentes) e de Prado (39265590; o antigo abria estudo de stent), autor de Abe; os ensaios tiveram orientação de dieta e atividade física, sem programa de treino de força; 5% a 15% e 15% a 30% declarados como estimativa do site, com a metanálise de 2026 ao lado (Eisa e Barood, 20 ensaios: 17,5% com treino de força); piso de proteína comparado com o número exibido; 1,2 g/kg explicado na tela; ideal como faixa (180 a 198 g); números arredondados antes de somar; perda mínima de 1 kg; proteína mínima de 1 g e aviso acima de 3 g/kg; meta ideal acima do limite do campo não aparece; "sem treino de força" virou "regular" para quem treina 1 a 2×; evento e bloco final esperam a digitação parar (até hoje o nível gravado era o do primeiro dígito, então o histórico de `protection` não serve); aviso do WhatsApp diz que a medicação vai na mensagem; "nada sai do navegador" virou "peso e proteína"; `aria-invalid` e `role="status"`; o ajuste da proteína é remetido ao nutricionista.
+
+Espera decisão: faixa de 5% a 15% (a metanálise achou 14,2% a 20,8% com treino de força); cortes de 1,2 e 1,6 g/kg; usar peso de referência em vez do peso atual (300 → 299 kg ainda pede 478 g); título "Quanto do Peso Perdido é Músculo", que contradiz a tese da página; dica de "priorizar a proteína no primeiro prato"; "É impossível dar errado" ao lado de uma estimativa de saúde; botão "calcular minha meta de proteína" para quem já está na meta.
+
+**Calorias por Atividade** (`lib/atividades.ts`, teste `scripts/atividades-test.ts`). METs conferidos em pacompendium.com em 28/12.
+
+| Caso | Esperado (MET × 3,5 × kg ÷ 200 × min) | Tela |
+|---|---|---|
+| Corda, 50 kg, 5 min (mínimo) | 51,6 | 52 |
+| Corda, 80 kg, 45 min | 743,4 | 745 |
+| Spinning, 72,5 kg, 60 min | 647,1 | 645 |
+| Elíptico, 70 kg, 20 min (meio exato) | 122,5 | 125 |
+| Corda, 120 kg, 300 min (máximo) | 7.434 | 7.435 |
+| Corda, 70 kg, 7,5 min | 8 min: 115 | "8 minutos" com 110 (agora 115) |
+
+Corrigido: a página dizia que todos os METs são de 2024; agora declara as edições, as três linhas de 2011, o polichinelo interpolado, o forró por aproximação e o efeito da equação da ACSM no lugar da corrida; tempo para 1 kg também em gasto líquido (9 h 42 e 37 h 25); "um pouco menor" virou a conta; "a calculadora de cada atividade mostra os dois" virou "quase todas"; minuto inteiro; empate divide a posição; link da linha com 48 px; mensagens "digite só o número".
+
+Espera decisão: trocar para 2024 (spinning 8,5 → 9,0; CrossFit 8,0 → 7,5; zumba 7,3 → 6,5 na aula), nas calculadoras próprias, e o comparador herda; na calculadora de polichinelos, a caminhada moderada está em 3,5 METs e no resto do site em 3,8; a de zumba diz que as fontes de 2024 se contradizem, e o site oficial é claro (entra na auditoria dela, linha 59).
 
 ### 27/12/2026 — Beliscômetro e Calculadora de Preço de Personal
 

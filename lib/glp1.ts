@@ -72,7 +72,7 @@ export const FONTE_STEP1: Fonte = {
   rotuloCurto: "STEP-1 (semaglutida)",
   url: "https://pubmed.ncbi.nlm.nih.gov/33567185/",
   resumo:
-    "na subamostra que fez DXA, a massa magra correspondeu a cerca de 40% do peso perdido — a maior fração relatada entre os ensaios de GLP-1.",
+    "na subamostra que fez DXA, a massa magra correspondeu a cerca de 40% do peso perdido. É o dado de um estudo; na média dos ensaios com semaglutida, a fração fica perto de 35%.",
 };
 
 export const FONTE_SURMOUNT1: Fonte = {
@@ -95,9 +95,9 @@ export const FONTE_HEYMSFIELD: Fonte = {
 
 export const FONTE_ABE: Fonte = {
   rotulo:
-    "Abe T, Thiebaud RS, Loenneke JP. Body Fat Loss Automatically Reduces Lean Mass by Changing the Fat-Free Component of Adipose Tissue. Obesity, 2019",
+    "Abe T, Dankel SJ, Loenneke JP. Body Fat Loss Automatically Reduces Lean Mass by Changing the Fat-Free Component of Adipose Tissue. Obesity, 2019",
   rotuloCurto: "Abe et al. (2019)",
-  url: "https://pubmed.ncbi.nlm.nih.gov/30677258/",
+  url: "https://pubmed.ncbi.nlm.nih.gov/30706656/",
   resumo:
     "mostra que perder gordura reduz massa magra automaticamente, porque o próprio tecido adiposo tem um componente livre de gordura que some junto — parte da massa magra perdida não é músculo.",
 };
@@ -106,12 +106,29 @@ export const FONTE_PRESERVACAO: Fonte = {
   rotulo:
     "Prado CM, Phillips SM, Gonzalez MC, Heymsfield SB. Muscle matters: the effects of medically induced weight loss on skeletal muscle. The Lancet Diabetes & Endocrinology, 2024",
   rotuloCurto: "Prado et al. (2024)",
-  url: "https://pubmed.ncbi.nlm.nih.gov/38301673/",
+  url: "https://pubmed.ncbi.nlm.nih.gov/39265590/",
   resumo:
     "reúne o que se sabe sobre perda de músculo no emagrecimento por medicamento e aponta treino de força e proteína adequada como as duas intervenções com melhor evidência para atenuá-la.",
 };
 
-export const FONTES_GLP1: Fonte[] = [FONTE_STEP1, FONTE_SURMOUNT1, FONTE_HEYMSFIELD, FONTE_ABE, FONTE_PRESERVACAO];
+export const FONTE_METANALISE: Fonte = {
+  rotulo:
+    "Eisa N, Barood O. Lean Mass Changes With Incretin Therapy Versus Lifestyle Intervention: A Systematic Review and Meta-Analysis of Randomised Controlled Trials. Diabetes, Obesity and Metabolism, 2026",
+  rotuloCurto: "Eisa e Barood (2026)",
+  url: "https://pubmed.ncbi.nlm.nih.gov/41877354/",
+  resumo:
+    "junta 20 ensaios: a massa magra foi 35,2% do peso perdido com semaglutida, 25,4% com tirzepatida, 26,2% com mudança de estilo de vida e 17,5% com mudança de estilo de vida mais treino de força.",
+};
+
+/**
+ * De onde vem a faixa de 5% a 15%, dito com todas as letras: nenhum estudo
+ * mediu isso em quem usa GLP-1. A metanálise acima achou 17,5% com treino
+ * de força, sem o medicamento. A página publica os dois números.
+ */
+export const NOTA_FAIXA_PROTEGIDA =
+  "Atenção à faixa de 5% a 15%: ela é uma estimativa desta calculadora para quem junta treino de força regular e proteína, não um número medido em quem usa o medicamento. A referência mais próxima é uma metanálise de 2026, em que mudança de estilo de vida com treino de força deu, em média, 17,5% de massa magra no peso perdido. A faixa do meio, de 15% a 30%, também é estimativa.";
+
+export const FONTES_GLP1: Fonte[] = [FONTE_STEP1, FONTE_SURMOUNT1, FONTE_METANALISE, FONTE_HEYMSFIELD, FONTE_ABE, FONTE_PRESERVACAO];
 
 /* ───────────────────────── Entradas ───────────────────────── */
 
@@ -153,11 +170,17 @@ export const PESO_MAX = 300;
 export const PROTEINA_MAX_G = 500;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
-export const proteinaValida = (g: number | null): g is number => g !== null && g > 0 && g <= PROTEINA_MAX_G;
+export const proteinaValida = (g: number | null): g is number => g !== null && g >= 1 && g <= PROTEINA_MAX_G;
 
-/** A perda precisa ser positiva e plausível: ninguém perde 70% do corpo. */
+/** Abaixo de 1 kg a balança oscila sozinha, e as faixas viram "0,0 a 0,0 kg". */
+export const PERDA_MINIMA_KG = 1;
+
+/** Acima disto, em g/kg, quase sempre a pessoa digitou gramas de carne. */
+export const PROTEINA_CONFERIR = 3;
+
+/** A perda precisa ser mensurável e plausível: ninguém perde 70% do corpo. */
 export function perdaValida(inicial: number, atual: number): boolean {
-  return atual < inicial && (inicial - atual) / inicial <= 0.6;
+  return inicial - atual >= PERDA_MINIMA_KG - 1e-9 && (inicial - atual) / inicial <= 0.6;
 }
 
 /* ───────────────────────── O modelo ───────────────────────── */
@@ -172,10 +195,9 @@ export interface Faixa {
 /**
  * Quanto da perda tende a vir como massa magra, por nível de proteção.
  *
- * "nenhuma" é a faixa dos ensaios sem intervenção de treino e proteína
- * (25% no SURMOUNT-1, 40% no STEP-1). "completa" é a faixa que a
- * literatura de preservação relata quando treino de força e proteína
- * entram juntos. "parcial" fica entre as duas, porque só um dos dois
+ * "nenhuma" é a faixa dos ensaios sem um programa de treino de força
+ * (25% no SURMOUNT-1, 40% no STEP-1). "completa" é estimativa
+ * do site para treino de força e proteína juntos (NOTA_FAIXA_PROTEGIDA). "parcial" fica entre as duas, porque só um dos dois
  * ajuda menos que os dois — e não existe medição separada boa o
  * suficiente para fingir precisão aqui.
  */
@@ -218,39 +240,50 @@ export interface Resultado {
   faltaProteinaG: number;
 }
 
+/** Uma casa decimal, com folga para 0,45 não virar 0,4 por ponto flutuante. */
+const umaCasa = (v: number) => Math.round(v * 10 + 1e-6) / 10;
+
 export function calcula(
   pesoInicial: number,
   pesoAtual: number,
   treino: TreinoId,
   proteinaG: number,
 ): Resultado {
-  const perda = pesoInicial - pesoAtual;
+  /*
+   * Tudo em uma casa decimal, já arredondado aqui: a tela mostra uma casa, e
+   * a gordura e a diferença saem dos números exibidos para a soma fechar.
+   */
+  const perda = umaCasa(pesoInicial - pesoAtual);
   const proteinaPorKg = pesoAtual > 0 ? proteinaG / pesoAtual : 0;
-  const protecao = protecaoDe(treino, proteinaPorKg);
-  const f = FRACAO_MASSA_MAGRA[protecao];
-  const p = FRACAO_MASSA_MAGRA.completa;
-  const massaMagra = { min: perda * f.min, max: perda * f.max };
-  const massaMagraProtegida = { min: perda * p.min, max: perda * p.max };
   const metaProteinaG = pesoAtual * PROTEINA_ALVO;
   const minimoProteinaG = pesoAtual * PROTEINA_SUFICIENTE;
+  /* O piso é o número inteiro que a tela mostra: quem digita esse número já
+     chegou lá ("mais 0 g para chegar nos 144 g" era o erro antigo). */
+  const faltaProteinaG = Math.max(0, Math.round(minimoProteinaG) - Math.round(proteinaG));
+  const protecao = protecaoDe(treino, faltaProteinaG === 0 ? Math.max(proteinaPorKg, PROTEINA_SUFICIENTE) : proteinaPorKg);
+  const f = FRACAO_MASSA_MAGRA[protecao];
+  const p = FRACAO_MASSA_MAGRA.completa;
+  const massaMagra = { min: umaCasa(perda * f.min), max: umaCasa(perda * f.max) };
+  const massaMagraProtegida = { min: umaCasa(perda * p.min), max: umaCasa(perda * p.max) };
+  const pontas = [massaMagra.min - massaMagraProtegida.min, massaMagra.max - massaMagraProtegida.max].map((v) => Math.max(0, umaCasa(v)));
   return {
     perda,
     perdaPct: pesoInicial > 0 ? (perda / pesoInicial) * 100 : 0,
     protecao,
     massaMagra,
-    gordura: { min: perda - massaMagra.max, max: perda - massaMagra.min },
+    gordura: { min: umaCasa(perda - massaMagra.max), max: umaCasa(perda - massaMagra.min) },
     massaMagraProtegida,
     /* Compara ponta com ponta: o melhor caso protegido contra o melhor caso atual. */
     ganhoAoProteger: {
-      min: Math.max(0, massaMagra.min - massaMagraProtegida.min),
-      max: Math.max(0, massaMagra.max - massaMagraProtegida.max),
+      min: Math.min(...pontas),
+      max: Math.max(...pontas),
     },
     proteinaPorKg,
     metaProteinaG,
     minimoProteinaG,
     /* Falta até o PISO de proteção, não até o ideal: quem está em 1,7 g/kg
        já está protegido e não deve ser mandado corrigir nada. */
-    faltaProteinaG: Math.max(0, minimoProteinaG - proteinaG),
+    faltaProteinaG,
   };
 }
 
@@ -272,7 +305,13 @@ export function formataFaixaKg(f: Faixa): string {
 }
 
 export function formataPct(n: number): string {
-  return `${Math.round(n)}%`;
+  /* Abaixo de 1%, "0%" ao lado de uma perda real parece erro. */
+  return n > 0 && n < 1 ? `${n.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%` : `${Math.round(n)}%`;
+}
+
+/** "cerca de 0,3 kg" quando as duas pontas coincidem; "entre X e Y" quando não. */
+export function formataDiferenca(f: Faixa): string {
+  return formataKg(f.min) === formataKg(f.max) ? `cerca de ${formataKg(f.max)}` : `algo entre ${formataKg(f.min)} e ${formataKg(f.max)}`;
 }
 
 /* ───────────────────────── Tabela estática ───────────────────────── */
@@ -289,15 +328,15 @@ export interface LinhaCenario {
 export const CENARIOS: LinhaCenario[] = [
   {
     protecao: "nenhuma",
-    nome: "Sem treino de força e sem proteína suficiente",
-    comoEstar: "É o cenário dos ensaios clínicos, em que ninguém orientou treino nem dieta.",
+    nome: "Sem treino de força regular e com pouca proteína",
+    comoEstar: "É a faixa dos ensaios clínicos, que tiveram orientação de dieta e atividade física, mas não um programa de treino de força.",
     faixa: FRACAO_MASSA_MAGRA.nenhuma,
     em10kg: { min: 10 * FRACAO_MASSA_MAGRA.nenhuma.min, max: 10 * FRACAO_MASSA_MAGRA.nenhuma.max },
   },
   {
     protecao: "parcial",
     nome: "Só um dos dois",
-    comoEstar: "Treina mas come pouca proteína, ou come bem e não treina força.",
+    comoEstar: "Treina força três vezes por semana, mas come menos proteína que a meta; ou come pelo menos 1,2 g por quilo e não treina força com regularidade.",
     faixa: FRACAO_MASSA_MAGRA.parcial,
     em10kg: { min: 10 * FRACAO_MASSA_MAGRA.parcial.min, max: 10 * FRACAO_MASSA_MAGRA.parcial.max },
   },
