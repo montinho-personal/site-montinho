@@ -13,8 +13,9 @@
  * FRONTEIRA EM CM. A tabela brasileira publica os limites em cm com uma casa
  * (64" = 162,56 cm → "até 162,6 cm"). A calculadora em cm compara a altura
  * digitada com esse valor publicado, com "até e incluindo": 162,6 cm cai na
- * primeira faixa, 162,7 na segunda. Em pés/polegadas a comparação é exata,
- * em polegadas.
+ * primeira faixa, 162,7 na segunda. Onde a uma casa arredondou para baixo
+ * (5'11" = 180,34 cm → "180,3"), vale a polegada exata: senão 5'11" em cm e
+ * em pés davam limites diferentes (auditoria de 29/12/2026).
  *
  * NÃO É A TABELA AMADORA. NPC Worldwide e outras federações usam limites
  * diferentes (algumas por fórmula em cm). Não misturar.
@@ -83,8 +84,8 @@ export const ULTIMA_CM = FAIXAS[FAIXAS.length - 2].cm!; // 200,7
 
 /** Faixa pela altura em cm (comparação com o teto publicado, inclusive). */
 export function faixaPorCm(alturaCm: number): Faixa {
-  // A altura real, sem arredondar: 180,35 cm já passou do teto de 180,3.
-  for (const f of FAIXAS) if (f.cm !== null && alturaCm <= f.cm + 1e-9) return f;
+  // A altura real, sem arredondar: 180,35 cm já passou do teto de 5'11" (180,34).
+  for (const f of FAIXAS) if (f.cm !== null && alturaCm <= Math.max(f.cm, f.polegadas! * POL_CM) + 1e-9) return f;
   return FAIXAS[FAIXAS.length - 1];
 }
 
@@ -122,7 +123,7 @@ export type ErroAltura = "vazio" | "invalido" | "metros" | "fora";
  */
 export function validaAlturaCm(t: string): { cm: number } | { erro: ErroAltura } {
   if (!t.trim()) return { erro: "vazio" };
-  const n = parseNumero(t);
+  const n = parseNumero(t.trim().replace(/\s*cm$/i, ""));
   if (n === null || n <= 0) return { erro: "invalido" };
   if (n >= 1 && n < 3) return { erro: "metros" };
   if (n < ALTURA_CM_MIN || n > ALTURA_CM_MAX) return { erro: "fora" };
@@ -160,15 +161,28 @@ export function calcula(alturaCm: number, pesoKg: number | null, polegadas?: num
 }
 
 export const fmt1 = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-export const fmtAlturaM = (cm: number) => `${(cm / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} m`;
-export const fmtFaixaAltura = (f: Faixa) => (f.cm === null ? `acima de ${fmt1(ULTIMA_CM)} cm (6'7")` : `até ${fmt1(f.cm)} cm (${f.pesPolegadas})`);
+export const fmtAlturaM = (cm: number) => `${(cm / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 })} m`;
+export const fmtFaixaAltura = (f: Faixa) => (f.cm === null ? `acima de ${fmt1(ULTIMA_CM)} cm (${FAIXAS[FAIXAS.length - 2].pesPolegadas})` : `até ${fmt1(f.cm)} cm (${f.pesPolegadas})`);
 
 /** Frase da diferença, sem julgamento e sem "pode/precisa ganhar". */
-export function fraseDiferenca(d: number): string {
+export function fraseDiferenca(d: number, acimaEmLibras = false): string {
+  if (acimaEmLibras && Math.abs(d) < 0.05) return "Seu peso atual passa do limite regulamentar dessa faixa por menos de 100 gramas.";
   if (Math.abs(d) < 0.05) return "Seu peso atual está exatamente no teto regulamentar dessa faixa.";
   return d > 0
     ? `Seu peso atual está ${fmt1(d)} kg abaixo do teto regulamentar dessa faixa.`
     : `Seu peso atual está ${fmt1(-d)} kg acima do limite regulamentar dessa faixa.`;
+}
+
+/**
+ * Pés e polegadas → polegadas totais, ou a mensagem de erro. Pés só inteiros:
+ * "5,9" quer dizer 5'9" para quem digita, não 5,9 pés (5'10,8").
+ */
+export function validaPesPolegadas(pes: string, pol: string): { polegadas: number } | { erro: string } {
+  const f = parseNumero(pes);
+  const i = pol.trim() ? parseNumero(pol) : 0;
+  if (f !== null && !Number.isInteger(f)) return { erro: "Use um campo para cada número: 5'9\" é 5 no primeiro e 9 no segundo." };
+  if (f === null || i === null || f < 4 || f > 7 || i >= 12) return { erro: "Informe pés (4 a 7) e polegadas (0 a 11). Exemplo: 5 pés e 11 polegadas." };
+  return { polegadas: f * 12 + i };
 }
 
 /** Alturas de exemplo (atalhos clicáveis). */

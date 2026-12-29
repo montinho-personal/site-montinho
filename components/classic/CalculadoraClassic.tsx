@@ -7,7 +7,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import {
   EXEMPLOS_CM, FAIXAS, FONTE_CLASSIC, DATA_CONFERENCIA_TEXTO, MENSAGEM_ERRO_ALTURA,
   PESO_KG_MAX, PESO_KG_MIN, calcula, fmt1, fmtAlturaM, fmtFaixaAltura, fraseDiferenca, lbParaKg,
-  parseNumero, polegadasParaCm, validaAlturaCm, type Resultado,
+  ULTIMA_CM, kgParaLb, parseNumero, polegadasParaCm, validaAlturaCm, validaPesPolegadas, type Resultado,
 } from "@/lib/classic-physique";
 
 /**
@@ -49,6 +49,7 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
   const [erro, setErro] = useState<string | null>(null);
   const [erroPeso, setErroPeso] = useState<string | null>(null);
   const [res, setRes] = useState<Resultado | null>(null);
+  const [acimaLb, setAcimaLb] = useState(false);
   const [tabela, setTabela] = useState(false);
   const [copiado, setCopiado] = useState(false);
   const iniciou = useRef(false);
@@ -58,6 +59,15 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
   useEffect(() => { trackOncePerSession("classic_calc_view", { variant: variante, placement }); }, [variante, placement]);
   const comecou = () => { if (!iniciou.current) { iniciou.current = true; trackEvent("classic_calc_started", { variant: variante, placement }); } };
 
+  /* Mudou a entrada, o resultado antigo não vale mais. */
+  const limpa = () => { setRes(null); setErro(null); setErroPeso(null); };
+  function trocaUnidadePeso() {
+    const nova: UnPeso = unPeso === "kg" ? "lb" : "kg";
+    const p = parseNumero(peso);
+    if (p !== null) setPeso((nova === "lb" ? kgParaLb(p) : lbParaKg(p)).toLocaleString("pt-BR", { maximumFractionDigits: 1, useGrouping: false }));
+    setUnPeso(nova); limpa();
+  }
+
   function calcular(alturaCmTexto?: string) {
     setErro(null); setErroPeso(null);
     let alturaCm: number; let polegadas: number | undefined;
@@ -66,20 +76,26 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
       if ("erro" in v) { setErro(MENSAGEM_ERRO_ALTURA[v.erro]); setRes(null); return; }
       alturaCm = v.cm;
     } else {
-      const f = parseNumero(pes); const i = pol.trim() ? parseNumero(pol) : 0;
-      if (f === null || i === null || f < 4 || f > 7 || i >= 12) { setErro("Informe pés (4 a 7) e polegadas (0 a 11). Exemplo: 5 pés e 11 polegadas."); setRes(null); return; }
-      polegadas = f * 12 + i; alturaCm = polegadasParaCm(polegadas);
+      const v = validaPesPolegadas(pes, pol);
+      if ("erro" in v) { setErro(v.erro); setRes(null); return; }
+      polegadas = v.polegadas; alturaCm = polegadasParaCm(polegadas);
     }
-    let pesoKg: number | null = null;
+    let pesoKg: number | null = null; let pesoLb: number | null = null; let pesoErrado = false;
     if (completa && peso.trim()) {
       const p = parseNumero(peso);
       const kg = p === null ? null : unPeso === "kg" ? p : lbParaKg(p);
-      if (kg === null || kg < PESO_KG_MIN || kg > PESO_KG_MAX) { setErroPeso(`Peso opcional: informe um valor entre ${PESO_KG_MIN} e ${PESO_KG_MAX} kg (ou deixe em branco).`); setRes(null); return; }
-      pesoKg = Math.round(kg * 10) / 10;
-      trackEvent("classic_calc_weight_used", { variant: variante, placement });
+      if (kg === null || kg < PESO_KG_MIN || kg > PESO_KG_MAX) {
+        const [min, max] = unPeso === "kg" ? [PESO_KG_MIN, PESO_KG_MAX] : [Math.ceil(kgParaLb(PESO_KG_MIN)), Math.floor(kgParaLb(PESO_KG_MAX))];
+        setErroPeso(`Peso opcional: digite só o número, entre ${min} e ${max} ${unPeso} (ou deixe em branco).`); pesoErrado = true;
+      } else {
+        pesoKg = Math.round(kg * 10) / 10; pesoLb = unPeso === "lb" ? p : null;
+        trackEvent("classic_calc_weight_used", { variant: variante, placement });
+      }
     }
-    setRes(calcula(alturaCm, pesoKg, polegadas));
-    trackEvent("classic_calc_completed", { variant: variante, placement, unit: unidade });
+    const r = calcula(alturaCm, pesoKg, polegadas);
+    setRes(r); setAcimaLb(pesoLb !== null && pesoLb > r.faixa.libras);
+    trackEvent("classic_calc_completed", { variant: variante, placement, unit: polegadas !== undefined ? "ft" : "cm" });
+    if (pesoErrado) return;
     requestAnimationFrame(() => resultadoRef.current?.focus({ preventScroll: false }));
   }
 
@@ -103,10 +119,10 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
     <div className={`border border-white/15 ${completa ? "p-5 sm:p-8" : "p-5"}`} data-testid={`calc-classic-${variante}`}>
       <form onSubmit={(e) => { e.preventDefault(); comecou(); calcular(); }} noValidate>
         {completa && (
-          <div role="radiogroup" aria-label="Unidade da altura" className="flex gap-1.5 mb-4">
+          <div role="group" aria-label="Unidade da altura" className="flex gap-1.5 mb-4">
             {(["cm", "ft"] as Unidade[]).map((u) => (
-              <button key={u} type="button" role="radio" aria-checked={unidade === u} onClick={() => { setUnidade(u); setErro(null); }}
-                className={`px-3 min-h-[40px] text-sm border ${foco} ${unidade === u ? "bg-white text-black border-white font-semibold" : "border-white/20 text-gray-300 hover:border-white/50"}`}>
+              <button key={u} type="button" aria-pressed={unidade === u} onClick={() => { setUnidade(u); limpa(); }}
+                className={`px-3 min-h-[44px] text-sm border ${foco} ${unidade === u ? "bg-white text-black border-white font-semibold" : "border-white/20 text-gray-300 hover:border-white/50"}`}>
                 {u === "cm" ? "Centímetros" : "Pés e polegadas"}
               </button>
             ))}
@@ -117,37 +133,38 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
             <div>
               <label htmlFor={`${id}-cm`} className="block text-white text-sm font-semibold mb-1.5">Altura em centímetros</label>
               <div className="flex">
-                <input id={`${id}-cm`} inputMode="decimal" autoComplete="off" placeholder="180" value={cm} onChange={(e) => { setCm(e.target.value); comecou(); }}
+                <input id={`${id}-cm`} inputMode="decimal" autoComplete="off" placeholder="180" value={cm} onChange={(e) => { setCm(e.target.value); limpa(); comecou(); }}
                   aria-invalid={!!erro} aria-describedby={erro ? `${id}-erro` : undefined} className={campo} />
                 <span className="border border-l-0 border-white/25 text-gray-400 px-3 flex items-center text-sm">cm</span>
               </div>
+              {erro && <p id={`${id}-erro`} role="alert" className="text-red-300 text-sm mt-2">{erro}</p>}
             </div>
           ) : (
             <div>
               <span className="block text-white text-sm font-semibold mb-1.5" id={`${id}-ftl`}>Altura em pés e polegadas</span>
               <div className="flex gap-2" role="group" aria-labelledby={`${id}-ftl`}>
                 <label className="sr-only" htmlFor={`${id}-ft`}>Pés</label>
-                <input id={`${id}-ft`} inputMode="numeric" placeholder="5" value={pes} onChange={(e) => { setPes(e.target.value); comecou(); }} className={campo} />
+                <input id={`${id}-ft`} inputMode="numeric" placeholder="5" value={pes} onChange={(e) => { setPes(e.target.value); limpa(); comecou(); }} aria-invalid={!!erro} aria-describedby={erro ? `${id}-erro` : undefined} className={campo} />
                 <span className="text-gray-400 self-center">′</span>
                 <label className="sr-only" htmlFor={`${id}-in`}>Polegadas</label>
-                <input id={`${id}-in`} inputMode="decimal" placeholder="11" value={pol} onChange={(e) => { setPol(e.target.value); comecou(); }} className={campo} />
+                <input id={`${id}-in`} inputMode="decimal" placeholder="11" value={pol} onChange={(e) => { setPol(e.target.value); limpa(); comecou(); }} aria-invalid={!!erro} aria-describedby={erro ? `${id}-erro` : undefined} className={campo} />
                 <span className="text-gray-400 self-center">″</span>
               </div>
+              {erro && <p id={`${id}-erro`} role="alert" className="text-red-300 text-sm mt-2">{erro}</p>}
             </div>
           )}
           {completa && (
             <div>
               <label htmlFor={`${id}-peso`} className="block text-white text-sm font-semibold mb-1.5">Peso atual <span className="text-gray-500 font-normal">(opcional)</span></label>
               <div className="flex">
-                <input id={`${id}-peso`} inputMode="decimal" autoComplete="off" placeholder={unPeso === "kg" ? "85" : "187"} value={peso} onChange={(e) => setPeso(e.target.value)}
+                <input id={`${id}-peso`} inputMode="decimal" autoComplete="off" placeholder={unPeso === "kg" ? "85" : "187"} value={peso} onChange={(e) => { setPeso(e.target.value); limpa(); }}
                   aria-invalid={!!erroPeso} aria-describedby={erroPeso ? `${id}-erro-peso` : undefined} className={campo} />
-                <button type="button" onClick={() => setUnPeso(unPeso === "kg" ? "lb" : "kg")} aria-label={`Unidade do peso: ${unPeso}. Trocar`}
+                <button type="button" onClick={trocaUnidadePeso} aria-label={`Unidade do peso: ${unPeso}. Trocar`}
                   className={`border border-l-0 border-white/25 text-gray-300 px-3 text-sm min-w-[52px] hover:text-white ${foco}`}>{unPeso}</button>
               </div>
             </div>
           )}
         </div>
-        {erro && <p id={`${id}-erro`} role="alert" className="text-red-300 text-sm mt-2">{erro}</p>}
         {erroPeso && <p id={`${id}-erro-peso`} role="alert" className="text-red-300 text-sm mt-2">{erroPeso}</p>}
         <button type="submit" className={`${btnPrim} mt-4 w-full sm:w-auto`}>Calcular meu limite</button>
       </form>
@@ -156,14 +173,14 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
         <p className="text-gray-400 text-sm mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>Exemplos:</span>
           {EXEMPLOS_CM.map((v) => (
-            <button key={v} type="button" onClick={() => exemplo(v)} className={`text-gray-200 underline underline-offset-4 decoration-white/30 hover:text-white min-h-[36px] ${foco}`}>
+            <button key={v} type="button" onClick={() => exemplo(v)} className={`text-gray-200 underline underline-offset-4 decoration-white/30 hover:text-white min-h-[44px] px-1 ${foco}`}>
               {fmtAlturaM(v)}
             </button>
           ))}
         </p>
       )}
 
-      <div ref={resultadoRef} tabIndex={-1} aria-live="polite" className="outline-none">
+      <div ref={resultadoRef} tabIndex={-1} aria-live="polite" className="outline-none scroll-mt-24">
         {res && (
           <div className="mt-6" data-testid="calc-classic-resultado">
             <div className="border-l-2 pl-4 sm:pl-5" style={{ borderColor: DOURADO }}>
@@ -173,7 +190,7 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
                 <span className="text-5xl sm:text-6xl tabular-nums">{fmt1(res.faixa.kg)}</span> <span className="text-2xl">kg</span>
                 <span className="block text-gray-400 text-base font-normal mt-2" style={{ fontFamily: "inherit" }}>{res.faixa.libras} lb · faixa {fmtFaixaAltura(res.faixa)}</span>
               </p>
-              <p className="text-gray-400 text-sm mt-3">Esse é o peso máximo permitido na pesagem da categoria para essa faixa de altura — não é um peso ideal nem uma recomendação de composição corporal.</p>
+              <p className="text-gray-400 text-sm mt-3">Esse é o peso máximo permitido na pesagem da categoria para essa faixa de altura — não é um peso ideal nem uma recomendação de composição corporal. A regra é em libras; os quilos são a conversão, arredondada.</p>
             </div>
 
             {completa && res.pesoKg !== null && res.diferencaKg !== null && barra && (
@@ -183,7 +200,7 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
                   <div className="absolute inset-y-0 left-0 bg-white/50" style={{ width: `${Math.min(barra.atual, 100)}%` }} />
                   <div className="absolute -top-1 -bottom-1 w-[3px]" style={{ left: `${barra.limite}%`, background: DOURADO }} />
                 </div>
-                <p className="text-white mt-3">{fraseDiferenca(res.diferencaKg)}</p>
+                <p className="text-white mt-3">{fraseDiferenca(res.diferencaKg, acimaLb)}</p>
               </div>
             )}
 
@@ -211,7 +228,7 @@ export default function CalculadoraClassic({ variante = "completa", placement }:
               <>
                 <div className="flex flex-wrap items-center gap-3 mt-6">
                   <button type="button" onClick={compartilhar} className={btnSec}>Compartilhar resultado</button>
-                  <a href={getWhatsAppUrl(`${textoShare} ${URL_FERRAMENTA}`)} onClick={() => trackEvent("classic_calc_share", { variant: variante, placement, channel: "whatsapp" })} target="_blank" rel="noopener noreferrer" className={btnSec}>Enviar no WhatsApp</a>
+                  <a href={`https://wa.me/?text=${encodeURIComponent(`${textoShare} ${URL_FERRAMENTA}`)}`} onClick={() => trackEvent("classic_calc_share", { variant: variante, placement, channel: "whatsapp" })} target="_blank" rel="noopener noreferrer" className={btnSec}>Enviar no WhatsApp</a>
                   {copiado && <span role="status" className="text-sm text-white">Texto copiado.</span>}
                 </div>
 
@@ -255,8 +272,8 @@ export function TabelaClassic({ destaque = null }: { destaque?: number | null })
         <thead><tr className="border-b border-white/20 text-gray-400"><th scope="col" className="text-left font-medium py-2 pr-3">Altura (até)</th><th scope="col" className="text-left font-medium py-2 pr-3">Pés/pol.</th><th scope="col" className="text-left font-medium py-2 pr-3">Peso máximo</th><th scope="col" className="text-left font-medium py-2">Libras</th></tr></thead>
         <tbody>{FAIXAS.map((f) => (
           <tr key={f.indice} className={`border-b border-white/10 ${destaque === f.indice ? "text-white font-semibold bg-[#BA9E50]/10" : "text-gray-300"}`}>
-            <td className="py-2 pr-3 tabular-nums">{f.cm === null ? "acima de 200,7 cm" : `${fmt1(f.cm)} cm`}</td>
-            <td className="py-2 pr-3 tabular-nums">{f.pesPolegadas ?? "acima de 6'7\""}</td>
+            <td className="py-2 pr-3 tabular-nums">{f.cm === null ? `acima de ${fmt1(ULTIMA_CM)} cm` : `${fmt1(f.cm)} cm`}</td>
+            <td className="py-2 pr-3 tabular-nums">{f.pesPolegadas ?? `acima de ${FAIXAS[FAIXAS.length - 2].pesPolegadas}`}</td>
             <td className="py-2 pr-3 tabular-nums">{fmt1(f.kg)} kg</td>
             <td className="py-2 tabular-nums">{f.libras} lb</td>
           </tr>

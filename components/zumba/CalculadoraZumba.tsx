@@ -26,6 +26,9 @@ import {
   SALTOS_PADRAO,
   arredondaKcal,
   calcula,
+  divisaoDoTempo,
+  formataKgMes,
+  formataSemanas,
   formataTempo,
   minutosAtePropaganda,
   minutosValidos,
@@ -64,7 +67,6 @@ const fmt = (n: number, d = 1) => n.toLocaleString("pt-BR", { maximumFractionDig
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
 /** METs sempre com uma casa: "5,0", não "5". */
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export default function CalculadoraZumba({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -78,7 +80,9 @@ export default function CalculadoraZumba({ placement }: { placement: string }) {
 
   const peso = parseNumero(pesoTexto);
   const pesoOk = pesoValido(peso);
-  const minutos = parseNumero(minutosTexto);
+  const minutosLidos = parseNumero(minutosTexto);
+  /* Inteiro antes da conta: "59,6" mostrava "1 h" com o gasto de 59,6. */
+  const minutos = minutosLidos === null ? null : Math.round(minutosLidos);
   const minutosOk = minutosValidos(minutos);
   const sl = saltosDe(saltosId);
 
@@ -102,19 +106,25 @@ export default function CalculadoraZumba({ placement }: { placement: string }) {
     return () => obs.disconnect();
   }, [placement]);
 
+  /*
+   * Espera a pessoa parar de mexer: as perguntas de salto e frequência vêm
+   * depois do peso, e o evento gravava sempre "metade" e "3×", os padrões.
+   */
   const temResultado = resultado !== null;
   useEffect(() => {
-    if (temResultado && !jaUsou.current) {
+    if (!temResultado || jaUsou.current) return;
+    const t = setTimeout(() => {
       jaUsou.current = true;
       trackEvent("zumba_calculator_use", { placement, jumps: saltosId, per_week: aulas });
-    }
-  }, [temResultado, placement, saltosId, aulas]);
+    }, 4000);
+    return () => clearTimeout(t);
+  }, [temResultado, placement, saltosId, aulas, pesoTexto, minutosTexto]);
 
   const resumoWhats = resultado && sem
     ? `${formataTempo(resultado.minutos)} de zumba ≈ ${kc(resultado.kcal)} kcal por aula, ${aulas}× por semana`
     : null;
   const linhasShare = resultado && sem
-    ? [`${formataTempo(resultado.minutos)} de zumba`, `≈ ${kc(resultado.kcal)} kcal por aula`, `${aulas}× por semana ≈ ${kg(sem.kgMes)} kg por mês só das aulas`]
+    ? [`${formataTempo(resultado.minutos)} de zumba`, `≈ ${kc(resultado.kcal)} kcal por aula`, `${aulas}× por semana: ${`até ${formataKgMes(sem.kgMes)}`.replace("até menos", "menos")} kg por mês só das aulas`]
     : [];
   const idc = (s: string) => `${s}-zum-${placement}`;
 
@@ -136,11 +146,11 @@ export default function CalculadoraZumba({ placement }: { placement: string }) {
         <label htmlFor={idc("peso")} className="block text-gray-300 text-sm font-medium mb-2">Quanto você pesa?</label>
         <div className="flex items-center gap-3">
           <input id={idc("peso")} type="text" inputMode="decimal" autoComplete="off" placeholder="70" value={pesoTexto}
-            onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("peso-ajuda")} />
+            onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-invalid={pesoTexto.trim() !== "" && !pesoOk} aria-describedby={idc("peso-ajuda")} />
           <span className="text-gray-300 text-lg">kg</span>
         </div>
-        <p id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-          {pesoTexto.trim() !== "" && !pesoOk ? `Confira o peso informado (entre ${PESO_MIN} e ${PESO_MAX} kg).` : ""}
+        <p role="status" id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
+          {pesoTexto.trim() !== "" && !pesoOk ? `Digite só o número, entre ${PESO_MIN} e ${PESO_MAX} kg.` : ""}
         </p>
       </div>
 
@@ -156,12 +166,12 @@ export default function CalculadoraZumba({ placement }: { placement: string }) {
         </div>
         <div className="flex items-center gap-3">
           <input id={idc("min")} type="text" inputMode="numeric" autoComplete="off" placeholder="60" value={minutosTexto}
-            onChange={(e) => setMinutosTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("min-ajuda")} />
+            onChange={(e) => setMinutosTexto(e.target.value)} className={`w-32 ${campo}`} aria-invalid={minutosTexto.trim() !== "" && !minutosOk} aria-describedby={idc("min-ajuda")} />
           <span className="text-gray-300 text-lg">minutos</span>
         </div>
-        <p id={idc("min-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
+        <p role="status" id={idc("min-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
           {minutosTexto.trim() !== "" && !minutosOk
-            ? `Use um valor entre ${MINUTOS_MIN} e ${MINUTOS_MAX} minutos.`
+            ? `Digite só o número, entre ${MINUTOS_MIN} e ${MINUTOS_MAX} minutos.`
             : musicas !== null ? `São cerca de ${musicas} músicas.` : ""}
         </p>
       </div>
@@ -208,13 +218,13 @@ export default function CalculadoraZumba({ placement }: { placement: string }) {
                     ? "tudo em baixo impacto"
                     : sl.fracao === 1
                       ? "tudo com salto"
-                      : `${formataTempo(resultado.minutosComSalto)} com salto e ${formataTempo(resultado.minutosSemSalto)} sem`}
+                      : `${formataTempo(divisaoDoTempo(resultado).com)} com salto e ${formataTempo(divisaoDoTempo(resultado).sem)} sem`}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Só das aulas, {aulas}× por semana</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {kg(sem.kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
+                  <span className="text-lg font-normal text-gray-300">até </span>{formataKgMes(sem.kgMes).replace("menos de ", "")}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">cerca de {fmt(sem.gramasSemana, 0)} g por semana, no máximo</p>
               </div>
@@ -223,12 +233,12 @@ export default function CalculadoraZumba({ placement }: { placement: string }) {
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
               Descontando o que você gastaria parado, cada aula acrescenta cerca de{" "}
               <strong className="text-white">{kc(resultado.kcalLiquida)} kcal</strong> ao seu dia. Nesse ritmo, só com as
-              aulas, cada quilo de gordura levaria cerca de {fmt(sem.semanasPorQuilo, 0)} semanas.
+              aulas, cada quilo de gordura levaria {formataSemanas(sem.semanasPorQuilo)}.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>
               {NOTA_SO_AULAS}
             </p>
-            {resultado.kcal < KCAL_PROPAGANDA && (
+            {KCAL_PROPAGANDA > arredondaKcal(resultado.kcal) && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
                 E as {KCAL_PROPAGANDA.toLocaleString("pt-BR")} kcal por aula da propaganda? Com o seu peso e essa aula, seriam{" "}
                 {formataTempo(minutosAtePropaganda(peso, sl.fracao))} sem parar.
@@ -248,7 +258,7 @@ export default function CalculadoraZumba({ placement }: { placement: string }) {
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. O Compêndio de Atividades Físicas
-                    mede a dança aeróbica em {metF(MET_BAIXO)} METs no baixo impacto e {metF(MET_ALTO)} com salto. A sua aula, {sl.frase}, fica em {metF(resultado.met)} METs em média.
+                    (2011) lista a dança aeróbica em {metF(MET_BAIXO)} METs no baixo impacto e {metF(MET_ALTO)} no alto. A mistura das duas é a nossa aproximação para a zumba. A sua aula, {sl.frase}, fica em {metF(resultado.met)} METs em média.
                   </p>
                   <p>
                     Os quilos saem do gasto líquido das aulas da semana, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa

@@ -6,7 +6,7 @@ import { readFileSync } from "fs";
 import { marked } from "marked";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
-  ARTIGOS_COM_CALCULADORA_ZUMBA, KCAL_PROPAGANDA, MET_ALTO, MET_BAIXO, SALTOS, calcula, metDaAula,
+  ARTIGOS_COM_CALCULADORA_ZUMBA, KCAL_PROPAGANDA, MET_ALTO, MET_BAIXO, SALTOS, calcula, divisaoDoTempo, formataKgMes, formataSemanas, metDaAula,
   minutosAtePropaganda, minutosValidos, pesoValido, semana, tabelaPorFrequencia, tabelaPorPeso,
 } from "../lib/zumba";
 import { ARTIGOS_COM_CALCULADORA_ATIVIDADES, ATIVIDADES } from "../lib/atividades";
@@ -85,6 +85,22 @@ const titulo = pag.match(/title: "([^"]+)"/)![1];
 const desc = pag.match(/description:\s*\n?\s*"([^"]+)"/)![1];
 ok(`título entre 45 e 58 (${titulo.length})`, titulo.length >= 45 && titulo.length <= 58);
 ok(`descrição entre 130 e 155 (${desc.length})`, desc.length >= 130 && desc.length <= 155);
+
+bloco("AUDITORIA DE 29/12/2026");
+{
+  let soma = 0;
+  for (let min = 10; min <= 120; min++) for (const x of SALTOS) { const d = divisaoDoTempo(calcula(70, min, x.fracao)); if (d.com + d.sem !== min) soma++; }
+  ok("minutos com e sem salto somam a aula", soma === 0, String(soma));
+  const t = semana(calcula(70, 60, 0.5), 3);
+  ok("70 kg, 1 h, metade, 3×: 147 g e 0,6 kg/mês (conta do fisiologista)", Math.round(t.gramasSemana) === 147 && formataKgMes(t.kgMes) === "0,6");
+  ok("mínimo não vira 0,0 kg", formataKgMes(semana(calcula(30, 10, 0), 1).kgMes) === "menos de 0,1");
+  ok("semanas no singular, no plural e abaixo de 1", formataSemanas(0.47) === "menos de 1 semana" && formataSemanas(1.4) === "cerca de 1 semana" && formataSemanas(6.8) === "cerca de 7 semanas");
+  const textos = ["lib/zumba.ts", "components/zumba/CalculadoraZumba.tsx", "app/ferramentas/calculadora-calorias-zumba/page.tsx"].map((f) => readFileSync(f, "utf8")).join("");
+  ok("não diz que as fontes de 2024 se contradizem", !/contradizem/.test(textos) && /6,5 METs/.test(textos));
+  ok("não diz que o gasto cai pouco", !/gasto cai pouco|menor do que parece|custa\s+pouco no gasto/.test(textos));
+  ok("não chama os dois valores de medidos", !/dois valores medidos/.test(textos));
+  ok("o evento espera a pessoa escolher salto e frequência", /setTimeout\([\s\S]{0,200}zumba_calculator_use/.test(textos));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

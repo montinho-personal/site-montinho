@@ -67,8 +67,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 56 | `/ferramentas/calculadora-preco-personal-trainer-alphaville` | 11 | 0 | 27/12/2026 | Contas certas nas 100 combinações (local × formato × frequência), refeitas à mão e iguais à tela. 9 correções de texto: aviso do "teto do online" em resultado presencial, "13, arredondado para 13", linha de arredondamento que nunca agia, "em Centro de Barueri", piso chamado de "faixa", "entre R$ 50 a R$ 300", resultado atrás do cabeçalho no celular. Pendente de decisão (preço): a referência do Personal por Perto hoje mostra avulsa de R$ 40 a 250 em Barueri e Santana (a página cita R$ 90 a 220) e faixa própria para Tamboré e Aldeia |
 | 57 | `/ferramentas/massa-magra-glp1` | 1 | 0 | 28/12/2026 | Conta central certa. 16 correções: 2 links de estudo errados (e um autor), "ninguém orientou treino nem dieta" (falso), 5% a 15% apresentado como número da literatura, "mais 0 g de proteína", perda abaixo de 1 kg, soma que não fechava por 0,1 kg, evento gravado no primeiro dígito, aviso de privacidade que contradizia a mensagem do WhatsApp. Pendente de decisão: a faixa de 5% a 15%, os cortes de proteína, a base do peso e o título |
 | 58 | `/ferramentas/calculadora-calorias-atividades` | 0 | 0 | 28/12/2026 | Contas certas (195 valores do fisiologista e 10 tabelas do QA iguais à tela). 9 correções: METs de 2011 creditados ao Compêndio de 2024, polichinelo interpolado sem aviso, tempo para 1 kg só em gasto bruto, minuto decimal, empate com posições diferentes, links de 18 px no celular. Pendente de decisão: trocar spinning, CrossFit e zumba para os valores de 2024 |
-| 59 | `/ferramentas/calculadora-calorias-zumba` | 0 | 0 |  |  |
-| 60 | `/ferramentas/calculadora-peso-classic-physique` | 0 | 0 |  |  |
+| 59 | `/ferramentas/calculadora-calorias-zumba` | 0 | 0 | 29/12/2026 | Contas certas (17 casos do fisiologista e 13 do QA iguais à tela). 13 correções: minutos que somavam 46 numa aula de 45, "0,0 kg/mês", "0 semanas", "o gasto cai pouco" (cai 31%), "as fontes de 2024 se contradizem" (falso), "valores medidos", zumba em casa igual à aula, evento sempre com os padrões, oferta de alimentação no artigo. Pendente de decisão: METs de 2024 (4,8 e 8,0) |
+| 60 | `/ferramentas/calculadora-peso-classic-physique` | 0 | 0 | 29/12/2026 | Tabela certa nas 17 faixas (lista independente do avaliador; o site da IFBB Pro não abre daqui, lido pela busca). 14 correções: "Com 1,8 m, Ramon", mesma altura com limites diferentes em cm e em pés, "5,9" pés aceito em silêncio, resultado velho na tela, kg virando lb sem converter, WhatsApp de compartilhar indo para o Montinho. Pendente de decisão: opção amador (NPC) |
 | 61 | `/ferramentas/zonas-de-frequencia-cardiaca` | 0 | 0 |  |  |
 
 ## Registro
@@ -1128,6 +1128,39 @@ Espera decisão: referência feminina 22 (sem estudo que a dê; a página agora 
 Corrigido: nomes "sem whey" em receitas com whey; chips Lactose e Vegano só aparecem se houver receita (hoje não há); `trocaPermitida` (pão sob glúten, granola sob castanhas); `titulos` ("Melhor match" só no maior match, senão "Com vídeo da receita"; "Mais rápido" só se for mais rápido; "Mais proteína" e "Menos calorias" decididos e rotulados pelo número do cartão); chip "o original" em paçoca e doce de leite; equipamento todo desmarcado filtra; temperatura de um doce não derruba o outro; `interpretar` ("vontade de mousse de chocolate" é mousse, "bolo com chocolate" é bolo, "biscoito salgado" é salgado); "é na chocolate"; "o chocolate que você procura" para quem não pediu chocolate; "falta 1"; "tanto faz" limpa aroma e temperatura; vazio sem "achei isso" nem CTA e citando equipamento; chocolate com gramatura nos dois cookies; iogurte nomeado como proteico, com aviso sobre o grego comum; nota de fonte cita o USDA; FAQ (terceiro cartão, 60 a 90 s).
 
 Espera decisão: receita com vídeo antes do maior match (regra travada por teste); whey desmarcado por padrão (sem "posso comprar", as 15 famílias ficam vazias); criar receitas sem lactose e veganas; fator da tapioca (fécula seca para tapioca pronta, cerca de 35 kcal a mais nos churros); cottage e cream cheese sem marca declarada; "bolo de cenoura" cai em bolo de chocolate; link compartilhado não reabre o resultado e diz "Calculei aqui"; fechamento escrito à mão em vez de `FECHAMENTO_COMPARACAO`; chips de mesmo id entre famílias.
+
+### 29/12/2026 — Calorias na Zumba e Peso da Classic Physique
+
+Especialistas: fisiologista e avaliador físico (sem ver o código), QA (site no ar e cópia local; a zumba no ar foi barrada em parte pela verificação de robô) e revisor de código.
+
+**Zumba** (`lib/zumba.ts`, teste `scripts/zumba-test.ts`). METs conferidos em pacompendium.com, estudos no PubMed.
+
+| Caso | Esperado (MET × 3,5 × kg ÷ 200 × min) | Tela |
+|---|---|---|
+| 70 kg, 60 min, metade, 3× | 452 kcal; 147,5 g; 0,64 kg/mês | 450; 147; 0,6 |
+| 70 kg, 60 min, sem salto / tudo com salto | 367,5 / 536,6 | 370 / 535 |
+| 30 kg, 10 min, sem salto, 1× (mínimo) | 26,3 kcal; 0,01 kg/mês | 26; "0,0" (agora "até 0,1") |
+| 250 kg, 120 min, tudo com salto, 5× (máximo) | 3.832,5; 0,47 semana por quilo | 3.835; "0 semanas" (agora "menos de 1 semana") |
+| 70 kg, 45 min, metade | 23 + 22 min | "23 + 23" (agora soma 45) |
+
+Corrigido também: minuto inteiro antes da conta; "o gasto cai pouco" trocado pelos números; as duas edições do Compêndio declaradas, com o código próprio da zumba; 5,0 é estimado, não medido; caminhada de 3,8 METs creditada a 2024; zumba em casa com o dado (5,5 contra 6,5 METs; Delextrat e Neupert 2016); "até" no número de quilos; "são poucos" saiu do bloco final; evento espera 4 s parado (o histórico de `jumps` e `per_week` não serve); `aria-invalid`. No artigo `zumba-emagrece`: a chamada oferecia "alimentação flexível", e "meio quilo a cada 2-3 semanas" usava gasto bruto (são 3 a 4).
+
+Espera decisão: METs de 2024 (4,8 e 8,0; a metade daria 6,4, perto dos 6,5 da zumba; 70 kg em 1 h: 355, 470 e 590 kcal); resultado de 9,3 kg/mês no extremo dos campos.
+
+**Classic Physique** (`lib/classic-physique.ts`, teste `scripts/classic-physique-test.ts`).
+
+| Caso | Esperado | Tela |
+|---|---|---|
+| 180 cm, 85 kg | 99,3 kg; 14,3 abaixo | igual |
+| 181 cm, 102,5 kg (Ramon) | 103,0 kg; 0,5 abaixo | igual |
+| 120 cm (mínimo) / 250 cm (máximo) | 80,3 / 128,8 | igual |
+| 180,34 cm = 5'11" | 99,3 | 103,0 em cm e 99,3 em pés (agora 99,3 nos dois) |
+| 172,72 cm = 5'8" | 89,4 | 92,5 (agora 89,4) |
+| "5,9" no campo de pés | pedir os dois campos | 99,3 sem aviso (agora avisa) |
+
+Corrigido também: qualquer mudança de campo ou unidade limpa o resultado; trocar kg/lb converte o número; erro da altura junto do campo; peso inválido não esconde o limite; erro em lb fala em lb; acima do limite por gramas em lb não vira "exatamente"; "180cm" aceito; botões com 44 px; evento com a unidade certa; nota de que a regra é em libras; criação da categoria (anunciada em 2015, estreou em 2016); frases de regra sem fonte suavizadas. A data de conferência da tabela (25/09) não mudou, porque a página oficial não foi aberta.
+
+Espera decisão: opção amador (NPC e NPC Worldwide usam 10 lb a menos por faixa; exige ler a tabela oficial); o artigo `ramon-dino-peso-altura` diz que não reproduz os outros valores e embute a tabela inteira.
 
 ### 28/12/2026 — Massa Magra no GLP-1 e Calorias por Atividade
 

@@ -519,7 +519,7 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
   zumba: {
     padrao: {
       interpretacao:
-        "Esses quilos vêm só das aulas — e são poucos, porque a maior parte do resultado de quem emagrece dançando vem da alimentação. A zumba rende quando a semana tem déficit e treino de força junto.",
+        "Esses quilos vêm só das aulas, e são um teto. A maior parte do resultado de quem emagrece dançando vem da alimentação. A zumba rende quando a semana tem déficit e treino de força junto.",
       pedido: "Faço zumba e queria entender o que falta para ela me ajudar a emagrecer.",
     },
   },
