@@ -360,6 +360,7 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
       "Por que a granola tem mais calorias que a aveia, quantas calorias numa porção, o que muda com iogurte, leite, banana e açaí, o que significa granola light e como ler o rótulo.",
     category: "Nutrição",
     date: "2026-11-11",
+    updatedAt: "2026-12-29",
     readTime: "7 min",
     author: "Montinho",
     tags: ["granola", "calorias", "aveia", "cafe da manha", "dieta"],
@@ -372,7 +373,7 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
       {
         question: "Quantas calorias tem a granola?",
         answer:
-          "Depende da receita e da marca: confira o rótulo. Numa granola caseira de exemplo, feita com aveia, castanha-do-pará, mel, coco e açúcar mascavo e calculada com a TACO, 40 g têm perto de 168 kcal.",
+          "Perto de 420 a 490 kcal em 100 g, conforme a receita. A nossa granola caseira de exemplo, calculada com a TACO, tem 420; a granola caseira da base americana (USDA) tem 489. Em 40 g, são de 168 a 196 kcal. A de pacote varia: confira o rótulo.",
       },
       {
         question: "Granola engorda ou emagrece?",
@@ -402,7 +403,22 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
       {
         question: "Granola light engorda menos?",
         answer:
-          "Light quer dizer que o produto tem menos de algum nutriente que a versão comum da marca, pela regra da Anvisa. Não quer dizer poucas calorias: compare o rótulo das duas.",
+          "Um pouco, se você comer a mesma quantidade. Light quer dizer que o produto foi reduzido em pelo menos 25% em algum item (açúcar, gordura ou calorias) na comparação com a versão comum. Não quer dizer poucas calorias: compare o rótulo das duas.",
+      },
+      {
+        question: "Quantas calorias tem 3 colheres de granola?",
+        answer:
+          "De 126 a 147 kcal, contando 10 g por colher de sopa (exemplo nosso). Uma colher fica entre 42 e 49 kcal. Colher cheia pesa mais: vale pesar a sua uma vez.",
+      },
+      {
+        question: "Granola zero açúcar ou integral engorda?",
+        answer:
+          "Também pode. Tirar o açúcar não tira as calorias da aveia, das castanhas e da gordura. Integral fala do cereal, e zero açúcar fala só do açúcar. O que decide é a quantidade e as calorias da porção no rótulo.",
+      },
+      {
+        question: "Danone com granola engorda?",
+        answer:
+          "Depende do iogurte. O adoçado já vem com açúcar, e a granola soma mais. Com iogurte natural, o copo de 150 g com 40 g de granola fica em torno de 245 kcal.",
       },
       {
         question: "Quem está de dieta pode comer granola?",
@@ -442,7 +458,20 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
 <tr><td><strong>Total</strong></td><td><strong>60 g</strong></td><td><strong>cerca de 252 kcal</strong></td></tr>
 </tbody>
 </table>
-<p>Isso dá perto de <strong>420 kcal em 100 g</strong> e <strong>168 kcal em 40 g</strong>, uma porção comum. A receita é nossa; a granola que você compra pode ter mais ou menos. O número certo é o do rótulo.</p>
+<p>Isso dá perto de <strong>420 kcal em 100 g</strong>. A granola caseira da base oficial americana (USDA), que leva mais gordura, tem <strong>489 kcal</strong>. Por isso é uma faixa, não um número só. O número certo da sua é o do rótulo.</p>
+
+<h3>Quantas calorias tem 1, 2 ou 3 colheres de granola?</h3>
+<table>
+<thead><tr><th>Quantidade</th><th>Calorias</th></tr></thead>
+<tbody>
+<tr><td>1 colher de sopa (10 g)</td><td>42 a 49 kcal</td></tr>
+<tr><td>2 colheres (20 g)</td><td>84 a 98 kcal</td></tr>
+<tr><td><strong>3 colheres (30 g)</strong></td><td><strong>126 a 147 kcal</strong></td></tr>
+<tr><td>4 colheres (40 g)</td><td>168 a 196 kcal</td></tr>
+<tr><td>1 tigela (80 g)</td><td>336 a 391 kcal</td></tr>
+</tbody>
+</table>
+<p>Os 10 g por colher são exemplo nosso: colher cheia pesa mais. Pese a sua uma vez para saber.</p>
 
 <h2>Por que a granola engorda mais que a aveia?</h2>
 <p>A granola é aveia <strong>com</strong> outras coisas calóricas. Grama a grama, a nossa granola de exemplo (420 kcal em 100 g) fica perto da aveia pura (394 kcal), mas a conta muda em dois pontos:</p>
@@ -459,24 +488,32 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
 <tr><td>40 g de granola + 1 copo americano de iogurte natural (150 g)</td><td>cerca de 245 kcal</td></tr>
 <tr><td>40 g de granola + 1 banana prata (75 g)</td><td>cerca de 242 kcal</td></tr>
 <tr><td>40 g de granola + 200 g de açaí com xarope</td><td>cerca de 389 kcal</td></tr>
+<tr><td>40 g de granola + 100 g de abacate</td><td>cerca de 264 kcal</td></tr>
 <tr><td>40 g de granola + leite</td><td>168 kcal + o leite (veja o rótulo)</td></tr>
 </tbody>
 </table>
-<p>Granola da nossa receita de exemplo; iogurte, banana e açaí pela TACO com as medidas do IBGE. Os 200 g de açaí são exemplo nosso.</p>
+<p>Granola da nossa receita de exemplo; iogurte, banana, abacate e açaí pela TACO, com as medidas do IBGE no iogurte e na banana. Os 200 g de açaí e os 100 g de abacate são exemplos nossos.</p>
 <ul>
 <li><strong>Com iogurte:</strong> prefira o iogurte natural e meça a granola. O iogurte adoçado soma mais açúcar.</li>
 <li><strong>Com açaí:</strong> é a combinação que mais pesa, e ainda costuma vir com leite condensado, paçoca ou leite em pó. Veja <a href="/blog/acai-engorda">açaí engorda?</a>.</li>
 <li><strong>Com leite:</strong> uma tigela grande pode passar de uma refeição. Veja <a href="/blog/leite-engorda">leite engorda?</a>.</li>
 </ul>
 
-<h2>Granola light engorda menos?</h2>
-<p>Pela regra da Anvisa, <strong>light</strong> quer dizer que o produto tem menos de algum nutriente (açúcar, gordura ou calorias) do que a versão comum. Não quer dizer que tem poucas calorias. Uma granola light ainda pode ser calórica: compare o rótulo das duas, na mesma porção.</p>
+<h2>Granola light, zero açúcar e integral engordam menos?</h2>
+<ul>
+<li><strong>Light:</strong> pela regra da Anvisa, o produto foi reduzido em pelo menos 25% em algum item (açúcar, gordura ou calorias) na comparação com a versão comum. Não quer dizer poucas calorias.</li>
+<li><strong>Zero açúcar:</strong> fala só do açúcar. Aveia, castanhas e gordura continuam lá, e são elas que concentram caloria.</li>
+<li><strong>Integral:</strong> fala do cereal inteiro, com mais fibra. Não muda muito a conta das calorias.</li>
+<li><strong>Salgada:</strong> costuma dispensar o mel e o açúcar, mas leva óleo e sementes. Olhe também o sódio.</li>
+</ul>
+<p>Nos quatro casos, compare o rótulo na mesma quantidade, por 100 g.</p>
 
 <h2>Como escolher a granola no mercado</h2>
 <ol>
 <li><strong>Olhe a porção do rótulo e as calorias dessa porção.</strong> A porção do rótulo costuma ser menor do que a que a gente serve.</li>
 <li><strong>Veja onde está o açúcar na lista de ingredientes.</strong> A lista vem em ordem de quantidade: açúcar, xarope ou mel entre os primeiros quer dizer granola mais doce.</li>
 <li><strong>Prefira a que tem mais aveia e castanha</strong> e menos açúcar e óleo.</li>
+<li><strong>Procure a lupa na frente do pacote.</strong> Ela avisa "alto em açúcar adicionado" quando o produto tem 15 g ou mais de açúcar adicionado em 100 g, pela regra da Anvisa.</li>
 </ol>
 
 <h2>A granola incha a barriga?</h2>
@@ -490,9 +527,10 @@ export const ARROZ_AVEIA_GRANOLA_POSTS: BlogPost[] = [
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://www.cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener noreferrer">TACO — Tabela Brasileira de Composição de Alimentos, 4ª edição (NEPA/Unicamp)</a>: aveia em flocos, castanha-do-pará, mel, coco, açúcar mascavo, iogurte natural, banana prata, polpa de açaí com xarope</li>
+<li><a href="https://www.cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener noreferrer">TACO — Tabela Brasileira de Composição de Alimentos, 4ª edição (NEPA/Unicamp)</a>: aveia em flocos, castanha-do-pará, mel, coco, açúcar mascavo, iogurte natural, banana prata, abacate, polpa de açaí com xarope</li>
 <li><a href="https://biblioteca.ibge.gov.br/" target="_blank" rel="noopener noreferrer">IBGE — POF 2008-2009, Tabela de Medidas Referidas para os Alimentos Consumidos no Brasil</a> (copo americano de iogurte, unidade de banana)</li>
-<li><a href="https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2012/rdc0054_12_11_2012.html" target="_blank" rel="noopener noreferrer">Anvisa — RDC nº 54/2012, informação nutricional complementar</a> (o que significa "light")</li>
+<li><a href="https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional" target="_blank" rel="noopener noreferrer">Anvisa — Rotulagem nutricional (RDC nº 429/2020 e IN nº 75/2020)</a>: o que significa "light" e quando aparece a lupa</li>
+<li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>: granola caseira (NDB 08037), 489 kcal em 100 g</li>
 </ul>
 
 <h2>Leia também</h2>

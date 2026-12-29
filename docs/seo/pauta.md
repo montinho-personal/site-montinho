@@ -186,6 +186,7 @@ que ficou de fora.
 | 15/11 | 8 de consultoria online e dúvidas de treino (~~`consultoria-online-ou-personal-presencial`, `avaliacao-fisica-consultoria-online`~~ revisados em 21/11, ~~`personal-online-smart-fit`, `treinar-sozinho-na-academia-da-resultado`~~ revisados em 22/11, ~~`como-saber-se-a-ficha-de-treino-e-boa`, `treino-abc-ou-upper-lower`~~ revisados em 24/11, ~~`musculacao-para-emagrecer-quantas-vezes-por-semana`, `como-saber-se-o-treino-esta-funcionando`~~ revisados em 24/11): os 8 revisados |
 | 16/11 | ~~`academias-de-jiu-jitsu-em-osasco`, `-carapicuiba`~~ revisados em 25/11; ~~`-cotia`~~ revisado em 28/11; ~~`-santana-de-parnaiba`~~ revisado em 03/12 |
 | ~~05/11~~ | ~~`crucifixo-inverso`, `treino-tabata`~~ revisados em 16/11 |
+- ~~`granola-engorda`~~ revisado em 29/12 (fila vazia; escolhido pelo Search Console: 2.779 impressões, 3 cliques, posição 10,0; sem pesquisa anterior).
 - ~~`creatina-para-quem-usa-mounjaro`~~ revisado em 28/12 (fila vazia; escolhido pelo Search Console: 3.252 impressões, 5 cliques, posição 9,5; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).
 - ~~`polichinelo-emagrece`~~ revisado em 09/12 (fila vazia; escolhido pelo Search Console: 11,3 mil impressões, CTR 0,3%, posição 7,8; a pesquisa anterior, de 14/10, era do Answer the Public).
