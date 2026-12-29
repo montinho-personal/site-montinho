@@ -3280,3 +3280,27 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 - Motivo: "quem toma moujaro pode tomar creatina" é a maior busca da página (385 impressões) e "qual a melhor" vem em seguida; "vale a pena" não aparece nas buscas.
 - Linha de base (Search Console, últimos 28 dias em 29/12): 3.097 impressões, 4 cliques, CTR 0,13%, posição 9,6. Nos 28 anteriores: 7.603, 21, 0,28%, 8,0.
 - Medir em 26/01/2027. O texto foi revisado em 28/12, então o efeito dos dois se mistura. Se o clique não subir, voltar. H1 e `updatedAt` não mudam.
+
+## 29/12/2026 — revisão de `granola-engorda` (fila vazia; escolhido pelo Search Console)
+
+**Por que este:** 28 dias: 2.779 impressões, 3 cliques, CTR 0,11%, posição 10,0. Sem pesquisa anterior. Evidência em `docs/seo/serp/granola-engorda-2026-12-29.json` (celular, São Paulo).
+
+**Formato:** texto: 2 lojas (Soldiers, Tia Sônia), AmorSaúde, Tua Saúde, Minha Vida, 2 redes sociais e 1 vídeo. O site não aparece entre os 8.
+
+**Search Console:** "granola tem muita caloria" (50 impressões, posição 7,7), "quantas calorias tem granola" (37), "granola calorias", "granola engorda com iogurte" (20), "danone com granola engorda" (11), "1 colher de granola tem quantas calorias".
+
+**Autocompletar:** ✅ calorias, light, sem açúcar, zero, integral, salgada, com banana, com leite, na dieta, ou emagrece. ❌ benefícios (outro assunto).
+
+**PAA:** ✅ dieta, aveia ou granola, todo dia (já cobertas); ✅ "Quantas calorias tem 3 colheres de granola?" (H3, tabela e FAQ).
+
+**Outras pesquisas:** ✅ iogurte, light, banana, aveia, calorias, açaí, leite, abacate (linha nova na tabela). ❌ benefícios.
+
+**Visão de IA:** abre com a dose (1 a 3 colheres), dá 400 a 490 kcal em 100 g, ~49 kcal por colher e ~196 em 40 g. Cita Soldiers, Tua Saúde, Tia Sônia, AmorSaúde, Minha Vida, Chiva Fit e redes; não cita o site.
+
+**O que mudou** (`updatedAt` 29/12): faixa de 420 (receita nossa, TACO) a 489 kcal (USDA, o mesmo valor que as ferramentas do site já usam) em vez de um número só; tabela por colher; light, zero, integral e salgada; abacate; lupa da Anvisa; 3 FAQs novas. A regra de "light" citava a RDC 54/2012, substituída pela RDC 429/2020 e IN 75/2020.
+
+**Limite:** as páginas da Anvisa não abrem daqui; o 25% do "light" e os 15 g da lupa vieram dos trechos do gov.br mostrados na busca. O peso de 10 g por colher é exemplo nosso (não achei a medida do IBGE) e o texto diz isso.
+
+**Viram seção (2 por dia):** nenhum aplicado. Sobram 3 itens, todos sem fonte acessível (academia mais cara, diária da Gaviões e da Bluefit, preço do Hyrox), buscados de novo em 28/12.
+
+**Título e descrição:** proposta enviada ao Montinho, sem troca.
