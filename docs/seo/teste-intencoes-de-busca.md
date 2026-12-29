@@ -3269,3 +3269,14 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 - Mudou em: `sao-silvestre-2026-horario-onde-assistir`, `inscricao-sao-silvestre-2026`, `retirada-kit-sao-silvestre-2026`, `resultado-sao-silvestre-2026`, `treino-sao-silvestre-13-semanas`, `primeira-sao-silvestre-dicas`, `o-que-comer-antes-da-sao-silvestre` (café da manhã refeito) e Previsor.
 - Descrições: duas citavam horário ou pedido que deixaram de valer e foram corrigidas (horário e o que comer). Correção de fato, não teste de título.
 - Sem confirmação, não publicado: horário da transmissão na TV, fechamento do acesso à largada, metrô (uma fonte só diz que a Consolação fecha às 10h).
+
+## 29/12/2026 — Título e descrição de `creatina-para-quem-usa-mounjaro` (aprovados pelo Montinho)
+
+| Campo | ATUAL | NOVO |
+|---|---|---|
+| título | Creatina Para Quem Usa Mounjaro: Vale a Pena? | Quem Toma Mounjaro Pode Tomar Creatina? Qual a Melhor |
+| descrição | A creatina é o suplemento mais estudado do mundo. Para quem usa Mounjaro em déficit calórico, ela pode ajudar a preservar força e músculo. | Pode, e não corta o efeito do remédio. Veja qual a melhor creatina para quem toma Mounjaro, quanto tomar por dia e quem deve falar com o médico antes. |
+
+- Motivo: "quem toma moujaro pode tomar creatina" é a maior busca da página (385 impressões) e "qual a melhor" vem em seguida; "vale a pena" não aparece nas buscas.
+- Linha de base (Search Console, últimos 28 dias em 29/12): 3.097 impressões, 4 cliques, CTR 0,13%, posição 9,6. Nos 28 anteriores: 7.603, 21, 0,28%, 8,0.
+- Medir em 26/01/2027. O texto foi revisado em 28/12, então o efeito dos dois se mistura. Se o clique não subir, voltar. H1 e `updatedAt` não mudam.
