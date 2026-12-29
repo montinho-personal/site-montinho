@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/blog";
 import { aplicativoSchema } from "@/lib/ferramentas/schema";
 import FAQ, { type ItemFAQ } from "@/components/ui/FAQ";
 import CalculadoraClassic, { TabelaClassic } from "@/components/classic/CalculadoraClassic";
-import { DATA_CONFERENCIA_TEXTO, FONTE_CLASSIC, RAMON, faixaPorCm, fmt1 } from "@/lib/classic-physique";
+import { DATA_CONFERENCIA_TEXTO, FONTE_CLASSIC, RAMON, faixaPorCm, fmt1, fmtAlturaM, FAIXAS } from "@/lib/classic-physique";
 
 /**
  * Calculadora de Peso da Classic Physique (IFBB Pro League).
@@ -55,12 +55,12 @@ const breadcrumbSchema = {
 
 const k = (cm: number) => fmt1(faixaPorCm(cm).kg);
 const faq: ItemFAQ[] = [
-  { question: "Qual é o peso máximo na Classic Physique?", answer: `Depende da altura. Na IFBB Pro League, os limites vão de ${k(160)} kg (até 162,6 cm) a ${fmt1(faixaPorCm(210).kg)} kg (acima de 200,7 cm), em 17 faixas. A tabela completa está nesta página.` },
+  { question: "Qual é o peso máximo na Classic Physique?", answer: `Depende da altura. Na IFBB Pro League, os limites vão de ${k(160)} kg (até 162,6 cm) a ${fmt1(faixaPorCm(210).kg)} kg (acima de 200,7 cm), em ${FAIXAS.length} faixas. A tabela completa está nesta página.` },
   { question: "Quanto pode pesar alguém de 1,80 m na Classic Physique?", answer: `${k(180)} kg na Classic Physique profissional: 1,80 m entra na faixa até 180,3 cm (5'11"). Com 1,81 m, a faixa já é a seguinte, até 182,9 cm, com limite de ${k(181)} kg.` },
   { question: "Como calcular o limite da Classic Physique?", answer: "Encontre a primeira faixa da tabela oficial cujo teto de altura seja igual ou maior que a sua altura — a regra é \"até e incluindo\". O peso máximo dessa faixa é o seu limite. A calculadora faz isso com a altura exata que você digita, sem arredondar." },
-  { question: "Por que a Classic Physique tem limite de peso?", answer: "Para preservar a proposta da categoria — proporção, cintura fina e linhas clássicas — e manter a comparação justa entre alturas. Sem o limite, ela viraria um Open menor, com vantagem para quem tivesse mais massa a qualquer custo." },
+  { question: "Por que a Classic Physique tem limite de peso?", answer: "Para preservar a proposta da categoria — proporção, cintura fina e linhas clássicas — e manter a comparação justa entre alturas. Sem o limite, a tendência seria favorecer quem tivesse mais massa, como no Open." },
   { question: "Classic Physique profissional e amadora usam a mesma tabela?", answer: "Não necessariamente. Esta calculadora usa a tabela profissional da IFBB Pro League. Competições amadoras da NPC Worldwide e de outras federações podem ter limites próprios, algumas calculados por fórmula em centímetros. Confira sempre a regra da federação em que você vai competir." },
-  { question: "Quanto Ramon Dino pode pesar na Classic Physique?", answer: `Com ${fmt1(RAMON.alturaCm / 100).replace(",0", "")} m, Ramon entra na faixa até 182,9 cm, com limite de ${k(RAMON.alturaCm)} kg. Na pesagem oficial do Mr. Olympia 2026, em ${RAMON.data}, ele marcou ${fmt1(RAMON.pesagemKg)} kg.` },
+  { question: "Quanto Ramon Dino pode pesar na Classic Physique?", answer: `Com ${fmtAlturaM(RAMON.alturaCm)}, Ramon entra na faixa até 182,9 cm, com limite de ${k(RAMON.alturaCm)} kg. Na pesagem oficial do Mr. Olympia 2026, em ${RAMON.data}, ele marcou ${fmt1(RAMON.pesagemKg)} kg.` },
   { question: "Existe Classic Physique natural ou teen?", answer: "Existem competições com testagem antidoping e categorias por idade, inclusive para adolescentes e masters, mas cada federação tem as próprias regras e tabelas. Esta calculadora usa a tabela profissional da IFBB Pro League; para competir em outra liga, confira o regulamento da federação do campeonato." },
   { question: "Qual a diferença entre Classic Physique e Open?", answer: "O Open não tem limite de peso: vence quem combina mais massa muscular com condicionamento e proporção. A Classic limita o peso pela altura e valoriza linhas, cintura e poses clássicas, como a vacuum." },
 ];
@@ -97,19 +97,19 @@ export default function CalculadoraClassicPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-gray-300 leading-relaxed">
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Como funciona o limite de peso da Classic Physique?</h2>
-            <p>Na Classic Physique, cada atleta é pesado e medido antes de competir. A altura define uma faixa, e cada faixa tem um peso máximo: quem passa dele na pesagem não compete naquela categoria. A regra é &quot;até e incluindo&quot; — com 180,3 cm você está na faixa de {k(180.3)} kg; com 180,4 cm, já na seguinte, de {k(180.4)} kg.</p>
+            <p>Na Classic Physique, a altura define uma faixa, e cada faixa tem um peso máximo, conferido na pesagem antes da competição. A regra é &quot;até e incluindo&quot; — com 180,3 cm você está na faixa de {k(180.3)} kg; com 180,4 cm, já na seguinte, de {k(180.4)} kg.</p>
           </div>
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Tabela de altura e peso da Classic Physique Pro</h2>
-            <p className="mb-2">Tabela da Men&apos;s Classic Physique profissional da IFBB Pro League. A liga publica os valores em polegadas e libras; os centímetros e quilos são a conversão exata, arredondada a uma casa.</p>
+            <p className="mb-2">Tabela da Men&apos;s Classic Physique profissional da IFBB Pro League. A regra é em polegadas e libras; os centímetros e quilos desta página são a conversão, arredondada a uma casa.</p>
             <TabelaClassic />
             <p className="text-gray-500 text-xs mt-3">Fonte: <a href={FONTE_CLASSIC.url} target="_blank" rel="noopener noreferrer" className={ln}>{FONTE_CLASSIC.nome}</a>. Conferida em {DATA_CONFERENCIA_TEXTO}.</p>
           </div>
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-3" style={h}>Por que a Classic Physique tem limite de peso?</h2>
-            <p>A Classic Physique foi criada pela IFBB Pro League em 2016 para premiar o físico &quot;clássico&quot;: ombros largos, cintura fina, linhas e proporção. Sem teto de peso, a categoria viraria um Open menor, e ganharia quem acumulasse mais massa a qualquer custo. O limite força outra pergunta: quanto músculo, e com que distribuição, cabe no peso permitido para a sua altura.</p>
+            <p>A Classic Physique foi anunciada em 2015 e estreou em 2016, para premiar o físico &quot;clássico&quot;: ombros largos, cintura fina, linhas e proporção. Sem teto de peso, a tendência seria favorecer quem acumulasse mais massa, como no Open. O limite força outra pergunta: quanto músculo, e com que distribuição, cabe no peso permitido para a sua altura.</p>
           </div>
 
           <div>

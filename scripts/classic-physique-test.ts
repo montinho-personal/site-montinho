@@ -2,7 +2,8 @@
  * Calculadora de Peso da Classic Physique — tabela e fronteiras.
  *   npx tsx scripts/classic-physique-test.ts
  */
-import { FAIXAS, calcula, faixaPorCm, faixaPorPolegadas, fraseDiferenca, parseNumero, validaAlturaCm, RAMON } from "../lib/classic-physique";
+import { readFileSync } from "fs";
+import { FAIXAS, calcula, fmtAlturaM, validaPesPolegadas, faixaPorCm, faixaPorPolegadas, fraseDiferenca, parseNumero, validaAlturaCm, RAMON } from "../lib/classic-physique";
 
 let falhas = 0;
 const ok = (n: string, c: boolean, d: unknown = "") => { if (!c) { falhas++; console.log(`  FALHOU  ${n} ${JSON.stringify(d)}`); } else console.log(`  ok      ${n}`); };
@@ -52,6 +53,27 @@ ok("vizinhas: anterior, atual, seguinte", r.vizinhas.map((f) => f.kg).join() ===
 ok("primeira faixa sem anterior", calcula(150, null).vizinhas.length === 2);
 const proibido = /peso ideal|recomendad|pode ganhar|precisa ganhar|deveria/i;
 ok("nenhuma frase usa 'peso ideal / pode ganhar'", ![fraseDiferenca(5), fraseDiferenca(-5), fraseDiferenca(0)].some((f) => proibido.test(f)));
+
+console.log("\nAuditoria de 29/12/2026");
+{
+  /* Libras do avaliador físico, lista independente da do motor. */
+  const LIBRAS = [177, 182, 187, 192, 197, 204, 212, 219, 227, 234, 242, 249, 256, 263, 270, 277, 284];
+  ok("as 17 libras batem com a lista do avaliador", FAIXAS.map((f) => f.libras).join() === LIBRAS.join());
+  const tetos = FAIXAS.filter((f) => f.polegadas !== null);
+  const difere = tetos.filter((f) => faixaPorCm(f.polegadas! * 2.54).indice !== f.indice || faixaPorPolegadas(f.polegadas!).indice !== f.indice || faixaPorCm(f.cm!).indice !== f.indice);
+  ok("os 16 tetos dão o mesmo limite em cm exato, cm publicado e pés", difere.length === 0, difere.map((f) => f.pesPolegadas));
+  ok("logo acima do teto, a faixa seguinte", tetos.every((f) => faixaPorCm(f.cm! + 0.1).indice === f.indice + 1));
+  ok("5,9 pés pede os dois campos", "erro" in validaPesPolegadas("5,9", "") && "erro" in validaPesPolegadas("5,5", "6"));
+  const v = validaPesPolegadas("5", "11"); ok("5'11 = 71 pol", "polegadas" in v && v.polegadas === 71);
+  ok("180cm é aceito, 1e2 não", "cm" in validaAlturaCm("180cm") && "erro" in validaAlturaCm("1e2"));
+  ok("altura de Ramon com duas casas", fmtAlturaM(RAMON.alturaCm) === "1,81 m");
+  ok("acima do limite em libras não vira 'exatamente'", /menos de 100 gramas/.test(fraseDiferenca(0, true)) && /exatamente/.test(fraseDiferenca(0)));
+  const pag = readFileSync("app/ferramentas/calculadora-peso-classic-physique/page.tsx", "utf8");
+  const comp = readFileSync("components/classic/CalculadoraClassic.tsx", "utf8");
+  ok("a página não arredonda a altura de Ramon", !/fmt1\(RAMON\.alturaCm/.test(pag) && /fmtAlturaM\(RAMON\.alturaCm\)/.test(pag));
+  ok("compartilhar no WhatsApp não vai para o Montinho", /wa\.me\/\?text=/.test(comp) && !/getWhatsAppUrl\(`\$\{textoShare\}/.test(comp));
+  ok("mudar a entrada limpa o resultado", (comp.match(/limpa\(\)/g) ?? []).length >= 6);
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

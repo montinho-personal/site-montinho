@@ -105,7 +105,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "45 minutos de zumba queimam quantas calorias?",
-    answer: `Numa aula de 45 minutos, com metade das músicas com saltos, cerca de ${kc(M45.kcal)} kcal para ${PESO_PADRAO} kg. Para iniciantes, que fazem a versão sem salto, o número fica um pouco abaixo.`,
+    answer: `Numa aula de 45 minutos, com metade das músicas com saltos, cerca de ${kc(M45.kcal)} kcal para ${PESO_PADRAO} kg. Para iniciantes, que fazem a versão sem salto, cai para cerca de ${kc(calcula(PESO_PADRAO, 45, 0).kcal)} kcal.`,
   },
   {
     question: "Fazer zumba 2 vezes por semana ajuda a emagrecer?",
@@ -117,12 +117,12 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Uma aula de zumba queima 1.000 calorias?",
-    answer: `Não. Para ${PESO_PADRAO} kg, chegar a ${mil(KCAL_PROPAGANDA)} kcal exigiria ${formataTempo(minutosAtePropaganda(PESO_PADRAO, 0.5))} de aula sem parar, ou ${formataTempo(minutosAtePropaganda(PESO_PADRAO, 1))} só de músicas com salto. O número de propaganda não é medição.`,
+    answer: `Em uma hora, para a maioria das pessoas, não. Para ${PESO_PADRAO} kg, chegar a ${mil(KCAL_PROPAGANDA)} kcal exigiria ${formataTempo(minutosAtePropaganda(PESO_PADRAO, 0.5))} de aula sem parar, ou ${formataTempo(minutosAtePropaganda(PESO_PADRAO, 1))} só de músicas com salto. Só chega perto disso em uma hora quem pesa bem mais que a média.`,
   },
   {
     question: "Zumba em casa emagrece?",
     answer:
-      "O gasto é o mesmo da academia se a aula for a mesma: o que muda o número é o peso, o tempo e quantas músicas têm salto, não o lugar. O que costuma mudar em casa é a intensidade — sem turma e sem professor, muita gente dança menos solto. Conte as músicas com salto de verdade, e a calculadora faz o resto.",
+      "Emagrece, mas costuma gastar menos que a aula. O Compêndio de 2024 lista a zumba em grupo em 6,5 METs e a zumba em casa, com vídeo, em 5,5. Um estudo de 2016, com 15 mulheres, estimou 6,8 kcal por minuto na aula e 5,6 no DVD. O que muda não é o lugar, é a intensidade: sem turma e sem professor, muita gente dança menos solto. Conte só as músicas em que você saltou de verdade.",
   },
   {
     question: "Zumba perde barriga?",
@@ -134,7 +134,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "O que emagrece mais, caminhada ou zumba?",
-    answer: `No mesmo tempo, a zumba gasta mais. Para ${PESO_PADRAO} kg, uma hora de aula com metade das músicas com salto fica perto de ${kc(HORA.kcal)} kcal; uma hora de caminhada em ritmo moderado, perto de ${kc(CAMINHADA_HORA)} kcal. Seriam uns ${formataTempo(CAMINHADA_EQUIV)} de caminhada para igualar a aula. O que emagrece mais, no fim, é a que você consegue repetir toda semana.`,
+    answer: `No mesmo tempo, a zumba gasta mais. Para ${PESO_PADRAO} kg, uma hora de aula com metade das músicas com salto fica perto de ${kc(HORA.kcal)} kcal; uma hora de caminhada em ritmo moderado (3,8 METs, pelo Compêndio de 2024), perto de ${kc(CAMINHADA_HORA)} kcal. Seriam uns ${formataTempo(CAMINHADA_EQUIV)} de caminhada para igualar a aula. O que emagrece mais, no fim, é a que você consegue repetir toda semana.`,
   },
   {
     question: "Quantas vezes por semana pode fazer zumba?",
@@ -146,7 +146,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Existe zumba para iniciantes? Quem tem problema de coluna pode fazer?",
-    answer: `Existe: a versão sem salto. Para ${PESO_PADRAO} kg, uma hora sem nenhum salto gasta perto de ${kc(SEM_SALTO.kcal)} kcal, contra ${kc(HORA.kcal)} kcal com metade das músicas com salto. O gasto cai pouco e o impacto cai muito. Com problema de coluna, joelho ou alguma condição cardiovascular, converse antes com o médico ou o fisioterapeuta que acompanha você.`,
+    answer: `Existe: a versão sem salto. Para ${PESO_PADRAO} kg, uma hora sem nenhum salto gasta perto de ${kc(SEM_SALTO.kcal)} kcal, contra ${kc(HORA.kcal)} kcal com metade das músicas com salto. As articulações recebem menos impacto. Com problema de coluna, joelho ou alguma condição cardiovascular, converse antes com o médico ou o fisioterapeuta que acompanha você.`,
   },
 ];
 
@@ -217,8 +217,8 @@ export default function CalculadoraZumbaPage() {
             <p className="text-gray-300 leading-relaxed">
               É teto, pela conta linear de 7.700 kcal por quilo: o corpo compensa parte do gasto, e o peso cai mais devagar. Os
               números maiores — inclusive os do <Link href="/blog/zumba-emagrece" className={ln}>artigo sobre zumba e
-              emagrecimento</Link> — somam a alimentação em déficit. É ela que faz a maior parte do trabalho; a zumba faz a
-              pessoa voltar toda semana, que é o que nenhuma dieta sozinha consegue.
+              emagrecimento</Link> — somam a alimentação em déficit. É ela que faz a maior parte do trabalho; a zumba entra
+              como um gasto que muita gente consegue manter, porque gosta.
             </p>
           </div>
 
@@ -251,17 +251,17 @@ export default function CalculadoraZumbaPage() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Música com salto é a que tira os dois pés do chão. Se o joelho reclama, trocar os saltos por passos no chão custa
-              pouco no gasto e alivia muito o impacto — a diferença entre as colunas é menor do que parece.
+              Música com salto é a que tira os dois pés do chão. Se o joelho reclama, trocar os saltos por passos no chão alivia
+              o impacto. O gasto cai: para {PESO_PADRAO} kg, de {mil(L70.metade)} para {mil(L70.baixo)} kcal em relação a uma aula com metade das músicas com salto.
             </p>
           </div>
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>E as 1.000 calorias por aula?</h2>
             <p className="text-gray-300 leading-relaxed">
-              É marketing. Para {PESO_PADRAO} kg, chegar a {mil(KCAL_PROPAGANDA)} kcal exigiria{" "}
+              Em uma hora, para a maioria das pessoas, é marketing. Para {PESO_PADRAO} kg, chegar a {mil(KCAL_PROPAGANDA)} kcal exigiria{" "}
               <strong className="text-white">{formataTempo(minutosAtePropaganda(PESO_PADRAO, 0.5))}</strong> de aula sem parar.
-              Quem acredita nesse número costuma comer de volta uma aula que não aconteceu — e é aí que a zumba para de emagrecer.
+              Quem usa esse número para decidir quanto comer depois da aula come de volta um gasto que não aconteceu.
             </p>
           </div>
 
@@ -272,8 +272,8 @@ export default function CalculadoraZumbaPage() {
               <p className="mt-2">MET da aula = {metF(MET_BAIXO)} × tempo sem salto + {metF(MET_ALTO)} × tempo com salto</p>
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Os METs vêm do {FONTE_COMPENDIO_ZUMBA.rotuloCurto}, que {FONTE_COMPENDIO_ZUMBA.resumo} A aula é dividida no tempo
-              entre os dois valores medidos — nada é interpolado.
+              Os METs vêm do {FONTE_COMPENDIO_ZUMBA.rotuloCurto}, que {FONTE_COMPENDIO_ZUMBA.resumo} O tempo da aula é dividido
+              entre os dois valores, conforme as músicas que você marcou.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">{NOTA_VERSAO}</p>
             <p className="text-gray-300 leading-relaxed mb-4">

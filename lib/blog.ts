@@ -104965,7 +104965,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "A zumba transforma cardio em festa — e isso vale ouro para quem odeia academia. Mas quantas calorias uma aula queima de verdade? E dá para emagrecer só dançando? Números honestos, limites reais e o plano para fazer a dança render na balança.",
     category: "Emagrecimento",
     date: "2026-07-30",
-    updatedAt: "2026-08-12",
+    updatedAt: "2026-12-29",
     readTime: "9 min",
     author: "Montinho Personal Trainer",
     tags: ["zumba", "emagrecimento", "dança", "queima de calorias", "cardio"],
@@ -105032,7 +105032,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <ul>
 <li>3 aulas por semana x ~450 kcal = ~1.350 kcal semanais;</li>
-<li>Isso equivale a algo como meio quilo de gordura a cada 2-3 semanas, <strong>se</strong> a comida não compensar;</li>
+<li>Isso equivale a algo como meio quilo de gordura a cada 3 a 4 semanas, <strong>se</strong> a comida não compensar;</li>
 <li>Um brigadeiro e um copo de suco depois da aula "porque dancei muito" apagam a sessão inteira.</li>
 </ul>
 
@@ -105097,7 +105097,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <p>Zumba emagrece? <strong>Sim — desde que exista déficit calórico e constância.</strong> Ela queima entre 350 e 600 kcal por aula na maioria dos casos, e seu maior trunfo não é o número: é fazer você aparecer semana após semana com um sorriso no rosto. Junte 3 aulas semanais, 2 treinos de força e uma alimentação sem terrorismo, e a dança deixa de ser "dancinha" para virar um motor real de transformação.</p>
 
-<p>Se quiser essa estrutura montada para a sua realidade — treino de força que complementa a zumba, alimentação flexível e alguém cobrando com carinho — conheça minha <a href="/consultoria">consultoria online</a>. Emagrecer dançando é possível; emagrecer com estratégia e dança é ainda melhor.</p>
+<p>Se quiser essa estrutura montada para a sua realidade — treino de força que complementa a zumba e alguém cobrando com carinho — conheça minha <a href="/consultoria">consultoria online</a>. Emagrecer dançando é possível; emagrecer com estratégia e dança é ainda melhor.</p>
 
 <p>A melhor modalidade é a que você mantém — no vídeo abaixo, do meu canal, falo sobre a decisão que sustenta tudo:</p>
 <div style="max-width:360px;width:100%;margin:0 auto 2rem"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/yndKE1GrnUQ?rel=0" title="Toda transformação começa com uma decisão — Montinho Personal Trainer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px"></iframe></div></div>

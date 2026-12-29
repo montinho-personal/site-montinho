@@ -10,8 +10,8 @@
  *     saltos e outras sem. O Compêndio mediu a dança aeróbica nos dois
  *     jeitos — baixo e alto impacto —, e a aula real é uma mistura deles.
  *     A calculadora pergunta quantas músicas tiveram salto e divide o
- *     tempo entre os dois valores medidos. Não é interpolar intensidade:
- *     é somar o tempo de duas atividades que foram medidas.
+ *     tempo entre os dois valores. Não é interpolar intensidade:
+ *     é somar o tempo de duas atividades que o Compêndio lista.
  *  2. OS QUILOS. A pergunta que mais chega ao `zumba-emagrece` é "zumba
  *     emagrece quantos quilos por semana". A calculadora responde com a
  *     frequência da pessoa, separando o que vem só das aulas do que o
@@ -21,11 +21,11 @@
  *
  *     kcal/min = MET × 3,5 × peso(kg) ÷ 200
  *
- * Dança aeróbica de baixo impacto, 5,0 METs, e de alto impacto, 7,3, do
- * Compêndio de Atividades Físicas de 2011. A versão de 2024 foi
- * consultada e as fontes que a citam se contradizem (4,8 e 8,0 numa, 6,5
- * para zumba em grupo noutra). Até alguém conferir a tabela oficial, a
- * ferramenta usa a versão de 2011 e diz isso na página.
+ * Dança aeróbica de baixo impacto, 5,0 METs (valor que o Compêndio de 2011
+ * marca como estimado), e de alto impacto, 7,3 (medido). A edição de 2024,
+ * conferida em pacompendium.com em 28 e 29/12/2026, traz 4,8 e 8,0 e tem
+ * código próprio para a zumba: 6,5 em aula (02310) e 5,5 em vídeo (02315).
+ * Trocar a edição está em proposta ao Montinho; a página diz as duas.
  */
 
 import {
@@ -49,10 +49,25 @@ export const FONTE_COMPENDIO_ZUMBA: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2011)",
   url: "https://pubmed.ncbi.nlm.nih.gov/21681120/",
   resumo:
-    "lista a dança aeróbica de baixo impacto em 5,0 METs e a de alto impacto, com saltos, em 7,3 METs. A zumba é uma aula de dança aeróbica que alterna as duas.",
+    "lista a dança aeróbica de baixo impacto em 5,0 METs (valor estimado) e a de alto impacto em 7,3 METs. Não traz a zumba: tratar a aula como uma mistura das duas é escolha desta calculadora.",
 };
 
-export const FONTES_ZUMBA: Fonte[] = [FONTE_COMPENDIO_ZUMBA, FONTE_ACSM, FONTE_HALL];
+export const FONTE_COMPENDIO_2024_ZUMBA: Fonte = {
+  rotulo:
+    "Herrmann SD, Willis EA, Ainsworth BE, et al. 2024 Adult Compendium of Physical Activities. Journal of Sport and Health Science, 2024",
+  rotuloCurto: "Compêndio de Atividades Físicas (2024)",
+  url: "https://pacompendium.com/conditioning-exercise/",
+  resumo: "lista a aula de zumba em grupo em 6,5 METs e a zumba em casa, com vídeo, em 5,5 METs.",
+};
+
+export const FONTE_DELEXTRAT: Fonte = {
+  rotulo: "Delextrat A, Neupert E. Physiological load associated with a Zumba fitness workout: a comparison pilot study between classes and a DVD. Journal of Sports Sciences, 2016",
+  rotuloCurto: "Delextrat e Neupert (2016)",
+  url: "https://pubmed.ncbi.nlm.nih.gov/25854638/",
+  resumo: "com 15 mulheres, estimou pela frequência cardíaca 6,8 kcal por minuto na aula de zumba e 5,6 no DVD.",
+};
+
+export const FONTES_ZUMBA: Fonte[] = [FONTE_COMPENDIO_ZUMBA, FONTE_COMPENDIO_2024_ZUMBA, FONTE_DELEXTRAT, FONTE_ACSM, FONTE_HALL];
 
 /* ───────────────────────── O impacto ───────────────────────── */
 
@@ -158,6 +173,27 @@ export function semana(r: Resultado, aulas: number): Semana {
   };
 }
 
+/**
+ * O tempo de cada tipo de música, em minutos inteiros que somam a aula.
+ * Arredondar os dois separados dava "23 + 23" numa aula de 45.
+ */
+export function divisaoDoTempo(r: Resultado): { com: number; sem: number } {
+  const com = Math.round(r.minutosComSalto);
+  return { com, sem: Math.round(r.minutos) - com };
+}
+
+/** "menos de 0,1" em vez de "0,0": a aula conta, só é pouco. */
+export function formataKgMes(kg: number): string {
+  return kg > 0 && kg < 0.05 ? "menos de 0,1" : kg.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+/** "cerca de 7 semanas", "cerca de 1 semana", "menos de 1 semana". */
+export function formataSemanas(s: number): string {
+  if (s < 0.95) return "menos de 1 semana";
+  const n = Math.round(s);
+  return `cerca de ${n.toLocaleString("pt-BR")} ${n === 1 ? "semana" : "semanas"}`;
+}
+
 /** Quantas aulas dessa, com esse peso, para chegar às 1.000 kcal da propaganda numa aula só. */
 export function minutosAtePropaganda(pesoKg: number, fracaoComSalto: number): number {
   return KCAL_PROPAGANDA / kcalPorMinuto(metDaAula(fracaoComSalto), pesoKg);
@@ -208,16 +244,16 @@ export const NOTA_SO_AULAS =
   "Esses quilos vêm só das aulas. Os números maiores que circulam — e os do próprio artigo sobre zumba — somam a alimentação em déficit, que é onde está a maior parte do resultado.";
 
 export const NOTA_LINEAR =
-  "A conta em quilos é linear e serve como teto: o corpo compensa parte do gasto, e o peso cai mais devagar do que ela sugere.";
+  "A conta em quilos é linear e serve como teto para esse gasto estimado: o corpo compensa parte do gasto, e o peso cai mais devagar do que ela sugere.";
 
 export const NOTA_VERSAO =
-  "Os valores são do Compêndio de 2011. A versão de 2024 existe, mas as fontes que a citam se contradizem sobre a dança aeróbica, e a calculadora não troca um número conferido por um que ninguém conferiu.";
+  "A conta usa os valores de 2011. A edição de 2024 traz 4,8 e 8,0 METs para os dois tipos de música e passou a listar a própria zumba: 6,5 METs na aula em grupo e 5,5 em casa, com vídeo. A aula com metade das músicas com salto fica em 6,15 METs aqui, perto desse valor.";
 
 export const NOTA_SEGURANCA =
-  "Se você tem dor no joelho ou no tornozelo, prefira as músicas sem salto — o gasto cai pouco e o impacto cai muito. Com alguma condição cardiovascular, converse com quem acompanha você.";
+  "Se você tem dor no joelho ou no tornozelo, prefira as músicas sem salto: o gasto cai cerca de 20% em relação a uma aula com metade das músicas com salto, e as articulações recebem menos impacto. Com alguma condição cardiovascular, converse com quem acompanha você.";
 
 export const NOTA_SEM_PERDA_LOCALIZADA =
-  "Nenhuma coreografia escolhe de onde o corpo tira gordura. A zumba aumenta o gasto da semana; onde a gordura sai primeiro é decidido por genética e hormônio.";
+  "Nenhuma coreografia escolhe de onde o corpo tira gordura. A zumba aumenta o gasto da semana; onde a gordura sai primeiro depende sobretudo de genética e hormônios.";
 
 /* ───────────────────────── Artigos ───────────────────────── */
 
