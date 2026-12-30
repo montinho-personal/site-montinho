@@ -180,6 +180,7 @@ export const METABOLICO_APARELHOS_POSTS: BlogPost[] = [
       "O nome dos aparelhos de academia por grupo (pernas e glúteos, peito, costas, ombros, braços e cardio), o músculo de cada um, os mais usados e por onde começar.",
     category: "Treino",
     date: "2026-11-16",
+    updatedAt: "2026-12-30",
     readTime: "9 min",
     author: "Montinho",
     tags: ["aparelhos de academia", "máquinas", "musculação", "iniciante", "exercícios"],
@@ -208,6 +209,11 @@ export const METABOLICO_APARELHOS_POSTS: BlogPost[] = [
         question: "Quais aparelhos de academia para braço?",
         answer:
           "Banco Scott para bíceps, polia (crossover) para rosca e tríceps, e o graviton nas paralelas para tríceps. Muitas academias também têm máquinas articuladas de rosca e de tríceps.",
+      },
+      {
+        question: "O que tem na academia com a letra M?",
+        answer:
+          "Máquina, mesa flexora, medicine ball e minitrampolim. Com B, tem barra, banco, bicicleta e bola; com T, tatame, toalha, tornozeleira e transport; com R, remo, rack, roda abdominal e relógio. A lista por letra está no texto.",
       },
       {
         question: "Iniciante deve começar pelos aparelhos?",
@@ -291,6 +297,33 @@ export const METABOLICO_APARELHOS_POSTS: BlogPost[] = [
 <li><strong>Kettlebell:</strong> o peso com alça, para swing e agachamento.</li>
 </ul>
 <p>Máquina ou peso livre? Os dois funcionam, cada um com vantagens. Veja <a href="/blog/maquina-ou-peso-livre">máquina ou peso livre</a>.</p>
+
+<h2>O que tem na academia com a letra...</h2>
+<p>Para quem está jogando Stop (adedonha) ou só quer lembrar o nome daquele negócio: aparelhos, pesos e objetos de academia, de A a V.</p>
+<table>
+<thead><tr><th>Letra</th><th>O que tem na academia</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>anilha, abdutora, adutora, air bike</td></tr>
+<tr><td>B</td><td>barra, banco, bicicleta, bola</td></tr>
+<tr><td>C</td><td>colchonete, caneleira, crossover, cadeira extensora, corda</td></tr>
+<tr><td>D</td><td>disco (anilha), desenvolvimento na máquina</td></tr>
+<tr><td>E</td><td>esteira, elíptico, escada, elástico, espelho, extensora</td></tr>
+<tr><td>F</td><td>flexora, faixa elástica</td></tr>
+<tr><td>G</td><td>graviton, gaiola (rack)</td></tr>
+<tr><td>H</td><td>halter, hack</td></tr>
+<tr><td>J</td><td>jump (minitrampolim)</td></tr>
+<tr><td>K</td><td>kettlebell</td></tr>
+<tr><td>L</td><td>leg press, luva</td></tr>
+<tr><td>M</td><td>máquina, mesa flexora, medicine ball, minitrampolim</td></tr>
+<tr><td>O</td><td>orientador (quem acompanha o treino)</td></tr>
+<tr><td>P</td><td>peso, polia, puxador, panturrilha (máquina), peck deck</td></tr>
+<tr><td>R</td><td>remo, rack, roda abdominal, relógio</td></tr>
+<tr><td>S</td><td>Smith, step, supino, suporte de barra</td></tr>
+<tr><td>T</td><td>tatame, toalha, tornozeleira, transport (elíptico)</td></tr>
+<tr><td>V</td><td>voador, vestiário</td></tr>
+</tbody>
+</table>
+<p>Faltou letra? As que ficaram de fora quase não têm palavra de academia que todo mundo aceite no jogo.</p>
 
 <h2>Quais são os aparelhos mais usados?</h2>
 <p>Em quase toda ficha de iniciante aparecem: <strong>leg press, extensora, flexora, puxada, remada sentada, supino ou voador, crossover</strong>, e esteira ou bicicleta para o aquecimento. São aparelhos que guiam o movimento e deixam ajustar a carga em pequenos passos.</p>
