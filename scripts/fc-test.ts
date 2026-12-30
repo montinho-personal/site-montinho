@@ -21,6 +21,7 @@ import {
   ZONAS,
   fcMaxima,
   fcMaximaClassica,
+  moderadaEmBpm,
   parseInteiro,
   zonasEmBpm,
 } from "../lib/fc";
@@ -133,9 +134,19 @@ const snapshot = readFileSync("scripts/snapshot-analytics.ts", "utf8");
 ok("a página tem canonical para si mesma", /canonical: `\$\{SITE_URL\}\/ferramentas\/zonas-de-frequencia-cardiaca`/.test(pagina));
 ok("a página tem exemplo resolvido em HTML estático (40 anos)", /EX_IDADE = 40/.test(pagina) && /zonasEmBpm\(EX_MAX, null\)/.test(pagina));
 ok("a página mostra Karvonen resolvido também", /zonasEmBpm\(EX_MAX, 60\)/.test(pagina));
-ok("a página explica por que não usa 220 − idade", /220 − idade/.test(pagina) && /nunca foi um estudo/.test(pagina));
+ok("a página explica por que não usa 220 − idade", /220 − idade/.test(pagina) && /nunca foi um estudo próprio/.test(pagina));
 ok("a página tem a régua da fala", /régua da fala/i.test(pagina));
-ok("só BreadcrumbList no schema (nada inventado)", /BreadcrumbList/.test(pagina) && !/FAQPage|AggregateRating|Review/.test(pagina));
+ok("schema sem nota inventada, e o FAQ do schema é o visível", /BreadcrumbList/.test(pagina) && !/AggregateRating|Review/.test(pagina) && (pagina.match(/PERGUNTAS\.map/g) ?? []).length === 2);
+/* Auditoria de 30/12/2026: os cortes de 10 em 10% não são do ACSM. */
+ok("ninguém atribui os cortes das zonas ao ACSM", !/convenção do (\{FONTE|ACSM|American)/.test(pagina + comp) && !/convenção do American/.test(blogPosts.find((p) => p.slug === "zonas-de-frequencia-cardiaca")!.content));
+ok("ninguém diz que a fórmula antiga foi abandonada", !/abandonada/.test(pagina + comp) && !/abandonada/.test(JSON.stringify(blogPosts.find((p) => p.slug === "zonas-de-frequencia-cardiaca"))));
+ok("moderada do ACSM, 40 anos: 115 a 137 bpm", moderadaEmBpm(180, null).de === 115 && moderadaEmBpm(180, null).ate === 137);
+ok("moderada do ACSM, 40 anos e repouso 60: 108 a 131 bpm", moderadaEmBpm(180, 60).de === 108 && moderadaEmBpm(180, 60).ate === 131);
+ok("as fórmulas coincidem aos 40; aos 70 a diferença é 9", fcMaxima(40) === fcMaximaClassica(40) && fcMaxima(70) - fcMaximaClassica(70) === 9);
+ok("o 4 × 4 está na zona 5, não na 4", /4 × 4/.test(ZONAS[4].exemplos) && !/4 minutos/.test(ZONAS[3].exemplos));
+ok("compartilhar e copiar dizem quando é Karvonen", (comp.match(/zonas por Karvonen, com o repouso/g) ?? []).length === 2);
+ok("repouso alto tem aviso e repouso inválido diz que não entrou", /NOTA_REPOUSO_ALTO/.test(comp) && /não usam o repouso/.test(comp));
+ok("treino-zona-2 usa a mesma fórmula (45 anos → 177; 106 a 124)", fcMaxima(45) === 177 && zonasEmBpm(177, null)[1].de === 106 && zonasEmBpm(177, null)[1].ate === 124 && /177 bpm[^<]*106 e 124/.test(blogPosts.find((p) => p.slug === "treino-zona-2")!.content));
 ok("está no índice de ferramentas (card)", /href: "\/ferramentas\/zonas-de-frequencia-cardiaca"/.test(indice));
 ok("está no ItemList do índice (gerado do catálogo)", /nome: "Calculadora de Zonas de Frequência Cardíaca"/.test(indice) && /FERRAMENTAS_NO_AR\.map\(/.test(readFileSync("app/ferramentas/page.tsx", "utf8")));
 ok("está no sitemap", /\/ferramentas\/zonas-de-frequencia-cardiaca`/.test(sitemap));

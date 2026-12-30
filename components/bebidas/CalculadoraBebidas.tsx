@@ -8,7 +8,9 @@ import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import {
   ACUCAR_MAX,
   BEBIDAS,
-  KCAL_ALERTA,
+  DOSES_PESADO,
+  DOSE_PADRAO_G,
+  FONTE_MS_ALCOOL,
   ML_MAX,
   ML_MIN,
   NOTA_ESTIMATIVA,
@@ -29,6 +31,7 @@ import {
   pctReferencia,
   soma,
   teorValido,
+  volumeAlto,
   type BebidaId,
   type Quantidades,
 } from "@/lib/bebidas";
@@ -44,7 +47,9 @@ import {
  *
  * PRIVACIDADE
  *
- * Nada sai do navegador; os eventos registram uso, nunca quantidade.
+ * Nada sai do navegador sozinho; os eventos registram uso, nunca quantidade.
+ * As bebidas e as kcal só vão embora se a pessoa compartilhar ou abrir o
+ * WhatsApp, e a tela diz isso.
  */
 
 const h = { fontFamily: "var(--font-titulo), Georgia, serif" } as const;
@@ -92,14 +97,26 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
   const ml = parseNumero(mlTexto);
   const teor = parseNumero(teorTexto);
   const acucar = acucarTexto.trim() === "" ? 0 : parseNumero(acucarTexto);
-  const outraOk = mostrarOutra && mlValido(ml) && teorValido(teor) && acucarValido(acucar);
+  const outraOk = mlValido(ml) && teorValido(teor) && acucarValido(acucar);
   const outra = outraOk ? { p: { ml, teorPct: teor, acucarGL: acucar }, qtd: qtdOutra } : null;
   const outraPorDose = outraOk ? kcalPersonalizada({ ml, teorPct: teor, acucarGL: acucar }) : null;
 
   const r = soma(qtds, outra);
   const temResultado = r.doses > 0;
   const minutos = minutosCaminhada(r.kcal);
-  const volumeAlto = r.kcal >= KCAL_ALERTA;
+  const dosesPadrao = r.alcoolG / DOSE_PADRAO_G;
+  const outraFora = qtdOutra > 0 && !outraOk;
+
+  /*
+   * O pós-resultado espera a pessoa parar de marcar: ele registra a faixa
+   * uma vez por sessão, e no primeiro toque a faixa ainda não quer dizer nada.
+   */
+  const [parou, setParou] = useState(false);
+  useEffect(() => {
+    if (!temResultado) return;
+    const t = window.setTimeout(() => setParou(true), 3000);
+    return () => window.clearTimeout(t);
+  }, [temResultado, r.kcal]);
 
   useEffect(() => {
     const el = raiz.current;
@@ -128,6 +145,10 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
   const zera = () => {
     setQtds({});
     setQtdOutra(0);
+    setMlTexto("");
+    setTeorTexto("");
+    setAcucarTexto("");
+    setMostrarOutra(false);
     trackEvent("drinks_calculator_reset", { placement });
   };
 
@@ -145,7 +166,7 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
     >
       <div className="absolute top-0 left-0 h-[2px] w-16" style={{ background: "#BA9E50" }} aria-hidden="true" />
       <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: "#BA9E50" }}>
-        Gratuita · nada sai do seu navegador
+        Gratuita · só sai do navegador se você compartilhar
       </p>
       <h2 className="text-white font-bold text-2xl sm:text-3xl leading-tight mb-2" style={h}>
         O que você bebeu (ou vai beber)?
@@ -194,30 +215,34 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
                 <div>
                   <label htmlFor={idc("ml")} className="block text-gray-300 text-xs font-medium mb-1.5">Volume (ml)</label>
                   <input id={idc("ml")} type="text" inputMode="decimal" autoComplete="off" placeholder="350" value={mlTexto}
-                    onChange={(e) => setMlTexto(e.target.value)} className={`w-full ${campo}`} />
+                    onChange={(e) => setMlTexto(e.target.value)} aria-invalid={mlTexto.trim() !== "" && !mlValido(ml)} className={`w-full ${campo}`} />
                 </div>
                 <div>
                   <label htmlFor={idc("teor")} className="block text-gray-300 text-xs font-medium mb-1.5">Álcool (%)</label>
                   <input id={idc("teor")} type="text" inputMode="decimal" autoComplete="off" placeholder="5" value={teorTexto}
-                    onChange={(e) => setTeorTexto(e.target.value)} className={`w-full ${campo}`} />
+                    onChange={(e) => setTeorTexto(e.target.value)} aria-invalid={teorTexto.trim() !== "" && !teorValido(teor)} className={`w-full ${campo}`} />
                 </div>
                 <div>
-                  <label htmlFor={idc("acucar")} className="block text-gray-300 text-xs font-medium mb-1.5">Açúcar (g/L)</label>
+                  <label htmlFor={idc("acucar")} className="block text-gray-300 text-xs font-medium mb-1.5">Carboidrato (g/L)</label>
                   <input id={idc("acucar")} type="text" inputMode="decimal" autoComplete="off" placeholder="0" value={acucarTexto}
-                    onChange={(e) => setAcucarTexto(e.target.value)} className={`w-full ${campo}`} />
+                    onChange={(e) => setAcucarTexto(e.target.value)} aria-invalid={!acucarValido(acucar)} className={`w-full ${campo}`} />
                 </div>
               </div>
               <p className="text-gray-400 text-xs mb-3 min-h-[16px]" aria-live="polite">
                 {mlTexto.trim() === "" && teorTexto.trim() === ""
-                  ? "O teor alcoólico está no rótulo (\"% vol\"). O açúcar é opcional: deixe em branco se não souber."
+                  ? "O teor alcoólico está no rótulo (\"% vol\"). O carboidrato, com o açúcar, está na tabela nutricional: se ela for por 100 ml, multiplique por 10."
+                  : mlTexto.trim() === ""
+                    ? "Falta o volume, em ml."
                   : !mlValido(ml)
                     ? `Confira o volume (entre ${ML_MIN} e ${fmtNum(ML_MAX, 0)} ml).`
+                    : teorTexto.trim() === ""
+                      ? "Falta o teor alcoólico (% vol)."
                     : !teorValido(teor)
                       ? `Confira o teor alcoólico (de 0 a ${TEOR_MAX}%).`
                       : !acucarValido(acucar)
-                        ? `Confira o açúcar (de 0 a ${ACUCAR_MAX} g por litro).`
+                        ? `Confira o carboidrato (de 0 a ${ACUCAR_MAX} g por litro).`
                         : outraPorDose
-                          ? `Cada uma: ≈ ${Math.round(outraPorDose.kcal).toLocaleString("pt-BR")} kcal.`
+                          ? `Cada uma: ≈ ${Math.round(outraPorDose.kcal).toLocaleString("pt-BR")} kcal${acucarTexto.trim() === "" ? ", só do álcool. Sem o carboidrato, a conta de cerveja e de drinks doces sai baixa" : ""}.`
                           : ""}
               </p>
               <div className="flex items-center justify-between gap-3">
@@ -229,20 +254,40 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
         </div>
       </div>
 
+      {outraFora && (
+        <p className="text-gray-300 text-sm mb-4" role="status">
+          A &quot;outra bebida&quot; ainda não entrou no total: confira o volume e o teor dela.
+        </p>
+      )}
+
       <div aria-live="polite" data-testid="resultado-bebidas">
         {!temResultado ? (
           <p className="text-gray-400 text-sm border-t border-white/10 pt-5">Marque pelo menos uma bebida para ver o total.</p>
         ) : (
           <div className="border-t border-white/10 pt-6">
             <p className="text-gray-400 text-sm mb-1">
-              {r.doses} {r.doses === 1 ? "bebida" : "bebidas"} somam
+              {r.doses} {r.doses === 1 ? "bebida soma" : "bebidas somam"}
             </p>
             <p className="text-white font-bold text-4xl sm:text-5xl leading-none mb-2 tabular-nums" style={h}>
               ≈ {fmtKcal(r.kcal)} <span className="text-2xl sm:text-3xl">kcal</span>
             </p>
-            <p className="text-gray-300 text-sm mb-5">
-              e cerca de <strong className="text-white">{fmtGramas(r.alcoolG)} g de álcool</strong>.
+            <p className="text-gray-300 text-sm mb-2">
+              e cerca de <strong className="text-white">{fmtGramas(r.alcoolG)} g de álcool</strong>
+              {r.alcoolG > 0 && <>, ou {fmtNum(dosesPadrao)} {dosesPadrao >= 1.95 ? "doses-padrão" : "dose-padrão"} de {DOSE_PADRAO_G} g</>}.
             </p>
+            {r.alcoolG > 0 && (
+              <p className="text-gray-400 text-sm leading-relaxed mb-5 max-w-2xl" data-testid="alerta-alcool">
+                Para o{" "}
+                <a href={FONTE_MS_ALCOOL.url} target="_blank" rel="noopener noreferrer" className={ln}>Ministério da Saúde</a>, não
+                existe nível seguro de consumo.
+                {dosesPadrao >= DOSES_PESADO && (
+                  <strong className="text-white">
+                    {" "}Numa única ocasião, 4 ou mais doses para mulheres e 5 ou mais para homens já é consumo pesado, que aumenta
+                    muito os riscos. Se alguém que bebeu não acorda ou respira mal, ligue 192 (SAMU).
+                  </strong>
+                )}
+              </p>
+            )}
 
             <ul className="text-sm text-gray-300 space-y-1 mb-5">
               {r.linhas.map((l) => (
@@ -251,6 +296,7 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
                   <span className="text-white tabular-nums shrink-0">≈ {Math.round(l.kcal).toLocaleString("pt-BR")} kcal</span>
                 </li>
               ))}
+              <li className="text-gray-400 text-xs pt-1">O total aparece arredondado de 5 em 5 kcal.</li>
             </ul>
 
             <div className="grid gap-3 sm:grid-cols-2 mb-5">
@@ -260,7 +306,7 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
               </div>
               <div className="border border-white/15 p-4">
                 <p className="text-white font-semibold text-lg">{formataMinutos(minutos)}</p>
-                <p className="text-gray-400 text-sm">de caminhada moderada para gastar o mesmo, numa pessoa de {PESO_REFERENCIA} kg</p>
+                <p className="text-gray-400 text-sm">de caminhada moderada têm o mesmo gasto, numa pessoa de {PESO_REFERENCIA} kg. É só para dar tamanho ao número, não para &quot;pagar&quot; a bebida.</p>
               </div>
             </div>
 
@@ -283,8 +329,8 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
                     Cerveja e cachaça vêm da Tabela Brasileira de Composição de Alimentos (TACO). Vinho, espumante e destilados
-                    saem da conta da Anvisa: <span className="text-white">teor (%) × 0,789 × 7 + açúcar (g/L) ÷ 10 × 4</span> dá as
-                    kcal em 100 ml, porque o álcool tem 7 kcal por grama e o açúcar, 4.
+                    saem da conta da Anvisa: <span className="text-white">teor (%) × 0,789 × 7 + carboidrato (g/L) ÷ 10 × 4</span> dá as
+                    kcal em 100 ml, porque o álcool tem 7 kcal por grama e o carboidrato, 4.
                   </p>
                   <ul className="space-y-1">
                     {BEBIDAS.filter((b) => (qtds[b.id] ?? 0) > 0).map((b) => (
@@ -294,8 +340,8 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
                     ))}
                   </ul>
                   <p>
-                    A caminhada é a moderada do Compêndio de Atividades Físicas (3,8 METs), para {PESO_REFERENCIA} kg. Ela está
-                    aqui para dar tamanho ao número, não para &quot;pagar&quot; a bebida.
+                    A caminhada é a moderada do Compêndio de Atividades Físicas (3,8 METs), para {PESO_REFERENCIA} kg:
+                    3,8 × 3,5 × {PESO_REFERENCIA} ÷ 200 = 4,66 kcal por minuto, já com o gasto de repouso dentro.
                   </p>
                 </div>
               )}
@@ -310,13 +356,13 @@ export default function CalculadoraBebidas({ placement }: { placement: string })
               </button>
               {placement !== "calculadora-calorias-bebidas" && (
                 <Link href="/ferramentas/calculadora-calorias-bebidas" onClick={() => trackEvent("drinks_tool_click", { placement })}
-                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors" style={{ textDecorationColor: "#BA9E50" }}>
+                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors inline-flex items-center min-h-[44px]" style={{ textDecorationColor: "#BA9E50" }}>
                   Ver a calculadora completa →
                 </Link>
               )}
             </div>
 
-            <PosResultado ferramenta="bebidas" categoria={volumeAlto ? "volume_alto" : "padrao"} resumo={resumoWhats} placement={placement} fechamento />
+            {parou && <PosResultado ferramenta="bebidas" categoria={volumeAlto(r.kcal) ? "volume_alto" : "padrao"} resumo={resumoWhats} placement={placement} fechamento />}
           </div>
         )}
       </div>

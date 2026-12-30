@@ -8,7 +8,7 @@ import { readFileSync } from "fs";
  * `calorias-do-espumante`, para a calculadora e o artigo não divergirem.
  */
 import {
-  ARTIGOS_COM_CALCULADORA_BEBIDAS, BEBIDAS, TACO, acucarValido, bebida, fmtKcal, formataMinutos, gramasAlcool,
+  ARTIGOS_COM_CALCULADORA_BEBIDAS, BEBIDAS, TACO, volumeAlto, acucarValido, bebida, fmtKcal, formataMinutos, gramasAlcool,
   kcalPersonalizada, kcalPor100ml, minutosCaminhada, mlValido, parseNumero, pctReferencia, soma, teorValido,
 } from "../lib/bebidas";
 import { CANONICA } from "../lib/ferramentas/canonica";
@@ -100,7 +100,9 @@ ok("2.000 kcal de referência: 638 kcal = 32%", pctReferencia(638.19) === 32);
 ok("caminhada moderada, 70 kg: 4,655 kcal/min", perto(minutosCaminhada(4.655), 1, 0.001));
 ok("638 kcal ≈ 137 min ≈ '2 horas e 15 minutos'", formataMinutos(minutosCaminhada(638.19)) === "2 horas e 15 minutos");
 ok("lata (142 kcal) ≈ '30 minutos'", formataMinutos(minutosCaminhada(142.45)) === "30 minutos");
-ok("número pequeno nunca vira '0 minutos'", formataMinutos(1) === "5 minutos");
+ok("número pequeno vira 'menos de 5 minutos'; zero é zero", formataMinutos(1) === "menos de 5 minutos" && formataMinutos(0) === "0 minutos" && formataMinutos(3) === "5 minutos");
+ok("a faixa alta usa o número da tela (798 → ≈ 800)", volumeAlto(798) && !volumeAlto(797));
+ok("carboidrato da cerveja no rótulo aproxima da TACO (350 ml, 5%, 33 g/L → 142,9)", perto(kcalPersonalizada({ ml: 350, teorPct: 5, acucarGL: 33 }).kcal, 142.9, 0.1));
 ok("1 hora redonda", formataMinutos(60) === "1 hora");
 
 bloco("7. ONDE APARECE");
@@ -124,6 +126,16 @@ ok("campos numéricos com teclado decimal", (comp.match(/inputMode="decimal"/g) 
 ok("resultado anunciado para leitor de tela", /aria-live="polite" data-testid="resultado-bebidas"/.test(comp));
 ok("FAQ cobre as perguntas da pesquisa (350 ml, cálculo, menos calorias)",
   /350 ml\?/.test(tool) && /Qual o cálculo/.test(tool) && /têm menos calorias\?/.test(tool));
+
+ok("diz que não há nível seguro e avisa no consumo pesado", /não\s+existe nível seguro/.test(comp) && /DOSES_PESADO/.test(comp));
+ok("nada chama 5 doses de noite comum", !/noite comum|fecha a garrafa/.test(tool + comp));
+ok("a outra bebida fechada continua no total, e fora dele tem aviso", !/outraOk = mostrarOutra/.test(comp) && /ainda não entrou no total/.test(comp));
+ok("singular certo", /bebida soma/.test(comp) && !/"bebidas"\} somam/.test(comp));
+{
+  const a = blogPosts.find((p) => p.slug === "alcool-e-emagrecimento")!;
+  ok("o artigo de álcool não manda cortar comida para compensar", !/reduza 200|Reduzir 150|compensação/i.test(a.content));
+  ok("a tabela do artigo bate com a ferramenta", /350ml\) \| 142 kcal/.test(a.content) && /\| 147 kcal/.test(a.content) && /\| 172 kcal/.test(a.content) && Math.round(bebida("caipirinha").kcal) === 147);
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

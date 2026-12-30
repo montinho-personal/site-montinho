@@ -7,8 +7,8 @@
  *
  * POR QUE TANAKA E NÃO "220 − IDADE"
  *
- * A fórmula 220 − idade nunca foi um estudo: foi uma anotação de 1970 que
- * virou regra por repetição. Tanaka, Monahan e Seals (2001) fizeram uma
+ * A fórmula 220 − idade não saiu de um estudo próprio: apareceu numa revisão
+ * dos anos 1970, sem análise estatística, e virou regra por repetição. Tanaka, Monahan e Seals (2001) fizeram uma
  * meta-análise com 351 estudos e mediram 514 pessoas saudáveis; a reta que
  * saiu foi 208 − 0,7 × idade. Nos extremos a diferença importa: aos 60 anos
  * a fórmula antiga dá 160 e a de Tanaka dá 166, e são 6 batimentos que
@@ -16,8 +16,8 @@
  *
  * O QUE A CALCULADORA NÃO SABE
  *
- * A FC máxima real de uma pessoa varia em torno de ±10 bpm da estimada por
- * qualquer fórmula. Quem toma betabloqueador tem FC máxima mais baixa do
+ * A FC máxima real fica a até ~10 bpm da estimada em cerca de dois terços
+ * das pessoas (é um erro-padrão, não um limite). Quem toma betabloqueador tem FC máxima mais baixa do
  * que qualquer conta prevê. Por isso a página diz "estimada", mostra o
  * desvio, e oferece a régua da fala como conferência — ela não depende de
  * número nenhum.
@@ -27,7 +27,7 @@ export const FONTE_TANAKA = {
   rotulo: "Tanaka, Monahan e Seals, Journal of the American College of Cardiology (2001)",
   rotuloCurto: "Tanaka (2001)",
   url: "https://pubmed.ncbi.nlm.nih.gov/11153730/",
-  /** O desvio-padrão da FC máxima real em torno da estimada, no estudo. */
+  /** Erro-padrão da estimativa: cerca de dois terços das pessoas ficam dentro dele, não todas. */
   desvioBpm: 10,
 };
 
@@ -37,10 +37,32 @@ export const FONTE_KARVONEN = {
   url: "https://pubmed.ncbi.nlm.nih.gov/13470504/",
 };
 
-export const FONTE_ZONAS = {
-  rotulo: "American College of Sports Medicine, Guidelines for Exercise Testing and Prescription, 11ª edição (2021)",
-  rotuloCurto: "ACSM (2021)",
+/**
+ * As cinco zonas de 10 em 10% NÃO são do ACSM: são a divisão dos relógios e
+ * planilhas. O ACSM classifica a intensidade com outros cortes (reproduzidos
+ * no artigo abaixo, conferido em 30/12/2026):
+ *
+ *   muito leve <57% da máxima (<30% da reserva) · leve 57–63 (30–39) ·
+ *   moderada 64–76 (40–59) · vigorosa 77–95 (60–89) · quase máxima ≥96 (≥90)
+ */
+export const FONTE_ACSM = {
+  rotulo: "Classificação de intensidade do American College of Sports Medicine (ACSM), reproduzida em artigo de revisão na Neural Plasticity (2026)",
+  rotuloCurto: "ACSM",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13815790/",
 };
+
+/** Intensidade MODERADA do ACSM, em % da máxima e em % da reserva. */
+export const MODERADA_ACSM = { maxima: [64, 76], reserva: [40, 59] } as const;
+
+/** Os tiros de 4 minutos do 4 × 4 foram a 90–95% da máxima: zona 5, não 4. */
+export const FONTE_HELGERUD = {
+  rotulo: "Helgerud e colaboradores, Medicine & Science in Sports & Exercise (2007)",
+  rotuloCurto: "Helgerud (2007)",
+  url: "https://pubmed.ncbi.nlm.nih.gov/17414804/",
+};
+
+/** Acima disto o repouso é alto o bastante para pedir nova medida e, se persistir, médico. */
+export const FC_REPOUSO_ALTA = 100;
 
 /** Limites do campo de idade. Fora deles, pedimos para conferir. */
 export const IDADE_MIN = 10;
@@ -86,7 +108,7 @@ export interface Zona {
 }
 
 /**
- * As cinco zonas na divisão mais usada por relógios e pelo ACSM. Os cortes
+ * As cinco zonas na divisão de 10 em 10%, comum em relógios e planilhas. Os cortes
  * são convenção, não lei da natureza: outro esquema com três zonas ou com
  * limiares medidos em laboratório é igualmente válido. O que importa é que
  * o esforço suba de forma consistente de uma para a outra.
@@ -107,21 +129,21 @@ export const ZONAS: Zona[] = [
   },
   {
     id: "z3", numero: 3, nome: "Moderada", de: 70, ate: 80,
-    fala: "Frases curtas; conversar já incomoda. Dá para manter por 20 a 40 minutos.",
+    fala: "Frases curtas; conversar já incomoda.",
     serve: "Condicionamento geral e ritmo de prova longa. É onde a maioria treina sem querer, por ser confortável demais para ser difícil e difícil demais para ser leve.",
     exemplos: "corrida moderada, os trechos rápidos da caminhada japonesa",
   },
   {
     id: "z4", numero: 4, nome: "Intensa", de: 80, ate: 90,
-    fala: "Só palavras soltas. Respiração pesada. Dá para manter alguns minutos por vez.",
-    serve: "Limiar: ensina o corpo a sustentar esforço alto por mais tempo. É a zona dos intervalados longos, de 3 a 8 minutos.",
-    exemplos: "tiros de 4 minutos, subida forte de bike",
+    fala: "Só palavras soltas. Respiração pesada.",
+    serve: "Limiar: ensina o corpo a sustentar esforço alto por mais tempo, em blocos contínuos ou intervalados longos.",
+    exemplos: "corrida forte e contínua, subida longa de bike",
   },
   {
     id: "z5", numero: 5, nome: "Máxima", de: 90, ate: 100,
-    fala: "Não dá para falar. Dura de 30 segundos a 2 minutos.",
-    serve: "Potência aeróbica máxima e VO2 máx. Pouco volume, muito descanso entre repetições.",
-    exemplos: "tiros curtos, HIIT de verdade, o fim de uma prova",
+    fala: "Não dá para falar; só respirar.",
+    serve: "Potência aeróbica máxima e VO2 máx. Pouco volume, com descanso entre as repetições.",
+    exemplos: "os tiros do 4 × 4 minutos, o fim de uma prova",
   },
 ];
 
@@ -138,8 +160,8 @@ export interface FaixaBpm {
  * simples fazem. Com FC de repouso: método de Karvonen, que aplica o
  * percentual sobre a RESERVA (máxima − repouso) e soma o repouso de volta.
  * Karvonen dá zonas mais altas para quem tem repouso alto e mais baixas
- * para quem tem repouso baixo — e por isso é mais fiel ao esforço real,
- * quando a pessoa sabe o próprio repouso.
+ * para quem tem repouso baixo. Os dois métodos não dão o mesmo número: para
+ * 40 anos e repouso 60, a zona 2 é 108–126 num e 132–144 no outro.
  */
 export function zonasEmBpm(fcMax: number, fcRepouso: number | null): FaixaBpm[] {
   return ZONAS.map((z) => {
@@ -155,8 +177,26 @@ export function zonasEmBpm(fcMax: number, fcRepouso: number | null): FaixaBpm[] 
   });
 }
 
+/**
+ * A faixa MODERADA do ACSM em batimentos. Existe porque os nomes das zonas
+ * enganam quem quer cumprir os 150 minutos moderados por semana: com o
+ * repouso informado, a "zona 3 · Moderada" já é esforço vigoroso.
+ */
+export function moderadaEmBpm(fcMax: number, fcRepouso: number | null): { de: number; ate: number } {
+  const [a, b] = fcRepouso === null ? MODERADA_ACSM.maxima : MODERADA_ACSM.reserva;
+  const base = fcRepouso ?? 0;
+  const faixa = fcMax - base;
+  return { de: Math.round(base + (faixa * a) / 100), ate: Math.round(base + (faixa * b) / 100) };
+}
+
 export const NOTA_ESTIMATIVA =
-  "A FC máxima real varia cerca de 10 batimentos para cima ou para baixo da estimada por qualquer fórmula. Trate as zonas como referência e confira com a régua da fala: ela não depende de conta nenhuma.";
+  "Em cerca de dois terços das pessoas, a FC máxima real fica a até 10 batimentos da estimada; nas outras, a diferença é maior. Trate as zonas como referência e confira com a régua da fala. Batimento em cima da divisa (o fim de uma zona é o começo da outra) conta para as duas.";
+
+export const NOTA_ADULTOS =
+  "A fórmula foi medida em adultos. Para menores de 18 anos, trate o número como aproximação e deixe o treino com quem acompanha o jovem.";
+
+export const NOTA_REPOUSO_ALTO =
+  "Repouso acima de 100 é alto. Meça de novo ao acordar, em outro dia; se continuar assim, procure um médico antes de usar as zonas. Com ele, a reserva encolhe e as zonas ficam estreitas demais para guiar treino.";
 
 export const NOTA_BETABLOQUEADOR =
   "Quem toma betabloqueador ou outro remédio que reduz a frequência cardíaca tem FC máxima mais baixa do que qualquer fórmula prevê. Nesse caso, use a régua da fala e a percepção de esforço, e combine as zonas com o médico.";
