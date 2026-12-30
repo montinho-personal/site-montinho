@@ -114,6 +114,8 @@ Perguntas das 8 buscas da rotina (`docs/seo/visao-de-ia.md`). O acervo foi confe
 
 | Assunto | Onde entra | Veio de |
 |---|---|---|
+| ~~O que tem na academia com a letra M, B, T, R... (jogo de Stop)~~ aplicado em 30/12 | `aparelhos-de-academia-nomes` (H2, tabela e FAQ) | Search Console de 30/12 |
+| Quanto pesa cada placa dos aparelhos (só com o manual de um fabricante) | `aparelhos-de-academia-nomes` | Search Console de 30/12 (8 impressões, posição 28) |
 | ~~Happy hour e confraternização da empresa~~ aplicado em 08/12 (H2 com tabela da TACO). Original: o que comer e beber sem estragar a semana (prazo: 15/12) | `como-manter-dieta-festas-fim-de-ano` | Trends 08/12: `confraternização` 5x maior em dezembro (média 52 contra 10 no ano); a busca é quase toda de ideia de festa, então só cabe como seção |
 | ~~Chocotone engorda?~~ aplicado em 08/12 (H2 e FAQ). Original: prazo 20/12 | `panetone-engorda` | levantamento de fim de ano 08/12; só 1 menção no acervo |
 | ~~Como fazer cardio no GTA 6 e a barra de stamina~~ aplicado em 04/12 (H2 e FAQ). Original: Como fazer cardio no GTA 6 (corrida, bike, esteira, natação, saco de pancada) e a barra de stamina. Search Console 19/11 a 02/12: "como treinar cardio no gta 6" 30 impressões (posição 6), "como fazer cardio no gta 6" 17, "cardio gta 6" 9; autocompletar "gta 6 stamina bar" (04/12). Fonte: guias Dexerto e gta.guide | `como-treinar-no-gta-6` (H2 novo) | Search Console e SerpApi, 04/12 |
@@ -186,6 +188,7 @@ que ficou de fora.
 | 15/11 | 8 de consultoria online e dúvidas de treino (~~`consultoria-online-ou-personal-presencial`, `avaliacao-fisica-consultoria-online`~~ revisados em 21/11, ~~`personal-online-smart-fit`, `treinar-sozinho-na-academia-da-resultado`~~ revisados em 22/11, ~~`como-saber-se-a-ficha-de-treino-e-boa`, `treino-abc-ou-upper-lower`~~ revisados em 24/11, ~~`musculacao-para-emagrecer-quantas-vezes-por-semana`, `como-saber-se-o-treino-esta-funcionando`~~ revisados em 24/11): os 8 revisados |
 | 16/11 | ~~`academias-de-jiu-jitsu-em-osasco`, `-carapicuiba`~~ revisados em 25/11; ~~`-cotia`~~ revisado em 28/11; ~~`-santana-de-parnaiba`~~ revisado em 03/12 |
 | ~~05/11~~ | ~~`crucifixo-inverso`, `treino-tabata`~~ revisados em 16/11 |
+- ~~`treinar-o-mesmo-musculo-dois-dias-seguidos`~~ revisado em 30/12 (fila vazia; escolhido pelo Search Console: 2.295 impressões, 2 cliques, posição 9,1; sem pesquisa anterior).
 - ~~`granola-engorda`~~ revisado em 29/12 (fila vazia; escolhido pelo Search Console: 2.779 impressões, 3 cliques, posição 10,0; sem pesquisa anterior).
 - ~~`creatina-para-quem-usa-mounjaro`~~ revisado em 28/12 (fila vazia; escolhido pelo Search Console: 3.252 impressões, 5 cliques, posição 9,5; a pesquisa anterior, de 14/10, era do Answer the Public).
 - ~~`arroz-engorda`~~ revisado em 08/12 (fila vazia; escolhido pelo Search Console: 10,5 mil impressões, CTR 0,08%, posição 9,4).

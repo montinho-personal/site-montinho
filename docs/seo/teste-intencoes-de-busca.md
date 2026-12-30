@@ -3304,3 +3304,27 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 **Viram seção (2 por dia):** nenhum aplicado. Sobram 3 itens, todos sem fonte acessível (academia mais cara, diária da Gaviões e da Bluefit, preço do Hyrox), buscados de novo em 28/12.
 
 **Título e descrição:** proposta enviada ao Montinho, sem troca.
+
+## 30/12/2026 — revisão de `treinar-o-mesmo-musculo-dois-dias-seguidos` (fila vazia; escolhido pelo Search Console)
+
+**Por que este:** 28 dias: 2.295 impressões, 2 cliques, CTR 0,09%, posição 9,1. Sem pesquisa anterior. Evidência em `docs/seo/serp/treinar-o-mesmo-musculo-dois-dias-seguidos-2026-12-30.json` (celular, São Paulo). Uma busca principal; a visão de IA veio inteira.
+
+**Formato:** texto (UOL VivaBem, 2019; Reddit; Hipertrofia.org; clínica portuguesa) e vídeo/rede social (Instagram, YouTube). Primeira página fraca: busca com chance. O site não aparece entre os 6 orgânicos, mas a visão de IA o cita.
+
+**Search Console:** "pode treinar braço dois dias seguidos" (21, posição 9,8), "bíceps" (12 + 7 + 6), "superior" (8 + 7), além da principal.
+
+**Autocompletar:** ✅ pode, faz mal, tem problema, o que acontece, dias seguidos.
+
+**PAA:** ✅ quantos dias esperar; ✅ todos os dias; ✅ qual horário o músculo cresce (FAQ); ❌ manhã ou noite (já existe `treino-manha-ou-noite-qual-e-melhor`; entrou o link).
+
+**Outras pesquisas:** ✅ braço, perna, perna e glúteo, todo dia; ❌ overtraining (já existe artigo), cadeiras e leg press (artigos próprios), hipertrofia (geral).
+
+**Visão de IA:** "não é o ideal", 48 a 72 horas, quando evitar, quando faz sentido, checklist. **Cita este artigo do site**, ao lado de Instagram, UOL, ge, Decathlon, Reddit, YouTube e TikTok; nenhum estudo. O artigo responde no mesmo formato e acrescenta os ensaios.
+
+**O que mudou** (`updatedAt` 30/12): resposta no primeiro parágrafo; os 2 ensaios que compararam dias seguidos e alternados (Yang 2018, Carvalho 2018) e o de Marshall 2021, com os limites; tabela de quantos dias esperar (dita como prática, não como medida); braço, perna, perna/glúteo e superior; 7 FAQs; "Não se compare". Saiu o que não tinha fonte ou se contradizia ("interrompe a síntese", upper/lower com "48 h" entre segunda e quinta, ABC "ineficiente").
+
+**Fontes erradas corrigidas:** o link "meta-análise de Schoenfeld" (PMID 26987366) abria um texto sobre microbioma; "Ralston et al." era Schoenfeld 2016 (27102172). O mesmo erro foi corrigido em mais 5 artigos do tema frequência (sem `updatedAt`: correção de link), com a atualização de 2019 (30558493, 25 estudos: com o mesmo volume, a frequência pesa pouco).
+
+**Viram seção:** 1 aplicado, vindo do Search Console de hoje: "tem na academia com a letra..." em `aparelhos-de-academia-nomes` (buscas com M, B, O, T e R, posição 5 a 8). Os 3 itens que restavam seguem sem fonte acessível (buscados em 28/12).
+
+**Título e descrição:** proposta enviada ao Montinho, sem troca.
