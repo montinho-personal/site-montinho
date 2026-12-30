@@ -172,7 +172,7 @@ export const PROXIMA: Record<Ferramenta, { ferramenta: Ferramenta; label: string
   caminhada: { ferramenta: "tdee", label: "Calcular meu gasto do dia" },
   eliptico: { ferramenta: "tdee", label: "Calcular meu gasto do dia" },
   /* As calorias da noite só fazem sentido perto do déficit da semana. */
-  bebidas: { ferramenta: "deficit", label: "Ver quanto cabe no meu dia" },
+  bebidas: { ferramenta: "deficit", label: "Calcular meu déficit" },
   musculacao: { ferramenta: "volume", label: "Ver se o meu volume de treino está certo" },
   atividades: { ferramenta: "tdee", label: "Calcular meu gasto do dia" },
   /* Quem corre e quer emagrecer esbarra no gasto do dia antes de esbarrar no pace. */
@@ -307,7 +307,7 @@ const TEXTOS: Record<Ferramenta, Record<string, Texto>> = {
     },
     volume_alto: {
       interpretacao:
-        "É uma noite pesada, e acontece. O que decide é o dia seguinte: dormir, beber água e voltar para a rotina de treino, sem tentar compensar tudo de uma vez.",
+        "É muita bebida para uma ocasião só, em calorias e em álcool. No dia seguinte, descanse, beba água e volte ao treino quando estiver bem, sem tentar compensar com treino dobrado nem ficando sem comer.",
       pergunta: "Quer ajuda para montar uma semana de treino que aguente as festas?",
       pedido: "Somei as bebidas de uma noite e queria ajuda para não perder o ritmo do treino nas festas.",
     },

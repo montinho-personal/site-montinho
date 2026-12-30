@@ -69,7 +69,8 @@ topo (a segunda volta pega o que mudou no meio do caminho).
 | 58 | `/ferramentas/calculadora-calorias-atividades` | 0 | 0 | 28/12/2026 | Contas certas (195 valores do fisiologista e 10 tabelas do QA iguais à tela). 9 correções: METs de 2011 creditados ao Compêndio de 2024, polichinelo interpolado sem aviso, tempo para 1 kg só em gasto bruto, minuto decimal, empate com posições diferentes, links de 18 px no celular. Pendente de decisão: trocar spinning, CrossFit e zumba para os valores de 2024 |
 | 59 | `/ferramentas/calculadora-calorias-zumba` | 0 | 0 | 29/12/2026 | Contas certas (17 casos do fisiologista e 13 do QA iguais à tela). 13 correções: minutos que somavam 46 numa aula de 45, "0,0 kg/mês", "0 semanas", "o gasto cai pouco" (cai 31%), "as fontes de 2024 se contradizem" (falso), "valores medidos", zumba em casa igual à aula, evento sempre com os padrões, oferta de alimentação no artigo. Pendente de decisão: METs de 2024 (4,8 e 8,0) |
 | 60 | `/ferramentas/calculadora-peso-classic-physique` | 0 | 0 | 29/12/2026 | Tabela certa nas 17 faixas (lista independente do avaliador; o site da IFBB Pro não abre daqui, lido pela busca). 14 correções: "Com 1,8 m, Ramon", mesma altura com limites diferentes em cm e em pés, "5,9" pés aceito em silêncio, resultado velho na tela, kg virando lb sem converter, WhatsApp de compartilhar indo para o Montinho. Pendente de decisão: opção amador (NPC) |
-| 61 | `/ferramentas/zonas-de-frequencia-cardiaca` | 0 | 0 |  |  |
+| 61 | `/ferramentas/zonas-de-frequencia-cardiaca` | 0 | 0 | 30/12/2026 | Contas certas (50 casos do fisiologista e 8.372 combinações do revisor). 13 correções de texto e tela: cortes creditados ao ACSM (não são dele), "a antiga foi abandonada" (ainda é a mais usada), 4 × 4 na zona errada, Karvonen fora do texto compartilhado, faixa moderada dos 150 minutos agora mostrada. Pendente de decisão: cortes no modo Karvonen |
+| 62 | `/ferramentas/calculadora-calorias-bebidas` (criada em 09/12, entrou na fila em 30/12) | - | - | 30/12/2026 | Contas certas (12 bebidas e 17 casos da nutricionista, iguais à tela). 15 correções: "outra bebida" dava 97 kcal para uma cerveja de 142 sem avisar, 70 g de álcool chamados de "noite comum", dose-padrão e "não existe nível seguro" incluídos, 0 kcal virava 5 minutos. Pendente de decisão: vinho e cachaça |
 
 ## Registro
 
@@ -1128,6 +1129,39 @@ Espera decisão: referência feminina 22 (sem estudo que a dê; a página agora 
 Corrigido: nomes "sem whey" em receitas com whey; chips Lactose e Vegano só aparecem se houver receita (hoje não há); `trocaPermitida` (pão sob glúten, granola sob castanhas); `titulos` ("Melhor match" só no maior match, senão "Com vídeo da receita"; "Mais rápido" só se for mais rápido; "Mais proteína" e "Menos calorias" decididos e rotulados pelo número do cartão); chip "o original" em paçoca e doce de leite; equipamento todo desmarcado filtra; temperatura de um doce não derruba o outro; `interpretar` ("vontade de mousse de chocolate" é mousse, "bolo com chocolate" é bolo, "biscoito salgado" é salgado); "é na chocolate"; "o chocolate que você procura" para quem não pediu chocolate; "falta 1"; "tanto faz" limpa aroma e temperatura; vazio sem "achei isso" nem CTA e citando equipamento; chocolate com gramatura nos dois cookies; iogurte nomeado como proteico, com aviso sobre o grego comum; nota de fonte cita o USDA; FAQ (terceiro cartão, 60 a 90 s).
 
 Espera decisão: receita com vídeo antes do maior match (regra travada por teste); whey desmarcado por padrão (sem "posso comprar", as 15 famílias ficam vazias); criar receitas sem lactose e veganas; fator da tapioca (fécula seca para tapioca pronta, cerca de 35 kcal a mais nos churros); cottage e cream cheese sem marca declarada; "bolo de cenoura" cai em bolo de chocolate; link compartilhado não reabre o resultado e diz "Calculei aqui"; fechamento escrito à mão em vez de `FECHAMENTO_COMPARACAO`; chips de mesmo id entre famílias.
+
+### 30/12/2026 — Zonas de Frequência Cardíaca e Calorias de Bebidas
+
+Especialistas: fisiologista e nutricionista (sem ver o código), QA e revisor de código. O site no ar foi barrado em parte pela verificação de robô; os casos rodaram em cópia local. Com esta dupla a fila acabou: amanhã recomeça do topo.
+
+**Zonas de FC** (`lib/fc.ts`, teste `scripts/fc-test.ts`). Tanaka 2001 e Helgerud 2007 lidos no PubMed; classificação do ACSM conferida em PMC13815790.
+
+| Caso | Esperado | Tela |
+|---|---|---|
+| 40 anos | 180; zona 2 108 a 126 | igual |
+| 10 anos (mínimo) / 100 (máximo) | 201 / 138 | igual |
+| 65 anos | 162,5 → 163; zona 2 98 a 114 | igual |
+| 40 anos, repouso 60 | zona 2 132 a 144 | igual |
+| 33 anos, repouso 61 | 185; zona 2 135 a 148 | igual |
+| 90 anos, repouso 120 | zonas de 2 a 3 bpm | igual, sem aviso (agora avisa) |
+
+Corrigido também: "a diferença parece pequena" (são 24 bpm); ±10 bpm é erro-padrão, não limite; divisa que cai em duas zonas; repouso inválido trocava de método em silêncio; copiar sem retorno; percentual sem dizer de quê; aviso do WhatsApp dizia "o seu resultado" quando não vai nenhum (vale para todas as ferramentas sem resumo); nota para menores de 18; lista de referências. Artigos: `zonas-de-frequencia-cardiaca` (ACSM, "abandonada", "passa de dez" aos 70 quando são 9, mais gordura em zona 4 sem fonte, infográfico), `treino-zona-2` (usava 220 − idade: 175 contra 177) e `caminhada-japonesa` (trecho rápido em 60–70%; agora zona 3, como na ferramenta).
+
+Espera decisão: no modo Karvonen, usar os cortes do ACSM por reserva (30/40/60/90%), porque hoje a "Leve" já é vigorosa; campo para a FC máxima medida em teste.
+
+**Bebidas** (`lib/bebidas.ts`, teste `scripts/bebidas-test.ts`). IN 75/2020, Lei 7.678, Compêndio 2024 e o documento do Ministério da Saúde lidos na fonte; TACO só pela busca (PDF bloqueado).
+
+| Caso | Esperado | Tela |
+|---|---|---|
+| 1 lata | 142,5 kcal; 13,8 g | 140 no total, 142 na linha (agora explica o arredondamento) |
+| 3 latas + 2 brut | 638,2; 69,8 g; 137 min | 640; 70 g; 2h15 |
+| 30 latas (máximo) | 4.273,5; 414 g | 4.275; 414 g |
+| Outra: 350 ml, 5%, sem carboidrato | 96,6 (só o álcool) | 97, sem aviso (agora avisa; com 33 g/L dá 143) |
+| Outra: 350 ml, 0%, sem carboidrato | 0 kcal, 0 minutos | "5 minutos" (agora 0) |
+
+Corrigido também: "1 bebida somam"; a outra bebida sumia do total ao fechar o painel; texto da faixa alta normalizava ("é uma noite pesada, e acontece"); "quem fecha a garrafa… pode estar bem"; grávidas, lactantes e quem tem problema com bebida no aviso; TACO é por 100 g; link da IN 75; evento do pós-resultado espera 3 s parado; "Zerar" limpa os campos; ferramenta entrou no snapshot. Artigos: `alcool-e-emagrecimento` (mandava cortar 200 a 300 kcal antes de beber, saiu; tabela igual à da ferramenta) e `cerveja-engorda` (caipirinha).
+
+Espera decisão: vinho (a conta só do álcool dá 108 kcal por taça; a nutricionista lembra de 122 a 127 em tabela que analisa a bebida, mas o USDA não abre daqui) — por isso `vinho-engorda`, que diz 125, não mudou; cachaça com 38% em vez de 40% nas gramas de álcool; receita da caipirinha; frase de fechamento "impossível dar errado" depois de uma soma de bebidas.
 
 ### 29/12/2026 — Calorias na Zumba e Peso da Classic Physique
 

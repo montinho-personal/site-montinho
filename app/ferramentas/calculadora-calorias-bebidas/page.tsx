@@ -7,10 +7,13 @@ import Compartilhar from "@/components/share/Compartilhar";
 import CalculadoraBebidas from "@/components/bebidas/CalculadoraBebidas";
 import {
   BEBIDAS,
+  DOSE_PADRAO_G,
   FONTES_BEBIDAS,
+  FONTE_MS_ALCOOL,
   PESO_REFERENCIA,
   TACO,
   bebida,
+  fmtKcal,
   formataMinutos,
   kcalPor100ml,
   minutosCaminhada,
@@ -86,15 +89,15 @@ const EX_BRUT_100 = kcalPor100ml(12, 10);
 const faq: ItemFAQ[] = [
   {
     question: "Quantas calorias tem 1 cerveja de 350 ml?",
-    answer: `Cerca de ${k(LATA.kcal)} kcal na lata de 350 ml de cerveja pilsen, pela Tabela Brasileira de Composição de Alimentos (TACO), que dá ${fmt(TACO.cervejaPilsen)} kcal em 100 ml. A long neck de 355 ml tem cerca de ${k(LONG.kcal)} kcal e a garrafa de 600 ml, cerca de ${k(B600.kcal)}.`,
+    answer: `Cerca de ${k(LATA.kcal)} kcal na lata de 350 ml de cerveja pilsen, pela Tabela Brasileira de Composição de Alimentos (TACO), que dá ${fmt(TACO.cervejaPilsen)} kcal por 100 g, contados aqui como 100 ml. A long neck de 355 ml tem cerca de ${k(LONG.kcal)} kcal e a garrafa de 600 ml, cerca de ${k(B600.kcal)}.`,
   },
   {
     question: "Qual o cálculo para saber as calorias de uma bebida alcoólica?",
-    answer: `Multiplique o teor alcoólico (%) por 0,789 e por 7, e some o açúcar em gramas por litro dividido por 10 e multiplicado por 4: dá as calorias em 100 ml. O álcool tem 7 kcal por grama e o açúcar 4, pela Anvisa, e cada ml de álcool pesa 0,789 g. Um espumante brut de 12% com 10 g de açúcar por litro tem ${k(EX_BRUT_100)} kcal em 100 ml.`,
+    answer: `Multiplique o teor alcoólico (%) por 0,789 e por 7, e some o carboidrato (açúcar incluído) em gramas por litro dividido por 10 e multiplicado por 4: dá as calorias em 100 ml. O álcool tem 7 kcal por grama e o açúcar 4, pela Anvisa, e cada ml de álcool pesa 0,789 g. Um espumante brut de 12% com 10 g de açúcar por litro tem ${k(EX_BRUT_100)} kcal em 100 ml.`,
   },
   {
     question: "Quais bebidas alcoólicas têm menos calorias?",
-    answer: `Por dose, a taça de 150 ml de espumante brut (cerca de ${k(BRUT.kcal)} kcal), a taça de vinho seco (${k(VINHO.kcal)}) e a dose de 50 ml de destilado puro (${k(DESTILADO.kcal)}) ficam perto umas das outras. O chope de 300 ml tem cerca de ${k(CHOPE.kcal)}. O que mais sobe a conta é o número de doses e o que vai junto: refrigerante, tônica e açúcar.`,
+    answer: `Por dose, a taça de 150 ml de espumante brut (cerca de ${k(BRUT.kcal)} kcal), a dose de 50 ml de cachaça (${k(CACHACA.kcal)}), a taça de vinho seco (${k(VINHO.kcal)}) e a dose de 50 ml de destilado puro (${k(DESTILADO.kcal)}) ficam perto umas das outras. O chope de 300 ml tem cerca de ${k(CHOPE.kcal)}. O que mais sobe a conta é o número de doses e o que vai junto: refrigerante, tônica e açúcar.`,
   },
   {
     question: "Quantas calorias tem uma taça de vinho?",
@@ -122,6 +125,7 @@ const th = "text-left text-gray-400 font-medium py-2.5 pr-4";
 
 export default function CalculadoraBebidasPage() {
   const noite = LATA.kcal * 3 + BRUT.kcal * 2;
+  const noiteAlcool = LATA.alcoolG * 3 + BRUT.alcoolG * 2;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
@@ -178,7 +182,9 @@ export default function CalculadoraBebidasPage() {
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
               Espumante brut de 12% com 10 g de açúcar por litro; demi-sec de 12% com 40 g; vinho seco de 13%; destilado de 40%.
-              Rótulo diferente, número diferente: para isso existe a linha &quot;outra bebida&quot; da calculadora.
+              Cerveja e chope com 5%; cachaça com 40% na conta das gramas de álcool. A caipirinha é uma receita leve, com 10 g de açúcar: some
+              cerca de {k((5 * TACO.acucar) / 100)} kcal por colher de chá a mais. Rótulo diferente, número diferente: para isso existe a linha
+              &quot;outra bebida&quot; da calculadora.
             </p>
           </div>
 
@@ -186,13 +192,16 @@ export default function CalculadoraBebidasPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Quantas calorias tem uma cerveja de 350 ml?</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Cerca de <strong className="text-white">{k(LATA.kcal)} kcal</strong> na lata de cerveja pilsen. A TACO dá{" "}
-              {fmt(TACO.cervejaPilsen)} kcal em 100 ml, e o resto é multiplicação: long neck de 355 ml, cerca de {k(LONG.kcal)} kcal;
+              {fmt(TACO.cervejaPilsen)} kcal por 100 g, que contamos como 100 ml, e o resto é multiplicação: long neck de 355 ml, cerca de {k(LONG.kcal)} kcal;
               garrafa de 600 ml, cerca de {k(B600.kcal)}; chope de 300 ml, cerca de {k(CHOPE.kcal)}.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Três latas e duas taças de espumante, uma noite comum de confraternização, somam cerca de{" "}
-              <strong className="text-white">{k(noite)} kcal</strong> — o mesmo que uns {formataMinutos(minutosCaminhada(noite))} de
-              caminhada moderada para uma pessoa de {PESO_REFERENCIA} kg. Para saber mais, veja{" "}
+              Três latas e duas taças de espumante brut somam cerca de{" "}
+              <strong className="text-white">{fmtKcal(noite)} kcal</strong>, o gasto de cerca de {formataMinutos(minutosCaminhada(noite))} de
+              caminhada moderada para uma pessoa de {PESO_REFERENCIA} kg. São também cerca de {k(noiteAlcool)} g de álcool,{" "}
+              {k(noiteAlcool / DOSE_PADRAO_G)} doses-padrão, o que o{" "}
+              <a href={FONTE_MS_ALCOOL.url} target="_blank" rel="noopener noreferrer" className={ln}>Ministério da Saúde</a> já
+              classifica como consumo pesado numa ocasião. Para saber mais, veja{" "}
               <Link href="/blog/cerveja-engorda" className={ln}>cerveja engorda?</Link>
             </p>
           </div>
@@ -218,7 +227,7 @@ export default function CalculadoraBebidasPage() {
               (fatores da Anvisa para rótulos). Um mililitro de álcool pesa 0,789 g. Então, em 100 ml:
             </p>
             <div className="border border-white/15 p-4 mb-4 text-gray-300 text-sm">
-              <p className="text-white">kcal = teor alcoólico (%) × 0,789 × 7 + açúcar (g por litro) ÷ 10 × 4</p>
+              <p className="text-white">kcal = teor alcoólico (%) × 0,789 × 7 + carboidrato (g por litro) ÷ 10 × 4</p>
               <p className="mt-2">Espumante brut de 12% com 10 g/L: 12 × 0,789 × 7 + 1 × 4 = <span className="text-white">≈ {k(EX_BRUT_100)} kcal em 100 ml</span></p>
             </div>
             <p className="text-gray-300 leading-relaxed">
@@ -243,12 +252,12 @@ export default function CalculadoraBebidasPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Não se compare</h2>
             <p className="text-gray-300 leading-relaxed">
-              Tem quem brinda com uma taça e quem fecha a garrafa, e os dois podem estar bem no fim do ano seguinte. Cada um tem a
+              Tem quem brinda com uma taça e quem brinda com água, e ninguém precisa beber igual ao outro. Cada um tem a
               própria genética, rotina e história, com altos e baixos. O que conta é encontrar um jeito de treinar que dê para
               seguir pelo resto da vida, com a festa sendo exceção e a rotina voltando no dia seguinte.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed mt-4">
-              Revisado em 9 de dezembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
+              Revisado em 30 de dezembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
               trainer em Alphaville. Estimativas de valor energético, não orientação médica nem nutricional.
             </p>
           </div>
@@ -270,7 +279,7 @@ export default function CalculadoraBebidasPage() {
                 Instrução Normativa MAPA nº 14/2018 — classes de açúcar do espumante (nature, extra-brut, brut, sec, demi-sec e doce).
               </li>
               <li>
-                Compêndio de Atividades Físicas (2024) — caminhada moderada de 4,5 a 5,5 km/h, 3,8 METs, usada na equivalência.
+                <a href="https://pacompendium.com/walking/" target="_blank" rel="noopener noreferrer" className={ln}>Compêndio de Atividades Físicas (2024)</a> — caminhada moderada de 4,5 a 5,5 km/h, 3,8 METs, usada na equivalência.
               </li>
             </ul>
           </div>

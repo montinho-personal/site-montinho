@@ -3,13 +3,15 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/blog";
 import { aplicativoSchema } from "@/lib/ferramentas/schema";
 import {
+  FONTE_ACSM,
+  FONTE_HELGERUD,
   FONTE_KARVONEN,
   FONTE_TANAKA,
-  FONTE_ZONAS,
   NOTA_BETABLOQUEADOR,
   ZONAS,
   fcMaxima,
   fcMaximaClassica,
+  moderadaEmBpm,
   zonasEmBpm,
 } from "@/lib/fc";
 import CalculadoraFC from "@/components/fc/CalculadoraFC";
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** Só BreadcrumbList — nada de FAQ ou nota inventada para rich result. */
+/** BreadcrumbList e o FAQ que está visível na página; nada de nota inventada para rich result. */
 const appSchema = aplicativoSchema({
   nome: "Calculadora de Zonas de Frequência Cardíaca",
   descricao:
@@ -77,7 +79,7 @@ const PERGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "Qual a diferença entre zona aeróbica e anaeróbica?",
-    a: "Nas zonas mais baixas (1 a 3) o esforço é sustentado principalmente pelo metabolismo aeróbico, e dá para manter por muito tempo. Nas zonas 4 e 5 você passa perto ou acima do limiar, a contribuição anaeróbica cresce e o esforço só dura minutos.",
+    a: "Nas zonas mais baixas (1 a 3) o esforço é sustentado principalmente pelo metabolismo aeróbico, e dá para manter por muito tempo. Nas zonas 4 e 5 você passa perto ou acima do limiar, a contribuição anaeróbica cresce e o esforço dura bem menos.",
   },
   {
     q: "Qual a zona de frequência cardíaca para queima de gordura?",
@@ -85,7 +87,7 @@ const PERGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "Posso usar essas zonas no Garmin, Apple Watch ou Strava?",
-    a: "Pode. Esses aplicativos calculam as zonas por percentual da FC máxima ou da reserva, e permitem editar os valores. Use a sua FC máxima e, se souber, a de repouso, e copie as faixas em bpm que a calculadora mostra.",
+    a: "Pode, desde que o aplicativo deixe editar os valores no seu plano e aparelho. Copie as faixas em bpm que a calculadora mostra e confira nas configurações se o seu aparelho está usando percentual da máxima ou da reserva, porque os dois dão números diferentes.",
   },
 ];
 
@@ -107,6 +109,8 @@ const EX_IDADE = 40;
 const EX_MAX = fcMaxima(EX_IDADE);
 const EX_ZONAS = zonasEmBpm(EX_MAX, null);
 const EX_KARVONEN = zonasEmBpm(EX_MAX, 60);
+const EX_MOD = moderadaEmBpm(EX_MAX, null);
+const EX_MOD_K = moderadaEmBpm(EX_MAX, 60);
 
 export default function CalculadoraFCPage() {
   return (
@@ -157,8 +161,8 @@ export default function CalculadoraFCPage() {
               São faixas de batimentos por minuto que dividem o esforço em degraus, do muito leve ao máximo.
               Cada zona é um percentual da sua <strong className="text-white">frequência cardíaca máxima</strong>, e
               cada uma treina uma coisa diferente: a zona 2 constrói base aeróbica, a zona 4 ensina a sustentar
-              esforço alto, a zona 5 empurra o VO2 máximo. Sem saber a sua máxima, "treine a 70%" não significa
-              nada — e é por isso que esta calculadora existe.
+              esforço alto, a zona 5 empurra o VO2 máximo. Sem uma estimativa da sua máxima, "treine a 70%" não vira
+              número — e é por isso que esta calculadora existe.
             </p>
           </div>
 
@@ -167,7 +171,8 @@ export default function CalculadoraFCPage() {
               Como calcular a frequência cardíaca máxima
             </h2>
             <p className="text-gray-300 leading-relaxed mb-3">
-              A calculadora usa a fórmula de {FONTE_TANAKA.rotuloCurto}, que saiu de uma meta-análise de 351
+              A calculadora usa a fórmula de{" "}
+              <a href={FONTE_TANAKA.url} target="_blank" rel="noopener noreferrer" className={ln}>{FONTE_TANAKA.rotuloCurto}</a>, que saiu de uma meta-análise de 351
               estudos e da medição direta de 514 pessoas:
             </p>
             <div className="border border-white/15 p-4 font-mono text-sm text-gray-300 mb-3 overflow-x-auto">
@@ -178,9 +183,11 @@ export default function CalculadoraFCPage() {
             </div>
             <p className="text-gray-300 leading-relaxed">
               A fórmula que todo mundo conhece, 220 − idade, daria {fcMaximaClassica(EX_IDADE)} bpm para a mesma
-              pessoa. Ela nunca foi um estudo: foi uma anotação dos anos 1970 que virou regra por repetição, e
-              subestima a máxima de quem tem mais de 40 anos. Nenhuma das duas é medição: a máxima real varia
-              cerca de ±{FONTE_TANAKA.desvioBpm} bpm em torno da estimada. Quem quer o número exato faz um teste
+              pessoa: aos 40 as duas coincidem. Aos 20, a antiga dá {fcMaximaClassica(20)} contra {fcMaxima(20)}; aos 60, dá{" "}
+              {fcMaximaClassica(60)} contra {fcMaxima(60)}. Ela nunca foi um estudo próprio: apareceu numa revisão dos anos 1970,
+              sem análise estatística, e virou regra por repetição. Continua muito usada, mas subestima a máxima
+              dos mais velhos. Nenhuma das duas é medição: em cerca de dois terços das pessoas a máxima real fica a
+              até {FONTE_TANAKA.desvioBpm} bpm da estimada, e nas outras a diferença é maior. Quem quer o número exato faz um teste
               de esforço; para organizar o treino, a estimativa com a régua da fala resolve.
             </p>
           </div>
@@ -235,10 +242,11 @@ export default function CalculadoraFCPage() {
               A régua da fala: conferir sem relógio
             </h2>
             <p className="text-gray-300 leading-relaxed mb-3">
-              Relógio erra, fórmula estima, e o corpo responde na hora. A régua da fala é a conferência que não
-              depende de número: na zona 2 você conversa em frases inteiras; na 3, só frases curtas; na 4, palavras
-              soltas; na 5, nada. Se o relógio diz zona 2 e você não consegue conversar, o relógio está errado
-              para você — e a régua manda.
+              Relógio erra, fórmula estima, e o corpo responde na hora. A régua da fala é uma conferência simples, e
+              funciona melhor para separar o leve do forte do que para acertar cada zona: na zona 2 você conversa em frases inteiras; na 3, só frases curtas; na 4, palavras
+              soltas; na 5, nada. Se o relógio diz zona 2 e você não consegue conversar, diminua: a estimativa
+              pode não servir para você. Falta de ar fora do comum, dor no peito ou tontura é motivo para parar e
+              procurar um médico.
             </p>
             <p className="text-gray-300 leading-relaxed">
               É a mesma régua da{" "}
@@ -259,7 +267,7 @@ export default function CalculadoraFCPage() {
               <a href={FONTE_KARVONEN.url} target="_blank" rel="noopener noreferrer" className={ln}>
                 {FONTE_KARVONEN.rotuloCurto}
               </a>{" "}
-              corrige isso aplicando o percentual sobre a <strong className="text-white">reserva</strong>, que é a
+              leva o repouso em conta aplicando o percentual sobre a <strong className="text-white">reserva</strong>, que é a
               máxima menos o repouso, e somando o repouso de volta:
             </p>
             <div className="border border-white/15 p-4 font-mono text-sm text-gray-300 mb-3 overflow-x-auto">
@@ -272,9 +280,25 @@ export default function CalculadoraFCPage() {
               </p>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Contra {EX_ZONAS[1].de} a {EX_ZONAS[1].ate} bpm pelo percentual simples. A diferença parece pequena e
-              muda a sensação: com Karvonen, a zona 2 fica mais fiel ao "conversa em frases inteiras" para quem tem
-              repouso normal. A calculadora troca de método sozinha quando você informa o repouso.
+              Contra {EX_ZONAS[1].de} a {EX_ZONAS[1].ate} bpm pelo percentual simples. A diferença é grande: a zona 2 de
+              Karvonen cai inteira dentro da zona 3 do outro método. Por isso não misture os dois: escolha um, use sempre
+              o mesmo e confira pela fala. A calculadora troca de método sozinha quando você informa o repouso.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-bold text-white mb-4" style={h}>
+              Qual batimento conta como exercício moderado
+            </h2>
+            <p className="text-gray-300 leading-relaxed">
+              Para somar os 150 minutos moderados por semana, os nomes das zonas enganam: eles são de treino. Na{" "}
+              <a href={FONTE_ACSM.url} target="_blank" rel="noopener noreferrer" className={ln}>
+                classificação do {FONTE_ACSM.rotuloCurto}
+              </a>
+              , moderado vai de 64% a 76% da máxima, ou de 40% a 59% da reserva. Aos {EX_IDADE} anos, são{" "}
+              <strong className="text-white">{EX_MOD.de} a {EX_MOD.ate} bpm</strong> pela máxima, ou {EX_MOD_K.de} a {EX_MOD_K.ate} bpm
+              pela reserva com repouso de 60. Ou seja, a parte de cima da zona 2 já conta como moderada, e com Karvonen
+              a zona 2 já é vigorosa.
             </p>
           </div>
 
@@ -284,8 +308,7 @@ export default function CalculadoraFCPage() {
             </h2>
             <p className="text-gray-300 leading-relaxed mb-3">{NOTA_BETABLOQUEADOR}</p>
             <p className="text-gray-300 leading-relaxed">
-              Os cortes das cinco zonas seguem a convenção do {FONTE_ZONAS.rotuloCurto} e dos relógios esportivos.
-              Não são lei: outro esquema com três zonas, ou com limiares medidos em laboratório, é igualmente
+              Os cortes de 10 em 10% são uma convenção de treino, comum em relógios esportivos. Não são lei: outro esquema com três zonas, ou com limiares medidos em laboratório, é igualmente
               válido. O que importa é o esforço subir de forma consistente de uma zona para a seguinte, e a régua
               da fala confirmar.
             </p>
@@ -323,6 +346,18 @@ export default function CalculadoraFCPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-bold text-white mb-3" style={h}>Referências</h3>
+            <ul className="space-y-2 text-sm text-gray-400 leading-relaxed">
+              {[FONTE_TANAKA, FONTE_KARVONEN, FONTE_ACSM, FONTE_HELGERUD].map((f) => (
+                <li key={f.url}>
+                  <a href={f.url} target="_blank" rel="noopener noreferrer" className={ln}>{f.rotulo}</a>
+                  {f === FONTE_HELGERUD ? " — os tiros de 4 minutos do 4 × 4 foram feitos a 90–95% da máxima, zona 5." : ""}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

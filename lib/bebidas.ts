@@ -44,7 +44,7 @@ export { arredondaKcal, parseNumero };
 export const FONTE_IN75: Fonte = {
   rotulo: "Anvisa. Instrução Normativa nº 75, de 8 de outubro de 2020 — Anexo XXII (fatores de conversão de energia)",
   rotuloCurto: "Anvisa, IN 75/2020",
-  url: "https://www.gov.br/anvisa/en/rules-and-regulations/arquivos/in-75_2020.pdf",
+  url: "https://www.gov.br/anvisa/en/rules-and-regulations/arquivos/in-75_2020.pdf/@@download/file",
   resumo: "fixa 7 kcal por grama de álcool e 4 kcal por grama de carboidrato para o cálculo do valor energético dos rótulos.",
 };
 
@@ -52,7 +52,7 @@ export const FONTE_TACO: Fonte = {
   rotulo: "NEPA/Unicamp. Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição revisada e ampliada, 2011",
   rotuloCurto: "TACO, 4ª edição",
   url: "https://www.cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf",
-  resumo: "traz a cerveja pilsen (40,7 kcal em 100 ml), a aguardente de cana (215,7), o refrigerante tipo água tônica (30,8) e o açúcar refinado (386,6 kcal em 100 g).",
+  resumo: "traz a cerveja pilsen (40,7 kcal em 100 g), a aguardente de cana (215,7), o refrigerante tipo água tônica (30,8) e o açúcar refinado (386,6). A tabela é por 100 g; nas bebidas, contamos 100 ml como 100 g.",
 };
 
 export const FONTE_LEI_VINHO: Fonte = {
@@ -62,7 +62,14 @@ export const FONTE_LEI_VINHO: Fonte = {
   resumo: "define o teor alcoólico do espumante (10 a 13%) e do moscatel espumante (7 a 10%) e as faixas do vinho de mesa.",
 };
 
-export const FONTES_BEBIDAS: Fonte[] = [FONTE_IN75, FONTE_TACO, FONTE_LEI_VINHO];
+export const FONTE_MS_ALCOOL: Fonte = {
+  rotulo: "Ministério da Saúde. Epidemiologia do consumo de bebidas alcoólicas: um problema de saúde pública",
+  rotuloCurto: "Ministério da Saúde",
+  url: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-cronicas-nao-transmissiveis-dcnt/epidemiologia-do-consumo-de-bebidas-alcoolicas.pdf",
+  resumo: "define a dose-padrão de 10 g de álcool puro, afirma que não existe nível seguro de consumo e chama de episódio pesado 4 ou mais doses (mulheres) ou 5 ou mais (homens) numa única ocasião.",
+};
+
+export const FONTES_BEBIDAS: Fonte[] = [FONTE_IN75, FONTE_TACO, FONTE_LEI_VINHO, FONTE_MS_ALCOOL];
 
 /* ───────────────────────── Constantes da conta ───────────────────────── */
 
@@ -72,7 +79,12 @@ export const DENSIDADE_ALCOOL = 0.789;
 export const KCAL_POR_G_ALCOOL = 7;
 export const KCAL_POR_G_CARBOIDRATO = 4;
 
-/** TACO, kcal em 100 ml (ou 100 g, no açúcar). */
+/** Dose-padrão de álcool puro (Ministério da Saúde, seguindo a OMS). */
+export const DOSE_PADRAO_G = 10;
+/** A partir de quantas doses-padrão numa ocasião o Ministério chama de consumo pesado (mulheres; homens, 5). */
+export const DOSES_PESADO = 4;
+
+/** TACO, kcal por 100 g; nas bebidas, 100 ml contam como 100 g (cerca de 1% na cerveja, 5% na cachaça). */
 export const TACO = {
   cervejaPilsen: 40.7,
   aguardente: 215.7,
@@ -131,7 +143,7 @@ const porConta = (ml: number, teor: number, acucarGL: number) => ({
   alcoolG: gramasAlcool(ml, teor),
 });
 
-const ORIGEM_CERVEJA = "cerveja pilsen da TACO (40,7 kcal em 100 ml); álcool estimado em 5%";
+const ORIGEM_CERVEJA = "cerveja pilsen da TACO (40,7 kcal por 100 g, contados como 100 ml); álcool estimado em 5%";
 const GIM = porConta(50, 40, 0);
 const CACHACA_KCAL = (50 * TACO.aguardente) / 100;
 const CACHACA_ALCOOL = gramasAlcool(50, 40);
@@ -140,17 +152,17 @@ export const BEBIDAS: Bebida[] = [
   { id: "cerveja-lata", nome: "Cerveja", dose: "lata de 350 ml", ml: 350, ...pilsen(350), origem: ORIGEM_CERVEJA, grupo: "cerveja" },
   { id: "cerveja-long-neck", nome: "Cerveja", dose: "long neck de 355 ml", ml: 355, ...pilsen(355), origem: ORIGEM_CERVEJA, grupo: "cerveja" },
   { id: "cerveja-600", nome: "Cerveja", dose: "garrafa de 600 ml", ml: 600, ...pilsen(600), origem: ORIGEM_CERVEJA, grupo: "cerveja" },
-  { id: "chope", nome: "Chope", dose: "copo de 300 ml", ml: 300, ...pilsen(300), origem: "como a cerveja pilsen da TACO (40,7 kcal em 100 ml); álcool estimado em 5%", grupo: "cerveja" },
+  { id: "chope", nome: "Chope", dose: "copo de 300 ml", ml: 300, ...pilsen(300), origem: "como a cerveja pilsen da TACO (40,7 kcal por 100 g, contados como 100 ml); álcool estimado em 5%", grupo: "cerveja" },
   { id: "espumante-brut", nome: "Espumante brut", dose: "taça de 150 ml", ml: 150, ...porConta(150, 12, 10), origem: "brut de 12% de álcool com 10 g de açúcar por litro, pela conta da Anvisa", grupo: "vinho" },
   { id: "espumante-demi-sec", nome: "Espumante demi-sec", dose: "taça de 150 ml", ml: 150, ...porConta(150, 12, 40), origem: "demi-sec de 12% de álcool com 40 g de açúcar por litro (o meio da faixa de 20 a 60), pela conta da Anvisa", grupo: "vinho" },
   { id: "vinho-taca", nome: "Vinho seco (tinto ou branco)", dose: "taça de 150 ml", ml: 150, ...porConta(150, 13, 0), origem: "vinho seco de 13% de álcool, pela conta da Anvisa; o pouco açúcar do vinho seco fica de fora", grupo: "vinho" },
   { id: "vinho-garrafa", nome: "Vinho seco (tinto ou branco)", dose: "garrafa de 750 ml", ml: 750, ...porConta(750, 13, 0), origem: "vinho seco de 13% de álcool, pela conta da Anvisa; o pouco açúcar do vinho seco fica de fora", grupo: "vinho" },
   { id: "destilado", nome: "Gim, vodca ou uísque", dose: "dose de 50 ml", ml: 50, ...GIM, origem: "destilado de 40% de álcool, sem açúcar, pela conta da Anvisa", grupo: "destilado" },
-  { id: "cachaca", nome: "Cachaça", dose: "dose de 50 ml", ml: 50, kcal: CACHACA_KCAL, alcoolG: CACHACA_ALCOOL, origem: "aguardente de cana da TACO (215,7 kcal em 100 ml); álcool estimado em 40%", grupo: "destilado" },
+  { id: "cachaca", nome: "Cachaça", dose: "dose de 50 ml", ml: 50, kcal: CACHACA_KCAL, alcoolG: CACHACA_ALCOOL, origem: "aguardente de cana da TACO (215,7 kcal por 100 g, contados como 100 ml); álcool estimado em 40%", grupo: "destilado" },
   {
     id: "gim-tonica", nome: "Gim-tônica", dose: "50 ml de gim + 200 ml de tônica", ml: 250,
     kcal: GIM.kcal + (200 * TACO.aguaTonica) / 100, alcoolG: GIM.alcoolG,
-    origem: "gim de 40% pela conta da Anvisa + água tônica da TACO (30,8 kcal em 100 ml)", grupo: "drink",
+    origem: "gim de 40% pela conta da Anvisa + água tônica da TACO (30,8 kcal por 100 g, contados como 100 ml)", grupo: "drink",
   },
   {
     id: "caipirinha", nome: "Caipirinha", dose: "50 ml de cachaça + 10 g de açúcar", ml: 50,
@@ -248,8 +260,10 @@ export function minutosCaminhada(kcal: number, pesoKg = PESO_REFERENCIA): number
 }
 
 export function formataMinutos(min: number): string {
+  if (min <= 0) return "0 minutos";
+  if (min < 2.5) return "menos de 5 minutos";
   const m = Math.round(min / 5) * 5;
-  if (m < 60) return `${Math.max(5, m)} minutos`;
+  if (m < 60) return `${m} minutos`;
   const h = Math.floor(m / 60);
   const r = m % 60;
   const hs = h === 1 ? "1 hora" : `${h} horas`;
@@ -265,13 +279,16 @@ export const fmtGramas = (g: number): string => Math.round(g).toLocaleString("pt
 /** A partir de quantas kcal na noite o resultado muda de faixa no pós-resultado. */
 export const KCAL_ALERTA = 800;
 
+/** Compara o número que a tela mostra, para "≈ 800" não cair na faixa de baixo. */
+export const volumeAlto = (kcal: number): boolean => arredondaKcal(kcal) >= KCAL_ALERTA;
+
 /* ───────────────────────── Textos fixos ───────────────────────── */
 
 export const NOTA_ESTIMATIVA =
-  "É uma estimativa: cada marca tem o próprio teor alcoólico e o próprio açúcar. Se a bebida tem rótulo, ele manda — use a linha \"outra bebida\" com o teor escrito na garrafa.";
+  "É uma estimativa: cada marca tem o próprio teor alcoólico e o próprio açúcar. Se o rótulo traz as calorias, use o número dele. Se traz só o teor e o carboidrato, use a linha \"outra bebida\".";
 
 export const NOTA_SEGURANCA =
-  "Esta calculadora não diz quanto beber. Gestantes, menores de 18 anos, quem vai dirigir e quem usa medicamento que interage com álcool não devem beber.";
+  "Esta calculadora não diz quanto beber. Quem está grávida, tentando engravidar ou amamentando, menores de 18 anos, quem vai dirigir, quem usa medicamento que interage com álcool e quem tem ou já teve problema com bebida não devem beber.";
 
 export { FONTE_HALL };
 

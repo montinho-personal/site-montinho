@@ -7,18 +7,22 @@ import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import PosResultado from "@/components/ferramentas/PosResultado";
 import {
   DISCLAIMER,
+  FC_REPOUSO_ALTA,
   FC_REPOUSO_MAX,
   FC_REPOUSO_MIN,
+  FONTE_ACSM,
   FONTE_KARVONEN,
   FONTE_TANAKA,
-  FONTE_ZONAS,
   IDADE_MAX,
   IDADE_MIN,
+  NOTA_ADULTOS,
   NOTA_BETABLOQUEADOR,
   NOTA_ESTIMATIVA,
   NOTA_REPOUSO,
+  NOTA_REPOUSO_ALTO,
   fcMaxima,
   fcMaximaClassica,
+  moderadaEmBpm,
   parseInteiro,
   zonasEmBpm,
 } from "@/lib/fc";
@@ -52,6 +56,8 @@ export default function CalculadoraFC({
   const [repousoTexto, setRepousoTexto] = useState("");
   const [mostrarRepouso, setMostrarRepouso] = useState(false);
   const [mostrarMetodo, setMostrarMetodo] = useState(false);
+  const [copiado, setCopiado] = useState<"" | "ok" | "erro">("");
+  const campoRepouso = useRef<HTMLInputElement>(null);
   const raiz = useRef<HTMLDivElement>(null);
   const jaUsou = useRef(false);
 
@@ -66,6 +72,9 @@ export default function CalculadoraFC({
   const fcMax = idadeValida ? fcMaxima(idade) : null;
   const faixas = fcMax !== null ? zonasEmBpm(fcMax, repousoUsado) : null;
   const zona2 = faixas?.find((f) => f.zona.id === "z2") ?? null;
+  const moderada = fcMax !== null ? moderadaEmBpm(fcMax, repousoUsado) : null;
+  const base = repousoUsado !== null ? "da reserva" : "da máxima";
+  const repousoErrado = mostrarRepouso && repousoTexto.trim() !== "" && !repousoValido;
 
   /** View: só quando o bloco entra de fato na tela. */
   useEffect(() => {
@@ -97,17 +106,22 @@ export default function CalculadoraFC({
    * recebe quer as zonas em bpm, não a idade de quem calculou.
    */
   const linhasShare = faixas && fcMax !== null
-    ? [`FC máxima estimada: ${fcMax} bpm`, ...faixas.map((f) => `Zona ${f.zona.numero} (${f.zona.nome}): ${f.de} a ${f.ate} bpm`)]
+    ? [`FC máxima estimada: ${fcMax} bpm${repousoUsado !== null ? " (zonas por Karvonen, com o repouso)" : ""}`, ...faixas.map((f) => `Zona ${f.zona.numero} (${f.zona.nome}): ${f.de} a ${f.ate} bpm`)]
     : [];
 
   function copiarResultado() {
     if (!faixas || fcMax === null) return;
     const linhas = [
-      `FC máxima estimada: ${fcMax} bpm${repousoUsado !== null ? " (zonas por Karvonen)" : ""}`,
+      `FC máxima estimada: ${fcMax} bpm${repousoUsado !== null ? " (zonas por Karvonen, com o repouso)" : ""}`,
       ...faixas.map((f) => `Zona ${f.zona.numero} (${f.zona.nome}): ${f.de} a ${f.ate} bpm`),
       "Calculado no Montinho Personal.",
     ].join("\n");
-    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(linhas).catch(() => {});
+    const avisa = (r: "ok" | "erro") => {
+      setCopiado(r);
+      window.setTimeout(() => setCopiado(""), 3000);
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(linhas).then(() => avisa("ok"), () => avisa("erro"));
+    else avisa("erro");
   }
 
   return (
@@ -144,6 +158,7 @@ export default function CalculadoraFC({
             onChange={(e) => setIdadeTexto(e.target.value)}
             className="w-28 bg-black border border-white/25 focus:border-[#BA9E50] text-white text-2xl font-bold px-4 py-3 outline-none transition-colors"
             aria-describedby={`idade-ajuda-${placement}`}
+            aria-invalid={idadeTexto.trim() !== "" && !idadeValida}
           />
           <span className="text-gray-300 text-lg">anos</span>
         </div>
@@ -151,8 +166,10 @@ export default function CalculadoraFC({
           {idadeTexto.trim() === ""
             ? "Exemplo: aos 40 anos, a FC máxima estimada é 180 bpm e a zona 2 fica entre 108 e 126."
             : !idadeValida
-              ? `Confira a idade informada (entre ${IDADE_MIN} e ${IDADE_MAX}).`
-              : ""}
+              ? `Digite só o número, em anos completos (de ${IDADE_MIN} a ${IDADE_MAX}).`
+              : idade < 18
+                ? NOTA_ADULTOS
+                : ""}
         </p>
       </div>
 
@@ -164,11 +181,12 @@ export default function CalculadoraFC({
             onClick={() => {
               trackEvent("heart_rate_resting_open", { placement });
               setMostrarRepouso(true);
+              requestAnimationFrame(() => campoRepouso.current?.focus());
             }}
             className="text-white text-sm font-semibold underline underline-offset-4 decoration-1 hover:opacity-80 transition-opacity min-h-[44px]"
             style={{ textDecorationColor: "#BA9E50" }}
           >
-            Sabe sua frequência de repouso? Deixa as zonas mais precisas
+            Sabe sua frequência de repouso? As zonas passam a contar com ela
           </button>
         ) : (
           <div>
@@ -177,6 +195,7 @@ export default function CalculadoraFC({
             </label>
             <div className="flex items-center gap-3">
               <input
+                ref={campoRepouso}
                 id={`repouso-${placement}`}
                 type="text"
                 inputMode="numeric"
@@ -186,14 +205,28 @@ export default function CalculadoraFC({
                 onChange={(e) => setRepousoTexto(e.target.value)}
                 className="w-28 bg-black border border-white/25 focus:border-[#BA9E50] text-white text-2xl font-bold px-4 py-3 outline-none transition-colors"
                 aria-describedby={`repouso-ajuda-${placement}`}
+                aria-invalid={repousoErrado}
               />
               <span className="text-gray-300 text-lg">bpm</span>
             </div>
             <p id={`repouso-ajuda-${placement}`} className="text-gray-400 text-sm mt-2 max-w-xl">
-              {repousoTexto.trim() !== "" && !repousoValido
-                ? `Confira o valor (entre ${FC_REPOUSO_MIN} e ${FC_REPOUSO_MAX}).`
-                : NOTA_REPOUSO}
+              {repousoErrado
+                ? `Digite só o número, de ${FC_REPOUSO_MIN} a ${FC_REPOUSO_MAX}. Por enquanto as zonas abaixo não usam o repouso.`
+                : repousoValido && repouso > FC_REPOUSO_ALTA
+                  ? NOTA_REPOUSO_ALTO
+                  : NOTA_REPOUSO}
             </p>
+            <button
+              type="button"
+              onClick={() => {
+                setRepousoTexto("");
+                setMostrarRepouso(false);
+              }}
+              className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors min-h-[44px]"
+              style={{ textDecorationColor: "#BA9E50" }}
+            >
+              Calcular sem o repouso
+            </button>
           </div>
         )}
       </div>
@@ -226,7 +259,7 @@ export default function CalculadoraFC({
                   <span className="text-lg font-normal text-gray-300"> bpm</span>
                 </p>
                 <p className="text-gray-400 text-xs">
-                  {repousoUsado !== null ? `método de Karvonen, com repouso de ${repousoUsado} bpm` : "60% a 70% da máxima"}
+                  {repousoUsado !== null ? `60% a 70% da reserva (Karvonen), com repouso de ${repousoUsado} bpm` : "60% a 70% da máxima"}
                 </p>
               </div>
             </div>
@@ -248,7 +281,7 @@ export default function CalculadoraFC({
                           Zona {f.zona.numero} · {f.zona.nome}
                         </p>
                         <p className="text-gray-500 text-xs">
-                          {f.zona.de}–{f.zona.ate}%
+                          {f.zona.de}–{f.zona.ate}% {base}
                         </p>
                       </td>
                       <td className="py-3 pr-3 align-top text-white font-medium tabular-nums whitespace-nowrap">
@@ -264,6 +297,15 @@ export default function CalculadoraFC({
               </table>
             </div>
 
+            {moderada && (
+              <p className="text-gray-300 text-sm leading-relaxed mb-3 max-w-2xl" data-testid="moderada-acsm">
+                <strong className="text-white">Para os 150 minutos moderados por semana:</strong> a intensidade moderada, na
+                classificação do {FONTE_ACSM.rotuloCurto}, fica entre{" "}
+                <strong className="text-white">{moderada.de} e {moderada.ate} bpm</strong> para você. Os nomes das zonas acima são de
+                treino e não seguem essa classificação
+                {repousoUsado !== null ? ": com o repouso na conta, a zona 2 já é esforço vigoroso." : "."}
+              </p>
+            )}
             <p className="text-gray-400 text-sm leading-relaxed mb-3 max-w-2xl">{NOTA_ESTIMATIVA}</p>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-2xl">{NOTA_BETABLOQUEADOR}</p>
 
@@ -289,8 +331,8 @@ export default function CalculadoraFC({
                       {FONTE_TANAKA.rotulo}
                     </a>
                     : 208 − 0,7 × idade. Para a sua idade, a fórmula antiga de 220 − idade daria{" "}
-                    <span className="text-white">{fcMaximaClassica(idade)} bpm</span>; a diferença entre as duas cresce
-                    depois dos 40 e é o motivo de a antiga ter sido abandonada.
+                    <span className="text-white">{fcMaximaClassica(idade)} bpm</span>. As duas coincidem aos 40; antes disso a
+                    antiga dá um número maior, e depois, menor. Ela ainda é muito usada, mas subestima a máxima dos mais velhos.
                   </p>
                   <p>
                     {repousoUsado !== null ? (
@@ -299,17 +341,21 @@ export default function CalculadoraFC({
                         <a href={FONTE_KARVONEN.url} target="_blank" rel="noopener noreferrer" className={ln}>
                           {FONTE_KARVONEN.rotuloCurto}
                         </a>
-                        : o percentual é aplicado sobre a reserva (máxima − repouso) e o repouso é somado de volta. Isso
-                        aproxima as zonas do esforço real de quem tem repouso muito alto ou muito baixo.
+                        : o percentual é aplicado sobre a reserva (máxima − repouso) e o repouso é somado de volta. As zonas
+                        sobem bastante em relação ao percentual simples: são dois métodos, não um ajuste fino.
                       </>
                     ) : (
                       <>
                         Sem a FC de repouso, cada zona é um percentual direto da máxima, que é o que a maioria dos
-                        relógios faz. Com o repouso, a calculadora troca para o método de Karvonen, mais fiel ao esforço.
+                        relógios faz. Com o repouso, a calculadora troca para o método de Karvonen, e as zonas sobem.
                       </>
                     )}
                   </p>
-                  <p>Os cortes das cinco zonas seguem a convenção do {FONTE_ZONAS.rotuloCurto}. São referência, não lei: o que importa é o esforço subir de forma consistente de uma para a outra.</p>
+                  <p>
+                    Os cortes de 10 em 10% são uma convenção de treino, comum em relógios esportivos. A{" "}
+                    <a href={FONTE_ACSM.url} target="_blank" rel="noopener noreferrer" className={ln}>classificação do {FONTE_ACSM.rotuloCurto}</a>{" "}
+                    usa outros: moderada vai de 64% a 76% da máxima, ou de 40% a 59% da reserva.
+                  </p>
                 </div>
               )}
             </div>
@@ -321,7 +367,7 @@ export default function CalculadoraFC({
                 onClick={copiarResultado}
                 className="border border-white/25 text-gray-300 hover:text-white hover:border-white/50 text-sm px-4 py-2.5 transition-colors min-h-[44px]"
               >
-                Copiar resultado
+                {copiado === "ok" ? "Copiado" : copiado === "erro" ? "Não deu para copiar" : "Copiar resultado"}
               </button>
               {linhasShare.length > 0 && (
                 <Compartilhar
@@ -339,7 +385,7 @@ export default function CalculadoraFC({
                 <Link
                   href="/blog/zonas-de-frequencia-cardiaca"
                   onClick={() => trackEvent("heart_rate_article_click", { placement })}
-                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors"
+                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors inline-flex items-center min-h-[44px]"
                   style={{ textDecorationColor: "#BA9E50" }}
                 >
                   Entenda o que fazer em cada zona →
