@@ -3328,3 +3328,5 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 **Viram seção:** 1 aplicado, vindo do Search Console de hoje: "tem na academia com a letra..." em `aparelhos-de-academia-nomes` (buscas com M, B, O, T e R, posição 5 a 8). Os 3 itens que restavam seguem sem fonte acessível (buscados em 28/12).
 
 **Título e descrição:** proposta enviada ao Montinho, sem troca.
+
+**Achado na conferência:** 19 links internos davam 404 em 12 artigos (slug renomeado ou vídeo linkado como artigo). Corrigidos; `scripts/links-internos-test.ts` trava o caso.

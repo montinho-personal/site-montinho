@@ -104,7 +104,7 @@ export const TREINO_DUVIDAS_POSTS: BlogPost[] = [
 <li><strong>A carga não sobe há meses.</strong> É o sinal mais claro. Anote as cargas; sem registro, fica impossível perceber.</li>
 <li><strong>Troca de treino toda hora.</strong> Treino novo a cada duas semanas não deixa a carga subir em nenhum exercício. Veja <a href="/blog/quando-trocar-o-treino">quando trocar o treino</a>.</li>
 <li><strong>Para longe do cansaço.</strong> Sem alguém do lado, é comum parar a série muito antes da hora.</li>
-<li><strong>Copia a ficha de alguém.</strong> O treino de quem tem outra rotina e outro histórico raramente encaixa (<a href="/blog/pare-de-copiar-treino-de-influencer">pare de copiar treino de influencer</a>).</li>
+<li><strong>Copia a ficha de alguém.</strong> O treino de quem tem outra rotina e outro histórico raramente encaixa (<a href="/videos/pare-de-copiar-treino-de-influencer">pare de copiar treino de influencer</a>).</li>
 <li><strong>Executa mal sem saber.</strong> O espelho mostra pouco; o vídeo mostra muito.</li>
 </ul>
 
@@ -112,7 +112,7 @@ export const TREINO_DUVIDAS_POSTS: BlogPost[] = [
 <ol>
 <li><strong>Tenha um plano escrito</strong> para a semana inteira, com séries e repetições.</li>
 <li><strong>Anote cargas e repetições</strong> de cada exercício, no papel ou no celular.</li>
-<li><strong>Grave a execução</strong> dos exercícios principais de tempos em tempos (<a href="/blog/como-filmar-seu-exercicio">como filmar o seu exercício</a>).</li>
+<li><strong>Grave a execução</strong> dos exercícios principais de tempos em tempos (<a href="/videos/como-filmar-seu-exercicio">como filmar o seu exercício</a>).</li>
 <li><strong>Revise a cada quatro a seis semanas:</strong> a carga subiu? As medidas mudaram? Se não, algo no plano precisa mudar.</li>
 </ol>
 <p>A ficha que você usa é boa? O checklist está em <a href="/blog/como-saber-se-a-ficha-de-treino-e-boa">como saber se a ficha de treino é boa</a>.</p>

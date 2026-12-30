@@ -378,7 +378,7 @@ export const CONSULTORIA_ONLINE_DUVIDAS_POSTS: BlogPost[] = [
 </ul>
 
 <h2>Gravar a execução na academia</h2>
-<p>A correção na consultoria online vem dos seus vídeos. Celular apoiado no chão ou num banco, de lado ou na diagonal, pegando o corpo inteiro e a série completa. Enquadre só você, sem filmar outras pessoas, e respeite as regras da sua unidade. O passo a passo está em <a href="/blog/como-filmar-seu-exercicio">como filmar o seu exercício</a>.</p>
+<p>A correção na consultoria online vem dos seus vídeos. Celular apoiado no chão ou num banco, de lado ou na diagonal, pegando o corpo inteiro e a série completa. Enquadre só você, sem filmar outras pessoas, e respeite as regras da sua unidade. O passo a passo está em <a href="/videos/como-filmar-seu-exercicio">como filmar o seu exercício</a>.</p>
 
 <h2>Professor de salão, Smart Fit Coach ou personal: qual a diferença?</h2>
 <p>Pela própria Smart Fit, há três formatos de acompanhamento:</p>

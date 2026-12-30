@@ -127,7 +127,7 @@ export const METABOLICO_APARELHOS_POSTS: BlogPost[] = [
 <li><strong>Descanse 1 a 2 minutos</strong> ao fim de cada volta e faça 3 a 4 voltas.</li>
 <li><strong>Alterne grupos</strong> (perna, empurrar, puxar) para um músculo descansar enquanto o outro trabalha.</li>
 </ol>
-<p>Na academia cheia, prefira aparelhos próximos ou halteres no mesmo canto, para o circuito não virar fila. Se um aparelho estiver ocupado, veja <a href="/blog/o-aparelho-esta-ocupado">o aparelho está ocupado</a>.</p>
+<p>Na academia cheia, prefira aparelhos próximos ou halteres no mesmo canto, para o circuito não virar fila. Se um aparelho estiver ocupado, veja <a href="/videos/o-aparelho-esta-ocupado">o aparelho está ocupado</a>.</p>
 
 <h2>Exemplo de treino metabólico</h2>
 <table>
@@ -343,7 +343,7 @@ export const METABOLICO_APARELHOS_POSTS: BlogPost[] = [
 <h2>Leia também</h2>
 <ul>
 <li><a href="/blog/maquina-ou-peso-livre">Máquina ou peso livre?</a></li>
-<li><a href="/blog/o-aparelho-esta-ocupado">O aparelho está ocupado: o que fazer</a></li>
+<li><a href="/videos/o-aparelho-esta-ocupado">O aparelho está ocupado: o que fazer</a></li>
 <li><a href="/blog/graviton">Graviton: para que serve</a></li>
 <li><a href="/blog/hipertrofia-para-iniciantes">Hipertrofia para iniciantes</a></li>
 </ul>`,

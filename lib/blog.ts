@@ -4842,7 +4842,7 @@ export const blogPosts = ([
 <h2>Vídeos, execução e aplicativo</h2>
 
 <h3>Preciso enviar vídeos dos exercícios para o personal online?</h3>
-<p>Na minha consultoria, sim: é dos seus vídeos que vem a correção. Não precisa filmar todos os treinos. Os exercícios principais, de tempos em tempos e sempre que surgir dúvida, já bastam. Celular apoiado, de lado ou na diagonal, pegando o corpo inteiro e a série completa. O passo a passo está em <a href="/blog/como-filmar-seu-exercicio">como filmar o seu exercício</a>.</p>
+<p>Na minha consultoria, sim: é dos seus vídeos que vem a correção. Não precisa filmar todos os treinos. Os exercícios principais, de tempos em tempos e sempre que surgir dúvida, já bastam. Celular apoiado, de lado ou na diagonal, pegando o corpo inteiro e a série completa. O passo a passo está em <a href="/videos/como-filmar-seu-exercicio">como filmar o seu exercício</a>.</p>
 
 <h3>Personal online consegue corrigir minha execução?</h3>
 <p>Consegue, mas de um jeito diferente do presencial. A correção não vem no meio da série: vem depois, assistindo ao vídeo, às vezes em câmera lenta, e com uma orientação específica para a próxima vez. Em compensação, dá para comparar o vídeo de hoje com o de um mês atrás. Quer ver como é na prática? A <a href="/revisao-de-execucao">revisão gratuita de execução</a> é exatamente isso: você manda uma série e eu devolvo a análise.</p>
@@ -67324,7 +67324,7 @@ A curva de força com polia é superior para estímulo de hipertrofia ao longo d
 - **Após supino ou crucifixo**: para finalizar o treino de peitoral com foco no serrátil e porção esternal.
 - **No início do treino como ativação**: com carga leve para aquecer o ombro e ativar o dorsal antes de puxadas pesadas.
 
-Para aprofundar ainda mais seu treino de costas, veja também nosso guia sobre [como fazer remada curvada corretamente](/blog/como-fazer-remada-curvada) e para peitoral, confira [técnica correta do supino](/blog/como-fazer-supino).
+Para aprofundar ainda mais seu treino de costas, veja também nosso guia sobre [como fazer remada curvada corretamente](/blog/como-fazer-remada-curvada-tecnica) e para peitoral, confira [técnica correta do supino](/blog/como-fazer-supino-reto).
 
 ## Perguntas Frequentes
 
@@ -67488,7 +67488,7 @@ A rosca concentrada funciona melhor como **exercício de finalização** no trei
 
 Para treinos de menor volume (2-3 exercícios de bíceps), priorize a rosca direta e a rosca scott, e use a concentrada em dias de especialização de braço.
 
-Veja também como incluir a rosca concentrada em um programa completo em nosso guia de [montagem de treino de braço](/blog/treino-de-braco-completo) e compare com a [rosca martelo](/blog/como-fazer-rosca-martelo) para escolher a melhor combinação para o seu objetivo.
+Veja também como incluir a rosca concentrada em um programa completo em nosso guia de [montagem de treino de braço](/blog/treino-de-biceps) e compare com a [rosca martelo](/blog/como-fazer-rosca-martelo) para escolher a melhor combinação para o seu objetivo.
 
 ## Programação — Séries, Repetições e Objetivos
 
@@ -67678,7 +67678,7 @@ O desenvolvimento equilibrado de todos os flexores reduz o estresse em estrutura
 2. **Rosca martelo** (braquial e braquiorradial)
 3. Rosca concentrada ou rosca scott (isolamento/finalização)
 
-Para complementar seu treino de bíceps, veja também nosso guia sobre [como fazer rosca concentrada](/blog/como-fazer-rosca-concentrada) e, para uma visão completa do treino de braço, confira [como montar seu treino de braço](/blog/treino-de-braco-completo).
+Para complementar seu treino de bíceps, veja também nosso guia sobre [como fazer rosca concentrada](/blog/como-fazer-rosca-concentrada) e, para uma visão completa do treino de braço, confira [como montar seu treino de braço](/blog/treino-de-biceps).
 
 ## Perguntas Frequentes
 
@@ -67861,7 +67861,7 @@ Progrida em 2,5 a 5 kg por semana enquanto a técnica se mantiver impecável.
 | Resistência | 3 | 15–20 | Peso corporal | 45–60 s |
 | Iniciante | 2–3 | 8–10 | Assistência | 60–90 s |
 
-Para um programa completo de tríceps, veja também nosso guia de [exercícios para tríceps](/blog/exercicios-para-triceps) e, para complementar com peito, confira [como fazer supino corretamente](/blog/como-fazer-supino).
+Para um programa completo de tríceps, veja também nosso guia de [exercícios para tríceps](/blog/treino-de-triceps) e, para complementar com peito, confira [como fazer supino corretamente](/blog/como-fazer-supino-reto).
 
 ## Perguntas Frequentes
 
@@ -68043,7 +68043,7 @@ Comparado a uma academia ou a um conjunto completo de halteres, investir em 2-3 
 | Press unilateral | 3–4 | 6–10 cada | 60–90 s |
 | TGU | 2–3 | 3–5 cada lado | 90 s |
 
-Para complementar seu treinamento com kettlebell, veja nosso guia sobre [como fazer agachamento corretamente](/blog/como-fazer-agachamento) e, para desenvolver a cadeia posterior, confira [exercícios para glúteos e isquiotibiais](/blog/exercicios-para-gluteos).
+Para complementar seu treinamento com kettlebell, veja nosso guia sobre [como fazer agachamento corretamente](/blog/como-fazer-agachamento-livre-corretamente) e, para desenvolver a cadeia posterior, confira [exercícios para glúteos e isquiotibiais](/blog/treino-de-gluteos-feminino).
 
 ## Perguntas Frequentes
 
@@ -68215,7 +68215,7 @@ Você tem boa indicação de suplementação se:
 - Você faz restrição calórica severa para controle de peso
 - Tem histórico de diarreia crônica ou doença inflamatória intestinal (reduz absorção)
 
-Se nenhum desses critérios se aplica, invista primeiro em ajustar a alimentação. Veja também nosso artigo sobre [proteína e hipertrofia](/blog/proteina-e-hipertrofia) para entender como a nutrição como um todo afeta a composição corporal, e confira [dieta hipercalórica para ganho de massa](/blog/dieta-hipercalorica-ganho-massa) se seu objetivo é hipertrofia máxima.
+Se nenhum desses critérios se aplica, invista primeiro em ajustar a alimentação. Veja também nosso artigo sobre [como ganhar massa muscular](/blog/como-ganhar-massa-muscular) para entender como a nutrição como um todo afeta a composição corporal, e confira [dieta hipercalórica para ganho de massa](/blog/dieta-hipercalorica-ganho-massa) se seu objetivo é hipertrofia máxima.
 
 ## Conclusão: Vale a Pena Suplementar?
 
@@ -69127,7 +69127,7 @@ Se você está em tratamento de reprodução assistida (FIV, inseminação), con
 ## Links Internos
 
 Para aprofundar seu conhecimento sobre saúde e exercício, leia também:
-- [Síndrome do Ovário Policístico e Exercício](/blog/sop-e-exercicio)
+- [Síndrome do Ovário Policístico e Exercício](/blog/sop-musculacao)
 - [Como o Exercício Combate a Inflamação Crônica](/blog/imunidade-e-exercicio)
 
 ## Comece Agora, com o Suporte Certo
@@ -70092,7 +70092,7 @@ Reduz o volume de ar por respiração, aumenta a frequência e acelera a fadiga.
 **Erro 4: Usar Valsalva em todo exercício**
 A técnica é para cargas pesadas em exercícios multiarticulares. Em exercícios isolados ou com cargas moderadas, a respiração contínua é mais eficiente.
 
-Para aprofundar os fundamentos do treino de força e como cada detalhe técnico afeta o resultado, leia o artigo completo sobre [periodização do treino](/blog/periodizacao-treino-o-que-e) e entenda também [quantas séries e repetições fazer](/blog/quantas-series-e-repeticoes).
+Para aprofundar os fundamentos do treino de força e como cada detalhe técnico afeta o resultado, leia o artigo completo sobre [periodização do treino](/blog/periodizacao-de-treino) e entenda também [quantas séries e repetições fazer](/blog/quantas-series-para-hipertrofia).
 
 ## Como o Personal Trainer ajuda na respiração
 
@@ -70250,7 +70250,7 @@ A intensidade determina o resultado. Aulas sociais com pouco esforço têm gasto
 **Erro 3: Abandonar a hidroginástica ao melhorar de uma lesão**
 Muitos pacientes param a água completamente ao ser liberados pelo médico. Manter 1–2 sessões semanais como preventivo é uma estratégia inteligente.
 
-Para entender como estruturar um programa de treino completo que inclua diferentes modalidades de forma inteligente, leia sobre [periodização do treino](/blog/periodizacao-treino-o-que-e) e saiba também [quantos dias por semana treinar](/blog/quantos-dias-por-semana-treinar) para o seu perfil.
+Para entender como estruturar um programa de treino completo que inclua diferentes modalidades de forma inteligente, leia sobre [periodização do treino](/blog/periodizacao-de-treino) e saiba também [quantos dias por semana treinar](/blog/quantos-dias-por-semana-treinar) para o seu perfil.
 
 ## Conclusão
 
