@@ -46,20 +46,20 @@ const TABELA_LARGADAS_SS = `<table><thead><tr><th>Pelotão</th><th>Nova largada<
  * classificação oficial não abre daqui: por isso o texto diz "extraoficial".
  */
 const RESULTADO_SS_2026 = `<h3>Masculino</h3>
-<table><thead><tr><th>Colocação</th><th>Atleta</th><th>País</th><th>Tempo</th></tr></thead><tbody>
-<tr><td>1º</td><td><strong>Samwel Nyamai Mailu</strong></td><td>Quênia</td><td><strong>44min20s</strong></td></tr>
-<tr><td>2º</td><td>Valentín Soca Reyes</td><td>Uruguai</td><td>45min05s</td></tr>
-<tr><td>3º</td><td>Collins Kiptoo</td><td>Quênia</td><td>45min08s</td></tr>
-<tr><td>4º</td><td>Vestus Cheboi Chemjor</td><td>Quênia</td><td>45min09s</td></tr>
-<tr><td>5º</td><td>Wilson Mutua Maina</td><td>Quênia</td><td>45min10s</td></tr>
+<table><thead><tr><th>Lugar</th><th>Atleta</th><th>Tempo</th></tr></thead><tbody>
+<tr><td>1º</td><td><strong>Samwel Nyamai Mailu</strong> (Quênia)</td><td><strong>44min20s</strong></td></tr>
+<tr><td>2º</td><td>Valentín Soca Reyes (Uruguai)</td><td>45min05s</td></tr>
+<tr><td>3º</td><td>Collins Kiptoo (Quênia)</td><td>45min08s</td></tr>
+<tr><td>4º</td><td>Vestus Cheboi Chemjor (Quênia)</td><td>45min09s</td></tr>
+<tr><td>5º</td><td>Wilson Mutua Maina (Quênia)</td><td>45min10s</td></tr>
 </tbody></table>
 <h3>Feminino</h3>
-<table><thead><tr><th>Colocação</th><th>Atleta</th><th>País</th><th>Tempo</th></tr></thead><tbody>
-<tr><td>1ª</td><td><strong>Sheila Chepkirui</strong></td><td>Quênia</td><td><strong>50min40s</strong></td></tr>
-<tr><td>2ª</td><td>Sisilia Ginoka Panga</td><td>Tanzânia</td><td>51min25s</td></tr>
-<tr><td>3ª</td><td><strong>Núbia de Oliveira</strong></td><td>Brasil</td><td>52min32s</td></tr>
-<tr><td>4ª</td><td>Anastazia Dolomongo Ng'Ombengeni</td><td>Tanzânia</td><td>53min02s</td></tr>
-<tr><td>5ª</td><td>Laura Manuela Espinosa Morales</td><td>Colômbia</td><td>53min31s</td></tr>
+<table><thead><tr><th>Lugar</th><th>Atleta</th><th>Tempo</th></tr></thead><tbody>
+<tr><td>1ª</td><td><strong>Sheila Chepkirui</strong> (Quênia)</td><td><strong>50min40s</strong></td></tr>
+<tr><td>2ª</td><td>Sisilia Ginoka Panga (Tanzânia)</td><td>51min25s</td></tr>
+<tr><td>3ª</td><td><strong>Núbia de Oliveira</strong> (Brasil)</td><td>52min32s</td></tr>
+<tr><td>4ª</td><td>Anastazia Dolomongo Ng'Ombengeni (Tanzânia)</td><td>53min02s</td></tr>
+<tr><td>5ª</td><td>Laura Manuela Espinosa Morales (Colômbia)</td><td>53min31s</td></tr>
 </tbody></table>
 <p><em>Tempos extraoficiais, divulgados pela imprensa logo depois da prova. As colocações são as mesmas em todos os veículos; os tempos variam alguns segundos (o de Mailu aparece de 44min13s a 44min22s).</em></p>`;
 
