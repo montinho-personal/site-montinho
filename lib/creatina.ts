@@ -6,8 +6,9 @@
  * Posicionamento da International Society of Sports Nutrition (Kreider et
  * al., 2017), o consenso mais citado sobre creatina:
  *
- *   - manutenção: 3 a 5 g por dia — ou, ajustado ao peso, cerca de
- *     0,03 g/kg/dia;
+ *   - manutenção: 3 a 5 g por dia. O ajuste ao peso, 0,03 g/kg/dia, vem
+ *     de estudos (Rawson et al., 2011: cerca de 2,3 g/dia por 6 semanas), e
+ *     a calculadora o prende à faixa do consenso;
  *   - saturação (opcional): cerca de 0,3 g/kg/dia por 5 a 7 dias,
  *     dividida em quatro doses — os "20 g por dia" que circulam são essa
  *     conta para uma pessoa de uns 70 kg;
@@ -19,9 +20,9 @@
  * POR QUE A CALCULADORA NÃO DIZ 7 g PARA 70 kg
  *
  * Várias calculadoras brasileiras multiplicam o peso por 0,1 ou 0,06 g/kg
- * como dose diária. Esses fatores não vêm do consenso para uso contínuo: o
- * 0,1 g/kg aparece em alguns estudos, e a posição da ISSN não o adota. Aqui a conta é
- * a da ISSN, e a página mostra por que o número é menor.
+ * como dose diária. O 0,1 g/kg é aceito pela revisão de Antonio et al.
+ * (2021) ao lado dos 3 a 5 g; o posicionamento de 2017 fala só na faixa.
+ * Aqui a referência é a faixa, e a página mostra as duas contas.
  *
  * O QUE A CALCULADORA NÃO PERGUNTA
  *
@@ -45,14 +46,14 @@ export const FONTE_ISSN: Fonte = {
   rotulo:
     "Kreider RB, Kalman DS, Antonio J, et al. International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine. Journal of the International Society of Sports Nutrition, 2017",
   url: "https://pubmed.ncbi.nlm.nih.gov/28615996/",
-  resumo: "o consenso da ISSN: manutenção de 3 a 5 g/dia (cerca de 0,03 g/kg), saturação opcional de cerca de 0,3 g/kg/dia por 5 a 7 dias, e segurança em adultos saudáveis.",
+  resumo: "o consenso da ISSN: manutenção de 3 a 5 g/dia (atletas grandes, 5 a 10 g), saturação opcional de cerca de 0,3 g/kg/dia por 5 a 7 dias, e segurança em adultos saudáveis.",
 };
 
 export const FONTE_ANTONIO: Fonte = {
   rotulo:
     "Antonio J, Candow DG, Forbes SC, et al. Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show? Journal of the International Society of Sports Nutrition, 2021",
   url: "https://pubmed.ncbi.nlm.nih.gov/33557850/",
-  resumo: "revisão sobre retenção de líquido, gordura, rins, desidratação e uso por mulheres, adolescentes e idosos.",
+  resumo: "aceita 3 a 5 g ou 0,1 g/kg por dia; saturação de 20 a 25 g por dia, em porções de até 10 g. Revisão sobre retenção de líquido, gordura, rins, desidratação e uso por mulheres, adolescentes e idosos.",
 };
 
 export const FONTE_HULTMAN: Fonte = {
@@ -64,27 +65,39 @@ export const FONTE_HULTMAN: Fonte = {
 export const FONTE_GANN: Fonte = {
   rotulo:
     "Gann JJ, McKinley-Barnard SK, Andre TL, Schoch RD, Willoughby DS. Effects of a traditionally-dosed creatine supplementation protocol and resistance training on the skeletal muscle uptake and whole-body metabolism and retention of creatine in males. Journal of the International Society of Sports Nutrition, 2015",
-  url: "https://www.tandfonline.com/doi/full/10.1186/1550-2783-12-S1-P2",
-  resumo: "homens treinados em musculação: saturação de 0,3 g/kg de massa magra por 5 dias e manutenção de 0,075 g/kg de massa magra (cerca de 5 a 7 g/dia).",
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4594933/",
+  resumo: "resumo de congresso, com 14 homens que não treinavam regularmente (7 com creatina): saturação de 0,3 g/kg de massa magra por 5 dias e manutenção de 0,075 g/kg de massa magra (cerca de 5 a 7 g/dia). Os autores dizem que uma dose menor provavelmente teria efeito parecido.",
 };
 
 export const FONTE_CANDOW: Fonte = {
   rotulo: "Candow DG, Vogt E, Johannsmeyer S, Forbes SC, Farthing JP. Strategic creatine supplementation and resistance training in healthy older adults. Applied Physiology, Nutrition, and Metabolism, 2015",
   url: "https://pubmed.ncbi.nlm.nih.gov/25993883/",
-  resumo: "0,1 g/kg por dia, junto com musculação, por 32 semanas.",
+  resumo: "adultos de 50 a 71 anos: 0,1 g/kg antes ou depois do treino de musculação, por 32 semanas.",
 };
 
 export const FONTE_CRIBB: Fonte = {
   rotulo: "Cribb PJ, Williams AD, Hayes A. A creatine-protein-carbohydrate supplement enhances responses to resistance training. Medicine & Science in Sports & Exercise, 2007",
-  url: "https://pubmed.ncbi.nlm.nih.gov/18043130/",
-  resumo: "homens treinados, 0,1 g/kg por dia de creatina num suplemento com proteína e carboidrato.",
+  url: "https://pubmed.ncbi.nlm.nih.gov/17986903/",
+  resumo: "homens treinados, 0,1 g/kg por dia de creatina num suplemento com proteína e carboidrato, por 10 semanas.",
 };
 
-export const FONTES_CREATINA: Fonte[] = [FONTE_ISSN, FONTE_ANTONIO, FONTE_HULTMAN, FONTE_GANN, FONTE_CANDOW, FONTE_CRIBB];
+export const FONTE_RAWSON: Fonte = {
+  rotulo: "Rawson ES, Stec MJ, Frederickson SJ, Miles MP. Low-dose creatine supplementation enhances fatigue resistance in the absence of weight gain. Nutrition, 2011",
+  url: "https://pubmed.ncbi.nlm.nih.gov/20591625/",
+  resumo: "0,03 g/kg por dia (cerca de 2,3 g) por 6 semanas, em 20 homens e mulheres jovens: mais resistência à fadiga.",
+};
+
+export const FONTE_LAK: Fonte = {
+  rotulo: "Lak M, Forbes SC, Ashtary-Larky D, et al. Does creatine cause hair loss? A 12-week randomized controlled trial. Journal of the International Society of Sports Nutrition, 2025",
+  url: "https://pubmed.ncbi.nlm.nih.gov/40265319/",
+  resumo: "5 g por dia por 12 semanas: 38 homens treinados concluíram, sem diferença em DHT nem nos fios em relação ao placebo.",
+};
+
+export const FONTES_CREATINA: Fonte[] = [FONTE_ISSN, FONTE_ANTONIO, FONTE_HULTMAN, FONTE_RAWSON, FONTE_GANN, FONTE_CANDOW, FONTE_CRIBB, FONTE_LAK];
 
 /* ───────────────────────── A conta ───────────────────────── */
 
-/** Manutenção ajustada ao peso, g/kg/dia (ISSN). */
+/** Manutenção ajustada ao peso, g/kg/dia (Rawson, 2011), presa à faixa da ISSN. */
 export const G_POR_KG_MANUTENCAO = 0.03;
 /** Faixa estudada de manutenção, g/dia (ISSN). */
 export const MANUTENCAO_MIN = 3;
@@ -96,6 +109,9 @@ export const DIAS_SATURACAO = 5;
 export const DIAS_SATURACAO_MAX = 7;
 /** Doses em que a saturação é dividida. */
 export const DOSES_SATURACAO = 4;
+/** O que a revisão de Antonio et al. (2021) chama de saturação: até 25 g/dia, em porções de até 10 g. */
+export const SATURACAO_USUAL_MAX = 25;
+export const PORCAO_SATURACAO_MAX = 10;
 /** Dias até saturar sem a fase de saturação, com 3 g/dia (Hultman, 1996). */
 export const DIAS_ATE_SATURAR_SEM = 28;
 /** Acima disso, a ISSN menciona que atletas muito grandes podem usar 5 a 10 g/dia. */
@@ -134,7 +150,7 @@ export interface Referencia {
 export function referencia(pesoKg: number): Referencia {
   const calculada = G_POR_KG_MANUTENCAO * pesoKg;
   const diaria = Math.min(MANUTENCAO_MAX, Math.max(MANUTENCAO_MIN, Math.round(calculada)));
-  return { pesoKg, calculada, diaria, subiuParaMinimo: calculada < MANUTENCAO_MIN, atletaGrande: pesoKg > PESO_ATLETA_GRANDE };
+  return { pesoKg, calculada, diaria, subiuParaMinimo: Math.round(calculada * 10) / 10 < MANUTENCAO_MIN, atletaGrande: pesoKg > PESO_ATLETA_GRANDE };
 }
 
 export interface Saturacao {
@@ -146,6 +162,8 @@ export interface Saturacao {
   dias: number;
   /** Total consumido na saturação. */
   total: number;
+  /** A conta passa do que a revisão de 2021 chama de saturação (25 g/dia ou porção acima de 10 g). */
+  acimaDoUsual: boolean;
   manutencao: number;
 }
 
@@ -157,6 +175,7 @@ export function saturacao(pesoKg: number): Saturacao {
     porDose: meioGrama(diaria / DOSES_SATURACAO),
     dias: DIAS_SATURACAO,
     total: diaria * DIAS_SATURACAO,
+    acimaDoUsual: diaria > SATURACAO_USUAL_MAX || meioGrama(diaria / DOSES_SATURACAO) > PORCAO_SATURACAO_MAX,
     manutencao: referencia(pesoKg).diaria,
   };
 }
@@ -169,8 +188,10 @@ export function saturacao(pesoKg: number): Saturacao {
  * Quem treina musculação costuma ajustar a creatina pela massa magra — é
  * no músculo que ela fica guardada. Isso é o que faz homem e mulher, e
  * quem tem menos gordura, chegarem a doses diferentes: não é o sexo em si,
- * é quanto do peso é músculo. O protocolo com fonte para isso é o de Gann
- * et al. (2015), com homens treinados: 0,075 g por kg de massa magra.
+ * é quanto do peso é músculo. A conta usada é a de Gann et al. (2015):
+ * 0,075 g por kg de massa magra. ATENÇÃO: são 14 homens SEM treino regular,
+ * num resumo de congresso. A página já disse "homens treinados" (até
+ * 31/12/2026), e era falso.
  *
  * A dose alta de 0,1 g/kg aparece em estudos de hipertrofia (Candow 2015,
  * Cribb 2007) e é a que parte das academias usa. Nenhum estudo mostrou que
@@ -232,7 +253,7 @@ export function duracaoPote(poteG: number, pesoKg: number, comSaturacao: boolean
     return { poteG, dias: Math.floor(poteG / manut), consumoSaturacao: null, restante: null, acabaNaSaturacao: false };
   }
   const s = saturacao(pesoKg);
-  if (s.total >= poteG) {
+  if (s.total > poteG) {
     return { poteG, dias: Math.floor(poteG / s.diaria), consumoSaturacao: poteG, restante: 0, acabaNaSaturacao: true };
   }
   const restante = poteG - s.total;
@@ -258,12 +279,27 @@ export function custo(precoPote: number, poteG: number, doseDiaria: number): Cus
 export function comparaPotes(a: { g: number; preco: number }, b: { g: number; preco: number }) {
   const ga = a.preco / a.g;
   const gb = b.preco / b.g;
-  const maisBarato: "a" | "b" | "empate" = Math.abs(ga - gb) < 0.0005 ? "empate" : ga < gb ? "a" : "b";
+  const maisBarato: "a" | "b" | "empate" = Math.abs(ga - gb) / Math.max(ga, gb) < 0.005 ? "empate" : ga < gb ? "a" : "b";
   return { porGramaA: ga, porGramaB: gb, maisBarato, diferencaPct: Math.abs(ga - gb) / Math.max(ga, gb) };
 }
 
 /** Medidas do dosador para a dose, a 0,5 medida. */
 export const medidas = (doseG: number, gPorMedida: number) => meioGrama(doseG / gPorMedida);
+
+/** O arredondamento a meia medida entrega algo perto da dose? Acima de 1 g de diferença, não. */
+export const medidaServe = (doseG: number, gPorMedida: number): boolean => {
+  const n = medidas(doseG, gPorMedida);
+  return n > 0 && Math.abs(n * gPorMedida - doseG) <= 1;
+};
+
+/** "meia medida", "1 medida", "1,5 medida", "2 medidas". */
+export const textoMedidas = (n: number): string => (n === 0.5 ? "meia medida" : `${n.toLocaleString("pt-BR")} ${n < 2 ? "medida" : "medidas"}`);
+
+export const textoDias = (n: number): string => `${n.toLocaleString("pt-BR")} ${n === 1 ? "dia" : "dias"}`;
+
+/** Meses só quando dizem algo: abaixo de 45 dias, os dias bastam. */
+export const textoMeses = (dias: number): string | null =>
+  dias < 45 ? null : `≈ ${(dias / 30).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} meses`;
 
 /* ───────────────────────── Faixas para o analytics ───────────────────────── */
 

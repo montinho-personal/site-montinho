@@ -7,7 +7,7 @@ import { marked } from "marked";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_CREATINA, ARTIGOS_COM_LINK_CREATINA, DIAS_SATURACAO, G_POR_KG_MANUTENCAO, G_POR_KG_SATURACAO,
-  MANUTENCAO_MAX, MANUTENCAO_MIN, G_POR_KG_MASSA_MAGRA, G_POR_KG_DOSE_ALTA, GORDURA_TIPICA, FONTES_CREATINA, gorduraValida, pratica, comparaPotes, custo, diasPorDose, duracaoPote, faixaPeso, medidaValida, medidas,
+  MANUTENCAO_MAX, MANUTENCAO_MIN, G_POR_KG_MASSA_MAGRA, G_POR_KG_DOSE_ALTA, GORDURA_TIPICA, FONTES_CREATINA, gorduraValida, pratica, comparaPotes, custo, diasPorDose, duracaoPote, faixaPeso, medidaServe, medidaValida, medidas, textoDias, textoMedidas, textoMeses,
   parseNumero, pesoValido, poteValido, precoValido, referencia, saturacao,
 } from "../lib/creatina";
 import { CANONICA } from "../lib/ferramentas/canonica";
@@ -123,7 +123,7 @@ ok("o dosador avisa que a colher não garante gramas", /tamanho da colher não g
 ok("o módulo de academia é sempre visível, logo depois do resultado, e o resultado principal continua o consenso",
   !/praticaAberta/.test(comp) && comp.indexOf('data-testid="bloco-pratica"') > comp.indexOf('data-testid="resultado-creatina"') && comp.indexOf('data-testid="bloco-pratica"') < comp.indexOf('data-testid="bloco-saturacao"') && /Sua referência/.test(comp));
 ok("o fator da massa magra aparece como 0,075, não arredondado para 0,08", /g3\(G_POR_KG_MASSA_MAGRA\)/.test(comp) && !/g2\(G_POR_KG_MASSA_MAGRA\)/.test(comp + pag) && (0.075).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 3 }) === "0,075");
-ok("o módulo diz que a dose alta não rende mais que 5 g", /nenhum estudo mostrou que|não mostrou render mais que 5 g/.test(comp));
+ok("o módulo diz que não há motivo claro para passar de 5 g", /não há motivo claro para passar de/.test(comp));
 ok("depois de calcular, a tela vai até a dose (card no topo), não até o meio do resultado",
   /card\.scrollIntoView\(\{ block: "start"/.test(comp) && /ref=\{doseRef\}[^>]*scroll-mt-24[^>]*data-testid="resultado-creatina"/.test(comp) && /focus\(\{ preventScroll: true \}\)/.test(comp));
 ok("Enter no % de gordura rola até a tabela prática", /onKeyDown=\{enterGordura\}/.test(comp) && /ref=\{praticaRef\}[^>]*scroll-mt-24/.test(comp));
@@ -139,12 +139,30 @@ ok("FAQ com 43 perguntas no schema", (pag.match(/question: "/g) ?? []).length ==
 ok("todo link interno da página existe", [...pag.matchAll(/href="\/blog\/([^"]+)"/g)].every((m) => blogPosts.some((p) => p.slug === m[1])));
 
 bloco("9. CORREÇÕES DA AUDITORIA DE 26/11/2026 (travadas)");
-ok("3 g com dosador de 20 g: a conta dá 0 e a tela diz 'menos de meia medida'", medidas(3, 20) === 0 && /menos de meia medida/.test(comp));
-ok("acima de 166 kg o teto de 5 g aparece como limite, não como arredondamento", referencia(200).diaria === MANUTENCAO_MAX && referencia(200).calculada > MANUTENCAO_MAX && /acima da maior dose da faixa estudada/.test(comp));
+ok("3 g com dosador de 20 g: a conta dá 0 e a tela manda usar balança", medidas(3, 20) === 0 && !medidaServe(3, 20) && /Use uma balança de cozinha/.test(comp));
+ok("acima de 166 kg o teto de 5 g aparece como limite, não como arredondamento", referencia(200).diaria === MANUTENCAO_MAX && referencia(200).calculada > MANUTENCAO_MAX && /acima do máximo da faixa do consenso/.test(comp) && /ref\.calculada > MANUTENCAO_MAX/.test(comp));
 ok("a FAQ da mulher não diz 'chega a menos' (60 kg e 28% dão a mesma dose da referência)", !/chega a menos/.test(pag) && referencia(60).diaria === Math.round(pratica(60, 28).porMassaMagra));
 ok("a tela não afirma 'bastante músculo' só porque a dose passou da referência", !/bastante músculo para o seu peso/.test(comp));
 ok("o 0,1 g/kg não tem duas origens contraditórias na página", !/protocolos curtos/.test(pag) && !/curta duração/.test(readFileSync("lib/creatina.ts", "utf8")));
 ok("a duração do pote avisa que conta o mínimo da faixa de saturação", /contando \{sat\.dias\} dias/.test(comp));
+
+bloco("AUDITORIA DE 31/12/2026");
+{
+  const pag2 = readFileSync("app/ferramentas/calculadora-creatina/page.tsx", "utf8");
+  const mod = readFileSync("lib/creatina.ts", "utf8");
+  ok("o link de Cribb é o estudo certo (17986903; o 18043130 abria um de câncer)", FONTES_CREATINA.some((f) => f.url.includes("17986903")) && !mod.includes("18043130"));
+  ok("Gann não é mais 'homens treinados'", !/homens treinados \(Gann|homens treinados em musculação/.test(comp + pag2 + mod) && /não treinavam regularmente/.test(FONTES_CREATINA.map((f) => f.resumo).join()));
+  ok("ninguém diz que 3 g é a menor dose estudada (há estudo com 2 g e 2,3 g)", !/menor dose estudada|abaixo disso não há estudo|mínimo estudado da/.test(comp + pag2));
+  ok("a página diz que a revisão de 2021 aceita 0,1 g/kg", /revisão de 2021 aceita/.test(pag2) && !/não vêm do consenso para uso diário/.test(pag2));
+  ok("saturação acima do usual: 80 kg não, 90 e 150 kg sim", !saturacao(80).acimaDoUsual && saturacao(90).acimaDoUsual && saturacao(150).acimaDoUsual && /aviso-saturacao/.test(comp));
+  ok("pote que cobre os 5 dias não 'acaba antes' (100 kg, 150 g)", !duracaoPote(150, 100, true).acabaNaSaturacao && duracaoPote(150, 100, true).dias === 5);
+  ok("99,9 kg dá 3,0 e não 'abaixo do mínimo'", !referencia(99.9).subiuParaMinimo && referencia(90).subiuParaMinimo);
+  ok("singular e plural", textoDias(1) === "1 dia" && textoDias(1631) === "1.631 dias" && textoMedidas(0.5) === "meia medida" && textoMedidas(1.5) === "1,5 medida" && textoMedidas(2) === "2 medidas" && textoMeses(30) === null && textoMeses(100) === "≈ 3,3 meses");
+  ok("dosador: 5 g serve para 3 g (2,5 g), 12 g não (6 g)", medidaServe(3, 5) && !medidaServe(3, 12));
+  ok("diferença menor que 0,5% é empate, nunca '0% mais barato'", comparaPotes({ g: 300, preco: 60 }, { g: 300, preco: 60.2 }).maisBarato === "empate" && comparaPotes({ g: 300, preco: 89.9 }, { g: 500, preco: 139.9 }).maisBarato === "b");
+  ok("compartilhar não leva o peso", !/`Peso: \$\{/.test(comp));
+  ok("com saturação, o custo separa a fase de saturação", /Por dia, na saturação/.test(comp));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

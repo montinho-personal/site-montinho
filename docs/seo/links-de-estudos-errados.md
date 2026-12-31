@@ -19,7 +19,6 @@ estudo, sai a citação. Correção de link não mexe no `updatedAt`.
 | 9624464 | McGill, Spine, 1998 | An examination of the definition 'final height' for practical use. | `dor-lombar-na-musculacao`, `hernia-de-disco-pode-treinar` | 2 |
 | 22329612 | treino concorrente foi documentado em estudo de Wilson et al. | registro inexistente | `quanto-tempo-dura-um-treino`, `erros-de-quem-quer-ganhar-massa-muscular` | 2 |
 | 12569316 | Diabetes Care (2003) | Emergency departments. | `sindrome-metabolica-e-exercicio` | 1 |
-| 18043130 |  | Norcantharidin induces anoikis through Jun-N-terminal kinase activation in CT26 colorectal cancer cells. |  | 0 |
 | 19302878 | literatura científica aponta o exercício supervisionado como tratamento conservador de pri | Gastroschisis: effect of mode of delivery. | `lesao-no-manguito-rotador` | 1 |
 | 19339069 | Journal of Human Hypertension (2009) | The delineation of target volumes for radiotherapy of lung cancer patients. | `musculacao-para-hipertensao` | 1 |
 | 19339771 | veja no PubMed | Erythropoietin production by a hepatic adenoma in a patient with severe erythrocytosis. | `exercicios-para-melhorar-a-postura` | 1 |

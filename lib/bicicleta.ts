@@ -71,7 +71,7 @@ export const FONTE_COMPENDIO_BICICLETA: Fonte = {
   rotuloCurto: "Compêndio de Atividades Físicas (2024)",
   url: "https://pacompendium.com/adult-compendium/",
   resumo:
-    "mede a bicicleta de rua por faixa de velocidade — de 3,5 METs a 9 km/h de passeio a 12,0 acima de 26 km/h —, a ida e volta do trabalho em 6,8 e o mountain bike em 8,5, com a subida forte em 14,0.",
+    "mede a bicicleta de rua por faixa de velocidade — de 3,5 METs a 9 km/h de passeio a 12,0 de 26 a 31 km/h (ou mais rápido que isso no vácuo de um pelotão) —, a ida e volta do trabalho em 6,8 e o mountain bike em 8,5, com a subida forte em 14,0.",
 };
 
 export const FONTES_BICICLETA: Fonte[] = [FONTE_COMPENDIO_BICICLETA, FONTE_COMPENDIO_SPINNING, FONTE_ACSM, FONTE_HALL];
@@ -91,18 +91,32 @@ export interface FaixaVelocidade {
 
 /**
  * As seis faixas de rua do Compêndio, em km/h. Os limites são as milhas
- * do Compêndio convertidas (10 mph = 16,1 km/h) e arredondadas ao inteiro,
- * emendadas para não deixar buraco: quem pedala a 12 km/h cai na faixa do
- * passeio de 9,4 mph, a de baixo, nunca numa interpolação.
+ * do Compêndio convertidas (10 mph = 16,1 km/h; 12 = 19,3; 14 = 22,5;
+ * 16 = 25,7) e emendadas para não deixar buraco. As duas primeiras são
+ * pontos no Compêndio (5,5 e 9,4 mph), aqui estendidos a uma faixa.
+ *
+ * Acima de 32 km/h SOZINHO, sem vácuo, a edição de 2024 tem outra entrada
+ * (01060, 16,8 METs). A calculadora não pergunta se havia pelotão, então
+ * fica no 12,0 e avisa na tela que o número pode estar baixo.
  */
 export const FAIXAS_RUA: FaixaVelocidade[] = [
   { codigo: "01018", de: 0, ate: 12, met: 3.5, nome: "Passeio lento", comoReconhecer: "Até uns 12 km/h: dá para conversar sem esforço, ritmo de ciclovia cheia." },
   { codigo: "01019", de: 12, ate: 16, met: 5.8, nome: "Passeio", comoReconhecer: "De 12 a 16 km/h: passeio de fim de semana, plano, sem pressa." },
   { codigo: "01020", de: 16, ate: 19, met: 6.8, nome: "Leve", comoReconhecer: "De 16 a 19 km/h: ritmo de deslocamento, a respiração sobe um pouco." },
-  { codigo: "01030", de: 19, ate: 22, met: 8.0, nome: "Moderado", comoReconhecer: "De 19 a 22 km/h: esforço constante, frases curtas." },
-  { codigo: "01040", de: 22, ate: 26, met: 10.0, nome: "Forte", comoReconhecer: "De 22 a 26 km/h: treino de verdade, pouca conversa." },
+  { codigo: "01030", de: 19, ate: 22.5, met: 8.0, nome: "Moderado", comoReconhecer: "De 19 a 22,5 km/h: esforço constante, frases curtas." },
+  { codigo: "01040", de: 22.5, ate: 26, met: 10.0, nome: "Forte", comoReconhecer: "De 22,5 a 26 km/h: treino de verdade, pouca conversa." },
   { codigo: "01050", de: 26, ate: 60, met: 12.0, nome: "Muito forte", comoReconhecer: "Acima de 26 km/h: ritmo de pelotão ou de prova." },
 ];
+
+/** A partir daqui, sem vácuo, o Compêndio 2024 dá 16,8 METs (01060), acima dos 12,0 usados. */
+export const VELOCIDADE_SEM_VACUO = 32;
+export const MET_SEM_VACUO = 16.8;
+
+/** Como a faixa aparece na tela: "19 a 22,5 km/h", "acima de 26 km/h". */
+export const textoFaixa = (f: FaixaVelocidade): string => {
+  const n = (x: number) => x.toLocaleString("pt-BR");
+  return f.ate === VELOCIDADE_MAX ? `acima de ${n(f.de)} km/h` : f.de === 0 ? `até ${n(f.ate)} km/h` : `${n(f.de)} a ${n(f.ate)} km/h`;
+};
 
 export const VELOCIDADE_MIN = 3;
 export const VELOCIDADE_MAX = 60;
@@ -113,8 +127,15 @@ export function faixaRua(kmh: number): FaixaVelocidade | null {
   return FAIXAS_RUA.find((f) => kmh >= f.de && kmh < f.ate) ?? FAIXAS_RUA[FAIXAS_RUA.length - 1];
 }
 
-/** km/h a partir de distância e tempo. */
-export const velocidadeMedia = (km: number, minutos: number) => (minutos > 0 ? (km / minutos) * 60 : 0);
+/**
+ * km/h a partir de distância e tempo, na casa decimal que a tela mostra. Sem
+ * arredondar, 2,4 km em 12 min davam 11,999… e caíam na faixa de baixo com a
+ * tela dizendo "12 km/h". Os km entram em metros inteiros pelo mesmo motivo.
+ *
+ * Com paradas, os minutos são os PEDALANDO: a parada já sai do tempo na conta
+ * do gasto, e dividir pelo tempo de relógio a descontava duas vezes.
+ */
+export const velocidadeMedia = (km: number, minutos: number) => (minutos > 0 ? Math.round((Math.round(km * 1000) * 60) / minutos / 100) / 10 : 0);
 
 /* ───────────────────────── Terreno e trabalho ───────────────────────── */
 
@@ -132,7 +153,7 @@ export interface Terreno {
 export const TERRENOS: Terreno[] = [
   { id: "plano", nome: "Rua ou ciclovia", descricao: "Asfalto, plano ou com subidas leves. O gasto sai da velocidade média.", met: null, codigo: null },
   { id: "trilha", nome: "Trilha (mountain bike)", descricao: "Terra, pedra e sobe-e-desce. O Compêndio mede o mountain bike como um todo, sem depender da velocidade.", met: 8.5, codigo: "01009" },
-  { id: "subida", nome: "Subida forte, contínua", descricao: "Serra ou ladeira longa, pedalando forte o tempo todo. É o maior valor do Compêndio para bicicleta.", met: 14.0, codigo: "01003" },
+  { id: "subida", nome: "Subida forte, contínua", descricao: "Serra ou ladeira longa, pedalando forte o tempo todo. É o maior valor desta calculadora.", met: 14.0, codigo: "01003" },
 ];
 
 export const terreno = (id: TerrenoId): Terreno => TERRENOS.find((t) => t.id === id)!;
@@ -141,8 +162,9 @@ export const terreno = (id: TerrenoId): Terreno => TERRENOS.find((t) => t.id ===
 export const MET_TRABALHO = 6.8;
 export const CODIGO_TRABALHO = "01011";
 
-/** Parado no semáforo, em pé sobre a bike. */
+/** Parado no semáforo: a entrada de ficar em pé, quieto (Compêndio 2024, 07040). */
 export const MET_PARADO = 1.3;
+export const CODIGO_PARADO = "07040";
 
 /* ───────────────────────── A ergométrica, por esforço ───────────────────────── */
 
@@ -229,6 +251,9 @@ export function calcula(pesoKg: number, met: number, minutosTotais: number, minu
 /** O número da tabela: o MET pelo tempo de relógio, como se não houvesse semáforo. */
 export const kcalSeFosseContinuo = (pesoKg: number, met: number, minutosTotais: number) => kcalPorMinuto(met, pesoKg) * minutosTotais;
 
+/** "0,0 kg" não diz nada: abaixo de 0,05 vira "menos de 0,1". */
+export const kgMesTexto = (n: number): string => (n < 0.05 ? "menos de 0,1" : n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+
 /** Quilos de gordura por mês, no máximo, pela conta linear. */
 export function kgPorMes(kcalLiquidaPorSessao: number, vezesPorSemana: number): number {
   return ((kcalLiquidaPorSessao * vezesPorSemana) / KCAL_POR_KG_GORDURA) * (52 / 12);
@@ -267,7 +292,8 @@ export function trabalho(pesoKg: number, kmIda: number, minutosIda: number, dias
     diasPorSemana,
     kcalPorDia,
     kcalLiquidaPorDia,
-    kcalPorSemana: kcalPorDia * diasPorSemana,
+    /* A semana é o dia EXIBIDO vezes os dias: 430 por dia em 5 dias tem de dar 2.150. */
+    kcalPorSemana: arredondaKcal(kcalPorDia) * diasPorSemana,
     kmPorMes: kmIda * 2 * diasPorSemana * (52 / 12),
     minutosPorSemana: minutosIda * 2 * diasPorSemana,
     kgPorMes: kgPorMes(kcalLiquidaPorDia, diasPorSemana),
@@ -292,7 +318,7 @@ export interface LinhaComparacao {
 export function compara(pesoKg: number, minutos: number): LinhaComparacao[] {
   const rua = FAIXAS_RUA.find((f) => f.codigo === "01030")!;
   return [
-    { id: "rua", nome: `Bicicleta na rua, ${rua.nome.toLowerCase()} (${rua.de}–${rua.ate} km/h)`, met: rua.met, kcal: kcalPorMinuto(rua.met, pesoKg) * minutos, href: null },
+    { id: "rua", nome: `Bicicleta na rua, ${rua.nome.toLowerCase()} (${textoFaixa(rua)})`, met: rua.met, kcal: kcalPorMinuto(rua.met, pesoKg) * minutos, href: null },
     { id: "ergometrica", nome: "Ergométrica, esforço moderado", met: metDoEsforco("moderado"), kcal: kcalPorMinuto(metDoEsforco("moderado"), pesoKg) * minutos, href: null },
     { id: "spinning", nome: "Aula de spinning", met: MET_AULA_SPINNING, kcal: kcalPorMinuto(MET_AULA_SPINNING, pesoKg) * minutos, href: "/ferramentas/calculadora-calorias-spinning" },
   ].sort((a, b) => b.kcal - a.kcal);
@@ -351,7 +377,7 @@ export const NOTA_SEM_PERDA_LOCALIZADA =
   "Nenhum pedal escolhe de onde o corpo tira gordura. A bicicleta aumenta o gasto da semana; onde a gordura sai primeiro é decidido por genética e hormônio.";
 
 export const NOTA_SEGURANCA =
-  "A bicicleta é baixo impacto e costuma ser a porta de entrada certa para quem tem sobrepeso ou joelho sensível. Ajuste a altura do banco — joelho quase estendido no ponto mais baixo — e, com dor articular ou condição cardiovascular, converse com quem acompanha você antes de intensificar.";
+  "A bicicleta é baixo impacto e costuma ser a porta de entrada certa para quem tem sobrepeso ou joelho sensível. Ajuste a altura do banco — joelho quase estendido no ponto mais baixo — e, com dor articular ou condição cardiovascular, converse com quem acompanha você antes de intensificar. Dor no peito, tontura ou falta de ar fora do comum: pare e procure atendimento.";
 
 /* ───────────────────────── Artigos ───────────────────────── */
 

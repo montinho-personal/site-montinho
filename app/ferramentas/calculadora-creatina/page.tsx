@@ -8,6 +8,8 @@ import CalculadoraCreatina from "@/components/creatina/CalculadoraCreatina";
 import {
   AVISO_SEGURANCA,
   DIAS_ATE_SATURAR_SEM,
+  PORCAO_SATURACAO_MAX,
+  SATURACAO_USUAL_MAX,
   FONTES_CREATINA,
   G_POR_KG_DOSE_ALTA,
   G_POR_KG_MANUTENCAO,
@@ -83,13 +85,13 @@ const R120 = referencia(120);
 
 const faq: ItemFAQ[] = [
   { question: "Quanto de creatina tomar por dia?", answer: `De ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g por dia, todos os dias. É a faixa do consenso da International Society of Sports Nutrition para adultos saudáveis. Pelo peso, a conta é de ${g2(G_POR_KG_MANUTENCAO)} g por kg — que dá ${MANUTENCAO_MIN} g para a maioria das pessoas.` },
-  { question: "Quanto de creatina por kg?", answer: `Cerca de ${g2(G_POR_KG_MANUTENCAO)} g por kg por dia na manutenção, e cerca de ${g2(G_POR_KG_SATURACAO)} g por kg por dia durante a saturação, se você fizer. Fatores como 0,1 g/kg, usados por algumas calculadoras, não vêm do consenso para uso diário.` },
-  { question: "Creatina é 3 g ou 5 g?", answer: `As duas funcionam. ${MANUTENCAO_MIN} g já enchem os estoques em cerca de 4 semanas; ${MANUTENCAO_MAX} g, a dose mais usada nos estudos, chegam lá um pouco antes. A diferença é de semanas, não de resultado final.` },
-  { question: "Uma pessoa de 80 kg deve tomar quanto de creatina?", answer: `A referência é de ${g(R80.diaria)} g por dia (${g2(G_POR_KG_MANUTENCAO)} × 80 = ${g2(R80.calculada)} g, arredondado para a menor dose estudada). ${MANUTENCAO_MAX} g também servem. Com saturação, seriam cerca de ${g(S80.diaria)} g por dia por 5 a 7 dias.` },
-  { question: "Uma pessoa de 100 kg deve tomar quanto de creatina?", answer: `A referência é de ${g(R100.diaria)} g por dia (${g2(G_POR_KG_MANUTENCAO)} × 100). Até ${MANUTENCAO_MAX} g continua dentro da faixa estudada.` },
-  { question: "Uma pessoa de 70 kg deve tomar quanto de creatina?", answer: `A referência é de ${g(R70.diaria)} g por dia (${g2(G_POR_KG_MANUTENCAO)} × 70 = ${g2(R70.calculada)} g, arredondado para a menor dose estudada). A tabela por peso desta página mostra também 50, 60, 90, 120 e 150 kg.` },
-  { question: "Posso tomar 10 g de creatina por dia?", answer: `Não há vantagem para uso diário: ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g já mantêm o estoque cheio, e o excesso é eliminado. Doses maiores só fazem sentido na saturação, por poucos dias, divididas em porções.` },
-  { question: "Posso tomar 20 g de creatina por dia?", answer: `Só na saturação: cerca de ${g2(G_POR_KG_SATURACAO)} g por kg por dia (uns 20 g para 70 kg), divididos em ${4} porções, por 5 a 7 dias. Depois disso, volta para ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g. Não é uma dose para tomar sempre.` },
+  { question: "Quanto de creatina por kg?", answer: `Cerca de ${g2(G_POR_KG_MANUTENCAO)} g por kg por dia na manutenção, e cerca de ${g2(G_POR_KG_SATURACAO)} g por kg por dia durante a saturação, se você fizer. Algumas calculadoras usam 0,1 g por kg: a revisão de 2021 aceita esse número ao lado dos ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g, e o posicionamento de 2017 fala só na faixa.` },
+  { question: "Creatina é 3 g ou 5 g?", answer: `As duas funcionam. ${MANUTENCAO_MIN} g já enchem os estoques em cerca de 4 semanas; ${MANUTENCAO_MAX} g tendem a chegar lá um pouco antes. No fim, o estoque é o mesmo.` },
+  { question: "Uma pessoa de 80 kg deve tomar quanto de creatina?", answer: `A referência é de ${g(R80.diaria)} g por dia (${g2(G_POR_KG_MANUTENCAO)} × 80 = ${g2(R80.calculada)} g, que sobe para o mínimo da faixa do consenso). ${MANUTENCAO_MAX} g também servem. Com saturação, seriam cerca de ${g(S80.diaria)} g por dia por 5 a 7 dias.` },
+  { question: "Uma pessoa de 100 kg deve tomar quanto de creatina?", answer: `A referência é de ${g(R100.diaria)} g por dia (${g2(G_POR_KG_MANUTENCAO)} × 100). Até ${MANUTENCAO_MAX} g continua dentro da faixa do consenso.` },
+  { question: "Uma pessoa de 70 kg deve tomar quanto de creatina?", answer: `A referência é de ${g(R70.diaria)} g por dia (${g2(G_POR_KG_MANUTENCAO)} × 70 = ${g2(R70.calculada)} g, que sobe para o mínimo da faixa do consenso). A tabela por peso desta página mostra também 50, 60, 90, 120 e 150 kg.` },
+  { question: "Posso tomar 10 g de creatina por dia?", answer: `Para a maioria, não há vantagem clara: ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g já mantêm o estoque cheio, e o excesso é eliminado. O consenso cita 5 a 10 g por dia só para atletas grandes em treino intenso. Fora disso, dose maior fica para a saturação, por poucos dias e em porções.` },
+  { question: "Posso tomar 20 g de creatina por dia?", answer: `Só na saturação: cerca de ${g2(G_POR_KG_SATURACAO)} g por kg por dia (${g(S70.diaria)} g para 70 kg), divididos em ${4} porções, por 5 a 7 dias. Depois disso, volta para ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g. Não é uma dose para tomar sempre.` },
   { question: "Quantas colheres ou scoops de creatina devo tomar?", answer: "Colher e scoop não têm peso padrão: cada marca usa um dosador, e colher cheia ou rasa muda a quantidade. Veja no rótulo quantos gramas tem a medida do seu produto; dois scoops só fazem sentido se a medida for pequena e a soma ficar na dose diária. A balança de cozinha resolve a dúvida." },
   { question: "Quanto de creatina tomar para hipertrofia?", answer: `A mesma dose: ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g por dia. A creatina ajuda a hipertrofia porque permite treinar com um pouco mais de carga e volume; dose maior não aumenta esse efeito.` },
   { question: "Mulher precisa de menos creatina que homem?", answer: `Pelo consenso, a faixa é a mesma: ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g. Quem ajusta pela massa magra (${g3(G_POR_KG_MASSA_MAGRA)} g por kg de massa magra) pode chegar a um número um pouco diferente, conforme o quanto do peso é músculo — uma mulher de 60 kg com 28% de gordura fica perto de ${g(pratica(60, 28).porMassaMagra)} g, igual à referência pelo peso. Não é o sexo que muda a dose, é quanto do peso é músculo.` },
@@ -100,9 +102,9 @@ const faq: ItemFAQ[] = [
   { question: "Como fazer saturação de creatina?", answer: `Cerca de ${g2(G_POR_KG_SATURACAO)} g por kg por dia, divididos em quatro porções, por 5 a 7 dias — para 70 kg, uns ${g(S70.diaria)} g por dia, em porções de cerca de ${g(S70.porDose)} g. Depois, a dose de manutenção todos os dias.` },
   { question: "Quanto tempo dura 300 g de creatina?", answer: `${diasPorDose(300, 3)} dias tomando 3 g por dia, ou ${diasPorDose(300, 5)} dias com 5 g. Com saturação, dura menos, porque os primeiros dias usam mais.` },
   { question: "Quanto tempo dura 500 g de creatina?", answer: `Cerca de ${diasPorDose(500, 3)} dias com 3 g por dia, ou ${diasPorDose(500, 5)} dias com 5 g.` },
-  { question: "Quanto tempo dura 1 kg de creatina?", answer: `${diasPorDose(1000, 5)} dias tomando 5 g por dia, ou ${diasPorDose(1000, 3)} dias com 3 g. Com saturação no começo, dura alguns dias menos.` },
-  { question: "Quem tem 60 kg toma quanto de creatina? E 90 e 120 kg?", answer: `Pela conta de ${g2(G_POR_KG_MANUTENCAO)} g por kg: ${g(R60.diaria)} g por dia para 60 kg, ${g(R90.diaria)} g para 90 kg e ${g(R120.diaria)} g para 120 kg. Para 60 e 90 kg a conta dá menos que ${MANUTENCAO_MIN} g e a dose sobe para o mínimo estudado. Em qualquer peso, até ${MANUTENCAO_MAX} g continua dentro da faixa.` },
-  { question: "Pode tomar 4 g de creatina por dia? E 6 g?", answer: `4 g está dentro da faixa de ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g e funciona como qualquer dose dela. 6 g passa um pouco da faixa estudada para uso diário, sem vantagem: o estoque do músculo já fica cheio com menos, e o excesso é eliminado.` },
+  { question: "Quanto tempo dura 1 kg de creatina?", answer: `${diasPorDose(1000, 5)} dias tomando 5 g por dia, ou ${diasPorDose(1000, 3)} dias com 3 g. Com saturação no começo, dura menos: para 70 kg, uns ${Math.round((S70.total - 5 * 5) / 5)} dias a menos com 5 g e uns ${Math.round((S70.total - 5 * 3) / 3)} com 3 g.` },
+  { question: "Quem tem 60 kg toma quanto de creatina? E 90 e 120 kg?", answer: `Pela conta de ${g2(G_POR_KG_MANUTENCAO)} g por kg: ${g(R60.diaria)} g por dia para 60 kg, ${g(R90.diaria)} g para 90 kg e ${g(R120.diaria)} g para 120 kg. Para 60 e 90 kg a conta dá menos que ${MANUTENCAO_MIN} g e a dose sobe para o mínimo da faixa. Em qualquer peso, até ${MANUTENCAO_MAX} g continua dentro da faixa.` },
+  { question: "Pode tomar 4 g de creatina por dia? E 6 g?", answer: `4 g está dentro da faixa de ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g e funciona como qualquer dose dela. 6 g passa um pouco da faixa, sem vantagem clara: o estoque do músculo já fica cheio com menos, e o excesso é eliminado.` },
   { question: "A altura muda a dose de creatina?", answer: "Não. A dose é calculada pelo peso, ou pela massa magra para quem sabe o percentual de gordura. A altura não entra na conta da ISSN, e calculadora que pede altura está usando outro critério." },
   { question: "O que acontece se eu tomar creatina e não malhar?", answer: "O músculo enche o estoque de creatina do mesmo jeito, e o peso pode subir um pouco pela água dentro dele. Mas o efeito que interessa, conseguir treinar com um pouco mais de carga e de repetições, só vira músculo se houver treino. Sem treino, o resultado visível é quase nenhum." },
   { question: "Qual é o ponto negativo da creatina?", answer: "Os mais comuns são pequenos: o peso sobe um pouco nas primeiras semanas pela água no músculo, doses altas de uma vez podem incomodar o estômago e a creatinina do exame de sangue pode subir sem que o rim esteja pior. Quem tem doença renal só deve usar com orientação médica." },
@@ -115,13 +117,13 @@ const faq: ItemFAQ[] = [
   { question: "Qual o melhor horário para tomar creatina?", answer: "O que você lembra todo dia. Horário importa muito menos que constância." },
   { question: "Pode tomar creatina em jejum?", answer: "Pode. Tomar junto com uma refeição pode ajudar quem sente desconforto no estômago, mas não é obrigatório." },
   { question: "Preciso beber mais água tomando creatina?", answer: "Beba a água de sempre, no volume que você já deveria beber. A creatina não desidrata; na saturação, com doses maiores, vale dividir em porções e tomar com água." },
-  { question: "Como calcular quanto de creatina tomar por dia?", answer: `Multiplique o peso por ${g2(G_POR_KG_MANUTENCAO)} g e arredonde dentro da faixa estudada de ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g. Para 50 kg a conta dá ${g(R50.calculada)} g, para 60 kg ${g(R60.calculada)} g e para 90 kg ${g(R90.calculada)} g — e nos três casos a dose prática fica em ${g(R90.diaria)} g, porque abaixo disso não há estudo. A calculadora acima faz a conta com o seu peso.` },
+  { question: "Como calcular quanto de creatina tomar por dia?", answer: `Multiplique o peso por ${g2(G_POR_KG_MANUTENCAO)} g e arredonde dentro da faixa de ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g. Para 50 kg a conta dá ${g(R50.calculada)} g, para 60 kg ${g(R60.calculada)} g e para 90 kg ${g(R90.calculada)} g — e nos três casos a dose prática fica em ${g(R90.diaria)} g, porque esse é o mínimo da faixa. A calculadora acima faz a conta com o seu peso.` },
   { question: "Quanto de whey e creatina tomar por dia?", answer: `São contas separadas. A creatina fica em ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g por dia, independentemente do whey. O whey depende de quanta proteína falta na sua alimentação — a Calculadora de Whey faz essa conta. Os dois podem ir no mesmo copo.` },
   { question: "Quantas cápsulas de creatina tomar por dia?", answer: `A dose é a mesma do pó, em gramas: ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g. O número de cápsulas depende de quantos gramas cada uma tem, e isso está no rótulo — se cada cápsula tiver 1 g, são ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} cápsulas. Pó e cápsula têm a mesma creatina; vale comparar o custo por grama, que a calculadora mostra.` },
   { question: "Como medir 3 ou 5 g de creatina sem dosador?", answer: "Use uma balança de cozinha uma vez: pese a colher que você vai usar cheia e rasa, e daí em diante use sempre a mesma colher do mesmo jeito. Colher de chá e colher de sopa variam muito de uma casa para outra, então “uma colher” sem pesar é chute." },
   { question: "Quanto de creatina um idoso deve tomar?", answer: `A faixa do consenso vale para idosos também: ${MANUTENCAO_MIN} a ${MANUTENCAO_MAX} g por dia. Alguns estudos com idosos usaram ${g2(G_POR_KG_DOSE_ALTA)} g por kg, sempre junto com musculação — e é a musculação que faz a creatina valer a pena nessa idade. Quem tem doença renal ou toma remédio contínuo deve conversar com o médico antes.` },
   { question: "O que acontece se tomar creatina e não treinar?", answer: "O estoque no músculo enche do mesmo jeito, mas o ganho de força e de massa que os estudos mostram vem da creatina somada ao treino. Sem treino, você paga por um efeito que quase não aparece." },
-  { question: "Creatina faz cair cabelo?", answer: "Não há evidência de que faça. A suspeita vem de um único estudo pequeno, com jogadores de rúgbi, que viu aumento de DHT (um hormônio ligado à calvície) e não mediu queda de cabelo. O resultado não foi repetido, e a revisão de Antonio e colegas (2021) conclui que a evidência não sustenta essa relação." },
+  { question: "Creatina faz cair cabelo?", answer: "Não há evidência de que faça. A suspeita vem de um único estudo pequeno, com jogadores de rúgbi, que viu aumento de DHT (um hormônio ligado à calvície) e não mediu queda de cabelo. O resultado não foi repetido. Em 2025, um ensaio de 12 semanas com 5 g por dia mediu os fios e o DHT de 38 homens treinados e não achou diferença para o placebo. A revisão de Antonio e colegas (2021) conclui que a evidência não sustenta essa relação." },
   { question: "Pode tomar creatina à noite?", answer: "Pode. A creatina funciona pelo estoque acumulado no músculo, não pelo horário da dose. Se à noite é quando você lembra, à noite está ótimo." },
   { question: "Pode colocar creatina direto na boca?", answer: "Não há vantagem nenhuma. O pó seco pode engasgar e grudar na garganta, e a absorção é a mesma misturada. Dissolva em água, suco, café ou no shake." },
   { question: "Creatina monohidratada ou outro tipo?", answer: "Monohidratada. É a forma mais estudada e a que tem eficácia e segurança comprovadas no consenso da ISSN; as outras formas, em geral mais caras, não mostraram resultado melhor. A dose diária é a mesma." },
@@ -182,13 +184,13 @@ export default function CalculadoraCreatinaPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Como calcular creatina pelo peso?</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Multiplique o peso por <strong className="text-white">{g2(G_POR_KG_MANUTENCAO)} g</strong>. Para 80 kg: {g2(G_POR_KG_MANUTENCAO)} × 80 ={" "}
-              {g2(R80.calculada)} g. Como a menor dose estudada é {MANUTENCAO_MIN} g, a referência fica em {MANUTENCAO_MIN} g até perto de 115 kg — e
+              {g2(R80.calculada)} g. Como a faixa do consenso começa em {MANUTENCAO_MIN} g, a referência fica em {MANUTENCAO_MIN} g até perto de 116 kg — e
               chega a {MANUTENCAO_MAX} g perto de 150 kg.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <caption className="sr-only">Referência diária de creatina por peso corporal</caption>
-                <thead><tr className="border-b border-white/20"><th scope="col" className={th}>Peso</th><th scope="col" className={th}>Conta (0,03 g/kg)</th><th scope="col" className={th}>Referência</th><th scope="col" className="text-left text-gray-400 font-medium py-2.5">Saturação</th></tr></thead>
+                <thead><tr className="border-b border-white/20"><th scope="col" className={th}>Peso</th><th scope="col" className={th}>Conta ({g2(G_POR_KG_MANUTENCAO)} g/kg)</th><th scope="col" className={th}>Referência</th><th scope="col" className="text-left text-gray-400 font-medium py-2.5">Saturação</th></tr></thead>
                 <tbody>
                   {PESOS_TABELA.map((p) => {
                     const r = referencia(p);
@@ -204,18 +206,22 @@ export default function CalculadoraCreatinaPage() {
                 </tbody>
               </table>
             </div>
+            <p className="text-gray-400 text-sm leading-relaxed mt-3">
+              A coluna da saturação é a conta pura. A revisão de 2021 descreve a saturação como 20 a {SATURACAO_USUAL_MAX} g por dia, em porções de até{" "}
+              {PORCAO_SATURACAO_MAX} g: acima de uns 85 kg a conta passa disso, e o mais simples é pular essa fase, que não é obrigatória.
+            </p>
           </div>
 
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Creatina: 3 g ou 5 g?</h2>
             <p className="text-gray-300 leading-relaxed mb-3">
               <strong className="text-white">As duas funcionam.</strong> {MANUTENCAO_MIN} g por dia enchem os estoques em cerca de 4 semanas —{" "}
-              {DIAS_ATE_SATURAR_SEM} dias no estudo clássico de Hultman. {MANUTENCAO_MAX} g, a dose mais usada nas pesquisas, chegam lá um pouco
+              {DIAS_ATE_SATURAR_SEM} dias no estudo clássico de Hultman. {MANUTENCAO_MAX} g tendem a chegar lá um pouco
               antes. Depois que o estoque está cheio, as duas mantêm.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Se você é grande ou prefere a dose dos estudos, {MANUTENCAO_MAX} g. Se quer o pote rendendo mais, {MANUTENCAO_MIN} g. Não existe
-              motivo para passar disso no dia a dia.
+              Se você é grande, {MANUTENCAO_MAX} g. Se quer o pote rendendo mais, {MANUTENCAO_MIN} g. Para a maioria, não há motivo claro
+              para passar disso no dia a dia; o consenso cita 5 a 10 g só para atletas grandes em treino intenso.
             </p>
           </div>
 
@@ -223,9 +229,9 @@ export default function CalculadoraCreatinaPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Quanto de creatina o pessoal que treina toma?</h2>
             <p className="text-gray-300 leading-relaxed mb-3">
               Na academia, a creatina costuma ser ajustada pela <strong className="text-white">massa magra</strong>, porque é no músculo que ela
-              fica guardada. O protocolo com fonte para isso vem de um estudo com homens treinados (Gann et al., 2015):{" "}
+              fica guardada. A conta mais citada vem de um estudo pequeno (Gann et al., 2015), com 14 homens que não treinavam regularmente:{" "}
               <strong className="text-white">{g3(G_POR_KG_MASSA_MAGRA)} g por kg de massa magra</strong>. É o que faz homem e mulher — e quem tem
-              menos gordura — chegarem a doses diferentes.
+              menos gordura — chegarem a doses diferentes. Os próprios autores dizem que uma dose menor provavelmente teria efeito parecido.
             </p>
             <div className="overflow-x-auto mb-3">
               <table className="w-full text-sm border-collapse">
@@ -246,9 +252,9 @@ export default function CalculadoraCreatinaPage() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed mb-3">
-              A <strong className="text-white">dose alta</strong>, de {g2(G_POR_KG_DOSE_ALTA)} g por kg de peso, aparece em estudos de hipertrofia
-              (Candow, 2015; Cribb, 2007) e é a que parte das academias usa. Ela é segura para adultos saudáveis, mas nenhum estudo mostrou que
-              renda mais que 5 g no uso contínuo: o estoque do músculo tem um teto, e o que passa dele sai na urina.
+              A <strong className="text-white">dose alta</strong>, de {g2(G_POR_KG_DOSE_ALTA)} g por kg de peso, é aceita pela revisão de 2021 e aparece em estudos com
+              musculação (Candow, 2015, com adultos de 50 a 71 anos; Cribb, 2007, com homens treinados). Não encontramos evidência clara de que renda mais que 5 g no
+              uso contínuo: o estoque do músculo tem um teto, e o que passa dele sai na urina.
             </p>
             <p className="text-gray-300 leading-relaxed">
               Na calculadora acima, logo abaixo do resultado, informe o seu percentual de gordura para ver as três contas lado a lado com o seu
@@ -260,8 +266,8 @@ export default function CalculadoraCreatinaPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Quanto de creatina por kg?</h2>
             <p className="text-gray-300 leading-relaxed">
               Cerca de <strong className="text-white">{g2(G_POR_KG_MANUTENCAO)} g por kg</strong> na manutenção e {g2(G_POR_KG_SATURACAO)} g por kg na
-              saturação. Algumas calculadoras usam 0,1 g por kg — 7 g para 70 kg — como dose diária. Esse fator aparece em alguns estudos, mas não é o
-              consenso para uso contínuo, e só faz o pote acabar mais rápido.
+              saturação. Algumas calculadoras usam 0,1 g por kg — 7 g para 70 kg — como dose diária. A revisão de 2021 aceita esse fator ao
+              lado dos {MANUTENCAO_MIN} a {MANUTENCAO_MAX} g; o posicionamento de 2017 fala só na faixa. A diferença certa é que o pote acaba mais rápido.
             </p>
           </div>
 
@@ -285,7 +291,8 @@ export default function CalculadoraCreatinaPage() {
             <p className="text-gray-300 leading-relaxed">
               Multiplique o peso por {g2(G_POR_KG_SATURACAO)} g e divida em quatro porções ao longo do dia, por 5 a 7 dias. Para 70 kg: cerca de{" "}
               {g(S70.diaria)} g por dia, em porções de uns {g(S70.porDose)} g. Para 80 kg: {g(S80.diaria)} g por dia. Depois, passe para a dose de
-              manutenção. É daí que vêm os “20 g por dia” que você já deve ter lido: é a conta para uma pessoa de uns 70 kg.
+              manutenção. É perto disso que ficam os “20 g por dia” que você já deve ter lido. Se a sua conta passar de{" "}
+              {SATURACAO_USUAL_MAX} g por dia, ou de {PORCAO_SATURACAO_MAX} g por porção, prefira pular a saturação: porção grande pode dar diarreia.
             </p>
           </div>
 
@@ -421,7 +428,7 @@ export default function CalculadoraCreatinaPage() {
               idade, sexo ou objetivo porque a literatura não muda a dose por eles.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal trainer em Alphaville. Última revisão científica: setembro de
+              Por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal trainer em Alphaville. Última revisão científica: dezembro de
               2026. Referência educativa para adultos saudáveis, não prescrição individual.
             </p>
           </div>
