@@ -7,7 +7,7 @@ import { marked } from "marked";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_BICICLETA, CODIGO_TRABALHO, ESFORCOS, FAIXAS_RUA, FAIXAS_WATTS, MET_PARADO, MET_TRABALHO, TERRENOS, TRAJETOS,
-  calcula, compara, esforco, faixaRua, kcalPorMinuto, kcalSeFosseContinuo, kgPorMes, kmValido, metDoEsforco, minutosValidos, paradoValido,
+  VELOCIDADE_SEM_VACUO, arredondaKcal, kgMesTexto, textoFaixa, calcula, compara, esforco, faixaRua, kcalPorMinuto, kcalSeFosseContinuo, kgPorMes, kmValido, metDoEsforco, minutosValidos, paradoValido,
   pesoValido, tabelaRua, tabelaTrabalho, terreno, trabalho, velocidadeMedia, velocidadeValida, wattsValidos,
 } from "../lib/bicicleta";
 import { FAIXAS as FAIXAS_SPINNING, MET_AULA } from "../lib/spinning";
@@ -68,7 +68,7 @@ ok("trabalho: 8 km em 30 min é válido", velocidadeValida(velocidadeMedia(8, 30
 const t = trabalho(70, 8, 30, 5);
 ok("ida e volta: 2 trechos por dia", perto(t.kcalPorDia, calcula(70, MET_TRABALHO, 30).kcal * 2));
 ok("8 km em 30 min = 16 km/h", perto(t.velocidade, 16));
-ok("5 dias: kcal/semana = 5 × dia", perto(t.kcalPorSemana, t.kcalPorDia * 5));
+ok("5 dias: kcal/semana = 5 × dia", perto(t.kcalPorSemana, arredondaKcal(t.kcalPorDia) * 5));
 ok("km/mês = 8 × 2 × 5 × 52/12 ≈ 347", perto(t.kmPorMes, 8 * 2 * 5 * 52 / 12, 0.01));
 ok("minutos/semana = 30 × 2 × 5", t.minutosPorSemana === 300);
 ok("kg/mês pelo líquido do dia", perto(t.kgPorMes, kgPorMes(t.kcalLiquidaPorDia, 5)));
@@ -137,6 +137,38 @@ if (existsSync(compPath) && existsSync(toolPath)) {
   ok("sem estrelas nem avaliações inventadas", !/AggregateRating|"Review"|ratingValue/.test(tool + comp));
   ok("a página publica a tabela por velocidade e a do trabalho", /FAIXAS_RUA\.map/.test(tool) && /tabelaTrabalho\(\)/.test(tool));
   ok("todo link de blog da página existe", [...(tool + comp).matchAll(/href="\/blog\/([^"]+)"/g)].every((m) => blogPosts.some((p) => p.slug === m[1])));
+}
+
+bloco("AUDITORIA DE 31/12/2026");
+{
+  const comp2 = readFileSync("components/bicicleta/CalculadoraBicicleta.tsx", "utf8");
+  const pag2 = readFileSync("app/ferramentas/calculadora-calorias-bicicleta/page.tsx", "utf8");
+  /* A parada era descontada duas vezes: na velocidade e no tempo. */
+  const dist = (km: number, min: number, parado: number) => { const v = velocidadeMedia(km, min - parado); return { v, kcal: calcula(70, faixaRua(v)!.met, min, parado).kcal }; };
+  ok("15 km em 60 min com 15 parado: 20 km/h e 465 kcal (dava 345)", dist(15, 60, 15).v === 20 && arredondaKcal(dist(15, 60, 15).kcal) === 465);
+  ok("8 km em 60 min com 30 parado: 16 km/h e 298 kcal (dava 175)", dist(8, 60, 30).v === 16 && Math.round(dist(8, 60, 30).kcal) === 298);
+  ok("20 km em 60 min com 10 parado gasta mais que 20 km em 50 direto", dist(20, 60, 10).kcal > dist(20, 50, 0).kcal);
+  ok("o componente divide pelo tempo em movimento", /velocidadeMedia\(km, minutosEmMovimento\)/.test(comp2));
+  /* 2,4 km em 12 min dava 11,999… e caía no passeio lento. */
+  ok("2,4 km em 12 min = 12 km/h, faixa de 12 a 16", velocidadeMedia(2.4, 12) === 12 && faixaRua(velocidadeMedia(2.4, 12))!.codigo === "01019");
+  let ruins = 0;
+  for (let km10 = 5; km10 <= 600; km10++) for (let min = 5; min <= 180; min++) {
+    const v = velocidadeMedia(km10 / 10, min); const exata = Math.round((km10 * 60) / min) / 10;
+    if (Math.abs(v - exata) > 1e-9) ruins++;
+  }
+  ok("a média é a exibida, sem resto de ponto flutuante, em 100 mil combinações", ruins === 0, `${ruins}`);
+  ok("14 mph são 22,5 km/h: 22,4 é moderado e 22,5 é forte", faixaRua(22.4)!.codigo === "01030" && faixaRua(22.5)!.codigo === "01040");
+  ok("faixas emendadas, sem buraco", FAIXAS_RUA.every((f, i) => i === 0 || f.de === FAIXAS_RUA[i - 1].ate));
+  ok("texto das faixas", textoFaixa(cod("01050")) === "acima de 26 km/h" && textoFaixa(cod("01030")) === "19 a 22,5 km/h" && textoFaixa(cod("01018")) === "até 12 km/h");
+  ok("semana = dia exibido × dias (60 kg, 8 km, 30 min: 430 → 2.150)", trabalho(60, 8, 30, 5).kcalPorSemana === 2150);
+  ok("0,048 kg/mês vira 'menos de 0,1'", kgMesTexto(0.048) === "menos de 0,1" && kgMesTexto(0.65) === "0,7");
+  ok("acima de 32 km/h avisa do vácuo", VELOCIDADE_SEM_VACUO === 32 && /AVISO_VACUO/.test(comp2) && /MET_SEM_VACUO/.test(pag2));
+  ok("ninguém diz que 14,0 é o maior valor da bicicleta", !/maior valor (da bicicleta|do Compêndio)/.test(comp2 + pag2 + readFileSync("lib/bicicleta.ts", "utf8")));
+  ok("caminhar e pedalar moderado não 'ficam parecidos'", !/ficam parecidos/.test(pag2));
+  ok("o evento de uso espera a pessoa parar", /setTimeout\([\s\S]{0,200}bike_calculator_use/.test(comp2));
+  ok("todo campo tem aria-invalid", (comp2.match(/aria-invalid=/g) ?? []).length === 8);
+  const art = blogPosts.find((p) => p.slug === "bicicleta-emagrece")!;
+  ok("o artigo bate com a ergométrica (175, 250 e 325 em 30 min)", [["leve", 175], ["moderado", 250], ["forte", 325]].every(([e, k]) => arredondaKcal(calcula(70, metDoEsforco(e as "leve"), 30).kcal) === k && art.content.includes(`cerca de ${k} kcal`)));
 }
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);

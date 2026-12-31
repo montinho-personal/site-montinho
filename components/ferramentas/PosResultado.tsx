@@ -214,13 +214,13 @@ export default function PosResultado({ ferramenta, categoria = "padrao", resumo 
       )}
       {/* Sem resumo, a mensagem não leva resultado nenhum; nas bebidas, leva
           quantas foram e as calorias, e o aviso diz isso. */}
-      {whats && ferramenta !== "glp1" && (
+      {(whats || bloco.secundaria?.destino === "whatsapp") && ferramenta !== "glp1" && (
         <p className="text-gray-500 text-xs leading-relaxed mt-4">
           {ferramenta === "bebidas"
-            ? "Abre o WhatsApp com o número de bebidas e as calorias já escritos — você revisa antes de enviar e pode apagar o que não quiser contar."
+            ? "O botão do WhatsApp leva o número de bebidas e as calorias já escritos na mensagem — você revisa antes de enviar e pode apagar o que não quiser contar."
             : resumo
-              ? "Abre o WhatsApp com o nome da ferramenta e o seu resultado já escritos — você revisa antes de enviar. Não vai peso, idade nem nada de saúde."
-              : "Abre o WhatsApp com o nome da ferramenta já escrito — você revisa antes de enviar. Os números do seu resultado não vão na mensagem."}
+              ? "O WhatsApp abre com o nome da ferramenta e o seu resultado já escritos — você revisa antes de enviar. Não vai peso, idade nem nada de saúde."
+              : "O WhatsApp abre com o nome da ferramenta já escrito — você revisa antes de enviar. Os números do seu resultado não vão na mensagem."}
         </p>
       )}
     </section>

@@ -89733,8 +89733,8 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       { question: "Bicicleta emagrece mesmo?", answer: "Sim, desde que exista déficit calórico — gastar mais energia do que se consome. Pedalar 30 a 45 minutos em intensidade moderada queima de 200 a 500 kcal, o que acelera o emagrecimento quando a alimentação está ajustada." },
       { question: "Quanto tempo de bicicleta ergométrica por dia para emagrecer?", answer: "De 30 a 45 minutos em intensidade moderada, 4 a 5 vezes por semana, é uma boa referência. Ajuste a carga para que pedalar exija esforço real: pedal leve demais gasta pouco." },
       { question: "Spinning emagrece mais que bicicleta ergométrica?", answer: "Por minuto, sim: a aula de spinning alterna picos intensos e costuma gastar mais que um pedal moderado. Mas o que decide o resultado é o gasto semanal total somado ao déficit calórico." },
-      { question: "Pedalar 30 minutos por dia emagrece?", answer: "Ajuda, se a semana fechar em déficit. Para 70 kg, 30 minutos de ergométrica gastam cerca de 180 kcal no leve, 250 no moderado e 320 no forte, pelo Compêndio de Atividades Físicas. Em ritmo moderado todos os dias, o teto fica perto de 0,8 kg de gordura por mês só pela bike." },
-      { question: "Quanto pedalar para perder 1 kg?", answer: "Pela conta clássica de 7.700 kcal por quilo de gordura, uma pessoa de 70 kg em ritmo moderado precisa de cerca de 18 horas de pedal (uns 36 treinos de 30 minutos), descontando o que gastaria parado, e sem comer a mais por causa do treino. É uma aproximação: o corpo se adapta, e o resultado depende do déficit da semana inteira." },
+      { question: "Pedalar 30 minutos por dia emagrece?", answer: "Ajuda, se a semana fechar em déficit. Para 70 kg, 30 minutos de ergométrica gastam cerca de 175 kcal no leve, 250 no moderado e 325 no forte, pelo Compêndio de Atividades Físicas. Na ergométrica moderada todos os dias, o teto fica perto de 0,8 kg de gordura por mês só pela bike." },
+      { question: "Quanto pedalar para perder 1 kg?", answer: "Pela conta clássica de 7.700 kcal por quilo de gordura, uma pessoa de 70 kg na ergométrica moderada precisa de cerca de 18 horas de pedal (uns 36 treinos de 30 minutos), descontando o que gastaria parado, e sem comer a mais por causa do treino. É uma aproximação: o corpo se adapta, e o resultado depende do déficit da semana inteira." },
       { question: "Quantos minutos de bicicleta para perder barriga?", answer: "Não existe um número de minutos para a barriga: nenhum exercício escolhe de onde sai a gordura. Ela diminui junto com o resto quando o déficit se mantém por semanas, e somar a bike à musculação rende mais do que só aumentar o tempo de pedal." },
       { question: "Bicicleta emagrece barriga?", answer: "A bicicleta ajuda a criar déficit calórico, e o déficit reduz gordura do corpo todo, incluindo a barriga. Não existe queima localizada: nenhum exercício elimina gordura de um ponto específico." },
       { question: "Bicicleta é boa para quem tem sobrepeso ou dor no joelho?", answer: "Sim. O pedal é de baixo impacto: o peso do corpo fica apoiado no banco, poupando joelhos e coluna. Por isso é uma das melhores opções de cardio para quem está acima do peso." },
@@ -89771,9 +89771,9 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <table>
 <thead><tr><th>30 minutos de ergométrica</th><th>Calorias, 70 kg</th></tr></thead>
 <tbody>
-<tr><td>Leve (dá para ler, não sua)</td><td>cerca de 180 kcal</td></tr>
+<tr><td>Leve (dá para ler, não sua)</td><td>cerca de 175 kcal</td></tr>
 <tr><td>Moderado (respiração funda, frases inteiras)</td><td>cerca de 250 kcal</td></tr>
-<tr><td>Forte (suando, frases curtas)</td><td>cerca de 320 kcal</td></tr>
+<tr><td>Forte (suando, frases curtas)</td><td>cerca de 325 kcal</td></tr>
 </tbody>
 </table>
 <p>Em ritmo moderado, todos os dias, isso dá no máximo perto de <strong>0,8 kg de gordura por mês</strong> só pela bike, descontando o que você gastaria parado e usando a conta clássica de 7.700 kcal por quilo. É um teto, não uma promessa: o corpo se adapta e a balança oscila com água. Para fazer a conta com o seu peso e o seu ritmo, use a <a href="/ferramentas/calculadora-calorias-bicicleta">calculadora de calorias da bicicleta</a>.</p>
@@ -89810,14 +89810,14 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h2>Fontes</h2>
 <ul>
-<li><a href="https://pacompendium.com/adult-compendium/" target="_blank" rel="noopener noreferrer">Herrmann SD, et al. 2024 Adult Compendium of Physical Activities</a> (METs da bicicleta ergométrica por esforço)</li>
+<li><a href="https://pacompendium.com/adult-compendium/" target="_blank" rel="noopener noreferrer">Compêndio de Atividades Físicas</a> (METs da bicicleta ergométrica pela escala de 2011, a mesma da calculadora)</li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/21872751/" target="_blank" rel="noopener noreferrer">Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. Lancet, 2011</a> (por que os 7.700 kcal por quilo são aproximação)</li>
 </ul>`,
     faq: [
       { question: "Bicicleta emagrece mesmo?", answer: "Sim, desde que combinada com déficit calórico. O pedal queima de 200 a 500 kcal por sessão e, por ser de baixo impacto, é fácil de manter com constância." },
       { question: "Qual emagrece mais: ergométrica, spinning ou pedal na rua?", answer: "O spinning gasta mais por minuto, mas o melhor é a modalidade que você mantém toda semana. Constância vence intensidade isolada." },
       { question: "Bicicleta é boa para quem tem dor no joelho?", answer: "Sim, é uma das melhores opções: o peso fica apoiado no banco, poupando as articulações. Ajuste a altura do banco corretamente para proteger o joelho." },
-      { question: "Quanto pedalar para perder 1 kg?", answer: "Pela conta clássica de 7.700 kcal por quilo de gordura, uma pessoa de 70 kg em ritmo moderado precisa de cerca de 18 horas de pedal (uns 36 treinos de 30 minutos), descontando o que gastaria parado, e sem comer a mais por causa do treino. É uma aproximação: o corpo se adapta, e o resultado depende do déficit da semana inteira." },
+      { question: "Quanto pedalar para perder 1 kg?", answer: "Pela conta clássica de 7.700 kcal por quilo de gordura, uma pessoa de 70 kg na ergométrica moderada precisa de cerca de 18 horas de pedal (uns 36 treinos de 30 minutos), descontando o que gastaria parado, e sem comer a mais por causa do treino. É uma aproximação: o corpo se adapta, e o resultado depende do déficit da semana inteira." },
       { question: "Preciso fazer musculação além de pedalar?", answer: "Para um bom resultado, sim. A musculação preserva massa magra durante o emagrecimento, mantém o metabolismo ativo e evita o corpo flácido." },
     ],
   },

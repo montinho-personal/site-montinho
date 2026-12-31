@@ -26,6 +26,7 @@ import {
   TERRENOS,
   VELOCIDADE_MAX,
   VELOCIDADE_MIN,
+  VELOCIDADE_SEM_VACUO,
   VEZES_SEMANA,
   WATTS_MAX,
   WATTS_MIN,
@@ -37,6 +38,7 @@ import {
   faixaRua,
   formataTempo,
   kcalSeFosseContinuo,
+  kgMesTexto,
   kgPorMes,
   kmValido,
   metDoEsforco,
@@ -45,6 +47,7 @@ import {
   parseNumero,
   pesoValido,
   terreno,
+  textoFaixa,
   trabalho,
   velocidadeMedia,
   velocidadeValida,
@@ -81,6 +84,9 @@ const MODOS: { id: Modo; rotulo: string; sub: string }[] = [
   { id: "trabalho", rotulo: "Ir de bike para o trabalho", sub: "ida e volta, no mês" },
 ];
 
+/** Acima de 32 km/h sem vácuo, a fonte dá 16,8 METs; a calculadora usa 12,0 e diz isso. */
+const AVISO_VACUO = ` Sozinho, sem o vácuo de um pelotão, o gasto nessa velocidade é maior do que o mostrado.`;
+
 const h = { fontFamily: "var(--font-titulo), Georgia, serif" } as const;
 const ln = "underline underline-offset-2 decoration-1 hover:text-white transition-colors";
 const campo =
@@ -91,7 +97,6 @@ const chip = (ativo: boolean) =>
   }`;
 const metF = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const kc = (n: number) => arredondaKcal(n).toLocaleString("pt-BR");
-const kg = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const dec = (n: number, d = 1) => n.toLocaleString("pt-BR", { maximumFractionDigits: d });
 
 export default function CalculadoraBicicleta({ placement }: { placement: string }) {
@@ -124,17 +129,19 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
   const minutosOk = minutosValidos(minutos);
   const parado = paradoTexto.trim() === "" ? 0 : parseNumero(paradoTexto);
   const paradoOk = paradoValido(parado, minutosOk ? minutos : null);
-  const km = parseNumero(kmTexto);
+  const km = parseNumero(kmTexto, false);
   const kmOk = kmValido(km);
+  /* A média é a do tempo pedalando: a parada já sai do gasto, e não pode sair duas vezes. */
+  const minutosEmMovimento = minutosOk && paradoOk ? minutos - parado : null;
   const velDigitada = parseNumero(velTexto);
-  const velocidade = porVelocidade ? velDigitada : kmOk && minutosOk ? velocidadeMedia(km, minutos) : null;
+  const velocidade = porVelocidade ? velDigitada : kmOk && minutosEmMovimento !== null ? velocidadeMedia(km, minutosEmMovimento) : null;
   const velOk = velocidadeValida(velocidade);
   const faixa = velOk ? faixaRua(velocidade) : null;
   const terr = terreno(terrenoId);
   const watts = parseNumero(wattsTexto);
   const wattsOk = wattsValidos(watts);
   const faixaW = wattsOk ? faixaDe(watts) : null;
-  const kmIda = parseNumero(kmIdaTexto);
+  const kmIda = parseNumero(kmIdaTexto, false);
   const kmIdaOk = kmValido(kmIda);
   const minIda = parseNumero(minIdaTexto);
   const minIdaOk = minutosValidos(minIda);
@@ -149,7 +156,9 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
   const paradoAplicado = modo === "rua" && paradoOk ? parado : 0;
   const resultado = modo !== "trabalho" && pesoOk && minutosOk && met !== null && (modo !== "rua" || paradoOk) ? calcula(peso, met, minutos, paradoAplicado) : null;
   const kgMes = resultado ? kgPorMes(resultado.kcalLiquida, vezes) : null;
-  const tabela = resultado && resultado.minutosParado > 0 ? kcalSeFosseContinuo(peso!, met!, resultado.minutosTotais) : null;
+  const tabelaRelogio = resultado && resultado.minutosParado > 0 ? kcalSeFosseContinuo(peso!, met!, resultado.minutosTotais) : null;
+  /* Parada curta pode não mudar o número exibido: aí a comparação não diz nada. */
+  const tabela = tabelaRelogio !== null && resultado && arredondaKcal(tabelaRelogio) !== arredondaKcal(resultado.kcal) ? tabelaRelogio : null;
   const comparacao = resultado ? compara(peso!, resultado.minutosTotais) : null;
   const velTrabalho = kmIdaOk && minIdaOk ? velocidadeMedia(kmIda, minIda) : null;
   const velTrabalhoOk = velocidadeValida(velTrabalho);
@@ -174,10 +183,13 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
   const temResultado = resultado !== null || trab !== null;
   const faixaId = modo === "rua" ? (terr.met !== null ? terrenoId : faixa?.codigo ?? "") : modo === "ergometrica" ? (porWatts ? faixaW?.codigo ?? "" : esforcoId) : "trabalho";
   useEffect(() => {
-    if (temResultado && !jaUsou.current) {
+    if (!temResultado || jaUsou.current) return;
+    /* Espera a pessoa parar: no primeiro dígito a faixa e a frequência ainda são outras. */
+    const t = window.setTimeout(() => {
       jaUsou.current = true;
       trackEvent("bike_calculator_use", { placement, mode: modo, band: faixaId, per_week: modo === "trabalho" ? dias : vezes });
-    }
+    }, 4000);
+    return () => window.clearTimeout(t);
   }, [temResultado, placement, modo, faixaId, vezes, dias]);
 
   const trocaModo = (m: Modo) => {
@@ -195,7 +207,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
   const resumoWhats = resultado
     ? `${formataTempo(resultado.minutosTotais)} de bicicleta (${rotuloSessao}) ≈ ${kc(resultado.kcal)} kcal`
     : trab
-      ? `Ir de bike para o trabalho, ${dec(trab.kmIda)} km por trecho, ${trab.diasPorSemana}× por semana ≈ ${kc(trab.kcalPorSemana)} kcal por semana`
+      ? `ir de bike para o trabalho, ${dec(trab.kmIda)} km por trecho, ${trab.diasPorSemana}× por semana ≈ ${kc(trab.kcalPorSemana)} kcal por semana`
       : null;
   const linhasShare = resultado
     ? [`${formataTempo(resultado.minutosTotais)} de bicicleta`, rotuloSessao, `≈ ${kc(resultado.kcal)} kcal`]
@@ -234,7 +246,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
         <label htmlFor={idc("peso")} className="block text-gray-300 text-sm font-medium mb-2">Quanto você pesa?</label>
         <div className="flex items-center gap-3">
           <input id={idc("peso")} type="text" inputMode="decimal" autoComplete="off" placeholder="70" value={pesoTexto}
-            onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("peso-ajuda")} />
+            onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("peso-ajuda")} aria-invalid={pesoTexto.trim() !== "" && !pesoOk} />
           <span className="text-gray-300 text-lg">kg</span>
         </div>
         <p id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
@@ -266,14 +278,14 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
               </div>
               {porVelocidade ? (
                 <div>
-                  <label htmlFor={idc("vel")} className="block text-gray-300 text-sm font-medium mb-2">Velocidade média (o app ou o ciclocomputador mostram)</label>
+                  <label htmlFor={idc("vel")} className="block text-gray-300 text-sm font-medium mb-2">Velocidade média pedalando, sem contar as paradas</label>
                   <div className="flex items-center gap-3">
                     <input id={idc("vel")} type="text" inputMode="decimal" autoComplete="off" placeholder="18" value={velTexto}
-                      onChange={(e) => setVelTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("vel-ajuda")} />
+                      onChange={(e) => setVelTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("vel-ajuda")} aria-invalid={velTexto.trim() !== "" && !velOk} />
                     <span className="text-gray-300 text-lg">km/h</span>
                   </div>
                   <p id={idc("vel-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px] max-w-xl" data-testid="ajuda-velocidade">
-                    {velTexto.trim() !== "" && !velOk ? `Use um valor entre ${VELOCIDADE_MIN} e ${VELOCIDADE_MAX} km/h.` : faixa ? `${faixa.nome}: ${faixa.comoReconhecer}` : "Sem app: passeio tranquilo fica perto de 15 km/h; quem se esforça na ciclovia, perto de 20."}
+                    {velTexto.trim() !== "" && !velOk ? `Use um valor entre ${VELOCIDADE_MIN} e ${VELOCIDADE_MAX} km/h.` : faixa ? `${faixa.nome}: ${faixa.comoReconhecer}${velocidade! > VELOCIDADE_SEM_VACUO ? AVISO_VACUO : ""}` : "Sem app: passeio tranquilo fica perto de 15 km/h; quem se esforça na ciclovia, perto de 20."}
                   </p>
                 </div>
               ) : (
@@ -281,11 +293,11 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
                   <label htmlFor={idc("km")} className="block text-gray-300 text-sm font-medium mb-2">Quantos km você pedalou?</label>
                   <div className="flex items-center gap-3">
                     <input id={idc("km")} type="text" inputMode="decimal" autoComplete="off" placeholder="15" value={kmTexto}
-                      onChange={(e) => setKmTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("km-ajuda")} />
+                      onChange={(e) => setKmTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("km-ajuda")} aria-invalid={kmTexto.trim() !== "" && (!kmOk || (velocidade !== null && !velOk))} />
                     <span className="text-gray-300 text-lg">km</span>
                   </div>
                   <p id={idc("km-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-                    {kmTexto.trim() !== "" && !kmOk ? `Use um valor entre ${KM_MIN} e ${KM_MAX} km.` : faixa && velocidade ? `Média de ${dec(velocidade)} km/h: ${faixa.nome.toLowerCase()}.` : ""}
+                    {kmTexto.trim() !== "" && !kmOk ? `Use um valor entre ${dec(KM_MIN)} e ${KM_MAX} km.` : velocidade !== null && !velOk ? `Esses números dão ${dec(velocidade)} km/h. Confira os km, o tempo e o tempo parado: a ferramenta aceita de ${VELOCIDADE_MIN} a ${VELOCIDADE_MAX} km/h.` : faixa && velocidade ? `Média de ${dec(velocidade)} km/h pedalando: ${faixa.nome.toLowerCase()}.${velocidade > VELOCIDADE_SEM_VACUO ? AVISO_VACUO : ""}` : ""}
                   </p>
                 </div>
               )}
@@ -307,11 +319,11 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
               <label htmlFor={idc("watts")} className="block text-gray-300 text-sm font-medium mb-2">Potência média que o visor mostrou</label>
               <div className="flex items-center gap-3">
                 <input id={idc("watts")} type="text" inputMode="numeric" autoComplete="off" placeholder="100" value={wattsTexto}
-                  onChange={(e) => setWattsTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("watts-ajuda")} />
+                  onChange={(e) => setWattsTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("watts-ajuda")} aria-invalid={wattsTexto.trim() !== "" && !wattsOk} />
                 <span className="text-gray-300 text-lg">W</span>
               </div>
               <p id={idc("watts-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px] max-w-xl">
-                {wattsTexto.trim() !== "" && !wattsOk ? `O Compêndio mediu de ${WATTS_MIN} a ${WATTS_MAX} W.` : faixaW ? `${faixaW.de} a ${faixaW.ate} W: ${faixaW.nome}, ${metF(faixaW.met)} METs.` : "Use a média da sessão, não o pico."}
+                {wattsTexto.trim() !== "" && !wattsOk ? `Use de ${WATTS_MIN} a ${WATTS_MAX} W, a escala desta calculadora (Compêndio de 2011).` : faixaW ? `${faixaW.de} a ${faixaW.ate} W: ${faixaW.nome}, ${metF(faixaW.met)} METs.` : "Use a média da sessão, não o pico."}
               </p>
             </div>
           ) : (
@@ -347,7 +359,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
             </div>
             <div className="flex items-center gap-3">
               <input id={idc("min")} type="text" inputMode="numeric" autoComplete="off" placeholder="45" value={minutosTexto}
-                onChange={(e) => setMinutosTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("min-ajuda")} />
+                onChange={(e) => setMinutosTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("min-ajuda")} aria-invalid={minutosTexto.trim() !== "" && !minutosOk} />
               <span className="text-gray-300 text-lg">minutos</span>
             </div>
             <p id={idc("min-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
@@ -359,7 +371,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
               <label htmlFor={idc("parado")} className="block text-gray-300 text-sm font-medium mb-2">Desse tempo, quanto você ficou parado? (semáforo, espera, foto)</label>
               <div className="flex items-center gap-3">
                 <input id={idc("parado")} type="text" inputMode="numeric" autoComplete="off" placeholder="0" value={paradoTexto}
-                  onChange={(e) => setParadoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("parado-ajuda")} />
+                  onChange={(e) => setParadoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("parado-ajuda")} aria-invalid={paradoTexto.trim() !== "" && !paradoOk} />
                 <span className="text-gray-300 text-lg">minutos</span>
               </div>
               <p id={idc("parado-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px] max-w-xl">
@@ -388,21 +400,21 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
             <div>
               <label htmlFor={idc("kmida")} className="block text-gray-300 text-sm font-medium mb-2">Km só de ida</label>
               <input id={idc("kmida")} type="text" inputMode="decimal" autoComplete="off" placeholder="8" value={kmIdaTexto}
-                onChange={(e) => setKmIdaTexto(e.target.value)} className={`w-full ${campo}`} />
+                onChange={(e) => setKmIdaTexto(e.target.value)} className={`w-full ${campo}`} aria-describedby={idc("trab-ajuda")} aria-invalid={kmIdaTexto.trim() !== "" && !kmIdaOk} />
             </div>
             <div>
               <label htmlFor={idc("minida")} className="block text-gray-300 text-sm font-medium mb-2">Minutos só de ida</label>
               <input id={idc("minida")} type="text" inputMode="numeric" autoComplete="off" placeholder="30" value={minIdaTexto}
-                onChange={(e) => setMinIdaTexto(e.target.value)} className={`w-full ${campo}`} />
+                onChange={(e) => setMinIdaTexto(e.target.value)} className={`w-full ${campo}`} aria-describedby={idc("trab-ajuda")} aria-invalid={minIdaTexto.trim() !== "" && !minIdaOk} />
             </div>
           </div>
-          <p className="text-gray-400 text-sm mb-6 min-h-[20px] max-w-xl">
+          <p id={idc("trab-ajuda")} className="text-gray-400 text-sm mb-6 min-h-[20px] max-w-xl">
             {kmIdaTexto.trim() !== "" && !kmIdaOk
-              ? `Use de ${KM_MIN} a ${KM_MAX} km.`
+              ? `Use de ${dec(KM_MIN)} a ${KM_MAX} km.`
               : minIdaTexto.trim() !== "" && !minIdaOk
                 ? `Use de ${MINUTOS_MIN} a ${MINUTOS_MAX} minutos.`
                 : kmIdaOk && minIdaOk && !velTrabalhoOk
-                  ? `Esses números dão ${velTrabalho !== null ? Math.round(velTrabalho * 10) / 10 : ""} km/h de média. Confira os km e os minutos: a ferramenta aceita de ${VELOCIDADE_MIN} a ${VELOCIDADE_MAX} km/h.`
+                  ? `Esses números dão ${velTrabalho !== null ? dec(velTrabalho) : ""} km/h de média. Confira os km e os minutos: a ferramenta aceita de ${VELOCIDADE_MIN} a ${VELOCIDADE_MAX} km/h.`
                   : "A volta entra sozinha. Se o caminho de volta é bem diferente, use a média dos dois."}
           </p>
           <div className="mb-7">
@@ -437,9 +449,9 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Só da bike, {vezes}× por semana</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
+                  {kgMesTexto(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
                 </p>
-                <p className="text-gray-400 text-sm mt-2">no máximo, pela conta linear</p>
+                <p className="text-gray-400 text-sm mt-2">{kgMes < 0.05 ? "pela conta linear" : "no máximo, pela conta linear"}</p>
               </div>
             </div>
 
@@ -450,7 +462,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
             {tabela !== null && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-tabela">
                 A tabela que multiplica pelo tempo de relógio daria {kc(tabela)} kcal para os mesmos {formataTempo(resultado.minutosTotais)} — como
-                se você não tivesse parado. Parado no semáforo, o corpo gasta {metF(MET_PARADO)} MET, quase o de ficar em pé.
+                se você não tivesse parado. Parado no semáforo, o corpo gasta {metF(MET_PARADO)} MET, o mesmo de ficar em pé quieto.
               </p>
             )}
 
@@ -463,7 +475,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
                   {comparacao.map((l) => (
                     <tr key={l.id} className="border-b border-white/10 text-gray-300">
                       <td className="py-2.5 pr-4">
-                        {l.href ? <Link href={l.href} className={ln}>{l.nome}</Link> : l.nome}
+                        {l.href ? <Link href={l.href} className={`${ln} inline-flex items-center min-h-[44px]`}>{l.nome}</Link> : l.nome}
                       </td>
                       <td className="py-2.5 pr-4 tabular-nums text-gray-400">{metF(l.met)} METs</td>
                       <td className="py-2.5 tabular-nums font-medium text-white">≈ {kc(l.kcal)} kcal</td>
@@ -486,7 +498,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
                 <div className="mt-4 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. Para {dec(peso)} kg a {metF(met!)} METs
-                    ({modo === "rua" ? (terr.codigo ? `${terr.nome.toLowerCase()}, código ${terr.codigo}` : `${faixa!.nome.toLowerCase()}, ${faixa!.de} a ${faixa!.ate} km/h, código ${faixa!.codigo}`) : porWatts ? `${faixaW!.de} a ${faixaW!.ate} W, código ${faixaW!.codigo}` : `esforço ${esforco(esforcoId).nome.toLowerCase()}, cerca de ${esforco(esforcoId).watts} W`} no Compêndio), isso dá cerca de{" "}
+                    ({modo === "rua" ? (terr.codigo ? `${terr.nome.toLowerCase()}, código ${terr.codigo}` : `${faixa!.nome.toLowerCase()}, ${textoFaixa(faixa!)}, código ${faixa!.codigo}`) : porWatts ? `${faixaW!.de} a ${faixaW!.ate} W, código ${faixaW!.codigo}` : `esforço ${esforco(esforcoId).nome.toLowerCase()}, cerca de ${esforco(esforcoId).watts} W`} no Compêndio), isso dá cerca de{" "}
                     {dec(resultado.kcalPedalando / Math.max(resultado.minutosPedalando, 0.001))} kcal por minuto pedalando.
                   </p>
                   {resultado.minutosParado > 0 && <p>O tempo parado vale {metF(MET_PARADO)} MET, que é ficar em pé.</p>}
@@ -500,7 +512,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
                 local="tool_result" ferramenta="bicicleta" resultado={linhasShare} gancho="Descobri quanto o meu pedal gastou:" aparencia="solido" />
               {placement !== "calculadora-calorias-bicicleta" && (
                 <Link href="/ferramentas/calculadora-calorias-bicicleta" onClick={() => trackEvent("bike_tool_click", { placement })}
-                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors" style={{ textDecorationColor: "#BA9E50" }}>
+                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors inline-flex items-center min-h-[44px]" style={{ textDecorationColor: "#BA9E50" }}>
                   Ver a calculadora completa →
                 </Link>
               )}
@@ -524,9 +536,9 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Só do trajeto, por mês</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {kg(trab.kgPorMes)}<span className="text-lg font-normal text-gray-300"> kg</span>
+                  {kgMesTexto(trab.kgPorMes)}<span className="text-lg font-normal text-gray-300"> kg</span>
                 </p>
-                <p className="text-gray-400 text-sm mt-2">no máximo, pela conta linear · {Math.round(trab.kmPorMes).toLocaleString("pt-BR")} km pedalados no mês</p>
+                <p className="text-gray-400 text-sm mt-2">{trab.kgPorMes < 0.05 ? "pela conta linear" : "no máximo, pela conta linear"}, já sem o que você gastaria parado · {Math.round(trab.kmPorMes).toLocaleString("pt-BR")} km pedalados no mês</p>
               </div>
             </div>
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">
@@ -540,7 +552,7 @@ export default function CalculadoraBicicleta({ placement }: { placement: string 
                 local="tool_result" ferramenta="bicicleta" resultado={linhasShare} gancho="Descobri quanto ir de bike para o trabalho rende:" aparencia="solido" />
               {placement !== "calculadora-calorias-bicicleta" && (
                 <Link href="/ferramentas/calculadora-calorias-bicicleta" onClick={() => trackEvent("bike_tool_click", { placement })}
-                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors" style={{ textDecorationColor: "#BA9E50" }}>
+                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors inline-flex items-center min-h-[44px]" style={{ textDecorationColor: "#BA9E50" }}>
                   Ver a calculadora completa →
                 </Link>
               )}

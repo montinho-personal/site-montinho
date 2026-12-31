@@ -5,12 +5,13 @@ Pedido do Montinho em 26/11/2026: 2 ferramentas por dia, na ordem desta fila
 28 dias até 25/11/2026). A regra e os sete passos estão no AGENTS.md,
 "Rotina diária de auditoria das ferramentas". Ao terminar uma ferramenta,
 preencha a data e o resultado na linha. Quando a fila acabar, recomece do
-topo (a segunda volta pega o que mudou no meio do caminho).
+topo (a segunda volta pega o que mudou no meio do caminho). A segunda volta
+começou em 31/12/2026: siga pela data mais antiga da coluna.
 
 | # | Ferramenta | Impressões | Cliques | Auditada em | Resultado |
 |---|---|---|---|---|---|
-| 1 | `/ferramentas/calculadora-calorias-bicicleta` | 32673 | 76 | 26/11/2026 | Contas certas (39 casos, nenhum acima de 1 kcal). 4 correções de texto e validação; pendente de decisão: base do kg/mês e escada de watts 2011 x 2024 |
-| 2 | `/ferramentas/calculadora-creatina` | 19150 | 55 | 26/11/2026 | Contas certas (mais de 40 casos, nenhum acima de 0,1 g). 6 correções de texto e dosador; pendente de decisão: saturação sem teto em pesos altos e fontes Gann/Candow/Cribb não verificadas |
+| 1 | `/ferramentas/calculadora-calorias-bicicleta` | 32673 | 76 | 31/12/2026 (2ª volta; 1ª em 26/11) | 2 erros de conta que a 1ª volta não pegou: no modo distância, a parada era descontada duas vezes (15 km em 60 min com 15 parado dava 345 kcal; são 465), e 2,4 km em 12 min caía na faixa de baixo (51 kcal; são 85). 13 correções de texto e tela. Pendente de decisão: watts de 2024 e faixa sem vácuo acima de 32 km/h |
+| 2 | `/ferramentas/calculadora-creatina` | 19150 | 55 | 31/12/2026 (2ª volta; 1ª em 26/11) | Contas certas (mais de 30 casos). 3 erros de fonte: link de Cribb abria estudo de câncer, Gann não é com homens treinados, e "menor dose estudada" era falso. Aviso novo na saturação acima de 25 g/dia. Pendente de decisão: teto da saturação e da dose alta |
 | 3 | `/ferramentas/calculadora-calorias-pular-corda` | 18909 | 109 | 27/11/2026 | Contas certas (11 casos e tabelas, METs do Compêndio 2011 conferidos). 5 correções: tempo '1 h 60 min', descanso vazio, alerta acima de 1 h, '1.800', fonte da corrida no FAQ |
 | 4 | `/ferramentas/calculadora-calorias-caminhada` | 16905 | 14 | 27/11/2026 | Contas certas nos modos tempo, km, passos e meta (24 casos). 7 correções de texto e validação; MET da esteira passou a ser o da faixa do Compêndio e abaixo de 4 km/h usa 2,3 e 2,8 (decidido e aplicado em 27/11) |
 | 5 | `/ferramentas/calculadora-calorias-escada` | 16892 | 85 | 28/11/2026 | Contas certas (13 casos e tabelas; METs 4,0/8,8/3,5 do Compêndio 2011). 9 correções de texto e validação (mês líquido, descida líquida, '22% a mais por andar', alerta acima de 1 h, '1.000' andares, plural, 'até 0 g', falta de campos); METs passaram para o Compêndio 2024 (aprovado e aplicado em 28/11) |
@@ -1129,6 +1130,42 @@ Espera decisão: referência feminina 22 (sem estudo que a dê; a página agora 
 Corrigido: nomes "sem whey" em receitas com whey; chips Lactose e Vegano só aparecem se houver receita (hoje não há); `trocaPermitida` (pão sob glúten, granola sob castanhas); `titulos` ("Melhor match" só no maior match, senão "Com vídeo da receita"; "Mais rápido" só se for mais rápido; "Mais proteína" e "Menos calorias" decididos e rotulados pelo número do cartão); chip "o original" em paçoca e doce de leite; equipamento todo desmarcado filtra; temperatura de um doce não derruba o outro; `interpretar` ("vontade de mousse de chocolate" é mousse, "bolo com chocolate" é bolo, "biscoito salgado" é salgado); "é na chocolate"; "o chocolate que você procura" para quem não pediu chocolate; "falta 1"; "tanto faz" limpa aroma e temperatura; vazio sem "achei isso" nem CTA e citando equipamento; chocolate com gramatura nos dois cookies; iogurte nomeado como proteico, com aviso sobre o grego comum; nota de fonte cita o USDA; FAQ (terceiro cartão, 60 a 90 s).
 
 Espera decisão: receita com vídeo antes do maior match (regra travada por teste); whey desmarcado por padrão (sem "posso comprar", as 15 famílias ficam vazias); criar receitas sem lactose e veganas; fator da tapioca (fécula seca para tapioca pronta, cerca de 35 kcal a mais nos churros); cottage e cream cheese sem marca declarada; "bolo de cenoura" cai em bolo de chocolate; link compartilhado não reabre o resultado e diz "Calculei aqui"; fechamento escrito à mão em vez de `FECHAMENTO_COMPARACAO`; chips de mesmo id entre famílias.
+
+### 31/12/2026 — Bicicleta e Creatina (começo da segunda volta)
+
+Especialistas: fisiologista e nutricionista (sem ver o código), QA e revisor de código, em cópia local. METs lidos em pacompendium.com; estudos no PubMed e no PMC.
+
+**Bicicleta** (`lib/bicicleta.ts`, teste `scripts/bicicleta-test.ts`).
+
+| Caso (70 kg) | Esperado | Tela |
+|---|---|---|
+| 20 km/h, 45 min | 441 | 440 |
+| 15 km, 60 min, 15 parado | 465 (20 km/h) | 345, "15 km/h" (agora 465) |
+| 8 km, 60 min, 30 parado | 298 (16 km/h) | 175 (agora 300) |
+| 2,4 km em 12 min | 85 (12 km/h) | 51 (agora 85) |
+| 22,4 km/h, 60 min | 588 (12 a 13,9 mph) | 735 (agora 590) |
+| 60 kg, trabalho, 8 km, 30 min, 5 dias | 430/dia, 2.150/semana | 2.140 (agora 2.150) |
+| 40 km em 90 min, 90 kg | 1.701 | 1.700 |
+
+O desconto duplo passou na 1ª volta porque nenhum caso cruzou distância com parada. Corrigido também: 14 mph é 22,5 km/h (a faixa trocava em 22); velocidade fora de 3 a 60 no modo distância sumia sem aviso; "42.195" km; "0,0 kg/mês"; nota da tabela com o mesmo número; "maior valor da bicicleta" (o Compêndio tem 16,0 e 16,8); FAQ "caminhar e pedalar ficam parecidos" (130 contra 295 kcal); o que a edição de 2024 mudou nos watts; aviso de vácuo acima de 32 km/h; parada do corpo ao sentir dor no peito ou tontura; evento de uso espera 4 s (até hoje a faixa gravada podia ser a do primeiro dígito, e `per_week`, o padrão); `aria-invalid` nos 8 campos. Aviso de privacidade do WhatsApp agora aparece também quando ele é o link secundário (todas as ferramentas). Artigo `bicicleta-emagrece`: 175 e 325 kcal em vez de 180 e 320, "na ergométrica" nas 18 horas, e a fonte dos watts é a edição de 2011.
+
+Espera decisão: escada de watts de 2024 na bicicleta e no spinning juntas (95 W: 6,8 → 6,0; 113 W: 8,8 → 6,8; 75 W: 4,8 → 5,8; aula 8,5 → 9,0); pergunta "sozinho ou no pelotão" acima de 32 km/h (16,8 METs, 01060: 70 kg em 1 h, 1.235 em vez de 880); caminhada da FAQ em 3,8 METs (140 kcal).
+
+**Creatina** (`lib/creatina.ts`, teste `scripts/creatina-test.ts`).
+
+| Caso | Esperado | Tela |
+|---|---|---|
+| 80 kg, 20% | 3 g; saturação 24 (4 × 6); massa magra 5; alta 8 | igual |
+| 117 kg | 3,51 → 4 g | igual |
+| 150 kg, 15% | 5 g; saturação 45; 9,5; 15 | igual, sem aviso (agora avisa) |
+| 30 kg (mínimo) / 250 kg (máximo) | 3 g / 5 g | igual |
+| Pote 150 g, 100 kg, com saturação | dá os 5 dias | "acaba antes do fim" (agora certo) |
+| Pote 300 g, R$ 90, 80 kg, com saturação | R$ 7,20 por dia na saturação; R$ 0,90 depois | R$ 0,90 (agora os dois) |
+| Dosador 12 g, dose de 3 g | não serve (meia medida = 6 g) | "equivalem a 0,5 medidas" (agora manda usar balança) |
+
+Fontes corrigidas: Cribb é o PMID 17986903; Gann são 14 homens **sem** treino regular, em resumo de congresso, e os autores dizem que dose menor provavelmente bastaria; "menor dose estudada" caiu (Hultman manteve com 2 g; Rawson 2011 usou 2,3 g); a revisão de 2021 aceita 0,1 g/kg, e a página dizia que não era consenso; Candow são adultos de 50 a 71 anos; entrou o ensaio de 2025 sobre queda de cabelo (Lak). Corrigido também: "1 meses", "1 dias", "0% mais barato"; 99,9 kg; massa magra abaixo da faixa; peso saiu do texto compartilhado.
+
+Espera decisão: teto de 25 g/dia na saturação (hoje 45 g em 150 kg e 75 g em 250 kg, com aviso); teto de 10 g/dia na dose alta e na massa magra.
 
 ### 30/12/2026 — Zonas de Frequência Cardíaca e Calorias de Bebidas
 

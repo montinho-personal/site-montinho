@@ -20,6 +20,8 @@ import {
   MANUTENCAO_MAX,
   MANUTENCAO_MIN,
   NOTA_REFERENCIA,
+  PORCAO_SATURACAO_MAX,
+  SATURACAO_USUAL_MAX,
   PESO_MAX,
   PESO_MIN,
   POTES_ATALHO,
@@ -28,6 +30,7 @@ import {
   duracaoPote,
   faixaPeso,
   gorduraValida,
+  medidaServe,
   medidaValida,
   medidas,
   parseNumero,
@@ -37,6 +40,9 @@ import {
   precoValido,
   referencia,
   saturacao,
+  textoDias,
+  textoMedidas,
+  textoMeses,
 } from "@/lib/creatina";
 
 /**
@@ -70,7 +76,6 @@ const g2 = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, 
 const g3 = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 3 });
 const reais = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const reaisG = (n: number) => `R$ ${n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })}/g`;
-const meses = (dias: number) => (dias / 30).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 const numero = (t: string) => parseNumero(t.replace(/^R\$\s*/i, "").replace(/\s/g, ""));
 
 export default function CalculadoraCreatina({ placement }: { placement: string }) {
@@ -186,9 +191,8 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
   const idc = (s: string) => `${s}-creatina-${placement}`;
   const linhasShare = ref
     ? [
-        `Peso: ${g(ref.pesoKg)} kg`,
         `Referência: ${g(ref.diaria)} g de creatina por dia`,
-        ...(duracao && !duracao.acabaNaSaturacao ? [`Meu pote de ${g(duracao.poteG)} g dura cerca de ${duracao.dias} dias`] : []),
+        ...(duracao && !duracao.acabaNaSaturacao ? [`Meu pote de ${g(duracao.poteG)} g dura cerca de ${textoDias(duracao.dias)}`] : []),
       ]
     : [];
 
@@ -260,17 +264,17 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
               <p className="text-gray-300 leading-relaxed max-w-2xl">
                 {ref.subiuParaMinimo ? (
                   <>
-                    Pelo seu peso, a conta de {g2(G_POR_KG_MANUTENCAO)} g por kg dá {g2(ref.calculada)} g — abaixo da menor dose estudada. Por
+                    Pelo seu peso, a conta de {g2(G_POR_KG_MANUTENCAO)} g por kg dá {g2(ref.calculada)} g — abaixo do mínimo da faixa do consenso. Por
                     isso a referência sobe para <strong className="text-white">{MANUTENCAO_MIN} g</strong>, que já cobre você.{" "}
-                    <strong className="text-white">5 g também servem</strong>: é a dose mais usada nos estudos, é segura e só enche os estoques
-                    um pouco mais rápido. A diferença entre as duas é de semanas, não de resultado.
+                    <strong className="text-white">5 g também servem</strong>: também está na faixa do consenso, é segura para adultos saudáveis e tende a encher os
+                    estoques um pouco antes. No fim, as duas chegam ao mesmo lugar.
                   </>
                 ) : (
                   <>
                     Pelo seu peso, a conta de {g2(G_POR_KG_MANUTENCAO)} g por kg dá {g2(ref.calculada)} g
-                    {Math.round(ref.calculada) > MANUTENCAO_MAX
-                      ? <>, acima da maior dose da faixa estudada. A referência fica no limite da faixa, <strong className="text-white">{g(ref.diaria)} g</strong>: de {MANUTENCAO_MIN} a {MANUTENCAO_MAX} g por dia.</>
-                      : <>, que arredonda para <strong className="text-white">{g(ref.diaria)} g</strong>. Fica dentro da faixa estudada, de {MANUTENCAO_MIN} a {MANUTENCAO_MAX} g por dia.</>}
+                    {ref.calculada > MANUTENCAO_MAX
+                      ? <>, acima do máximo da faixa do consenso. A referência fica no limite da faixa, <strong className="text-white">{g(ref.diaria)} g</strong>: de {MANUTENCAO_MIN} a {MANUTENCAO_MAX} g por dia.</>
+                      : <>, que arredonda para <strong className="text-white">{g(ref.diaria)} g</strong>. Fica dentro da faixa do consenso, de {MANUTENCAO_MIN} a {MANUTENCAO_MAX} g por dia.</>}
                     {ref.atletaGrande && <> Para atletas muito grandes, o consenso menciona doses de 5 a 10 g — vale conversar com quem acompanha você.</>}
                   </>
                 )}
@@ -293,14 +297,14 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <div className="flex items-center gap-2">
                       <input id={idc("gordura")} type="text" inputMode="decimal" autoComplete="off" placeholder="18" value={gorduraTexto}
-                        onChange={(e) => setGorduraTexto(e.target.value)} onKeyDown={enterGordura} enterKeyHint="done" className={`w-24 ${campoP}`} />
+                        onChange={(e) => setGorduraTexto(e.target.value)} onKeyDown={enterGordura} enterKeyHint="done" className={`w-24 ${campoP}`} aria-describedby={idc("gordura-ajuda")} aria-invalid={gorduraTexto.trim() !== "" && !gorduraOk} />
                       <span className="text-gray-300">%</span>
                     </div>
                     <span className="text-gray-500 text-sm">Não sabe?</span>
-                    <button type="button" className={chip(gordura === GORDURA_TIPICA.homem)} onClick={() => setGorduraTexto(String(GORDURA_TIPICA.homem))}>Homem · cerca de {GORDURA_TIPICA.homem}%</button>
-                    <button type="button" className={chip(gordura === GORDURA_TIPICA.mulher)} onClick={() => setGorduraTexto(String(GORDURA_TIPICA.mulher))}>Mulher · cerca de {GORDURA_TIPICA.mulher}%</button>
+                    <button type="button" aria-pressed={gordura === GORDURA_TIPICA.homem} className={chip(gordura === GORDURA_TIPICA.homem)} onClick={() => setGorduraTexto(String(GORDURA_TIPICA.homem))}>Homem · cerca de {GORDURA_TIPICA.homem}%</button>
+                    <button type="button" aria-pressed={gordura === GORDURA_TIPICA.mulher} className={chip(gordura === GORDURA_TIPICA.mulher)} onClick={() => setGorduraTexto(String(GORDURA_TIPICA.mulher))}>Mulher · cerca de {GORDURA_TIPICA.mulher}%</button>
                   </div>
-                  <p className="text-gray-500 text-xs mb-4 min-h-[16px]">
+                  <p id={idc("gordura-ajuda")} className="text-gray-500 text-xs mb-4 min-h-[16px]">
                     {gorduraTexto.trim() !== "" && !gorduraOk
                       ? `Use um valor entre ${GORDURA_MIN} e ${GORDURA_MAX}%.`
                       : "Os atalhos são estimativas médias de quem treina; o valor da sua bioimpedância ou avaliação é melhor."}
@@ -317,14 +321,14 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                           <tr className="border-b border-white/10">
                             <th scope="row" className="text-left text-gray-300 font-normal py-2.5 pr-3">
                               Pela massa magra: {g3(G_POR_KG_MASSA_MAGRA)} g × {g(prat.massaMagra)} kg de massa magra
-                              <span className="block text-gray-500 text-xs">protocolo de homens treinados (Gann et al., 2015)</span>
+                              <span className="block text-gray-500 text-xs">estudo pequeno, com 14 homens sem treino regular (Gann et al., 2015)</span>
                             </th>
                             <td className="text-white font-semibold py-2.5 tabular-nums whitespace-nowrap">{g(prat.porMassaMagra)} g/dia</td>
                           </tr>
                           <tr>
                             <th scope="row" className="text-left text-gray-300 font-normal py-2.5 pr-3">
                               Dose alta: {g2(G_POR_KG_DOSE_ALTA)} g × peso
-                              <span className="block text-gray-500 text-xs">usada em estudos de hipertrofia (Candow, 2015; Cribb, 2007)</span>
+                              <span className="block text-gray-500 text-xs">aceita pela revisão de 2021 e usada em estudos com musculação (Candow, 2015; Cribb, 2007)</span>
                             </th>
                             <td className="text-white font-semibold py-2.5 tabular-nums whitespace-nowrap">{g(prat.doseAlta)} g/dia</td>
                           </tr>
@@ -333,9 +337,14 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                       <p className="text-gray-400 text-sm leading-relaxed mt-3 max-w-2xl">
                         {prat.porMassaMagra > ref.diaria
                           ? <>Pela sua massa magra, a conta dá {g(prat.porMassaMagra)} g, acima da referência de {g(ref.diaria)} g: essa conta parte da massa magra, não do peso total.</>
-                          : <>Pela sua massa magra, a conta fica perto da referência.</>}{" "}
-                        A dose alta não mostrou render mais que 5 g no uso contínuo: o estoque do músculo tem um teto, e o que passa dele
-                        sai na urina. Qualquer valor desta tabela é seguro para adultos saudáveis.
+                          : prat.porMassaMagra < ref.diaria
+                            ? <>Pela sua massa magra, a conta dá {g(prat.porMassaMagra)} g, abaixo da faixa do consenso: nesse caso, vale a referência de {g(ref.diaria)} g.</>
+                            : <>Pela sua massa magra, a conta dá o mesmo que a referência.</>}{" "}
+                        O estoque do músculo tem um teto, e o que passa dele sai na urina: por isso não há motivo claro para passar de{" "}
+                        {MANUTENCAO_MAX} g no dia a dia.{" "}
+                        {prat.doseAlta > 10
+                          ? <>Para o seu peso, a dose alta passa dos 10 g por dia que o consenso cita para atletas grandes: não use esse número sem conversar com médico ou nutricionista.</>
+                          : <>Os valores desta tabela são para adultos saudáveis.</>}
                       </p>
                     </div>
                   )}
@@ -365,6 +374,13 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                     <p className="text-gray-300 text-sm mt-1">Todos os dias, na mesma dose da referência</p>
                   </div>
                 </div>
+              )}
+              {comSaturacao && sat.acimaDoUsual && (
+                <p className="text-gray-300 text-sm leading-relaxed mt-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} role="note" data-testid="aviso-saturacao">
+                  <strong className="text-white">Essa conta passa do que os estudos costumam usar.</strong> A revisão de 2021 descreve a saturação
+                  como 20 a {SATURACAO_USUAL_MAX} g por dia, em porções de até {PORCAO_SATURACAO_MAX} g, porque porção maior pode dar diarreia. No seu
+                  peso, o mais simples é pular a saturação e ir direto para {g(sat.manutencao)} g por dia, ou combinar a dose com médico ou nutricionista.
+                </p>
               )}
               <p className="text-gray-300 text-sm leading-relaxed mt-4 max-w-2xl">
                 <strong className="text-white">A saturação não é obrigatória.</strong> Com ela, você usa {g2(G_POR_KG_SATURACAO)} g por kg por
@@ -405,15 +421,15 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                     <div>
                       <label htmlFor={idc("pote")} className="block text-gray-300 text-sm mb-1.5">Peso do pote (g)</label>
                       <input id={idc("pote")} type="text" inputMode="decimal" autoComplete="off" value={poteTexto}
-                        onChange={(e) => setPoteTexto(e.target.value)} className={campoP} />
+                        onChange={(e) => setPoteTexto(e.target.value)} className={campoP} aria-describedby={idc("pote-ajuda")} aria-invalid={poteTexto.trim() !== "" && !poteOk} />
                     </div>
                     <div>
                       <label htmlFor={idc("preco")} className="block text-gray-300 text-sm mb-1.5">Quanto pagou? (opcional)</label>
                       <input id={idc("preco")} type="text" inputMode="decimal" autoComplete="off" placeholder="R$ 89,90" value={precoTexto}
-                        onChange={(e) => setPrecoTexto(e.target.value)} className={campoP} />
+                        onChange={(e) => setPrecoTexto(e.target.value)} className={campoP} aria-describedby={idc("pote-ajuda")} aria-invalid={precoTexto.trim() !== "" && !precoOk} />
                     </div>
                   </div>
-                  <p className="text-gray-400 text-sm mt-2 min-h-[20px]">
+                  <p id={idc("pote-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
                     {poteTexto.trim() !== "" && !poteOk ? "Confira o peso do pote, em gramas: entre 50 g e 5 kg." : precoTexto.trim() !== "" && !precoOk ? "Confira o preço, como 89,90." : ""}
                   </p>
                   {duracao && (
@@ -421,27 +437,32 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                       <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">Seu pote dura aproximadamente</p>
                       {duracao.acabaNaSaturacao ? (
                         <p className="text-white leading-relaxed">
-                          <strong>{duracao.dias} dias</strong> — ele acaba antes do fim da saturação, que usa {g(sat.diaria)} g por dia.
+                          {duracao.dias === 0 ? <><strong>menos de 1 dia</strong> — a saturação usa {g(sat.diaria)} g por dia.</> : <><strong>{textoDias(duracao.dias)}</strong> — ele acaba antes do fim da saturação, que usa {g(sat.diaria)} g por dia.</>}
                         </p>
                       ) : (
                         <>
-                          <p className="text-white font-bold text-3xl" style={h}>{duracao.dias} dias <span className="text-lg font-normal text-gray-300">≈ {meses(duracao.dias)} meses</span></p>
+                          <p className="text-white font-bold text-3xl" style={h}>{textoDias(duracao.dias)} {textoMeses(duracao.dias) && <span className="text-lg font-normal text-gray-300">{textoMeses(duracao.dias)}</span>}</p>
                           <p className="text-gray-300 text-sm mt-2">
                             {duracao.consumoSaturacao !== null
-                              ? <>A saturação usa cerca de {g(duracao.consumoSaturacao)} g (contando {sat.dias} dias, o mínimo da faixa de {sat.dias} a {DIAS_SATURACAO_MAX}); sobram {g(duracao.restante!)} g para a manutenção de {g(ref.diaria)} g por dia.</>
+                              ? <>A saturação usa cerca de {g(duracao.consumoSaturacao)} g (contando {sat.dias} dias, o mínimo da faixa de {sat.dias} a {DIAS_SATURACAO_MAX}); {duracao.restante! < ref.diaria ? "não sobra para a manutenção" : <>{duracao.restante! < 2 ? "sobra" : "sobram"} {g(duracao.restante!)} g para a manutenção de {g(ref.diaria)} g por dia</>}.</>
                               : <>Na dose de {g(ref.diaria)} g por dia.</>}
                           </p>
                         </>
                       )}
                       {c && (
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-white/10" data-testid="resultado-custo">
-                          {[["Por grama", reaisG(c.porGrama)], ["Por dia", reais(c.porDia)], ["Por 30 dias", reais(c.por30Dias)], ["Por ano", reais(c.porAno)]].map(([r, v]) => (
-                            <div key={r}>
-                              <p className="text-gray-400 text-xs">{r}</p>
-                              <p className="text-white font-semibold">{v}</p>
-                            </div>
-                          ))}
-                        </div>
+                        <>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-white/10" data-testid="resultado-custo">
+                            {(comSaturacao
+                              ? [["Por grama", reaisG(c.porGrama)], ["Por dia, na saturação", reais(c.porGrama * sat.diaria)], ["Por dia, depois", reais(c.porDia)], ["Por 30 dias, depois", reais(c.por30Dias)]]
+                              : [["Por grama", reaisG(c.porGrama)], ["Por dia", reais(c.porDia)], ["Por 30 dias", reais(c.por30Dias)], ["Por ano", reais(c.porAno)]]
+                            ).map(([r, v]) => (
+                              <div key={r}>
+                                <p className="text-gray-400 text-xs">{r}</p>
+                                <p className="text-white font-semibold">{v}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </>
                       )}
                     </div>
                   )}
@@ -460,16 +481,18 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                   <label htmlFor={idc("medida")} className="block text-gray-300 text-sm mb-1.5">Quantos gramas o rótulo informa por medida?</label>
                   <div className="flex items-center gap-3 max-w-xs">
                     <input id={idc("medida")} type="text" inputMode="decimal" autoComplete="off" value={medidaTexto}
-                      onChange={(e) => setMedidaTexto(e.target.value)} className={campoP} />
+                      onChange={(e) => setMedidaTexto(e.target.value)} className={campoP} aria-invalid={medidaTexto.trim() !== "" && !medOk} />
                     <span className="text-gray-300">g</span>
                   </div>
-                  {medOk ? (
+                  {medOk && !medidaServe(ref.diaria, med) ? (
                     <p className="text-gray-300 mt-3">
-                      {g(ref.diaria)} g equivalem a cerca de{" "}
-                      <strong className="text-white">
-                        {medidas(ref.diaria, med) === 0 ? "menos de meia medida" : `${g(medidas(ref.diaria, med))} ${medidas(ref.diaria, med) === 1 ? "medida" : "medidas"}`}
-                      </strong>
-                      {medidas(ref.diaria, med) > 0 && <> ({g(medidas(ref.diaria, med) * med)} g, a medida é arredondada para meia)</>}.
+                      <strong className="text-white">Essa medida é grande demais para {g(ref.diaria)} g.</strong>{" "}
+                      {medidas(ref.diaria, med) > 0 && <>Meia medida já daria {g(med / 2)} g. </>}Use uma balança de cozinha.
+                    </p>
+                  ) : medOk ? (
+                    <p className="text-gray-300 mt-3">
+                      {g(ref.diaria)} g dão cerca de{" "}
+                      <strong className="text-white">{textoMedidas(medidas(ref.diaria, med))}</strong> ({g(medidas(ref.diaria, med) * med)} g).
                     </p>
                   ) : medidaTexto.trim() !== "" && <p className="text-gray-400 text-sm mt-2">Use o valor do rótulo, entre 0,5 e 20 g.</p>}
                   <p className="text-gray-400 text-sm mt-2 max-w-xl">
@@ -499,6 +522,9 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                       </fieldset>
                     ))}
                   </div>
+                  {!cmp && aP.trim() !== "" && bP.trim() !== "" && (
+                    <p className="text-gray-400 text-sm mt-3" role="status">Confira os dois potes: gramas entre 50 e 5.000 (só o número) e preço, como 89,90.</p>
+                  )}
                   {cmp && (
                     <div className="mt-4 text-gray-300" data-testid="resultado-comparador">
                       <p>Pote A: <strong className="text-white">{reaisG(cmp.porGramaA)}</strong> · Pote B: <strong className="text-white">{reaisG(cmp.porGramaB)}</strong></p>
@@ -525,12 +551,12 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                 <div className="mt-3 space-y-3 text-gray-300 text-sm leading-relaxed max-w-2xl">
                   <p>
                     Manutenção: <span className="text-white">{g2(G_POR_KG_MANUTENCAO)} g × peso</span>, arredondado ao grama e mantido na faixa
-                    estudada de {MANUTENCAO_MIN} a {MANUTENCAO_MAX} g por dia. É a referência do posicionamento da International Society of Sports
-                    Nutrition (2017).
+                    de {MANUTENCAO_MIN} a {MANUTENCAO_MAX} g por dia do posicionamento da International Society of Sports Nutrition (2017). O fator por kg
+                    vem de estudos (Rawson, 2011); o consenso fala na faixa.
                   </p>
                   <p>
                     Saturação: <span className="text-white">{g2(G_POR_KG_SATURACAO)} g × peso</span> por dia, em quatro porções, por 5 a 7 dias —
-                    a conta que dá os famosos 20 g para uma pessoa de uns 70 kg.
+                    a conta que dá {g(saturacao(70).diaria)} g para 70 kg, perto dos famosos 20 g.
                   </p>
                   <p>O pote e o custo são divisão simples: gramas do pote pela dose diária, e preço pelas gramas.</p>
                 </div>
@@ -542,7 +568,7 @@ export default function CalculadoraCreatina({ placement }: { placement: string }
                 local="tool_result" ferramenta="creatina" resultado={linhasShare} gancho="Meu cálculo de creatina:" aparencia="solido" />
               {placement !== "calculadora-creatina" && (
                 <Link href="/ferramentas/calculadora-creatina" onClick={() => trackEvent("creatine_internal_link_click", { placement, calculator_section: "tool" })}
-                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors" style={{ textDecorationColor: "#BA9E50" }}>
+                  className="text-gray-300 hover:text-white text-sm underline underline-offset-4 decoration-1 transition-colors inline-flex items-center min-h-[44px]" style={{ textDecorationColor: "#BA9E50" }}>
                   Ver a calculadora completa →
                 </Link>
               )}

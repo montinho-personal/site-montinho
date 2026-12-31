@@ -6,15 +6,18 @@ import FAQ, { type ItemFAQ } from "@/components/ui/FAQ";
 import Compartilhar from "@/components/share/Compartilhar";
 import CalculadoraBicicleta from "@/components/bicicleta/CalculadoraBicicleta";
 import {
+  CODIGO_PARADO,
   FAIXAS_RUA,
   KCAL_POR_KG_GORDURA,
   FAIXAS_WATTS,
   FONTES_BICICLETA,
   FONTE_COMPENDIO_BICICLETA,
   MET_PARADO,
+  MET_SEM_VACUO,
   MET_TRABALHO,
   NOTA_SEM_PERDA_LOCALIZADA,
   TERRENOS,
+  VELOCIDADE_SEM_VACUO,
   arredondaKcal,
   calcula,
   compara,
@@ -24,6 +27,7 @@ import {
   metDoEsforco,
   tabelaRua,
   tabelaTrabalho,
+  textoFaixa,
   trabalho,
 } from "@/lib/bicicleta";
 import { RITMOS_CAMINHADA } from "@/lib/polichinelo";
@@ -114,19 +118,19 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Bicicleta ergométrica ou de rua: qual gasta mais?",
-    answer: `Depende do esforço, não do tipo. Uma hora para ${PESO} kg: ${CMP.map((l) => `${l.nome.split(" (")[0].toLowerCase()} ≈ ${kc(l.kcal)} kcal`).join("; ")}. A ergométrica em esforço forte passa a rua em passeio, e vice-versa.`,
+    answer: `Depende do esforço, não do tipo. Uma hora para ${PESO} kg: ${CMP.map((l) => `${l.nome.split(" (")[0].toLowerCase()} ≈ ${kc(l.kcal)} kcal`).join("; ")}. A ergométrica em esforço forte gasta mais que um passeio na rua, e um pedal forte na rua gasta mais que a ergométrica leve.`,
   },
   {
     question: "Ir de bike para o trabalho emagrece?",
-    answer: `Ajuda mais do que parece, porque é todo dia. Um trajeto de 8 km, 30 minutos por trecho, 5 dias por semana, para ${PESO} kg: cerca de ${kc(TRAB_8.kcalPorSemana)} kcal por semana e até ${kg(TRAB_8.kgPorMes)} kg de gordura por mês, só do trajeto. O resto vem da alimentação.`,
+    answer: `Ajuda mais do que parece, porque é todo dia. Um trajeto de 8 km, 30 minutos por trecho, 5 dias por semana, para ${PESO} kg: cerca de ${kc(TRAB_8.kcalPorSemana)} kcal por semana e até ${kg(TRAB_8.kgPorMes)} kg de gordura por mês, só do trajeto (os quilos já descontam o que você gastaria parado). O resto vem da alimentação.`,
   },
   {
     question: "Por que a calculadora dá menos que o aplicativo?",
-    answer: `Porque ela desconta as paradas. Uma hora na cidade com 10 minutos de semáforo, para ${PESO} kg em ritmo moderado, gasta cerca de ${kc(R60_CIDADE.kcal)} kcal; a tabela pelo tempo de relógio diria ${kc(TABELA_60)}. Parado no semáforo, o corpo gasta ${metF(MET_PARADO)} MET, quase o de ficar em pé.`,
+    answer: `Se o aplicativo conta o tempo todo, porque ela desconta as paradas. Uma hora na cidade com 10 minutos de semáforo, para ${PESO} kg em ritmo moderado, gasta cerca de ${kc(R60_CIDADE.kcal)} kcal; a tabela pelo tempo de relógio diria ${kc(TABELA_60)}. Parado no semáforo, o corpo gasta ${metF(MET_PARADO)} MET, o mesmo de ficar em pé quieto.`,
   },
   {
     question: "Quantos watts é um pedal leve, moderado ou forte na ergométrica?",
-    answer: `Pelo Compêndio: ${FAIXAS_WATTS.map((f) => `${f.de} a ${f.ate} W, ${f.nome}, ${metF(f.met)} METs`).join("; ")}. Se o visor mostra a potência média, use os watts; se não, escolha o esforço e a calculadora usa a faixa correspondente.`,
+    answer: `Pelo Compêndio de 2011, a escala desta calculadora: ${FAIXAS_WATTS.map((f) => `${f.de} a ${f.ate} W, ${f.nome}, ${metF(f.met)} METs`).join("; ")}. Se o visor mostra a potência média, use os watts; se não, escolha o esforço e a calculadora usa a faixa correspondente.`,
   },
   {
     question: "Pedalar emagrece quantos quilos por mês?",
@@ -158,11 +162,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "O que acontece se fizer 30 minutos de bike todo dia?",
-    answer: `Em ritmo moderado, para ${PESO} kg, são cerca de ${kc(R30.kcal)} kcal por dia, ou até ${kg(R30_KG_MES_DIARIO)} kg de gordura por mês pela conta linear, se a alimentação não compensar. Além do gasto, o hábito diário melhora o condicionamento, e por ser baixo impacto dá para manter todo dia com menos risco de lesão do que a corrida.`,
+    answer: `Em ritmo moderado, para ${PESO} kg, são cerca de ${kc(R30.kcal)} kcal por dia, ou até ${kg(R30_KG_MES_DIARIO)} kg de gordura por mês pela conta linear, se a alimentação não compensar. Além do gasto, o hábito diário melhora o condicionamento, e por ser baixo impacto muita gente consegue manter todo dia.`,
   },
   {
     question: "O que emagrece mais, esteira ou bicicleta?",
-    answer: "No mesmo tempo, correr na esteira costuma gastar mais que pedalar, porque você carrega o peso do corpo. Caminhar na esteira e pedalar em ritmo moderado ficam parecidos. Mas emagrece mais o que você consegue fazer com frequência: a bike tem menos impacto no joelho, e por isso muita gente mantém por mais tempo. Compare com a calculadora de corrida.",
+    answer: `No mesmo tempo, correr na esteira costuma gastar mais que pedalar, porque você carrega o peso do corpo. Já caminhar gasta menos: em 30 minutos, para ${PESO} kg, a caminhada moderada fica perto de ${kc(CAMINHADA_30)} kcal e o pedal moderado, de ${kc(R30.kcal)}. Mas emagrece mais o que você consegue fazer com frequência: a bike tem menos impacto no joelho, e por isso muita gente mantém por mais tempo. Compare com a calculadora de corrida.`,
   },
   {
     question: "Quem tem hérnia de disco pode pedalar?",
@@ -174,7 +178,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Bicicleta faz mal para o joelho?",
-    answer: "Ao contrário: o peso do corpo fica no banco, e o movimento é contínuo, sem o impacto da passada. É a porta de entrada mais indicada para quem tem sobrepeso ou joelho sensível. O ajuste que protege é a altura do banco: joelho quase estendido no ponto mais baixo do pedal.",
+    answer: "Em geral, não: o peso do corpo fica no banco, e o movimento é contínuo, sem o impacto da passada. Costuma ser uma boa porta de entrada para quem tem sobrepeso ou joelho sensível. O ajuste que protege é a altura do banco: joelho quase estendido no ponto mais baixo do pedal.",
   },
   {
     question: "30 minutos de bicicleta ergométrica queima quantas calorias?",
@@ -206,7 +210,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Mountain bike ou bike de estrada: qual queima mais?",
-    answer: `Pelo Compêndio, uma hora de mountain bike gasta cerca de ${kc(TRILHA_60)} kcal para ${PESO} kg, contra cerca de ${kc(RUA(60))} kcal na estrada em ritmo moderado. A trilha pede mais força nas subidas e no terreno irregular; na estrada, o gasto sobe com a velocidade. Subida forte e contínua é o que mais gasta.`,
+    answer: `Pelo Compêndio, uma hora de mountain bike gasta cerca de ${kc(TRILHA_60)} kcal para ${PESO} kg, contra cerca de ${kc(RUA(60))} kcal na estrada em ritmo moderado. A trilha pede mais força nas subidas e no terreno irregular; na estrada, o gasto sobe com a velocidade. Subida forte e contínua gasta mais que as duas.`,
   },
   {
     question: "Como queimar mais calorias pedalando?",
@@ -257,7 +261,7 @@ export default function CalculadoraBicicletaPage() {
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Quantas calorias pedalar queima?</h2>
             <p className="text-gray-300 leading-relaxed mb-4">
               Um pedal de 45 minutos, sem paradas, por peso e por velocidade média. O Compêndio mede a bicicleta de rua em faixas de velocidade,
-              e é por isso que a calculadora pergunta a média do aplicativo — ou a distância e o tempo, que dão na mesma.
+              e é por isso que a calculadora pergunta a média pedalando, sem as paradas — ou a distância, o tempo e as paradas, que dão a mesma média.
             </p>
             <div className="overflow-x-auto mb-3">
               <table className="w-full text-sm border-collapse">
@@ -266,7 +270,7 @@ export default function CalculadoraBicicletaPage() {
                   <tr className="border-b border-white/20">
                     <th scope="col" className={th}>Peso</th>
                     {FAIXAS_RUA.map((f) => (
-                      <th key={f.codigo} scope="col" className={th}>{f.nome}<span className="block font-normal text-xs">{f.de}–{f.ate === 60 ? "" : f.ate} km/h</span></th>
+                      <th key={f.codigo} scope="col" className={th}>{f.nome}<span className="block font-normal text-xs">{textoFaixa(f)}</span></th>
                     ))}
                   </tr>
                 </thead>
@@ -284,7 +288,8 @@ export default function CalculadoraBicicletaPage() {
             </div>
             <p className="text-gray-400 text-sm">
               Em kcal. Na trilha, o Compêndio mede o mountain bike como um todo, em {metF(TERRENOS[1].met!)} METs; a subida forte e contínua, em{" "}
-              {metF(TERRENOS[2].met!)}, o maior valor da bicicleta.
+              {metF(TERRENOS[2].met!)}, o maior valor desta calculadora. Acima de {VELOCIDADE_SEM_VACUO} km/h sozinho, sem o vácuo de um pelotão, o Compêndio dá{" "}
+              {metF(MET_SEM_VACUO)} METs: nesse caso, o gasto real é maior que o da última coluna.
             </p>
           </div>
 
@@ -322,9 +327,9 @@ export default function CalculadoraBicicletaPage() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4" style={h}>Por que a conta dá menos que o aplicativo?</h2>
             <p className="text-gray-300 leading-relaxed">
-              Porque o aplicativo conta o relógio, e o relógio inclui o semáforo. Uma hora na cidade com 10 minutos parado, para {PESO} kg em ritmo
+              Muitos aplicativos contam o tempo de relógio, e o relógio inclui o semáforo. Uma hora na cidade com 10 minutos parado, para {PESO} kg em ritmo
               moderado, gasta <strong className="text-white">cerca de {kc(R60_CIDADE.kcal)} kcal</strong>; pelo tempo de relógio, seriam {kc(TABELA_60)}.
-              Parado sobre a bike, o corpo gasta {metF(MET_PARADO)} MET, quase o de ficar em pé. A calculadora pergunta quanto tempo você ficou parado
+              Parado sobre a bike, o corpo gasta {metF(MET_PARADO)} MET, o mesmo de ficar em pé quieto. A calculadora pergunta quanto tempo você ficou parado
               e conta esse tempo pelo que ele é.
             </p>
           </div>
@@ -361,7 +366,7 @@ export default function CalculadoraBicicletaPage() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              Os quilos são o teto da conta linear, só do trajeto. A conta usa o ritmo de deslocamento e não a velocidade de propósito: quem vai
+              Os quilos são o teto da conta linear, só do trajeto, já sem o que você gastaria parado nesse tempo. A conta usa o ritmo de deslocamento e não a velocidade de propósito: quem vai
               devagar para não chegar suado não é punido por isso. O <Link href="/blog/bicicleta-emagrece" className={ln}>artigo sobre bicicleta e
               emagrecimento</Link> explica o que a conta não mostra — o que faz o pedal virar hábito.
             </p>
@@ -392,7 +397,7 @@ export default function CalculadoraBicicletaPage() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              A diferença entre os três é pequena perto da diferença entre quem mantém e quem desiste. A ergométrica vence em constância; a rua,
+              A diferença entre os três pesa menos do que a diferença entre quem mantém e quem desiste. A ergométrica vence em constância; a rua,
               em prazer; o spinning, em intensidade. A que você repete é a que emagrece.
             </p>
           </div>
@@ -438,9 +443,9 @@ export default function CalculadoraBicicletaPage() {
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
               Os METs da rua vêm do {FONTE_COMPENDIO_BICICLETA.rotuloCurto}, que {FONTE_COMPENDIO_BICICLETA.resumo} Os limites em km/h são as milhas do
-              Compêndio convertidas e arredondadas, emendadas para não deixar buraco: quem cai entre duas faixas fica na de baixo, nunca numa
-              interpolação. A ergométrica usa a escada de watts do Compêndio de 2011, a mesma da Calculadora de Spinning; a edição de 2024 remediu
-              algumas faixas com valores um pouco menores, e o site mantém uma escada só para as duas ferramentas não discordarem nos mesmos watts.
+              Compêndio convertidas, com as faixas emendadas para não deixar buraco; nenhum valor é interpolado. Quando você informa a distância, a
+              média sai do tempo pedalando, sem as paradas. A ergométrica usa a escada de watts do Compêndio de 2011, a mesma da Calculadora de Spinning; a edição de 2024 mudou
+              a escala (de 101 a 125 W, por exemplo, caiu de 8,8 para 6,8 METs; de 70 a 80 W, subiu de 4,8 para 5,8), e o site mantém uma escada só para as duas ferramentas não discordarem nos mesmos watts.
             </p>
             <div className="overflow-x-auto mb-4">
               <table className="w-full text-sm border-collapse">
@@ -455,7 +460,7 @@ export default function CalculadoraBicicletaPage() {
                 <tbody>
                   {FAIXAS_RUA.map((f) => (
                     <tr key={f.codigo} className="border-b border-white/10">
-                      <td className="text-gray-300 py-2.5 pr-4">Rua, {f.nome.toLowerCase()}, {f.de}–{f.ate === 60 ? "" : f.ate} km/h</td>
+                      <td className="text-gray-300 py-2.5 pr-4">Rua, {f.nome.toLowerCase()}, {textoFaixa(f)}</td>
                       <td className="text-white py-2.5 pr-4 tabular-nums">{metF(f.met)}</td>
                       <td className="text-gray-400 py-2.5 tabular-nums">{f.codigo}</td>
                     </tr>
@@ -475,13 +480,13 @@ export default function CalculadoraBicicletaPage() {
                   <tr className="border-b border-white/10">
                     <td className="text-gray-300 py-2.5 pr-4">Parado no semáforo, em pé</td>
                     <td className="text-white py-2.5 pr-4 tabular-nums">{metF(MET_PARADO)}</td>
-                    <td className="text-gray-400 py-2.5 tabular-nums">—</td>
+                    <td className="text-gray-400 py-2.5 tabular-nums">{CODIGO_PARADO}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Revisado em 24 de setembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal trainer em Alphaville.
+              Revisado em 31 de dezembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal trainer em Alphaville.
               Estimativas de gasto energético, não orientação médica.
             </p>
           </div>
