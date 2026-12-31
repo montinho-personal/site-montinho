@@ -518,14 +518,16 @@ ${FONTE_FORMATO}
       "O PFT (Physical Fitness Test) é uma versão curta do Hyrox feita nos Training Clubs. O formato, os pesos, o que o seu tempo indica sobre a categoria e como se preparar.",
     category: "Treinamento",
     date: "2026-10-23",
-    updatedAt: "2026-10-23",
-    readTime: "5 min",
+    updatedAt: "2026-12-31",
+    readTime: "6 min",
     author: "Montinho",
     tags: ["hyrox pft", "pft hyrox", "o que é hyrox pft", "physical fitness test hyrox", "teste hyrox"],
     faq: [
-      { question: "O que é o PFT do Hyrox?", answer: "É o Physical Fitness Test, um teste físico padronizado do Hyrox feito nos Training Clubs. É uma versão curta da prova que serve para conhecer o formato e ter ideia de qual categoria escolher na primeira prova." },
+      { question: "O que é o PFT do Hyrox?", answer: "É o Physical Fitness Test, um teste físico padronizado do Hyrox feito nos Training Clubs. É uma versão curta da prova que serve para conhecer o formato e ter ideia de qual categoria escolher na primeira prova. Fora do Hyrox, a mesma sigla aparece no teste físico militar dos Estados Unidos e, na medicina, na prova de função pulmonar (pulmonary function test)." },
       { question: "Como é o PFT do Hyrox?", answer: "Seis exercícios seguidos, sem corrida entre eles: 1.000 m de corrida, 50 burpee broad jumps, 100 afundos parados, 1.000 m de remo, 30 flexões com as mãos saindo do chão e 100 wall balls (6 kg para homens e 4 kg para mulheres)." },
-      { question: "Quanto tempo dura o PFT?", answer: "Depende do condicionamento. A página do Hyrox no Reino Unido usa o tempo como referência de categoria: de 15 a 25 minutos aponta para o Pro e de 25 a 35, para o Open. Quem está começando costuma passar dos 35." },
+      { question: "Quanto tempo dura o PFT?", answer: "De 15 a 45 minutos, pelas faixas oficiais. As páginas do Hyrox usam o tempo como referência: de 15 a 25 minutos aponta para o Pro, de 25 a 35 para o Open, de 30 a 40 para a dupla e de 35 a 45 para o revezamento. Não há tempo limite." },
+      { question: "Qual é o ranking do Hyrox PFT?", answer: "Há um ranking global no site pft.hyrox.com, que reúne resultados de testes oficiais, com filtro por região, idade e nível. Em 31/12/2026, o topo masculino era 14min19s, com três atletas empatados." },
+      { question: "O que é o patch do PFT?", answer: "É o emblema de pano que alguns eventos de PFT entregam conforme o tempo. Guias de treino citam ouro abaixo de 22 minutos, prata até 26 e bronze acima disso, com 2 minutos a mais para quem tem 45 anos ou mais. A página oficial do teste não traz esses cortes: confirme no evento." },
       { question: "O PFT é obrigatório para fazer o Hyrox?", answer: "Não. Não existe índice nem classificação para se inscrever: qualquer pessoa pode escolher a categoria. O PFT é só uma referência." },
       { question: "Onde fazer o PFT do Hyrox no Brasil?", answer: "Nos Training Clubs credenciados que oferecem o teste. Procure no buscador oficial de Training Clubs e pergunte direto ao clube se há data de PFT." },
       { question: "Quanto custa o PFT?", answer: "Muda por clube e por evento. Pergunte ao Training Club antes se há cobrança e se a vaga precisa ser reservada." },
@@ -534,51 +536,73 @@ ${FONTE_FORMATO}
 
 <p>O PFT do Hyrox é o <strong>Physical Fitness Test</strong>: um teste físico padronizado, feito nos Training Clubs, que funciona como uma versão curta da prova. Serve para conhecer o formato e ter uma ideia de qual categoria escolher na primeira inscrição.</p>
 
-<h2>Resposta direta: como é o PFT do Hyrox</h2>
+<h2>Como é o PFT do Hyrox: exercícios e ordem</h2>
 <p>São seis exercícios seguidos, <strong>sem trechos de corrida entre eles</strong>:</p>
 <ol>
-<li><strong>1.000 m de corrida</strong> (na rua ou na esteira, conforme o clube);</li>
-<li><strong>50 burpee broad jumps;</strong></li>
-<li><strong>100 afundos parados</strong> (sem andar);</li>
+<li><strong>1.000 m de corrida</strong>, na rua ou na esteira com 2% de inclinação;</li>
+<li><strong>50 burpee broad jumps</strong>, com saltos de 90 cm;</li>
+<li><strong>100 afundos parados</strong> (sem andar), estendendo o corpo por completo na subida;</li>
 <li><strong>1.000 m de remo;</strong></li>
 <li><strong>30 flexões</strong> com as mãos saindo do chão na descida;</li>
 <li><strong>100 wall balls</strong> — 6 kg para homens e 4 kg para mulheres.</li>
 </ol>
-<p>Não tem tempo limite: o objetivo é terminar e anotar o seu tempo.</p>
+<p>O relógio corre direto, da largada até a última wall ball. Não tem tempo limite: o objetivo é terminar e anotar o seu tempo.</p>
 
-<h2>O que o tempo do PFT indica</h2>
-<p>A página oficial do Hyrox no Reino Unido usa o tempo do PFT como referência para a primeira inscrição:</p>
+<h2>Tempos do Hyrox PFT: o que é um bom tempo?</h2>
+<p>As páginas oficiais do Hyrox (Benelux, África do Sul e Reino Unido) usam o tempo do PFT como referência para a primeira inscrição. As faixas se cruzam de propósito:</p>
 <table>
 <thead><tr><th>Tempo no PFT</th><th>Categoria sugerida</th></tr></thead>
 <tbody>
 <tr><td>15 a 25 minutos</td><td>Pro</td></tr>
 <tr><td>25 a 35 minutos</td><td>Open</td></tr>
-<tr><td>Acima de 35 minutos</td><td>Open, de preferência em dupla na estreia</td></tr>
+<tr><td>30 a 40 minutos</td><td>Doubles (dupla)</td></tr>
+<tr><td>35 a 45 minutos</td><td>Relay (revezamento em quatro)</td></tr>
 </tbody>
 </table>
 <p>É uma referência, não uma regra: o Hyrox não tem índice nem classificação para se inscrever, e qualquer pessoa pode escolher a categoria. O PFT não tem trenó, SkiErg nem farmers carry; quem é fraco nessas estações pode ir bem no teste e sofrer na prova.</p>
+<p>Passou de 45 minutos na primeira vez? Anote e siga: a primeira tentativa serve de ponto de partida. Para estimar a prova inteira, use a <a href="/ferramentas/calculadora-tempo-hyrox">Calculadora de Tempo do Hyrox</a>.</p>
 
-<h2>PFT x prova de Hyrox</h2>
+<h2>Ranking e resultados do Hyrox PFT</h2>
+<p>O Hyrox mantém um <a href="https://pft.hyrox.com/ranking/global" target="_blank" rel="noopener noreferrer">ranking global do PFT</a>, com nome, tempo, região, faixa etária e nível. Em 31 de dezembro de 2026, o melhor tempo masculino era <strong>14min19s</strong>, de três atletas empatados (Tony Maher, Kyle Laird e Noel Williamson).</p>
+<p>O tempo que entra no ranking costuma ser enviado por quem organiza o <strong>teste num evento ou clube oficial</strong>. O que você faz por conta própria na academia serve para medir a sua evolução, não para a tabela. Fez um PFT oficial e não achou o seu nome? Fale com o clube que organizou.</p>
+
+<h3>E o patch de ouro, prata e bronze?</h3>
+<p>Alguns eventos de PFT entregam um emblema de pano (patch) conforme o tempo. Guias de treino independentes citam estes cortes:</p>
+<table>
+<thead><tr><th>Patch</th><th>Até 44 anos</th><th>45 anos ou mais</th></tr></thead>
+<tbody>
+<tr><td>Ouro</td><td>Abaixo de 22 min</td><td>Abaixo de 24 min</td></tr>
+<tr><td>Prata</td><td>22 a 26 min</td><td>24 a 28 min</td></tr>
+<tr><td>Bronze</td><td>Acima de 26 min</td><td>Acima de 28 min</td></tr>
+</tbody>
+</table>
+<p>As páginas oficiais que consultamos não trazem esses cortes, e há guia que não separa por idade. Confirme com o clube antes de mirar num patch.</p>
+
+<h2>O PFT é o mesmo que a prova oficial?</h2>
+<p>Não. O teste é curto e feito no clube; a prova tem 8 km de corrida, oito estações e acontece num evento. O tempo de um não vale para o outro, e fazer o PFT não garante nem exige inscrição.</p>
+
+<h3>PFT x prova de Hyrox</h3>
 <table>
 <thead><tr><th></th><th>PFT</th><th>Prova</th></tr></thead>
 <tbody>
 <tr><td>Corrida</td><td>1 km, no começo</td><td>8 km, em 8 trechos de 1 km</td></tr>
 <tr><td>Estações</td><td>5, sem carga pesada</td><td>8, com trenó e carregamento</td></tr>
-<tr><td>Duração</td><td>De 15 a mais de 35 min</td><td>Em geral, de 1 a 2 horas</td></tr>
+<tr><td>Duração</td><td>De 15 a 45 min</td><td>Em geral, de 1 a 2 horas</td></tr>
 <tr><td>Onde</td><td>No Training Club</td><td>Num evento oficial</td></tr>
 </tbody>
 </table>
 <p>As oito estações da prova e os pesos de cada categoria estão em <a href="/blog/estacoes-do-hyrox">estações do Hyrox</a>.</p>
 
-<h2>Onde fazer o PFT</h2>
-<p>O PFT é oferecido nos <strong>Training Clubs credenciados</strong> pela organização da prova, geralmente em datas marcadas. No Brasil, confira no <a href="https://hyrox.com/gym-partners" target="_blank" rel="noopener noreferrer">buscador oficial de Training Clubs</a> e pergunte direto ao clube se há data de teste. Em Alphaville e região, os lugares que oferecem aula de Hyrox estão em <a href="/blog/hyrox-alphaville-onde-treinar">onde treinar Hyrox em Alphaville</a>.</p>
+<h2>Onde fazer o Hyrox PFT no Brasil</h2>
+<p>O PFT é oferecido nos <strong>Training Clubs credenciados</strong> pela organização da prova, geralmente em datas marcadas. O Hyrox Brasil também cita o <strong>Gym Tour</strong>, em que o teste passa por academias do país como um minievento. Confira no <a href="https://hyrox.com/gym-partners" target="_blank" rel="noopener noreferrer">buscador oficial de Training Clubs</a> e pergunte direto ao clube se há data de teste. Em Alphaville e região, os lugares que oferecem aula de Hyrox estão em <a href="/blog/hyrox-alphaville-onde-treinar">onde treinar Hyrox em Alphaville</a>.</p>
 
-<h2>Como se preparar para o PFT</h2>
+<h2>Treino para o PFT: como se preparar</h2>
 <ul>
-<li><strong>Wall ball e burpee broad jump:</strong> são os dois que mais derrubam o tempo. Treine a técnica antes do volume.</li>
-<li><strong>Afundos:</strong> 100 parados cansam a perna mais do que parece. Duas sessões por semana de afundo com o próprio peso já mudam o resultado.</li>
+<li><strong>Wall ball e burpee broad jump:</strong> são movimentos técnicos e em volume alto. Treine a técnica antes do volume.</li>
+<li><strong>Afundos:</strong> 100 parados cansam a perna mais do que parece, e o remo vem logo depois. Treine os dois em sequência pelo menos uma vez antes do teste.</li>
 <li><strong>Divida as séries:</strong> nas 100 wall balls e nos 100 afundos, séries menores e pausas curtas rendem mais do que ir até travar.</li>
-<li><strong>Refaça a cada 8 a 12 semanas:</strong> o PFT é um bom jeito de medir a evolução com você mesmo.</li>
+<li><strong>Comece a corrida abaixo do seu limite:</strong> ela é só o primeiro dos seis blocos.</li>
+<li><strong>Refaça a cada 8 a 12 semanas:</strong> nas mesmas condições (esteira ou rua, mesma ordem, mesmos pesos), o PFT mede a evolução com você mesmo.</li>
 </ul>
 
 <h2>Não se compare</h2>
@@ -597,6 +621,10 @@ ${FONTE_FORMATO}
 
 <h2>Fontes</h2>
 <ul>
+<li><a href="https://hyroxbrazil.com/test-your-fitness/" target="_blank" rel="noopener noreferrer">HYROX Brasil — Test your fitness: formato do PFT e Gym Tour (oficial)</a></li>
+<li><a href="https://hyroxbenelux.com/physical-fitness-test/" target="_blank" rel="noopener noreferrer">HYROX Benelux</a> e <a href="https://hyroxsa.com/test-your-fitness/" target="_blank" rel="noopener noreferrer">HYROX África do Sul</a> — tempo por categoria (oficiais)</li>
+<li><a href="https://pft.hyrox.com/ranking/global" target="_blank" rel="noopener noreferrer">Ranking global do PFT (oficial)</a></li>
+<li>Patch: <a href="https://fitnessexperiment.co/hyrox/pft/" target="_blank" rel="noopener noreferrer">Fitness Experiment</a> e <a href="https://www.freeleticsgoals.com/en/hyrox/pft.html" target="_blank" rel="noopener noreferrer">Freeletics Goals</a> (guias independentes)</li>
 <li><a href="https://hyroxuk.com/test-your-fitness/" target="_blank" rel="noopener noreferrer">HYROX UK — Test your fitness: PFT e tempo por categoria (oficial)</a></li>
 <li><a href="https://hyrox.co.in/?p=1375" target="_blank" rel="noopener noreferrer">HYROX Índia — Test your fitness: formato e pesos do PFT (oficial)</a></li>
 <li><a href="https://register.hyrox.com/event/hyrox-pft---boston" target="_blank" rel="noopener noreferrer">HYROX — inscrição de PFT num Training Club (oficial)</a></li>
