@@ -40,6 +40,29 @@ const TABELA_LARGADAS_SS = `<table><thead><tr><th>Pelotão</th><th>Nova largada<
 <tr><td>Vermelho, número ímpar</td><td><strong>7h25</strong></td></tr>
 </tbody></table>`;
 
+/*
+ * Resultado de 31/12: nomes e ordem iguais em Agência Brasil, Metrópoles e
+ * mais de cinco veículos. Os tempos variam alguns segundos entre eles e a
+ * classificação oficial não abre daqui: por isso o texto diz "extraoficial".
+ */
+const RESULTADO_SS_2026 = `<h3>Masculino</h3>
+<table><thead><tr><th>Colocação</th><th>Atleta</th><th>País</th><th>Tempo</th></tr></thead><tbody>
+<tr><td>1º</td><td><strong>Samwel Nyamai Mailu</strong></td><td>Quênia</td><td><strong>44min20s</strong></td></tr>
+<tr><td>2º</td><td>Valentín Soca Reyes</td><td>Uruguai</td><td>45min05s</td></tr>
+<tr><td>3º</td><td>Collins Kiptoo</td><td>Quênia</td><td>45min08s</td></tr>
+<tr><td>4º</td><td>Vestus Cheboi Chemjor</td><td>Quênia</td><td>45min09s</td></tr>
+<tr><td>5º</td><td>Wilson Mutua Maina</td><td>Quênia</td><td>45min10s</td></tr>
+</tbody></table>
+<h3>Feminino</h3>
+<table><thead><tr><th>Colocação</th><th>Atleta</th><th>País</th><th>Tempo</th></tr></thead><tbody>
+<tr><td>1ª</td><td><strong>Sheila Chepkirui</strong></td><td>Quênia</td><td><strong>50min40s</strong></td></tr>
+<tr><td>2ª</td><td>Sisilia Ginoka Panga</td><td>Tanzânia</td><td>51min25s</td></tr>
+<tr><td>3ª</td><td><strong>Núbia de Oliveira</strong></td><td>Brasil</td><td>52min32s</td></tr>
+<tr><td>4ª</td><td>Anastazia Dolomongo Ng'Ombengeni</td><td>Tanzânia</td><td>53min02s</td></tr>
+<tr><td>5ª</td><td>Laura Manuela Espinosa Morales</td><td>Colômbia</td><td>53min31s</td></tr>
+</tbody></table>
+<p><em>Tempos extraoficiais, divulgados pela imprensa logo depois da prova. As colocações são as mesmas em todos os veículos; os tempos variam alguns segundos (o de Mailu aparece de 44min13s a 44min22s).</em></p>`;
+
 const PREMIACAO_SS = `<p>O 1º lugar recebe <strong>R$ 66 mil</strong>, com valores iguais para homens e mulheres. Só a categoria Elite A tem prêmio em dinheiro:</p>
 <table><thead><tr><th>Colocação</th><th>Prêmio (masculino e feminino)</th></tr></thead><tbody>
 <tr><td>1º</td><td>R$ 66.000</td></tr>
@@ -62,10 +85,12 @@ export const SAO_SILVESTRE_2026_POSTS: BlogPost[] = [
     category: "Corrida",
     tipo: "noticia",
     date: "2026-12-28",
+    updatedAt: "2026-12-31",
     readTime: "4 min",
     author: AUTOR,
     tags: ["São Silvestre", "São Silvestre 2026", "horário da São Silvestre", "onde assistir", "corrida de rua"],
     content: `<img src="/blog-images/sao-silvestre-2026-horario-onde-assistir-capa.webp" alt="Capa: São Silvestre 2026. Horário e onde assistir. Ilustração de um relógio e uma televisão" title="São Silvestre 2026: horário e onde assistir — Montinho Personal Trainer" width="1536" height="1024" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:8px;margin:0 0 1.5rem;" />
+<blockquote><p><strong>A prova já terminou.</strong> Samwel Mailu e Sheila Chepkirui, do Quênia, venceram, e Núbia de Oliveira foi a 3ª. Veja o <a href="/blog/resultado-sao-silvestre-2026">resultado da São Silvestre 2026</a>. Abaixo, os horários como foram anunciados.</p></blockquote>
 ${AVISO_HORARIO_SS}
 <p>A <strong>101ª São Silvestre</strong> é na <strong>quinta-feira, 31 de dezembro de 2026</strong>, de manhã, na Avenida Paulista, em São Paulo. A primeira largada é às <strong>5h50</strong>, a elite sai às <strong>6h</strong> (feminina) e <strong>6h10</strong> (masculina), e o pelotão geral, entre <strong>6h15 e 7h25</strong>.</p>
 
@@ -93,7 +118,7 @@ ${PREMIACAO_SS}
 <li><strong>Feminino:</strong> Carmen Silva Reges Pereira, Jéssica Ladeira Soares, Núbia de Oliveira Silva, Regiane Braga de Souza e Tatiane Raquel da Silva.</li>
 <li><strong>Masculino:</strong> Fábio Jesus Correia, Giovani dos Santos, Lucas Paulo Ferreira Barboza, Walace Evangelista Caldas e Wendell Jeronimo Souza.</li>
 </ul>
-<p>São os nomes divulgados até 28 de dezembro. Em 2025, Núbia e Fábio terminaram em 3º lugar. O resultado de 2026 sai em <a href="/blog/resultado-sao-silvestre-2026">resultado da São Silvestre 2026</a>.</p>
+<p>São os nomes divulgados até 28 de dezembro. Em 2025, Núbia e Fábio terminaram em 3º lugar. O resultado de 2026 está em <a href="/blog/resultado-sao-silvestre-2026">resultado da São Silvestre 2026</a>.</p>
 
 <h2>Se você vai correr no calor</h2>
 <ul>
@@ -414,14 +439,23 @@ ${FONTES_SS}`,
     metaDescription:
       "Quem venceu a São Silvestre 2025, o recorde masculino e feminino dos 15 km, os maiores campeões da história e os brasileiros que já ganharam a prova.",
     excerpt:
-      "Os campeões de 2025, os recordes do percurso, Paul Tergat e Rosa Mota, e o último brasileiro a vencer a São Silvestre — tudo o que se pergunta sobre os vencedores.",
+      "Os campeões de 2026 e de 2025, os recordes do percurso, Paul Tergat e Rosa Mota, e o último brasileiro a vencer a São Silvestre — tudo o que se pergunta sobre os vencedores.",
     category: "Treinamento",
     date: "2026-09-29",
+    updatedAt: "2026-12-31",
     readTime: "5 min",
     author: AUTOR,
     tags: ["São Silvestre", "vencedores São Silvestre", "recorde São Silvestre", "corrida de rua", "atletismo"],
     content: `<img src="/blog-images/vencedores-sao-silvestre-capa.webp" alt="Capa: vencedores da São Silvestre — recorde de 42min59s, Rosa Mota com seis títulos e Marílson, único brasileiro tricampeão" width="1800" height="1013" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<p>A <strong>São Silvestre</strong> é disputada desde 1925 e, desde que virou internacional, é dominada por corredores do leste da África. Aqui estão os <strong>vencedores de 2025</strong>, os <strong>recordes</strong> dos 15 km, os <strong>maiores campeões</strong> da história e os <strong>brasileiros</strong> que já venceram. A 101ª edição, em 31 de dezembro de 2026, entra nesta página com o resultado oficial.</p>
+<p>A <strong>São Silvestre</strong> é disputada desde 1925 e, desde que virou internacional, é dominada por corredores do leste da África. Aqui estão os <strong>vencedores de 2026 e de 2025</strong>, os <strong>recordes</strong> dos 15 km, os <strong>maiores campeões</strong> da história e os <strong>brasileiros</strong> que já venceram.</p>
+
+<h2>Vencedores da São Silvestre 2026</h2>
+<p>Na 101ª edição, em 31 de dezembro de 2026, com largada antecipada por causa do calor:</p>
+<table><thead><tr><th>Categoria</th><th>Campeão(ã)</th><th>Tempo</th><th>Melhor brasileiro(a)</th></tr></thead><tbody>
+<tr><td>Masculino</td><td><strong>Samwel Mailu</strong> (Quênia)</td><td>44min20s</td><td>Wendell Jerônimo Souza, 6º</td></tr>
+<tr><td>Feminino</td><td><strong>Sheila Chepkirui</strong> (Quênia)</td><td>50min40s</td><td>Núbia de Oliveira, 3ª</td></tr>
+</tbody></table>
+<p>Os tempos ainda são extraoficiais. Os cinco primeiros de cada prova estão em <a href="/blog/resultado-sao-silvestre-2026">resultado da São Silvestre 2026</a>.</p>
 
 <h2>Vencedores da São Silvestre 2025</h2>
 <p>Na 100ª edição, em 31 de dezembro de 2025:</p>
@@ -451,7 +485,7 @@ ${FONTES_SS}`,
 <li><strong>Franck Caldeira</strong> — campeão em 2006.</li>
 <li><strong>Lucélia Peres</strong> — campeã em 2006, a última brasileira a vencer a prova feminina.</li>
 </ul>
-<p>Desde então, quenianos, etíopes, ugandenses e tanzanianos dividem as vitórias. Em 2025, Fábio Jesus e Núbia Oliveira colocaram o Brasil no pódio, os dois em 3º lugar.</p>
+<p>Desde então, quenianos, etíopes, ugandenses e tanzanianos dividem as vitórias. Em 2025, Fábio Jesus e Núbia Oliveira colocaram o Brasil no pódio, os dois em 3º lugar; em 2026, Núbia repetiu a posição pelo terceiro ano seguido.</p>
 
 <h2>E o seu tempo?</h2>
 <p>O recorde é de 42min59s; a maior parte dos participantes leva bem mais de uma hora — e isso não diz nada sobre quem é melhor. Cada um corre contra o próprio relógio. Para saber o seu tempo provável, use o <a href="/ferramentas/previsor-sao-silvestre">Previsor da São Silvestre</a>; para se preparar, o <a href="/blog/treino-sao-silvestre-13-semanas">plano de treino de 13 semanas</a>; e, para conhecer o trajeto, o <a href="/blog/percurso-sao-silvestre">percurso trecho a trecho</a>.</p>
@@ -462,9 +496,11 @@ ${FONTES_SS}`,
 <h2>Fontes</h2>
 <ul>
 <li><a href="https://www.saosilvestre.com.br/" target="_blank" rel="noopener noreferrer">São Silvestre — site oficial</a></li>
+<li>Resultado de 2026: <a href="https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/queniano-samwel-nyamai-mailu-vence-sao-silvestre" target="_blank" rel="noopener noreferrer">Agência Brasil</a> e Metrópoles.</li>
 <li>Veículos consultados: Gazeta Esportiva, Band, Jornal Cruzeiro, CBAt, Olympics.com, Metrópoles, Lance!, CNN Brasil.</li>
 </ul>`,
     faq: [
+      { question: "Quem venceu a São Silvestre 2026?", answer: "Os quenianos Samwel Mailu, no masculino (44min20s), e Sheila Chepkirui, no feminino (50min40s), em tempos ainda extraoficiais. Núbia de Oliveira foi a 3ª e Wendell Jerônimo Souza, o 6º." },
       { question: "Quem venceu a São Silvestre 2025?", answer: "Muse Gizachew, da Etiópia, no masculino (44min28s), e Sisilia Panga, da Tanzânia, no feminino (51min08s). Fábio Jesus e Núbia Oliveira foram 3º e 3ª." },
       { question: "Qual o recorde da São Silvestre?", answer: "No masculino, 42min59s, do queniano Kibiwott Kandie, em 2019. No feminino, 48min35s, da queniana Jemima Sumgong, em 2016." },
       { question: "Quem é o maior vencedor da São Silvestre?", answer: "Rosa Mota, de Portugal, com seis vitórias seguidas (1981 a 1986). No masculino, o queniano Paul Tergat, com cinco." },
@@ -701,13 +737,13 @@ ${FONTES_SS}`,
   },
   {
     slug: "resultado-sao-silvestre-2026",
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-31",
     title: "Resultado da São Silvestre 2026: vencedores e tempos",
     metaTitle: "Resultado São Silvestre 2026: Vencedores e Tempos",
     metaDescription:
       "Resultado da São Silvestre 2026 (31/12): quem venceu no masculino e no feminino, tempos, melhores brasileiros e onde consultar o seu resultado.",
     excerpt:
-      "Vencedores e tempos da 101ª São Silvestre, os melhores brasileiros e onde consultar o seu resultado. Atualizado no dia da prova.",
+      "Os quenianos Samwel Mailu e Sheila Chepkirui venceram a 101ª São Silvestre. Veja os cinco primeiros, os tempos, os brasileiros e onde consultar o seu resultado.",
     category: "Corrida",
     tipo: "noticia",
     date: "2026-11-25",
@@ -715,35 +751,53 @@ ${FONTES_SS}`,
     author: AUTOR,
     tags: ["São Silvestre", "resultado São Silvestre", "São Silvestre 2026", "corrida de rua"],
     content: `<img src="/blog-images/resultado-sao-silvestre-2026-capa.webp" alt="Capa: resultado da São Silvestre 2026, vencedores e tempos, com um pódio e um troféu" width="1536" height="1024" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:0 0 1.5rem;" />
-<blockquote><p><strong>O resultado entra aqui no dia da prova.</strong> A 101ª São Silvestre é na quinta-feira, 31 de dezembro de 2026. Vencedores, tempos e melhores brasileiros são publicados nesta página quando houver fonte oficial ou dois veículos.</p></blockquote>
+<blockquote><p><strong>Deu Quênia nas duas provas.</strong> Samwel Mailu e Sheila Chepkirui venceram a 101ª São Silvestre nesta quinta-feira, 31 de dezembro de 2026. Núbia de Oliveira foi a 3ª e levou o Brasil ao pódio pelo terceiro ano seguido. Os tempos ainda são extraoficiais.</p></blockquote>
 
 <h2>Quem ganhou a São Silvestre 2026?</h2>
-<p><strong>Masculino:</strong> aguardando a prova (31/12).</p>
-<p><strong>Feminino:</strong> aguardando a prova (31/12).</p>
-<p><strong>Melhores brasileiros:</strong> aguardando a prova (31/12).</p>
+<p>No masculino, o queniano <strong>Samwel Nyamai Mailu</strong>, em 44min20s. No feminino, a queniana <strong>Sheila Chepkirui</strong>, em 50min40s.</p>
+${RESULTADO_SS_2026}
+
+<h2>Como foram os brasileiros na São Silvestre 2026?</h2>
+<ul>
+<li><strong>Núbia de Oliveira</strong> foi a 3ª colocada, em 52min32s, repetindo a posição de 2024 e 2025.</li>
+<li><strong>Wendell Jerônimo Souza</strong> foi o melhor brasileiro no masculino, em 6º lugar.</li>
+<li><strong>Giovani dos Santos</strong> chegou em 7º e <strong>Fábio de Jesus Correia</strong>, 3º em 2025, em 8º, segundo a Agência Brasil.</li>
+</ul>
+<p>O Brasil segue sem vencer desde 2010 no masculino, com Marílson Gomes dos Santos, e desde 2006 no feminino, com Lucélia Peres.</p>
+
+<h2>Por que a prova largou mais cedo?</h2>
+<p>Por causa do calor. As largadas foram antecipadas em cerca de duas horas, com a elite feminina às 6h e a masculina às 6h10. Mesmo assim, fazia 25 °C na capital paulista às 6h, segundo a Agência Brasil. Foram 46 mil inscritos, de acordo com a organização.</p>
 
 <h2>Quanto tempo fez o ganhador da São Silvestre?</h2>
-<p>Como referência, na 100ª edição, em 2025, o etíope <strong>Muse Gizachew</strong> venceu em <strong>44min28s</strong> e a tanzaniana <strong>Sisilia Panga</strong> em <strong>51min08s</strong>; Fábio Jesus e Núbia Oliveira foram o 3º e a 3ª. O recorde dos 15 km é de 42min59s no masculino (Kibiwott Kandie, 2019) e 48min35s no feminino (Jemima Sumgong, 2016). A lista completa de campeões, recordes e brasileiros que já venceram está em <a href="/blog/vencedores-sao-silvestre">vencedores da São Silvestre</a>.</p>
+<p>Em 2026, <strong>44min20s</strong> no masculino e <strong>50min40s</strong> no feminino, os dois mais rápidos que em 2025, quando o etíope Muse Gizachew venceu em 44min28s e a tanzaniana Sisilia Panga em 51min08s. Nenhum recorde caiu: a marca dos 15 km segue em 42min59s no masculino (Kibiwott Kandie, 2019) e 48min35s no feminino (Jemima Sumgong, 2016). A lista completa de campeões, recordes e brasileiros que já venceram está em <a href="/blog/vencedores-sao-silvestre">vencedores da São Silvestre</a>.</p>
 
 <h2>Quanto ganha o campeão da São Silvestre 2026?</h2>
 ${PREMIACAO_SS}
 
 <h2>Como consultar o seu resultado</h2>
 <p>O resultado individual, com o tempo líquido do chip (contado a partir do momento em que você cruza o tapete da largada, não do tiro), sai no site oficial da prova depois da chegada. Tenha à mão o número de peito ou o nome usado na inscrição.</p>
-<p>Com as largadas antecipadas por causa do calor, a chegada fecha às <strong>10h25</strong>, 3 horas depois da última largada (7h25). A elite feminina sai às 6h e a masculina às 6h10: veja <a href="/blog/sao-silvestre-2026-horario-onde-assistir">horário e onde assistir</a>.</p>
+<p>Não achou o seu nome? Espere algumas horas e tente de novo: a lista completa pode demorar mais que a da elite. O tempo máximo era de 3 horas depois da última largada, com a chegada fechando às 10h25.</p>
 
-<h2>Quando e onde é a São Silvestre 2026?</h2>
-<p>Na <strong>quinta-feira, 31 de dezembro de 2026</strong>, pela manhã, em São Paulo: 15 km com largada e chegada na Avenida Paulista. O trajeto trecho a trecho está em <a href="/blog/percurso-sao-silvestre">percurso da São Silvestre</a>, e a retirada do kit em <a href="/blog/retirada-kit-sao-silvestre-2026">retirada do kit</a>. Para saber o seu tempo provável, use o previsor abaixo.</p>
+<h2>Quando e onde foi a São Silvestre 2026?</h2>
+<p>Na <strong>quinta-feira, 31 de dezembro de 2026</strong>, pela manhã, em São Paulo: 15 km com largada e chegada na Avenida Paulista. O trajeto trecho a trecho está em <a href="/blog/percurso-sao-silvestre">percurso da São Silvestre</a>. Já pensando na próxima? Use o previsor abaixo para saber o seu tempo provável.</p>
 
 <h2>Não se compare</h2>
 <p>Os campeões disputam segundos; a maior parte de quem corre leva bem mais de uma hora, e isso não diz nada sobre quem é melhor. Cada um tem a própria genética, rotina e história, com altos e baixos. O que importa é um treino que você consiga seguir o ano inteiro, com aderência e progressão. Se quiser montar o seu comigo, <a href="/consultoria-online">conheça o acompanhamento</a> ou fale comigo pelo WhatsApp no fim da página.</p>
 
-${FONTES_SS}`,
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/queniano-samwel-nyamai-mailu-vence-sao-silvestre" target="_blank" rel="noopener noreferrer">Agência Brasil: prova masculina</a></li>
+<li><a href="https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/sao-silvestre-nubia-de-oliveira-repete-3deg-lugar-dos-ultimos-anos" target="_blank" rel="noopener noreferrer">Agência Brasil: prova feminina</a></li>
+<li><a href="https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/corredores-amadores-temem-calor-mas-celebram-sao-silvestre" target="_blank" rel="noopener noreferrer">Agência Brasil: calor e inscritos</a></li>
+<li><a href="https://www.metropoles.com/esportes/sao-silvestre-chepkirui-vence-prova-feminina-nubia-de-oliveira-fica-em-3o" target="_blank" rel="noopener noreferrer">Metrópoles: prova feminina e horários</a></li>
+<li>Também consultados para os tempos: Midiamax, TMC, Hora de S. Paulo e World-Track.</li>
+<li><a href="https://www.saosilvestre.com.br/" target="_blank" rel="noopener noreferrer">São Silvestre: site oficial</a> (premiação e consulta individual)</li>
+</ul>`,
     faq: [
-      { question: "Quem ganhou a São Silvestre 2026?", answer: "A prova é em 31 de dezembro de 2026. Os vencedores do masculino e do feminino entram nesta página no dia, com fonte oficial ou de dois veículos." },
-      { question: "Quanto tempo fez o ganhador da São Silvestre?", answer: "Em 2025, Muse Gizachew (Etiópia) venceu em 44min28s e Sisilia Panga (Tanzânia) em 51min08s. O recorde é de 42min59s no masculino e 48min35s no feminino." },
+      { question: "Quem ganhou a São Silvestre 2026?", answer: "Os quenianos Samwel Mailu, no masculino (44min20s), e Sheila Chepkirui, no feminino (50min40s). Os tempos ainda são extraoficiais. Núbia de Oliveira foi a 3ª e a melhor brasileira; no masculino, Wendell Jerônimo Souza foi o 6º." },
+      { question: "Quanto tempo fez o ganhador da São Silvestre?", answer: "Em 2026, Samwel Mailu venceu em 44min20s e Sheila Chepkirui em 50min40s (tempos extraoficiais). Em 2025, foram 44min28s e 51min08s. O recorde é de 42min59s no masculino e 48min35s no feminino." },
       { question: "Como ver o meu resultado da São Silvestre?", answer: "O resultado individual, com o tempo líquido do chip, sai no site oficial da prova depois da chegada. Use o número de peito ou o nome da inscrição." },
-      { question: "Qual o tempo máximo da São Silvestre 2026?", answer: "3 horas depois da última largada. Com a antecipação por causa do calor, o último pelotão sai às 7h25 e a chegada fecha às 10h25." },
+      { question: "Qual o tempo máximo da São Silvestre 2026?", answer: "3 horas depois da última largada. Com a antecipação por causa do calor, o último pelotão saiu às 7h25 e a chegada fechava às 10h25." },
     ],
   },
 ];
