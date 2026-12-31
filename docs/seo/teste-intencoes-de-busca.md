@@ -3330,3 +3330,27 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 **Título e descrição:** proposta enviada ao Montinho, sem troca.
 
 **Achado na conferência:** 19 links internos davam 404 em 12 artigos (slug renomeado ou vídeo linkado como artigo). Corrigidos; `scripts/links-internos-test.ts` trava o caso.
+
+## 31/12/2026 — revisão de `hyrox-pft` (fila vazia; escolhido pelo Search Console)
+
+**Por que este:** 28 dias: 2.630 impressões, 8 cliques, CTR 0,3%, posição 9,2. Sem pesquisa anterior. Evidência em `docs/seo/serp/hyrox-pft-2026-12-31.json` (celular, São Paulo). Uma busca principal; a visão de IA veio inteira.
+
+**Formato:** páginas oficiais do Hyrox (Brasil, Benelux, África do Sul, ranking), 1 rede social e 1 guia em inglês. Só a oficial do Brasil é em português: espaço para um guia nosso.
+
+**Search Console:** "pft hyrox" (491, posição 7,5, 0 clique), "pft" (276, 2 cliques), "hyrox pft" (272, posição 4,5), "teste pft hyrox", "pft hyrox tempos", "pft significado", "o que é pft".
+
+**Autocompletar:** ✅ brasil, results/resultados, ranking, leaderboard, patch, times, test, workout, meaning, standards, 2026; ❌ global tour (sem fonte oficial que explique; o Brasil usa "Gym Tour", que entrou); ❌ logo.
+
+**PAA:** ✅ o que é, ranking, o que é PFT (sigla); ❌ categorias do Hyrox (já em `estacoes-do-hyrox` e `hyrox-o-que-e`).
+
+**Outras pesquisas:** ✅ brasil, tempos, resultados, workout; ❌ login (área do participante no site oficial; não há o que ensinar daqui).
+
+**Visão de IA:** define, lista os 6 blocos, faixas de tempo por categoria, dicas. **Cita este artigo**, com Hyrox Brasil, Benelux, África do Sul, ranking, Instagram, Warrior Performance Lab e Centauro.
+
+**O que mudou** (`updatedAt` 31/12): faixas oficiais completas (faltavam dupla, 30 a 40, e revezamento, 35 a 45; o texto dizia "acima de 35, Open em dupla", que não é da fonte); esteira a 2% e salto de 90 cm; ranking global com o topo de hoje; patch, dito como informação de guias independentes; PFT x prova oficial; Gym Tour; significado da sigla; preparação. Saiu "são os dois que mais derrubam o tempo" e "duas sessões já mudam o resultado" (sem fonte).
+
+**Limite:** as páginas do Hyrox não abrem daqui; o conteúdo veio do que a busca mostra delas, com três regionais oficiais iguais entre si.
+
+**Viram seção (2 por dia):** nenhum aplicado. Os 4 itens da lista seguem sem fonte acessível.
+
+**Título e descrição:** proposta enviada ao Montinho, sem troca.
