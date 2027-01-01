@@ -114533,9 +114533,9 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
   {
     slug: "dormencia-e-formigamento-ao-treinar",
     title: "Dormência e Formigamento ao Treinar: Quando se Preocupar",
-    metaTitle: "Dormência ao Treinar: Causas e Quando se Preocupar",
+    metaTitle: "Formigamento ao Treinar: Causas e Quando é Preocupante",
     metaDescription:
-      "Mão formigando no supino, pé dormente na bike? Veja as causas comuns de dormência no treino, o que é banal, o que é túnel do carpo e quando ir ao médico.",
+      "Formigamento na mão, no braço, na perna ou no pé durante o treino costuma ser nervo apertado. Veja como saber se é circulação e quais sinais pedem médico.",
     excerpt:
       "Mão que formiga no supino, pé que dorme no spinning, dedos dormentes depois do treino de costas. Na maioria das vezes é compressão banal que passa em minutos — mas alguns padrões merecem investigação. Aprenda a diferenciar.",
     category: "Saúde",
