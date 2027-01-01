@@ -66,7 +66,7 @@ export const FONTE_COMPENDIO: Fonte = {
 
 export const FONTE_ACSM: Fonte = {
   rotulo:
-    "American College of Sports Medicine. ACSM's Guidelines for Exercise Testing and Prescription — equação metabólica de gasto energético",
+    "Compendium of Physical Activities — definição de MET (3,5 mL/kg/min), usada na equação de gasto energético da ACSM (American College of Sports Medicine)",
   rotuloCurto: "equação de METs da ACSM",
   url: "https://pacompendium.com/",
   resumo:

@@ -91,7 +91,7 @@ bloco("2. MET NO PLANO: O DA FAIXA DO COMPÊNDIO 2024, SEM INTERPOLAR (27/11/202
 for (const r of RITMOS) ok(`a ${r.velocidade} km/h devolve exatamente ${r.met}`, metNoPlano(r.velocidade) === r.met);
 // Faixas em km/h a partir do Compêndio em mph (17151, 17152, 17170, 17190, 17200, 17220).
 const casosFaixa: [number, number][] = [
-  [3, 2.3], [3.1, 2.3], [3.2, 2.8], [3.8, 2.8], [3.9, 3.0], [4, 3.0], [4.4, 3.0],
+  [3, 2.3], [3.1, 2.3], [3.2, 2.8], [3.8, 2.8], [3.9, 2.8], [4, 3.0], [4.4, 3.0],
   [4.5, 3.8], [4.8, 3.8], [5.5, 3.8], [5.6, 4.8], [6.3, 4.8], [6.4, 5.5], [7, 5.5],
 ];
 for (const [v, met] of casosFaixa) ok(`${v} km/h usa ${met} METs`, metNoPlano(v) === met, `deu ${metNoPlano(v)}`);
@@ -182,7 +182,7 @@ ok("1 kg de gordura em caminhada moderada leva mais de 24 h (para ninguém tenta
 // ─── 8 ──────────────────────────────────────────────────────────────────────
 bloco("8. FONTES E REGISTROS");
 
-ok("seis fontes, todas com URL", FONTES_CAMINHADA.length === 6 && FONTES_CAMINHADA.every((f) => /^https?:\/\//.test(f.url)));
+ok("sete fontes, todas com URL", FONTES_CAMINHADA.length === 7 && FONTES_CAMINHADA.every((f) => /^https?:\/\//.test(f.url)));
 ok("o Compêndio é a fonte dos METs", FONTES_CAMINHADA.some((f) => /Compendium/.test(f.rotulo) && /walking/.test(f.url)));
 ok("Tudor-Locke é a fonte da cadência", FONTES_CAMINHADA.some((f) => /Tudor-Locke/.test(f.rotulo)));
 ok("Hall (2011) corrige as 7.700 kcal", FONTES_CAMINHADA.some((f) => /Hall KD/.test(f.rotulo)));
@@ -244,7 +244,7 @@ ok("metodologia: 6 km/h cita a faixa de 6 km/h, não a do botão marcado", orige
 ok("metodologia: 3 km/h cita a faixa de menos de 3,2 km/h", origemDoMet(3).includes("menos de 3,2 km/h") && !/interpol/.test(origemDoMet(3)));
 ok("metodologia: 4,8 km/h cita 4,5 a 5,5 km/h", origemDoMet(4.8).includes("4,5 a 5,5 km/h"));
 ok("12-3-30 para 70 kg: 320 kcal (plano 140)", arredondaKcal(deTempo(30, 70, 4.8, 12, 100).kcal) === 320 && arredondaKcal(deTempo(30, 70, 4.8, 0, 100).kcal) === 140);
-ok("kcal com separador de milhar no card, no compartilhar e no líquido", (compCam.match(/arredondaKcal\([^)]*\)\)?\.toLocaleString\("pt-BR"\)/g) ?? []).length >= 4);
+ok("kcal com separador de milhar no card e no compartilhar (kcalTela) e no líquido", /kcalTela\b/.test(compCam) && fraseContexto(250, deTempo(600, 250, 5, 0, 100)).includes("9.975 kcal") && /kcalLiquida\(resultado, peso\)\)\.toLocaleString\("pt-BR"\)/.test(compCam));
 ok("modo passos mostra a cadência, não uma distância que a página diz não calcular", /Cadência usada/.test(compCam));
 
 ok("passos com ponto ou espaço de milhar: '10.000' e '10 000' viram 10000", parseInteiro("10.000") === 10000 && parseInteiro("10 000") === 10000 && parseInteiro("1.500") === 1500);
@@ -252,6 +252,25 @@ ok("campo inteiro continua aceitando o resto", parseInteiro("7500") === 7500 && 
 ok("passos e meta usam parseInteiro", /parseInteiro\(passosTexto\)/.test(compCam) && /parseInteiro\(kcalTexto\)/.test(compCam));
 
 ok("velocidade digitada inválida esconde o resultado (não mostra o do ritmo)", /if \(!pesoOk \|\| velocidadeInvalida\) return null/.test(compCam));
+
+// ─── Auditoria de 01/01/2027 ───────────────────────────────────────────────
+bloco("AUDITORIA 01/01/2027");
+{
+  const vs = Array.from({ length: 41 }, (_, i) => Number((3 + i / 10).toFixed(1)));
+  ok("cadência inteira em toda velocidade de 3,0 a 7,0", vs.every((v) => Number.isInteger(cadenciaPara(v))), vs.filter((v) => !Number.isInteger(cadenciaPara(v))).join());
+  ok("14.160 passos a 6,1 km/h dão 2 h exatas, sem aviso de volume", Math.round(dePassos(14160, 72.5, 6.1, 0, cadenciaPara(6.1)).minutos) === 120);
+  const p = fraseContexto(70, dePassos(12345, 70, 5, 0, 100), "passos");
+  ok("modo passos: devolve o número digitado e não inventa km", p.includes("12.345 passos") && !/ km e /.test(p), p);
+  const m = fraseContexto(70, deKcal(503, 70, 5, 0, 100), "kcal");
+  ok("modo meta: devolve as kcal digitadas", m.includes("503 kcal"), m);
+  ok("1 kg usa o gasto líquido: 7700 ÷ (2,8 × 3,5 × 70 ÷ 200) = 2245 min", perto(umQuilo.minutos, 7700 / ((2.8 * 3.5 * 70) / 200), 0.01), String(umQuilo.minutos));
+  ok("1 kg e kg por mês na mesma base: 75 dias de 30 min", Math.round(umQuilo.minutos / 30) === 75);
+  ok("0,9996 km é 1 km, não 1000 m", formataKm(0.9996) === "1 km", formataKm(0.9996));
+  const c = readFileSync("components/caminhada/CalculadoraCaminhada.tsx", "utf8");
+  ok("km e velocidade não leem ponto como milhar", c.includes("parseNumero(kmTexto, false)") && c.includes("parseNumero(velocidadeTexto, false)"));
+  ok("os 6 campos anunciam erro", (c.match(/aria-invalid=/g) ?? []).length === 6);
+  ok("evento de uso espera a pessoa parar de digitar", /setTimeout\(\(\) => \{\s*jaUsou/.test(c));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

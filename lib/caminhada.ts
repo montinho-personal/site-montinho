@@ -100,7 +100,15 @@ export const FONTE_TUDOR_LOCKE: Fonte = {
   rotuloCurto: "Tudor-Locke et al. (2018)",
   url: "https://pubmed.ncbi.nlm.nih.gov/29858465/",
   resumo:
-    "mostra que cerca de 100 passos por minuto correspondem a intensidade moderada (3 METs) em adultos, e cerca de 130 por minuto a intensidade vigorosa.",
+    "mostra que cerca de 100 passos por minuto correspondem ao começo da intensidade moderada (3 METs) em adultos, e mais de 130 por minuto ao da vigorosa (6 METs).",
+};
+
+export const FONTE_OMS: Fonte = {
+  rotulo:
+    "Bull FC, Al-Ansari SS, Biddle S, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine, 2020",
+  rotuloCurto: "diretriz da OMS (2020)",
+  url: "https://pubmed.ncbi.nlm.nih.gov/33239350/",
+  resumo: "recomenda de 150 a 300 minutos de atividade moderada por semana para adultos, inclusive com doença crônica.",
 };
 
 export const FONTES_CAMINHADA: Fonte[] = [
@@ -108,6 +116,7 @@ export const FONTES_CAMINHADA: Fonte[] = [
   FONTE_ACSM_CAMINHADA,
   FONTE_ACSM,
   FONTE_TUDOR_LOCKE,
+  FONTE_OMS,
   FONTE_WISHNOFSKY,
   FONTE_HALL,
 ];
@@ -269,11 +278,12 @@ export function inclinacaoValida(i: number | null): i is number {
  * Compêndio e a interpolação dava outro número dentro da mesma faixa
  * (4,8 km/h saía com 3,6 MET; o Compêndio dá 3,8).
  *
- * O Compêndio deixa dois vãos sem medida: de 2,4 a 2,5 mph (3,9 a 4 km/h) e
- * de 2,5 a 2,8 mph (4 a 4,5 km/h). Os dois ficam com o 3,0 de 2,5 mph, a
- * medida logo abaixo, para não inflar o gasto de quem anda devagar.
+ * O Compêndio deixa dois vãos sem medida: de 2,4 a 2,5 mph (3,86 a 4,02 km/h)
+ * e de 2,5 a 2,8 mph (4 a 4,5 km/h). Cada um fica com a medida logo abaixo,
+ * para não inflar o gasto de quem anda devagar: 3,9 km/h (2,4 mph) usa 2,8 e
+ * 4,4 km/h usa 3,0. Até 01/01/2027 o 3,9 usava o valor de cima.
  *
- * Abaixo de 3,2 km/h (2 mph) o valor é 2,3; de 3,2 a 3,8 km/h, 2,8. Até
+ * Abaixo de 3,2 km/h (2 mph) o valor é 2,3; de 3,2 a 3,9 km/h, 2,8. Até
  * 27/11 a calculadora segurava em 3,0 abaixo de 4 km/h e superestimava
  * quem anda mais devagar.
  */
@@ -286,8 +296,8 @@ export interface FaixaPlano {
 }
 export const FAIXAS_PLANO: FaixaPlano[] = [
   { desde: 0, met: 2.3, codigo: "17151", faixa: "menos de 3,2 km/h" },
-  { desde: 3.2, met: 2.8, codigo: "17152", faixa: "3,2 a 3,8 km/h" },
-  { desde: 3.9, met: 3.0, codigo: "17170", faixa: "cerca de 4 km/h (de 3,9 a 4,4 km/h a calculadora usa esse valor)" },
+  { desde: 3.2, met: 2.8, codigo: "17152", faixa: "3,2 a 3,9 km/h" },
+  { desde: 4, met: 3.0, codigo: "17170", faixa: "cerca de 4 km/h (de 4 a 4,4 km/h a calculadora usa esse valor)" },
   { desde: 4.5, met: 3.8, codigo: "17190", faixa: "4,5 a 5,5 km/h" },
   { desde: 5.6, met: 4.8, codigo: "17200", faixa: "5,6 a 6,3 km/h" },
   { desde: 6.4, met: 5.5, codigo: "17220", faixa: "6,4 a 7 km/h" },
@@ -387,7 +397,9 @@ export function cadenciaPara(velocidadeKmH: number): number {
   if (velocidadeKmH >= ult.velocidade) return ult.cadencia;
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i], b = pts[i + 1];
-    if (velocidadeKmH <= b.velocidade) return a.cadencia + ((velocidadeKmH - a.velocidade) / (b.velocidade - a.velocidade)) * (b.cadencia - a.cadencia);
+    /* Inteira: é a que a tela mostra, e a conta usa a mesma (antes saía "127.00000000000001"). */
+    if (velocidadeKmH <= b.velocidade)
+      return Math.round(a.cadencia + ((velocidadeKmH - a.velocidade) / (b.velocidade - a.velocidade)) * (b.cadencia - a.cadencia));
   }
   return ult.cadencia;
 }
@@ -416,9 +428,15 @@ export function kcalLiquida(r: Resultado, pesoKg: number): number {
   return r.kcal - kcalPorMinuto(1, pesoKg) * r.minutos;
 }
 
-/** Simulação teórica: quanto tempo de caminhada somaria a energia de 1 kg de gordura. */
+/**
+ * Simulação teórica: quanto tempo de caminhada somaria a energia de 1 kg de
+ * gordura. Usa o gasto LÍQUIDO, como o "kg por mês" desta página e a
+ * calculadora de passos (decisão do Montinho de 04/12/2026): o que a pessoa
+ * gastaria parada não sai da gordura por causa da caminhada.
+ */
 export function simulacaoUmQuilo(pesoKg: number, velocidade: number, inclinacao: number, cadencia: number): Resultado {
-  return deKcal(KCAL_POR_KG_GORDURA, pesoKg, velocidade, inclinacao, cadencia);
+  const liquidoPorMin = kcalPorMinuto(metCaminhada(velocidade, inclinacao) - 1, pesoKg);
+  return monta(KCAL_POR_KG_GORDURA / liquidoPorMin, pesoKg, velocidade, inclinacao, cadencia);
 }
 
 /* ───────────────────────── Formatação ───────────────────────── */
@@ -431,12 +449,18 @@ export function arredondaPassos(p: number): number {
 
 export function formataKm(km: number): string {
   if (!Number.isFinite(km) || km <= 0) return "—";
-  if (km < 1) return `${Math.round(km * 1000)} m`;
+  const metros = Math.round(km * 1000);
+  if (metros < 1000) return `${metros} m`;
   return `${(Math.round(km * 10) / 10).toLocaleString("pt-BR")} km`;
 }
 
+/** Kcal para a tela: arredondada, ou exata quando é a meta que a pessoa digitou. */
+export function kcalTexto(r: Resultado, digitada = false): string {
+  return (digitada ? r.kcal : arredondaKcal(r.kcal)).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+}
+
 export function formataVelocidade(v: number): string {
-  return `${v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km/h`;
+  return `${v.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} km/h`;
 }
 
 /**
@@ -444,13 +468,17 @@ export function formataVelocidade(v: number): string {
  * 30 minutos de caminhada..." — porque é assim que a pergunta é feita e é
  * assim que um mecanismo de resposta consegue citar.
  */
-export function fraseContexto(pesoKg: number, r: Resultado): string {
+export function fraseContexto(pesoKg: number, r: Resultado, entrada?: "passos" | "kcal"): string {
+  /* No modo passos a ferramenta não calcula distância; e o que a pessoa digitou volta como ela digitou. */
+  const fim = entrada === "passos"
+    ? `para ${r.passos.toLocaleString("pt-BR")} passos.`
+    : `cerca de ${formataKm(r.km)} e ${arredondaPassos(r.passos).toLocaleString("pt-BR")} passos.`;
   const onde = r.inclinacao > 0 ? ` com ${r.inclinacao.toLocaleString("pt-BR")}% de inclinação` : "";
   const peso = pesoKg.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
   return (
     `Para uma pessoa de ${peso} kg, uma caminhada de ${formataTempo(r.minutos)} a ` +
     `${formataVelocidade(r.velocidade)}${onde} representa um gasto estimado de aproximadamente ` +
-    `${arredondaKcal(r.kcal).toLocaleString("pt-BR")} kcal — cerca de ${formataKm(r.km)} e ${arredondaPassos(r.passos).toLocaleString("pt-BR")} passos.`
+    `${kcalTexto(r, entrada === "kcal")} kcal — ${fim}`
   );
 }
 
@@ -522,7 +550,7 @@ export function tabelaPorInclinacao(pesoKg: number, minutos: number, velocidade:
 /* ───────────────────────── Textos fixos ───────────────────────── */
 
 export const NOTA_ESTIMATIVA =
-  "É uma estimativa. Duas pessoas do mesmo peso gastam quantidades diferentes de energia na mesma caminhada — muda com condicionamento, terreno, vento, altura, e até com o quanto os braços balançam.";
+  "É uma estimativa. Duas pessoas do mesmo peso gastam quantidades diferentes de energia na mesma caminhada — muda com o terreno, o vento, a altura, a técnica e até com o quanto os braços balançam.";
 
 export const NOTA_BRUTO =
   "O número é bruto: inclui o que você gastaria parado nesse tempo. O que a caminhada acrescenta ao seu dia é um pouco menor — a metodologia mostra os dois.";
