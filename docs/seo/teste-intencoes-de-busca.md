@@ -3354,3 +3354,25 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 **Viram seção (2 por dia):** nenhum aplicado. Os 4 itens da lista seguem sem fonte acessível.
 
 **Título e descrição:** proposta enviada ao Montinho, sem troca.
+
+## 01/01/2027 — revisão de `dormencia-e-formigamento-ao-treinar` (fila vazia; escolhido pelo Search Console)
+
+**Por que este:** 28 dias: cerca de 1.800 impressões, 5 cliques, posição 7,6. Sem pesquisa anterior. `tenis-para-hyrox` e `da-para-comer-pamonha-e-emagrecer` têm mais impressões e ficam para os próximos dias; este veio antes por ser tema de saúde, com referências sem link e sem resposta no começo. Evidência em `docs/seo/serp/dormencia-e-formigamento-ao-treinar-2027-01-01.json` (celular, São Paulo). Uma busca principal, com "formigamento durante exercício físico" (a busca identificada com mais impressões no Search Console), e autocompletar de "formigamento ao treinar".
+
+**Formato:** reportagem do ge (2020), 2 sites de clínica, 1 vídeo do Globoplay, 1 do YouTube e 2 redes sociais. Primeira página fraca, com carrossel de vídeos.
+
+**Autocompletar:** ✅ ao malhar, após treino.
+
+**PAA:** ✅ quando é preocupante (H2), diferença entre formigamento e dormência (H2 e FAQ), como saber se é circulação (H2 com tabela e FAQ); ❌ sinais de que o treino foi bom (já em `como-saber-se-o-treino-esta-funcionando`).
+
+**Outras pesquisas:** ✅ corrida, caminhada, coxa dormente, meralgia parestésica, braço após exercício, braço esquerdo, mãos, parestesia; ✅ em seção curta: coceira ao caminhar e urticária colinérgica (valem artigo próprio: M30).
+
+**Visão de IA:** "costuma ser leve e passageiro", causas em lista (circulação, compressão, pele e suplementos, doenças de base), o que fazer, sinais de alerta. Cita ge, 2 clínicas, YouTube e Instagram; não cita o site nem estudo.
+
+**O que mudou** (`updatedAt` 01/01): resposta no primeiro parágrafo, com AVC e 192; tabela por parte do corpo; pernas e pés, coxa, coceira, braço esquerdo, beta-alanina; nervo x circulação em tabela; 4 FAQs novas; todas as referências com link, abertas e lidas no PubMed (resumo) ou no gov.br. Saiu o que não tinha fonte: "pump extremo comprime estruturas vizinhas" e "fortalecer punho faz tolerar melhor".
+
+**Ficou de fora por falta de fonte boa:** "aumento do fluxo sanguíneo causa formigamento", dito pelo ge e pelas clínicas sem estudo.
+
+**Viram seção (2 por dia):** nenhum aplicado. Os 4 itens da lista seguem sem fonte acessível.
+
+**Título e descrição:** proposta enviada ao Montinho, sem troca.

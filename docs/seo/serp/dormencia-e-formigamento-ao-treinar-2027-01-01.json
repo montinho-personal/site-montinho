@@ -1,0 +1,100 @@
+{
+ "busca": "formigamento durante exercício físico",
+ "data": "2027-01-01",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar_de": "formigamento ao treinar",
+ "autocompletar": [
+  "formigamento ao malhar",
+  "formigamento após treino"
+ ],
+ "perguntas": [
+  "Quando o formigamento é preocupante?",
+  "Quais são os sinais de que o treino foi bom?",
+  "Como diferenciar formigamento e dormência?",
+  "Como saber se o formigamento é circulação?"
+ ],
+ "outras_pesquisas": [
+  "Formigamento no corpo após caminhada",
+  "Formigamento durante a corrida",
+  "Dormência no braço após exercício físico",
+  "Perna coçando ao caminhar o que fazer",
+  "Coxa dormente após treino",
+  "Porque quando faço caminhada fico me coçando",
+  "Formigamento nas mãos",
+  "Formigamento no braço esquerdo",
+  "Meralgia parestésica",
+  "Urticária colinérgica",
+  "Parestesia"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "O formigamento durante o exercício físico costuma ser leve e passageiro — muitas vezes ligado ao aumento do fluxo sanguíneo e à adaptação do corpo —, mas [Início do texto destacado] pode indicar compressão nervosa, problemas circulatórios ou condições metabólicas quando se repete ou não passa [Fim do texto destacado] .",
+   "Causas mais comuns",
+   "Adaptação e circulação: Mudanças rápidas no fluxo sanguíneo, vasodilatação (especialmente em iniciantes ou após pausas) e fadiga muscular podem provocar sensações temporárias.",
+   "Compressão mecânica ou postural: Tênis ou cadarços apertados, roupas compressivas, posição da barra no agachamento ou sobrecarga na coluna (cervical/lombar) podem esmagar nervos periféricos.",
+   "Pele e suplementos: Liberação de histamina, suor, urticária colinérgica ou uso de substâncias como beta-alanina costumam misturar coceira e formigamento.",
+   "Condições de base: Síndrome do túnel do carpo, hérnia de disco, insuficiência venosa ou doença arterial periférica (como claudicação intermitente), diabetes, alterações da tireoide e carências nutricionais (como complexo B).",
+   "O que fazer na hora e na prevenção",
+   "Ajuste o equipamento e a técnica: Afrouxe cadarços, revise o caimento do calçado, evite prender a respiração no esforço e corrija a postura com orientação profissional.",
+   "Progrida aos poucos: Faça aquecimento, aumente carga ou ritmo de forma gradual e mantenha hidratação.",
+   "Observe a evolução: Se o incômodo for leve e ceder logo após soltar a musculatura ou mudar de posição, costuma ser benigno. Se quiser aprofundar os cenários gerais, veja Formigamento durante os exercícios: quais as possíveis causas? | Ge.",
+   "Sinais de alerta para procurar avaliação",
+   "Formigamento persistente após o treino, recorrente ou que vai piorando.",
+   "Dor localizada, fraqueza, perda de sensibilidade ou sensação de peso que irradia (por exemplo, para glúteos, mãos ou pés).",
+   "Inchaço, mudança de cor ou temperatura da pele (especialmente pé/mão frios e pálidos, que pedem atendimento de urgência).",
+   "Veja orientações práticas para reduzir compressão nos pés durante o treino:",
+   "Se quiser que eu ajude a filtrar o que faz mais sentido para o seu caso, conte:",
+   "Onde acontece (mãos, pés, pernas, coluna) e em quais exercícios",
+   "Há quanto tempo isso ocorre e se passa após o treino",
+   "Outros sintomas junto (dor, dormência, inchaço, mudança de cor)"
+  ],
+  "fontes": [
+   "https://ge.globo.com/eu-atleta/saude/noticia/formigamento-durante-os-exercicios-quais-as-possiveis-causas.ghtml",
+   "https://dramarialuisa.com.br/formigamento-nas-pernas-durante-o-exercicio/",
+   "https://novadiagnostico.com.br/noticias/coceira-e-formigamento-nas-pernas-durante-o-exercicio-o-que-explica-essas-sensacoes",
+   "https://www.youtube.com/watch?t=79&v=YHhVDuB2acw",
+   "https://www.instagram.com/reel/DRF9YG-j_Xc/",
+   "https://www.instagram.com/p/DT08dz6kRUu/",
+   "https://www.instagram.com/reel/DCUrRmKhJGw/",
+   "https://www.instagram.com/reel/DWHiYtdD-o8/"
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "Formigamento durante os exercícios: quais as possíveis causas?",
+   "endereco": "https://ge.globo.com/eu-atleta/saude/noticia/formigamento-durante-os-exercicios-quais-as-possiveis-causas.ghtml"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Coceira e Formigamento nas Pernas Durante o Exercício – É Problema Vascular?",
+   "endereco": "https://dramarialuisa.com.br/formigamento-nas-pernas-durante-o-exercicio/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "Sentir formigamento nas pernas enquanto treina pode acontecer por algumas razões comuns",
+   "endereco": "https://www.instagram.com/p/DT08dz6kRUu/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "Bem-Estar | Entenda algumas causas do formigamento",
+   "endereco": "https://globoplay.globo.com/v/2441355/"
+  },
+  {
+   "posicao": 5,
+   "titulo": "Coceira e formigamento nas pernas durante o exercício: o que explica essas sensações?",
+   "endereco": "https://novadiagnostico.com.br/noticias/coceira-e-formigamento-nas-pernas-durante-o-exercicio-o-que-explica-essas-sensacoes"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Exercícios para quem tem Formigamento ou Dormência",
+   "endereco": "https://www.youtube.com/watch?v=8il_aytuBC8"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Se você pensa que sentir formigamento ou uma leve dormência durante o treino de braço é normal, cuidado",
+   "endereco": "https://www.facebook.com/InstitutoOsmardeOliveira/posts/se-voc%C3%AA-pensa-que-sentir-formigamento-ou-uma-leve-dorm%C3%AAncia-durante-o-treino-de-/1507825884233664/"
+  }
+ ]
+}
