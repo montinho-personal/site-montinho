@@ -3376,3 +3376,8 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 **Viram seção (2 por dia):** nenhum aplicado. Os 4 itens da lista seguem sem fonte acessível.
 
 **Título e descrição:** proposta enviada ao Montinho, sem troca.
+
+**Título e descrição trocados em 01/01/2027, com aprovação do Montinho (sem `updatedAt`).**
+- Antes: "Dormência ao Treinar: Causas e Quando se Preocupar" / "Mão formigando no supino, pé dormente na bike? Veja as causas comuns de dormência no treino, o que é banal, o que é túnel do carpo e quando ir ao médico."
+- Agora: "Formigamento ao Treinar: Causas e Quando é Preocupante" / "Formigamento na mão, no braço, na perna ou no pé durante o treino costuma ser nervo apertado. Veja como saber se é circulação e quais sinais pedem médico."
+- Linha de base do GSC (últimos 28 dias em 01/01): 1.772 impressões, 5 cliques, CTR 0,28%, posição 7,5. Medir em 29/01/2027. O texto foi revisado no mesmo dia: o efeito dos dois não se separa.
