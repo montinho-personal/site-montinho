@@ -114540,7 +114540,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "Mão que formiga no supino, pé que dorme no spinning, dedos dormentes depois do treino de costas. Na maioria das vezes é compressão banal que passa em minutos — mas alguns padrões merecem investigação. Aprenda a diferenciar.",
     category: "Saúde",
     date: "2026-08-13",
-    updatedAt: "2026-08-24",
+    updatedAt: "2027-01-01",
     readTime: "10 min",
     author: "Montinho Personal Trainer",
     tags: ["formigamento", "dormência", "túnel do carpo", "compressão nervosa", "treino seguro"],
@@ -114569,12 +114569,16 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
         answer:
           "Quando persiste horas após o gatilho, acorda você à noite, vem com perda de força, é bilateral em mãos e pés, ou acompanha dor irradiada da coluna. Diabéticos com dormência nos pés devem investigar sempre. Nesses casos, médico ou neurologista.",
       },
+      { question: "Como saber se o formigamento é circulação?", answer: "O sinal clássico de problema na circulação da perna é dor ou aperto na panturrilha que começa ao caminhar e alivia em até 10 minutos de descanso. Formigamento que muda com a pegada, o apoio ou a posição aponta mais para nervo. Quem confirma é o médico, com um exame que compara a pressão do tornozelo com a do braço." },
       {
         question:
           "Formigamento pode vir da coluna?",
         answer:
           "Pode. Compressões cervicais irradiam formigamento pelo braço, e compressões lombares, pela perna — geralmente seguindo um trajeto definido e acompanhando dor no pescoço ou nas costas. Esse padrão merece avaliação profissional em vez de autotratamento.",
       },
+      { question: "Qual a diferença entre formigamento e dormência?", answer: "Formigamento é sentir algo a mais, como agulhadas ou choquinho. Dormência é sentir de menos, com a pele parecendo anestesiada. Os dois podem vir do mesmo nervo comprimido." },
+      { question: "Formigamento no braço esquerdo durante o treino é infarto?", answer: "Se só aparece em uma pegada ou posição e some ao soltar, costuma ser nervo comprimido. Com dor ou aperto no peito, suor frio, falta de ar, palidez ou sensação de desmaio, pare e ligue 192. Formigamento súbito em um lado do corpo, com fala ou visão alterada, também é emergência." },
+      { question: "Por que a coxa fica dormente depois do treino?", answer: "Dormência só na frente e no lado de fora da coxa, com força normal, combina com a compressão do nervo que dá sensibilidade a essa pele. Roupa apertada, obesidade e diabetes são fatores de risco. Se descer abaixo do joelho ou vier com dor nas costas ou fraqueza, procure avaliação." },
       {
         question:
           "Devo parar de treinar se sentir dormência?",
@@ -114583,35 +114587,61 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       },
     ],
     content: `
-<p>Você está na terceira série de supino e os dedos mindinho e anular começam a formigar. Ou desce da bike do spinning com o pé dormente. Ou acorda de madrugada com a mão “morta” e precisa sacudi-la para voltar ao normal. Formigamento e dormência assustam porque a gente associa imediatamente a coisa grave — nervo, circulação, coluna. A boa notícia: no contexto do treino, a causa mais comum é compressão mecânica simples e temporária, que passa minutos depois de soltar a pegada ou mudar a posição. A notícia importante: existem padrões que <strong>não</strong> são banais e merecem investigação. Este artigo é para você aprender a separar um do outro — sem pânico e sem negligência.</p>
+<p><strong>Formigamento durante o exercício quase sempre é um nervo apertado pela pegada, pelo calçado ou pela posição, e passa em segundos ou minutos quando você solta.</strong> Preocupa quando persiste depois do treino, acorda você à noite, vem com perda de força ou aparece nos dois pés ou nas duas mãos. Se surgir de repente em um lado do corpo, com fala enrolada, rosto torto ou fraqueza, pare e ligue para o SAMU (192): pode ser AVC.</p>
+<p>Abaixo, o que costuma causar em cada parte do corpo, como separar nervo de circulação e o que ajustar no treino.</p>
+<h2>Formigamento por parte do corpo: causa provável e o que fazer</h2>
+<table>
+<thead><tr><th>Onde formiga</th><th>O que costuma ser</th><th>O que fazer primeiro</th></tr></thead>
+<tbody>
+<tr><td>Polegar, indicador e médio, no supino</td><td>Punho dobrado para trás, pressão no nervo mediano</td><td>Punho reto, barra na base da palma</td></tr>
+<tr><td>Mindinho e anular</td><td>Nervo ulnar, no cotovelo ou na palma da mão</td><td>Tirar o apoio do cotovelo, mudar a pegada</td></tr>
+<tr><td>Pé, na bike ou na corrida</td><td>Calçado ou cadarço apertado, pressão no antepé</td><td>Afrouxar, mudar o apoio</td></tr>
+<tr><td>Lado de fora da coxa</td><td>Nervo da pele da coxa apertado na virilha</td><td>Afrouxar roupa e cinto; médico se continuar</td></tr>
+<tr><td>Região genital, na bike</td><td>Pressão do selim</td><td>Parar, rever selim e posição</td></tr>
+<tr><td>Rosto, mãos e pele, pouco depois do suplemento</td><td>Beta-alanina</td><td>Conferir o rótulo do pré-treino</td></tr>
+<tr><td>Braço ou perna, com dor no pescoço ou nas costas</td><td>Irritação de nervo na coluna</td><td>Avaliação médica</td></tr>
+</tbody>
+</table>
+<p>A tabela serve para orientar o primeiro ajuste, não para fechar diagnóstico.</p>
 <figure style="margin:2rem 0">
   <img src="/blog-images/dormencia-e-formigamento-ao-treinar.webp" alt="Dormência e formigamento ao treinar: causas comuns de compressão e quando investigar com médico" title="Dormência e formigamento ao treinar — Montinho Personal Trainer Alphaville" width="1672" height="941" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;" />
 </figure>
 <h2>Por que dá formigamento no treino?</h2>
-<p>Formigamento (o nome técnico é parestesia) acontece quando um nervo é comprimido, esticado ou fica temporariamente com irrigação reduzida. Os nervos que descem para as mãos e pés passam por túneis e desfiladeiros anatômicos apertados — punho, cotovelo, ombro, pelve — e o treino, com suas pegadas firmes e posições sustentadas, adora pressionar exatamente esses pontos. As situações clássicas:</p>
+<p>Formigamento acontece quando um nervo é comprimido, esticado ou fica temporariamente com irrigação reduzida. Os nervos que descem para as mãos e pés passam por túneis e desfiladeiros anatômicos apertados — punho, cotovelo, ombro, pelve — e o treino, com suas pegadas firmes e posições sustentadas, adora pressionar exatamente esses pontos. As situações clássicas:</p>
 <ul>
 <li><strong>Supino e pegadas com extensão de punho:</strong> a barra apoiada errada na palma comprime estruturas do punho; punho quebrado para trás sob carga estressa o túnel do carpo, por onde passa o nervo mediano. Resultado: formigamento no polegar, indicador e dedo médio.</li>
 <li><strong>Pegada apertada demais e por muito tempo:</strong> barra fixa, remadas, levantamento terra e longas séries agarrando firme comprimem nervos do punho e da mão. O nervo ulnar (mindinho e anular) é vítima frequente.</li>
 <li><strong>Cotovelo apoiado ou flexionado por longos períodos:</strong> o nervo ulnar também passa num sulco superficial no cotovelo — apoiar o cotovelo no banco scott ou mantê-lo muito flexionado pode despertar o formigamento no mindinho.</li>
-<li><strong>Bike e spinning:</strong> selim comprimindo nervos da região perineal (dormência genital — mais comum do que se fala) e sapatilha apertada ou apoio constante do antepé causando dormência nos dedos do pé.</li>
+<li><strong>Bike e spinning:</strong> o selim comprime nervos da região íntima. Em <a href="https://pubmed.ncbi.nlm.nih.gov/15716187/" target="_blank" rel="noopener noreferrer">uma revisão</a>, a dormência genital foi relatada por 50% a 91% dos ciclistas, conforme o estudo. Sapatilha apertada e apoio constante no antepé adormecem os dedos do pé.</li>
+<li><strong>Guidão:</strong> o peso do corpo apoiado na palma pressiona o nervo ulnar. Depois de um pedal de 600 km, <a href="https://pubmed.ncbi.nlm.nih.gov/12860549/" target="_blank" rel="noopener noreferrer">23 de 25 ciclistas</a> tinham sintomas nas mãos; luva, ajuste da bike e troca de posição ajudam.</li>
 <li><strong>Mochilas, barras apoiadas no trapézio e posições de ombro:</strong> compressões na saída do pescoço podem irradiar formigamento pelo braço.</li>
-<li><strong>Pump muscular extremo:</strong> em séries muito longas, o inchaço do músculo pode comprimir estruturas vizinhas e gerar formigamento passageiro.</li>
 </ul>
 <p>O denominador comum de todos esses cenários benignos: <strong>o sintoma aparece durante a posição ou pegada específica e desaparece em segundos a minutos depois que você solta</strong>. Sem dor persistente, sem fraqueza, sem voltar à noite.</p>
+<h2>Formigamento nas pernas e nos pés na corrida e na caminhada</h2>
+<p>No pé, comece pelo tênis: cadarço apertado e forma estreita pressionam os nervos do peito do pé e dos dedos. Afrouxe, caminhe um pouco e veja se some. Se o formigamento na sola volta em toda corrida, existe uma causa menos comum, a <a href="https://pubmed.ncbi.nlm.nih.gov/1561508/" target="_blank" rel="noopener noreferrer">síndrome do túnel do tarso</a>: o nervo que passa atrás do osso de dentro do tornozelo fica comprimido e dá dormência no pé. Os autores apontam a mecânica do pé e o excesso de treino entre as causas mais citadas. Quem confirma é o médico.</p>
+<h3>Coxa dormente durante ou depois do treino</h3>
+<p>Dormência ou queimação só na parte da frente e de fora da coxa, com a força normal, combina com a <a href="https://pubmed.ncbi.nlm.nih.gov/38697741/" target="_blank" rel="noopener noreferrer">meralgia parestésica</a>, a compressão do nervo que dá sensibilidade a essa pele. Obesidade, roupa apertada e diabetes estão entre os fatores de risco, e a maioria dos casos melhora sozinha. Na academia, olhe o que aperta na cintura e na virilha, como o cinto de musculação. Se a dormência desce abaixo do joelho, vem com dor nas costas ou com fraqueza, o caminho é outro: pense na coluna e procure avaliação.</p>
+<h3>Formigamento com coceira</h3>
+<p>Coceira nas pernas ao caminhar ou correr é outra queixa, mais ligada à pele do que ao nervo. Se aparecem bolinhas ou placas vermelhas quando o corpo esquenta, pode ser <a href="https://pubmed.ncbi.nlm.nih.gov/11681778/" target="_blank" rel="noopener noreferrer">urticária colinérgica</a>, e vale consultar um médico. Coceira com falta de ar, inchaço no rosto ou na garganta ou sensação de desmaio é emergência: pare o exercício e ligue 192. Existe uma <a href="https://pubmed.ncbi.nlm.nih.gov/25841550/" target="_blank" rel="noopener noreferrer">reação alérgica grave provocada pelo exercício</a>, incomum, em que parar na hora faz parte do tratamento.</p>
+<h2>Formigamento no braço esquerdo ao treinar é infarto?</h2>
+<p>Na maioria das vezes, o braço que formiga só naquela pegada ou posição tem um nervo apertado, e o lado esquerdo não muda isso. O que muda é a companhia. O <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto" target="_blank" rel="noopener noreferrer">Ministério da Saúde</a> descreve o infarto como dor ou desconforto no peito, que pode ir para as costas, o rosto e o braço esquerdo, com suor frio, palidez, falta de ar e sensação de desmaio. Em idosos e diabéticos, pode vir sem sinais típicos.</p>
+<p><strong>Com qualquer um desses sinais, pare e ligue 192.</strong> Vale o mesmo para <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/avc" target="_blank" rel="noopener noreferrer">fraqueza ou formigamento em um lado do corpo</a> (rosto, braço ou perna) que surge de repente, com alteração da fala, da visão ou do equilíbrio: são sinais de AVC. Não espere passar para ver.</p>
+<h2>Tomou pré-treino e a pele pinicou? Pode ser a beta-alanina</h2>
+<p>A beta-alanina, comum em pré-treinos, causa formigamento na pele. Uma <a href="https://pubmed.ncbi.nlm.nih.gov/30980076/" target="_blank" rel="noopener noreferrer">análise de 101 estudos em pessoas</a> encontrou a parestesia como único efeito colateral relatado. Se começou depois da dose e sem relação com pegada ou posição, confira o rótulo. Explico o suplemento em <a href="/blog/beta-alanina-carnosina-fadiga-forca-suplemento">beta-alanina</a>.</p>
 <h2>O que fazer nos casos banais</h2>
 <ol>
 <li><strong>Ajuste a pegada:</strong> no supino, a barra deve apoiar na base da palma, alinhada com o antebraço, com o punho neutro — não quebrado para trás. Descrevo a técnica completa em <a href="/blog/como-fazer-supino-reto">como fazer supino reto</a>.</li>
 <li><strong>Afrouxe o estrangulamento:</strong> você não precisa esmagar a barra em toda série. Straps em séries pesadas de puxada tiram a necessidade de aperto máximo contínuo.</li>
 <li><strong>Varie posições:</strong> na bike, alterne a posição das mãos e do quadril, confira altura e inclinação do selim; no treino, evite manter a mesma articulação espremida por séries e séries seguidas.</li>
 <li><strong>Luvas ou grip acolchoado</strong> podem ajudar quem tem sensibilidade em pontos de pressão da palma.</li>
-<li><strong>Fortaleça punho e antebraço:</strong> estruturas mais fortes toleram melhor a carga. Se o seu problema envolve dor além do formigamento, veja o artigo sobre <a href="/blog/dor-no-punho-ao-treinar">dor no punho ao treinar</a>.</li>
+<li><strong>Dói além de formigar?</strong> Veja o artigo sobre <a href="/blog/dor-no-punho-ao-treinar">dor no punho ao treinar</a>.</li>
 </ol>
 <h2>Síndrome do túnel do carpo: a causa que merece nome próprio</h2>
 <p>Se o seu formigamento é nos três primeiros dedos (polegar, indicador, médio), <strong>piora à noite</strong> a ponto de te acordar, melhora quando você sacode a mão, e começa a aparecer também fora do treino — segurando celular, dirigindo, digitando —, o quadro clássico é a síndrome do túnel do carpo: compressão do nervo mediano no punho. É muito comum, mais ainda em mulheres, em quem trabalha com movimentos repetitivos de punho, em diabéticos, no hipotireoidismo e na gestação. O treino raramente é a causa isolada, mas pegadas com punho quebrado podem agravar.</p>
 <p>Por que não dá para ignorar: compressão prolongada e não tratada pode evoluir para perda de sensibilidade permanente e atrofia da musculatura da base do polegar. Diagnóstico é clínico, às vezes confirmado por eletroneuromiografia, e o tratamento vai de ajustes e órteses noturnas até infiltração ou cirurgia — decisão do médico, caso a caso. Quanto mais cedo se trata, melhor o resultado.</p>
 <h2>Formigamento que desce da coluna</h2>
 <p>Nem todo formigamento no braço nasce no punho: compressões na coluna cervical podem irradiar dormência pelo braço até os dedos, geralmente acompanhando dor no pescoço ou trapézio — falo desse quadro em <a href="/blog/cervicalgia-dor-no-pescoco-treino">cervicalgia: dor no pescoço e treino</a>. Nas pernas, o equivalente é a irradiação lombar: dormência que desce pela parte de trás da coxa e perna, tema do artigo sobre <a href="/blog/dor-no-ciatico-exercicio-tratamento">dor no ciático</a>. A pista para suspeitar da coluna: o formigamento segue um “trilho” pelo membro, muda com posições do pescoço ou tronco, e costuma vir com dor irradiada.</p>
-<h2>Tabela: banal ou investigar?</h2>
+<h2>Quando o formigamento é preocupante?</h2>
 <table>
 <thead><tr><th>Provavelmente banal</th><th>Merece avaliação médica</th></tr></thead>
 <tbody>
@@ -114623,9 +114653,20 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <tr><td>—</td><td>Acompanha dor cervical/lombar irradiada, ou surgiu após trauma</td></tr>
 </tbody>
 </table>
-<p>Dois destaques da coluna da direita. Primeiro, a <strong>perda de força</strong>: formigamento é sintoma sensitivo e frequentemente benigno; fraqueza é sintoma motor e nunca deve ser ignorada. Segundo, o padrão <strong>bilateral em mãos e pés</strong>, que levanta a hipótese de neuropatia periférica — cujas causas incluem diabetes (às vezes ainda não diagnosticado), deficiência de B12, álcool, tireoide e medicamentos. Nesses cenários, o caminho é médico, possivelmente neurologista, com exames simples que esclarecem muito.</p>
-<h2>E a circulação?</h2>
-<p>Muita gente atribui formigamento a “má circulação”, mas em pessoas jovens e ativas a causa vascular é bem menos comum do que a nervosa. O quadro circulatório clássico é outro: dor em aperto na panturrilha que aparece ao caminhar certa distância e alivia parado (claudicação), pés frios e pálidos, feridas que demoram a cicatrizar — mais frequente em fumantes, diabéticos e hipertensos de mais idade. Se essa descrição soa familiar, a conversa é com o médico, e o exercício orientado costuma fazer parte do próprio tratamento.</p>
+<p>Dois destaques da coluna da direita. Primeiro, a <strong>perda de força</strong>: formigamento é sintoma sensitivo e frequentemente benigno; fraqueza é sintoma motor e nunca deve ser ignorada. Segundo, o padrão <strong>bilateral em mãos e pés</strong>, que levanta a hipótese de neuropatia periférica — cujas causas incluem diabetes (às vezes ainda não diagnosticado), deficiência de B12, álcool, tireoide e medicamentos. Nesses cenários, o caminho é médico, possivelmente neurologista, com exames de sangue que incluem <a href="https://pubmed.ncbi.nlm.nih.gov/26599185/" target="_blank" rel="noopener noreferrer">glicose e vitamina B12</a>.</p>
+<h2>Formigamento e dormência são a mesma coisa?</h2>
+<p>Não. <strong>Formigamento</strong> é sentir algo a mais: pinicar, agulhadas, choquinho. <strong>Dormência</strong> é sentir de menos: a pele parece anestesiada. Os dois podem vir do mesmo nervo, e o nome técnico do formigamento é parestesia. Dormência que não volta ao normal merece mais pressa do que um formigamento que vai e vem.</p>
+<h2>Como saber se o formigamento é da circulação?</h2>
+<p>As duas coisas se confundem, mas dá para observar a diferença:</p>
+<table>
+<thead><tr><th>Parece nervo</th><th>Parece circulação</th></tr></thead>
+<tbody>
+<tr><td>Formigamento, choque ou dormência em uma área definida</td><td>Dor ou aperto na panturrilha ao caminhar</td></tr>
+<tr><td>Muda com a pegada, o apoio ou a posição do pescoço e das costas</td><td>Começa com o esforço, nunca parado, e alivia em até 10 minutos de descanso</td></tr>
+<tr><td>Pele com cor e temperatura normais</td><td>Pé frio ou pálido, ferida que demora a fechar</td></tr>
+</tbody>
+</table>
+<p>Essa dor na panturrilha é o sinal clássico da <a href="https://pubmed.ncbi.nlm.nih.gov/34061140/" target="_blank" rel="noopener noreferrer">doença arterial periférica</a>, incomum antes dos 50 anos e presente em até 20% das pessoas com 80 anos ou mais. Só que a maioria de quem tem a doença não sente a dor clássica, então a tabela não descarta nada: o médico confirma com um exame simples, que compara a pressão do tornozelo com a do braço. Perna ou braço que fica frio, pálido e dormente de repente é emergência.</p>
 <h2>Como eu lido com isso na prática</h2>
 <p>Nos meus anos como personal em Alphaville, a esmagadora maioria dos formigamentos que aparecem nos treinos se resolve com ajuste de pegada, punho neutro e variação de posição — em uma ou duas sessões o sintoma some. Mas eu tenho uma regra inegociável: formigamento que persiste, acorda o aluno de noite ou vem com qualquer queda de força sai da minha alçada e vai para o médico, com o treino ajustado enquanto isso (dá quase sempre para continuar treinando o resto do corpo normalmente). Já encaminhei aluno que descobriu túnel do carpo e trata hoje com ótimo resultado; já vi caso em que a dormência no pé foi o fio da meada para diagnosticar diabetes. Eu mesmo, na época dos meus 40 kg a mais, convivia com formigamentos que sumiram junto com o peso e o sedentarismo — o corpo avisa, e vale a pena ouvir.</p>
 <p>Para fechar com a honestidade de sempre: este artigo ajuda você a interpretar sinais, mas não substitui avaliação. Na dúvida entre “é banal” e “é melhor investigar”, invista na consulta — um formigamento esclarecido cedo é quase sempre um problema pequeno; ignorado por anos, pode virar um grande. E prevenção continua sendo a mesma receita de todo o resto: técnica bem-feita, cargas progressivas e atenção aos sinais, como detalho em <a href="/blog/como-prevenir-lesoes-no-treino">como prevenir lesões no treino</a>.</p>
@@ -114635,9 +114676,16 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h2>Referências</h2>
 <ul>
-<li>Padua L et al. Carpal tunnel syndrome: clinical features, diagnosis, and management. The Lancet Neurology, 2016.</li>
-<li>Callaghan BC et al. Distal symmetric polyneuropathy: a review. JAMA, 2015.</li>
-<li>Leibovitch I, Mor Y. The vicious cycling: bicycling related urogenital disorders. European Urology, 2005.</li>
+<li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto" target="_blank" rel="noopener noreferrer">Infarto</a> e <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/avc" target="_blank" rel="noopener noreferrer">AVC</a>.</li>
+<li>Padua L et al. <a href="https://pubmed.ncbi.nlm.nih.gov/27751557/" target="_blank" rel="noopener noreferrer">Carpal tunnel syndrome: clinical features, diagnosis, and management</a>. Lancet Neurology, 2016.</li>
+<li>Callaghan BC et al. <a href="https://pubmed.ncbi.nlm.nih.gov/26599185/" target="_blank" rel="noopener noreferrer">Distal symmetric polyneuropathy: a review</a>. JAMA, 2015.</li>
+<li>Polonsky TS, McDermott MM. <a href="https://pubmed.ncbi.nlm.nih.gov/34061140/" target="_blank" rel="noopener noreferrer">Lower extremity peripheral artery disease: a review</a>. JAMA, 2021.</li>
+<li>Chalk C, Namiranian D. <a href="https://pubmed.ncbi.nlm.nih.gov/38697741/" target="_blank" rel="noopener noreferrer">Meralgia paresthetica</a>. Handbook of Clinical Neurology, 2024.</li>
+<li>Jackson DL, Haglund BL. <a href="https://pubmed.ncbi.nlm.nih.gov/1561508/" target="_blank" rel="noopener noreferrer">Tarsal tunnel syndrome in runners</a>. Sports Medicine, 1992.</li>
+<li>Patterson JM et al. <a href="https://pubmed.ncbi.nlm.nih.gov/12860549/" target="_blank" rel="noopener noreferrer">Ulnar and median nerve palsy in long-distance cyclists</a>. American Journal of Sports Medicine, 2003.</li>
+<li>Leibovitch I, Mor Y. <a href="https://pubmed.ncbi.nlm.nih.gov/15716187/" target="_blank" rel="noopener noreferrer">The vicious cycling: bicycling related urogenital disorders</a>. European Urology, 2005.</li>
+<li>Dolan E et al. <a href="https://pubmed.ncbi.nlm.nih.gov/30980076/" target="_blank" rel="noopener noreferrer">Risk assessment and meta-analysis on the use of oral β-alanine</a>. Advances in Nutrition, 2019.</li>
+<li>Hosey RG et al. <a href="https://pubmed.ncbi.nlm.nih.gov/11681778/" target="_blank" rel="noopener noreferrer">Exercise-induced anaphylaxis and urticaria</a>. American Family Physician, 2001.</li>
 </ul>`,
   },
   {

@@ -96,6 +96,7 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | M26 | Mamão engorda? | a consultar | idem | Sem artigo; a TACO tem papaia e formosa. |
 | M27 | Pera engorda? | a consultar | idem | Sem artigo; a TACO tem pera williams e park. |
 | M29 | O que não pode tomar junto com Mounjaro (só com a bula aprovada pela Anvisa) | a consultar | PAA de "creatina para quem usa mounjaro" (28/12) | O artigo da creatina tem só um FAQ curto. É tema médico: vale só se a bula brasileira abrir, sem orientar troca de remédio. Baixa prioridade. |
+| M30 | Coceira nas pernas ao caminhar, correr ou treinar: por que dá e quando é alergia | a consultar | outras pesquisas de "formigamento durante exercício físico" (01/01/2027): "perna coçando ao caminhar o que fazer", "porque quando faço caminhada fico me coçando", "urticária colinérgica" | Sem artigo no acervo; duas buscas diferentes com a mesma intenção. O artigo de formigamento tem só uma seção curta. Exige fonte médica. |
 | M28 | Sono depois do treino e durante o treino: causas e o que fazer | a consultar | outras pesquisas de "cansaço depois do treino" (27/12): "sono excessivo após treino", "sono pós treino hipertrofia", "é normal sentir sono durante o treino" | O novo artigo tem só uma seção curta; o 1º resultado da busca é um texto do UOL só sobre sono. Medir o artigo antes. |
 
 ### Visão de IA de 16/12/2026 (rotina mensal)
@@ -188,6 +189,7 @@ que ficou de fora.
 | 15/11 | 8 de consultoria online e dúvidas de treino (~~`consultoria-online-ou-personal-presencial`, `avaliacao-fisica-consultoria-online`~~ revisados em 21/11, ~~`personal-online-smart-fit`, `treinar-sozinho-na-academia-da-resultado`~~ revisados em 22/11, ~~`como-saber-se-a-ficha-de-treino-e-boa`, `treino-abc-ou-upper-lower`~~ revisados em 24/11, ~~`musculacao-para-emagrecer-quantas-vezes-por-semana`, `como-saber-se-o-treino-esta-funcionando`~~ revisados em 24/11): os 8 revisados |
 | 16/11 | ~~`academias-de-jiu-jitsu-em-osasco`, `-carapicuiba`~~ revisados em 25/11; ~~`-cotia`~~ revisado em 28/11; ~~`-santana-de-parnaiba`~~ revisado em 03/12 |
 | ~~05/11~~ | ~~`crucifixo-inverso`, `treino-tabata`~~ revisados em 16/11 |
+- ~~`dormencia-e-formigamento-ao-treinar`~~ revisado em 01/01/2027 (fila vazia; escolhido pelo Search Console: cerca de 1.800 impressões, 5 cliques, posição 7,6; sem pesquisa anterior).
 - ~~`hyrox-pft`~~ revisado em 31/12 (fila vazia; escolhido pelo Search Console: 2.630 impressões, 8 cliques, posição 9,2; sem pesquisa anterior).
 - ~~`treinar-o-mesmo-musculo-dois-dias-seguidos`~~ revisado em 30/12 (fila vazia; escolhido pelo Search Console: 2.295 impressões, 2 cliques, posição 9,1; sem pesquisa anterior).
 - ~~`granola-engorda`~~ revisado em 29/12 (fila vazia; escolhido pelo Search Console: 2.779 impressões, 3 cliques, posição 10,0; sem pesquisa anterior).
