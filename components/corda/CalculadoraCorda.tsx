@@ -6,6 +6,10 @@ import Compartilhar from "@/components/share/Compartilhar";
 import PosResultado from "@/components/ferramentas/PosResultado";
 import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import {
+  blocosTexto as nBlocosTexto,
+  kgMesTexto,
+  saltosTexto,
+  tempoCorda,
   BLOCOS_MAX,
   DESCANSO_MAX,
   MET_DESCANSO,
@@ -101,6 +105,7 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
   const resultado = pesoOk && blocosOk && pulandoOk && descansoOk ? calcula(peso, rt, blocos, pulando, descanso) : null;
   const kgMes = resultado ? kgPorMes(resultado, vezes) : null;
   const tabela = resultado && resultado.minutosDescanso > 0 ? kcalSeFosseContinuo(peso!, rt, resultado.minutosTotais) : null;
+  const volumeAlto = resultado !== null && resultado.minutosPulando > MINUTOS_PULANDO_ALERTA;
   const por100 = pesoOk ? kcalPor100Saltos(peso, rt) : 0;
 
   useEffect(() => {
@@ -122,10 +127,13 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
   const temResultado = resultado !== null;
   const nBlocos = blocosOk ? blocos : -1;
   useEffect(() => {
-    if (temResultado && !jaUsou.current) {
+    if (!temResultado || jaUsou.current) return;
+    /* Espera a pessoa parar: no "1" de "10" os blocos e a frequência ainda são outros. */
+    const t = window.setTimeout(() => {
       jaUsou.current = true;
       trackEvent("jump_rope_calculator_use", { placement, pace: rt, rounds: nBlocos, per_week: vezes });
-    }
+    }, 4000);
+    return () => window.clearTimeout(t);
   }, [temResultado, placement, rt, nBlocos, vezes]);
 
   const escolheTreino = (id: string) => {
@@ -139,9 +147,9 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
     (t) => blocosTexto === String(t.blocos) && pulandoTexto === String(t.segundosPulando) && descansoTexto === String(t.segundosDescanso),
   )?.id;
 
-  const resumoWhats = resultado ? `${resultado.blocos} blocos de corda (${formataTempo(resultado.minutosPulando)} pulando) ≈ ${kc(resultado.kcal)} kcal` : null;
+  const resumoWhats = resultado ? `${nBlocosTexto(resultado.blocos)} de corda (${tempoCorda(resultado.minutosPulando)} pulando) ≈ ${kc(resultado.kcal)} kcal` : null;
   const linhasShare = resultado
-    ? [`${resultado.blocos} ${resultado.blocos === 1 ? "bloco" : "blocos"} de corda`, `${formataTempo(resultado.minutosPulando)} pulando`, `≈ ${kc(resultado.kcal)} kcal`]
+    ? [`${nBlocosTexto(resultado.blocos)} de corda`, `${tempoCorda(resultado.minutosPulando)} pulando`, `≈ ${kc(resultado.kcal)} kcal`]
     : [];
   const idc = (s: string) => `${s}-corda-${placement}`;
 
@@ -163,7 +171,7 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
         <label htmlFor={idc("peso")} className="block text-gray-300 text-sm font-medium mb-2">Quanto você pesa?</label>
         <div className="flex items-center gap-3">
           <input id={idc("peso")} type="text" inputMode="decimal" autoComplete="off" placeholder="70" value={pesoTexto}
-            onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("peso-ajuda")} />
+            onChange={(e) => setPesoTexto(e.target.value)} className={`w-32 ${campo}`} aria-describedby={idc("peso-ajuda")} aria-invalid={pesoTexto.trim() !== "" && !pesoOk} />
           <span className="text-gray-300 text-lg">kg</span>
         </div>
         <p id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
@@ -201,20 +209,20 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
         <div>
           <label htmlFor={idc("blocos")} className="block text-gray-300 text-sm font-medium mb-2">Blocos</label>
           <input id={idc("blocos")} type="text" inputMode="numeric" autoComplete="off" placeholder="10" value={blocosTexto}
-            onChange={(e) => setBlocosTexto(e.target.value)} className={`w-full ${campo}`} />
+            onChange={(e) => setBlocosTexto(e.target.value)} className={`w-full ${campo}`} aria-describedby={idc("blocos-ajuda")} aria-invalid={blocosTexto.trim() !== "" && !blocosOk} />
         </div>
         <div>
           <label htmlFor={idc("pulando")} className="block text-gray-300 text-sm font-medium mb-2">Seg. pulando</label>
           <input id={idc("pulando")} type="text" inputMode="numeric" autoComplete="off" placeholder="30" value={pulandoTexto}
-            onChange={(e) => setPulandoTexto(e.target.value)} className={`w-full ${campo}`} />
+            onChange={(e) => setPulandoTexto(e.target.value)} className={`w-full ${campo}`} aria-describedby={idc("blocos-ajuda")} aria-invalid={pulandoTexto.trim() !== "" && !pulandoOk} />
         </div>
         <div>
           <label htmlFor={idc("desc")} className="block text-gray-300 text-sm font-medium mb-2">Seg. parado</label>
           <input id={idc("desc")} type="text" inputMode="numeric" autoComplete="off" placeholder="60" value={descansoTexto}
-            onChange={(e) => setDescansoTexto(e.target.value)} className={`w-full ${campo}`} />
+            onChange={(e) => setDescansoTexto(e.target.value)} className={`w-full ${campo}`} aria-describedby={idc("blocos-ajuda")} aria-invalid={descansoTexto.trim() !== "" && !descansoOk} />
         </div>
       </div>
-      <p className="text-gray-400 text-sm mb-6 min-h-[20px] max-w-xl" data-testid="ajuda-blocos">
+      <p id={idc("blocos-ajuda")} className="text-gray-400 text-sm mb-6 min-h-[20px] max-w-xl" data-testid="ajuda-blocos">
         {!blocosOk && blocosTexto.trim() !== ""
           ? `Use de 1 a ${int(BLOCOS_MAX)} blocos, em número inteiro.`
           : !pulandoOk && pulandoTexto.trim() !== ""
@@ -223,7 +231,9 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
               ? `O descanso vai de 0 a ${DESCANSO_MAX} segundos.`
               : blocosOk && blocos > 1 && pulandoOk && descansoTexto.trim() === ""
                 ? "Falta o descanso entre os blocos, em segundos (se não parou, use 0)."
-              : "Pulou direto? Use 1 bloco com o tempo todo, em segundos, e 0 de descanso."}
+              : blocosOk && blocos === 1 && !["", "0"].includes(descansoTexto.trim())
+                ? "Com 1 bloco só não há descanso entre blocos: esse tempo parado não entra na conta."
+              : `Pulou direto? Use 1 bloco com o tempo todo, em segundos (até ${int(PULANDO_MAX)}, que são ${PULANDO_MAX / 60} minutos), e 0 de descanso.`}
       </p>
 
       <div className="mb-7">
@@ -249,20 +259,22 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
                   {kc(resultado.kcal)}<span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
                 <p className="text-gray-400 text-sm mt-2">
-                  {formataTempo(resultado.minutosPulando)} pulando
-                  {resultado.minutosDescanso > 0 && <> em {formataTempo(resultado.minutosTotais)} de treino</>}
+                  {tempoCorda(resultado.minutosPulando)} pulando
+                  {resultado.minutosDescanso > 0 && <> em {tempoCorda(resultado.minutosTotais)} de treino</>}
                 </p>
               </div>
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">Só da corda, {vezes}× por semana</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {kg(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span>
+                  {volumeAlto ? "—" : <>{kgMesTexto(kgMes)}<span className="text-lg font-normal text-gray-300"> kg/mês</span></>}
                 </p>
-                <p className="text-gray-400 text-sm mt-2">no máximo, pela conta linear</p>
+                <p className="text-gray-400 text-sm mt-2">
+                  {volumeAlto ? "volume fora do comum: não dá para projetar o mês" : "no máximo, pela conta linear"}
+                </p>
               </div>
             </div>
 
-            {resultado.minutosPulando > MINUTOS_PULANDO_ALERTA && (
+            {volumeAlto && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="alerta-volume">
                 {NOTA_VOLUME_ALTO_CORDA}
               </p>
@@ -272,15 +284,15 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
               Descontando o que você gastaria parado, o treino acrescentou cerca de{" "}
               <strong className="text-white">{kc(resultado.kcalLiquida)} kcal</strong> ao seu dia.
             </p>
-            {tabela !== null && (
+            {tabela !== null && kc(tabela) !== kc(resultado.kcal) && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-tabela">
                 A tabela que multiplica pelo tempo de relógio daria {kc(tabela)} kcal para os mesmos{" "}
-                {formataTempo(resultado.minutosTotais)} — como se você tivesse pulado o treino inteiro. Nos blocos, você pulou{" "}
-                {formataTempo(resultado.minutosPulando)}.
+                {tempoCorda(resultado.minutosTotais)} — como se você tivesse pulado o treino inteiro. Nos blocos, você pulou{" "}
+                {tempoCorda(resultado.minutosPulando)}.
               </p>
             )}
             <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }} data-testid="nota-saltos">
-              Foram cerca de <strong className="text-white">{int(resultado.saltos)} saltos</strong>. No ritmo{" "}
+              Foram cerca de <strong className="text-white">{saltosTexto(resultado.saltos)} saltos</strong>. No ritmo{" "}
               {ritmo(rt).nome.toLowerCase()}, cada 100 custam cerca de {kg(por100)} kcal — a meta de{" "}
               {int(META_SALTOS)} saltos por dia gasta cerca de {kc(por100 * (META_SALTOS / 100))} kcal.
             </p>
@@ -300,11 +312,11 @@ export default function CalculadoraCorda({ placement }: { placement: string }) {
                     <span className="text-white">MET × 3,5 × peso em kg ÷ 200</span>, por minuto. O Compêndio de Atividades Físicas mede a
                     corda pela cadência: {RITMOS.map((r, i) => (
                       <span key={r.id}>{i > 0 && (i === RITMOS.length - 1 ? " e " : ", ")}{r.nome.toLowerCase()}, {metF(r.met)} METs</span>
-                    ))}. O descanso entre blocos vale {metF(MET_DESCANSO)}, que é ficar em pé.
+                    ))}. O descanso entre blocos vale {metF(MET_DESCANSO)}, que é ficar em pé; depois do último bloco não há descanso a contar.
                   </p>
                   <p>
                     Os saltos saem de uma cadência típica de cada ritmo: {RITMOS.map((r) => `${r.saltosPorMinuto}`).join(", ")} por minuto.
-                    O ritmo rápido gasta mais por minuto, mas menos por salto — cada salto é mais baixo e mais curto.
+                    O ritmo rápido gasta um pouco mais por minuto, mas menos por salto: os saltos por minuto sobem mais que o gasto.
                   </p>
                   <p>Os quilos saem do gasto líquido da semana, a 7.700 kcal por quilo de gordura. É teto: o corpo compensa parte do gasto.</p>
                 </div>

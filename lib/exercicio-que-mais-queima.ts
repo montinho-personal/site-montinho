@@ -69,8 +69,9 @@ const r15 = comparaAtividades(15, P).slice(0, 5);
 const MIL_CORRIDA_12 = minutosPara(1000, CORRIDA_12);
 const MIL_CORDA = minutosPara(1000, CORDA.met);
 const MIL_CAMINHADA = minutosPara(1000, CAMINHADA.met);
-const KG_CORRIDA = minutosPara(KCAL_POR_KG_GORDURA, CORRIDA.met) / 60;
-const KG_CAMINHADA_DIAS = minutosPara(KCAL_POR_KG_GORDURA, CAMINHADA.met) / 30;
+/* Líquido (MET − 1): o que a pessoa gastaria parada não conta, como nas calculadoras de passos e caminhada. */
+const KG_CORRIDA = minutosPara(KCAL_POR_KG_GORDURA, CORRIDA.met - 1) / 60;
+const KG_CAMINHADA_DIAS = minutosPara(KCAL_POR_KG_GORDURA, CAMINHADA.met - 1) / 30;
 
 export const EXERCICIO_QUEIMA_POSTS: BlogPost[] = [
   {
@@ -83,7 +84,7 @@ export const EXERCICIO_QUEIMA_POSTS: BlogPost[] = [
       "O ranking do gasto por hora, pelo seu peso, com os mesmos números das calculadoras do site: o que mais queima na academia, em casa e no esporte, e quanto tempo leva para gastar 200, 500 ou 1.000 kcal.",
     category: "Emagrecimento",
     date: "2026-10-23",
-    updatedAt: "2026-11-18",
+    updatedAt: "2027-01-01",
     readTime: "8 min",
     author: "Montinho",
     tags: ["exercício que mais queima calorias", "esporte que mais queima calorias", "qual exercício queima mais calorias", "tabela de queima de calorias", "queimar calorias"],
@@ -166,7 +167,7 @@ ${tabelaAlvos}
 <p>Repare que a musculação gasta menos na hora, e mesmo assim é a que preserva o músculo enquanto o peso cai. Por isso a pergunta útil não é "quantas calorias queimei hoje", e sim se a semana teve força e cardio na dose que você consegue repetir. O número exato do seu treino depende do peso e do ritmo: as calculadoras da tabela acima fazem a conta.</p>
 
 <h2>Quantas calorias queimar para perder 1 kg?</h2>
-<p>A conta clássica é <strong>${mil(KCAL_POR_KG_GORDURA)} kcal por quilo de gordura</strong>. Para ${P} kg, seriam cerca de ${Math.round(KG_CORRIDA)} horas de corrida, ou ${Math.round(KG_CAMINHADA_DIAS)} dias de 30 minutos de caminhada, sem mudar nada na comida. É uma ordem de grandeza, não uma promessa: o corpo se adapta, o gasto cai um pouco conforme o peso cai, e a balança oscila com água. Por isso o caminho que funciona junta exercício e um <a href="/blog/deficit-calorico-como-calcular">déficit calórico</a> pequeno.</p>
+<p>A conta clássica é <strong>${mil(KCAL_POR_KG_GORDURA)} kcal por quilo de gordura</strong>. Para ${P} kg, seriam cerca de ${Math.round(KG_CORRIDA)} horas de corrida, ou ${Math.round(KG_CAMINHADA_DIAS)} dias de 30 minutos de caminhada, já descontando o que você gastaria parado e sem mudar nada na comida. É uma ordem de grandeza, não uma promessa: o corpo se adapta, o gasto cai um pouco conforme o peso cai, e a balança oscila com água. Por isso o caminho que funciona junta exercício e um <a href="/blog/deficit-calorico-como-calcular">déficit calórico</a> pequeno.</p>
 
 <h2>Queimar calorias emagrece? E a barriga?</h2>
 <p>Emagrece quando a semana fecha em déficit: gastar mais do que come. O exercício ajuda nas duas pontas, porque aumenta o gasto e, no caso da musculação, preserva o músculo enquanto o peso cai. Mas nenhum exercício escolhe de onde o corpo tira a gordura: abdominal não "queima a barriga". A barriga sai junto com o resto, na ordem da sua genética. Mais em <a href="/blog/como-perder-gordura-abdominal">como perder gordura abdominal</a>.</p>

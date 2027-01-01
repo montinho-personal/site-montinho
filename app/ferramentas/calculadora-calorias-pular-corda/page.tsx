@@ -20,6 +20,7 @@ import {
   kcalSeFosseContinuo,
   kgPorMes,
   tabelaTreinos,
+  tempoCorda,
 } from "@/lib/corda";
 import { metDoRitmo } from "@/lib/corrida";
 import { kcalPorMinuto } from "@/lib/caminhada";
@@ -113,11 +114,11 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "100, 200 ou 500 pulos de corda queimam quantas calorias?",
-    answer: `Cerca de ${kg(POR100)} kcal a cada 100 saltos para ${PESO} kg em ritmo moderado: 200 saltos ≈ ${kc(POR100 * 2)} kcal e 500 saltos ≈ ${kc(POR100 * 5)} kcal. Dar 500 pulos todos os dias é um bom hábito para condicionamento, desde que sem dor nas panturrilhas, tornozelos ou joelhos.`,
+    answer: `Cerca de ${kg(POR100)} kcal a cada 100 saltos para ${PESO} kg em ritmo moderado: 200 saltos ≈ ${kc(POR100 * 2)} kcal e 500 saltos ≈ ${kc(POR100 * 5)} kcal. Para quem está começando, vale fazer em dias alternados, para panturrilha e tendões se adaptarem; dor na canela, no tornozelo ou no joelho é sinal para parar.`,
   },
   {
     question: "Quanto tempo pulando corda equivale a 1 hora de caminhada?",
-    answer: `Uma hora de caminhada moderada gasta cerca de ${kc(CAMINHADA_1H)} kcal para ${PESO} kg; pulando corda em ritmo moderado, isso dá uns ${CORDA_EQUIV_MIN} minutos pulando de fato, sem contar o descanso. Corda gasta mais por minuto, e também gasta mais que correr devagar; comparada a corrida em ritmo forte, fica parecida.`,
+    answer: `Uma hora de caminhada moderada gasta cerca de ${kc(CAMINHADA_1H)} kcal para ${PESO} kg, a mesma conta da calculadora de caminhada do site; pulando corda em ritmo moderado, isso dá uns ${CORDA_EQUIV_MIN} minutos pulando de fato, sem contar o descanso. Corda gasta mais por minuto, e também gasta mais que correr devagar; comparada a corrida em ritmo forte, fica parecida.`,
   },
   {
     question: "Quantos minutos pulando corda para queimar 500 calorias?",
@@ -238,7 +239,7 @@ export default function CalculadoraCordaPage() {
                   {TAB.map((l) => (
                     <tr key={l.treino.id} className="border-b border-white/10">
                       <td className="text-gray-300 py-2.5 pr-4">
-                        {l.treino.nome}: {l.treino.blocos} × {l.treino.segundosPulando} s, {l.treino.segundosDescanso} s de descanso ({minF(l.minutosTotais)} min)
+                        {l.treino.nome}: {l.treino.blocos} × {l.treino.segundosPulando} s, {l.treino.segundosDescanso} s de descanso ({tempoCorda(l.minutosTotais)})
                       </td>
                       <td className="text-white py-2.5 pr-4 font-medium tabular-nums">≈ {mil(l.kcal70)} kcal</td>
                       <td className="text-gray-300 py-2.5 tabular-nums">≈ {mil(l.kcal90)} kcal</td>
@@ -264,9 +265,9 @@ export default function CalculadoraCordaPage() {
             <p className="text-gray-300 leading-relaxed">
               Para {PESO} kg, em ritmo moderado, cada 100 saltos custam cerca de {kg(POR100)} kcal, e a meta de {mil(META_SALTOS)} saltos
               por dia gasta <strong className="text-white">cerca de {kc(POR100 * (META_SALTOS / 100))} kcal</strong>. O ritmo rápido gasta
-              mais por minuto, mas menos por salto: cada salto é mais baixo e mais curto. O{" "}
-              <Link href="/blog/pular-corda-emagrece" className={ln}>artigo sobre pular corda e emagrecimento</Link> mostra como chegar lá
-              sem canelite.
+              um pouco mais por minuto, mas menos por salto: os saltos por minuto sobem mais que o gasto. O{" "}
+              <Link href="/blog/pular-corda-emagrece" className={ln}>artigo sobre pular corda e emagrecimento</Link> mostra como aumentar o volume
+              aos poucos, em dias alternados, para a canela se adaptar.
             </p>
           </div>
 
@@ -277,11 +278,11 @@ export default function CalculadoraCordaPage() {
               <p className="mt-2">treino = tempo pulando × MET da corda + descanso × {metF(MET_DESCANSO)}</p>
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
-              Os METs vêm do {FONTE_COMPENDIO_CORDA.rotuloCurto}, que {FONTE_COMPENDIO_CORDA.resumo} Os saltos saem de uma cadência
+              Os METs vêm do {FONTE_COMPENDIO_CORDA.rotuloCurto}, que {FONTE_COMPENDIO_CORDA.resumo} O descanso conta só entre os blocos, não depois do último. Os saltos saem de uma cadência
               típica de cada ritmo: {RITMOS.map((r) => r.saltosPorMinuto).join(", ")} por minuto.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Revisado em 23 de setembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
+              Revisado em 1º de janeiro de 2027 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
               trainer em Alphaville. Estimativas de gasto energético, não orientação médica.
             </p>
           </div>

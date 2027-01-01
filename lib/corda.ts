@@ -72,7 +72,7 @@ export interface Ritmo {
 
 export const RITMOS: Ritmo[] = [
   { id: "lento", nome: "Lento", met: 8.8, saltosPorMinuto: 90, em15s: "até 25 saltos em 15 segundos" },
-  { id: "moderado", nome: "Moderado", met: 11.8, saltosPorMinuto: 110, em15s: "de 25 a 30 saltos em 15 segundos" },
+  { id: "moderado", nome: "Moderado", met: 11.8, saltosPorMinuto: 110, em15s: "de 26 a 30 saltos em 15 segundos" },
   { id: "rapido", nome: "Rápido", met: 12.3, saltosPorMinuto: 140, em15s: "mais de 30 saltos em 15 segundos" },
 ];
 
@@ -101,9 +101,9 @@ export const DESCANSO_MAX = 300;
 export const MINUTOS_PULANDO_ALERTA = 60;
 export const NOTA_VOLUME_ALTO_CORDA =
   "Mais de uma hora de corda só pulando é muito acima do que um treino costuma ter: confira os blocos e os segundos. Mesmo para quem aguenta, a conta linear fica cada vez mais otimista, porque o ritmo cai com o cansaço.";
-/** Descanso vazio vale 0 quando é 1 bloco só (não há intervalo); com mais blocos, falta o dado. */
+/** Com 1 bloco só não há intervalo: o descanso vale 0, o que quer que esteja no campo. Com mais blocos, vazio é dado que falta. */
 export const descansoEfetivo = (texto: string, blocos: number | null, parse: (t: string) => number | null): number | null =>
-  texto.trim() === "" && blocos === 1 ? 0 : parse(texto);
+  blocos === 1 ? 0 : parse(texto);
 export const VEZES_SEMANA = [1, 2, 3, 4, 5] as const;
 
 export const pesoValido = (p: number | null): p is number => p !== null && p >= PESO_MIN && p <= PESO_MAX;
@@ -180,6 +180,29 @@ export function kcalPor100Saltos(pesoKg: number, r: RitmoId): number {
 
 /** A meta de "mil saltos por dia" das redes. */
 export const META_SALTOS = 1000;
+
+/** "0,0 kg/mês" não diz nada: abaixo de 0,05 a tela mostra "menos de 0,1". */
+export const kgMesTexto = (n: number): string =>
+  n < 0.05 ? "menos de 0,1" : n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/**
+ * O treino de corda é medido em segundos: 90 s é "1 min 30 s", não "2 minutos",
+ * e 25,5 min é "25 min 30 s", igual à tabela da página. Acima de 1 h, sem segundos.
+ */
+export function tempoCorda(minutos: number): string {
+  const s = Math.round(minutos * 60);
+  if (s < 60) return `${s} s`;
+  if (s >= 3600) return formataTempo(minutos);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return r === 0 ? `${m} min` : `${m} min ${r} s`;
+}
+
+/** "1 bloco", "2 blocos". */
+export const blocosTexto = (n: number): string => `${n} ${n === 1 ? "bloco" : "blocos"}`;
+
+/** "Cerca de": dezena a partir de 100 saltos. */
+export const saltosTexto = (n: number): string => (n >= 100 ? Math.round(n / 10) * 10 : n).toLocaleString("pt-BR");
 
 export function kgPorMes(r: Resultado, vezes: number): number {
   return ((r.kcalLiquida * vezes) / KCAL_POR_KG_GORDURA) * (52 / 12);

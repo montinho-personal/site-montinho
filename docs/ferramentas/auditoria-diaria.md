@@ -12,8 +12,8 @@ começou em 31/12/2026: siga pela data mais antiga da coluna.
 |---|---|---|---|---|---|
 | 1 | `/ferramentas/calculadora-calorias-bicicleta` | 32673 | 76 | 31/12/2026 (2ª volta; 1ª em 26/11) | 2 erros de conta que a 1ª volta não pegou: no modo distância, a parada era descontada duas vezes (15 km em 60 min com 15 parado dava 345 kcal; são 465), e 2,4 km em 12 min caía na faixa de baixo (51 kcal; são 85). 13 correções de texto e tela. Pendente de decisão: watts de 2024 e faixa sem vácuo acima de 32 km/h |
 | 2 | `/ferramentas/calculadora-creatina` | 19150 | 55 | 31/12/2026 (2ª volta; 1ª em 26/11) | Contas certas (mais de 30 casos). 3 erros de fonte: link de Cribb abria estudo de câncer, Gann não é com homens treinados, e "menor dose estudada" era falso. Aviso novo na saturação acima de 25 g/dia. Pendente de decisão: teto da saturação e da dose alta |
-| 3 | `/ferramentas/calculadora-calorias-pular-corda` | 18909 | 109 | 27/11/2026 | Contas certas (11 casos e tabelas, METs do Compêndio 2011 conferidos). 5 correções: tempo '1 h 60 min', descanso vazio, alerta acima de 1 h, '1.800', fonte da corrida no FAQ |
-| 4 | `/ferramentas/calculadora-calorias-caminhada` | 16905 | 14 | 27/11/2026 | Contas certas nos modos tempo, km, passos e meta (24 casos). 7 correções de texto e validação; MET da esteira passou a ser o da faixa do Compêndio e abaixo de 4 km/h usa 2,3 e 2,8 (decidido e aplicado em 27/11) |
+| 3 | `/ferramentas/calculadora-calorias-pular-corda` | 18909 | 109 | 01/01/2027 | 2ª volta. Conta certa (32 casos + 99 da grade do QA). 9 correções: tempo em min e s, "0,0 kg/mês", "1 blocos", volume absurdo sem kg/mês, descanso com 1 bloco, textos sem fonte, acessibilidade, evento |
+| 4 | `/ferramentas/calculadora-calorias-caminhada` | 16905 | 14 | 01/01/2027 | 2ª volta. Conta certa (42 casos + 48 do QA). 11 correções: cadência "127.00000000000001", aviso em 2 h exatas, 1 kg pelo gasto líquido (37 h 25 min), 3,9 km/h na faixa certa, km no modo passos, número digitado devolvido exato, textos e fontes |
 | 5 | `/ferramentas/calculadora-calorias-escada` | 16892 | 85 | 28/11/2026 | Contas certas (13 casos e tabelas; METs 4,0/8,8/3,5 do Compêndio 2011). 9 correções de texto e validação (mês líquido, descida líquida, '22% a mais por andar', alerta acima de 1 h, '1.000' andares, plural, 'até 0 g', falta de campos); METs passaram para o Compêndio 2024 (aprovado e aplicado em 28/11) |
 | 6 | `/ferramentas/substituicao-de-alimentos` | 16090 | 77 | 28/11/2026 | Contas certas (18 casos e 6 tabelas pela TACO). 8 correções (teto da troca direta, biscoito/açúcar/bebida fora de carboidratos, '1.000' g, vírgula decimal, conta antiga sob o erro, busca pelo nome exibido, textos); convite de cardápio trocado e medidas estranhas excluídas (aprovado e aplicado em 28/11) |
 | 7 | `/ferramentas/calculadora-whey` | 14463 | 173 | 03/12/2026 | Contas certas (6 casos e todas as tabelas da página; Morton e ISSN conferidos). 9 correções de texto e validação (ponto de milhar e R$, "meio da faixa", botão da estimativa acima de 400 g, plurais, "40.5", "cerca de 0%", avisos do inverso, do comparador e do campo "outros"); pendente de decisão: faixa e fonte de "emagrecer com treino" |
@@ -77,6 +77,35 @@ começou em 31/12/2026: siga pela data mais antiga da coluna.
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 01/01/2027: pular corda e caminhada (2ª volta)
+
+Especialistas: dois fisiologistas do exercício (só a página e o Compêndio), QA no navegador (computador e iPhone 13) e revisor de código (cerca de 900 mil combinações do motor). Nenhum erro de aritmética; os defeitos estavam na tela e na coerência entre textos.
+
+| Ferramenta | Caso | Esperado | Mostrado |
+|---|---|---|---|
+| Corda | 70 kg, moderado, 15×60 s / 45 s, 3× | 233,5 kcal; 0,34 kg/mês | 235; 0,3 |
+| Corda | 55 kg, rápido, 20×45 s / 15 s, 5× | 183,5 kcal; 0,46 kg/mês | 185; 0,5 |
+| Corda | 70 kg, 10×30 s / 60 s, 1× | 0,04 kg/mês | 0,0 (agora "menos de 0,1") |
+| Caminhada | 92,5 kg, 47 min, 6 km/h, 9% | 717,3 kcal | 715 |
+| Caminhada | 10.000 passos, 70 kg, 6 km/h digitado | 511,3 kcal | 510 |
+| Caminhada | 1 kg de gordura, 70 kg, moderado | 2.245 min líquidos (37 h 25 min) | 27 h 34 min brutos (corrigido) |
+| Caminhada | 3,9 km/h (2,4 mph) | 2,8 METs | 3,0 (corrigido) |
+
+**Corrigido (testes em `scripts/corda-test.ts` e `scripts/caminhada-test.ts`):**
+- Corda: tempo em minutos e segundos ("2 minutos" para 90 s; 26 na tela contra 25,5 na tabela); "menos de 0,1 kg/mês"; "1 bloco" no WhatsApp; acima de 1 h pulando não projeta kg/mês; 1 bloco ignora o descanso e avisa; limite de 1.800 s dito na ajuda; 25 saltos em duas faixas.
+- Corda, texto: "500 pulos todos os dias é um bom hábito" contradizia os dias alternados do artigo; "salto mais baixo e mais curto" não tinha fonte; explicado que o último bloco não tem descanso.
+- Caminhada: cadência inteira (saía "127.00000000000001" e vazava do cartão no celular); 2 h exatas não disparam mais o aviso; modo passos sem km na frase e no compartilhar; passos e meta voltam como digitados; km aceita "42.195"; "1000 m" vira 1 km; tocar no ritmo limpa a velocidade digitada.
+- Caminhada: "1 kg" pelo gasto líquido, como o kg por mês da mesma página e a calculadora de passos (aprovado em 04/12).
+- Caminhada, texto: gasto não é proporcional ao ritmo; 85 e 115 passos/min não são do Tudor-Locke; "rua custa um pouco mais" e "segurar anula boa parte" sem fonte; OMS nas referências.
+- As duas: campos com `aria-invalid`; evento de uso espera 4 s. Rótulo da referência da ACSM (`lib/polichinelo.ts`, usada em várias ferramentas) dizia Guidelines, mas o link abre o Compêndio.
+- Artigos alinhados ao motor: `quanto-tempo-de-caminhada-por-dia`, `10-mil-passos-por-dia-emagrece`, `como-manter-treinos-durante-ferias`, `termogenicos-funcionam`, `pular-corda-emagrece` (corrida), `caminhada-na-esteira-inclinada` e `exercicio-que-mais-queima-calorias` (1 kg líquido).
+
+**Espera decisão do Montinho:**
+1. Corda lenta: 8,8 METs (2011) para 8,3 (2024). 10 min a 70 kg: 110 para 100 kcal.
+2. Polichinelo: a caminhada moderada usada na comparação é 3,5 METs; a calculadora de caminhada usa 3,8. Muda também `caminhada-japonesa`, `polichinelo-emagrece` e `polichinelo-queima-quantas-calorias`.
+3. Velocidade digitada na esteira: o Compêndio 2024 tem códigos próprios de esteira (17346 a 17361). Muda abaixo de 4,8 e acima de 6,4 km/h.
+4. Passos: 100/min com 3,8 METs pode estar alto; um estudo citado no Tudor-Locke dá 3,2 METs (10 mil passos a 70 kg: 465 para cerca de 392 kcal).
 
 ### 25/12/2026: Comparador de Exercícios e Academias com Diária e Aula Experimental
 

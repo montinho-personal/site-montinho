@@ -128,7 +128,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "1 hora de esteira queima quantas calorias?",
-    answer: `Caminhando a 5 km/h no plano, uma pessoa de ${PESO_PADRAO} kg gasta cerca de ${arredondaKcal(EX_60.kcal)} kcal em uma hora. Com inclinação o número sobe bastante: a 4,8 km/h com 12% (o 12-3-30), 30 minutos já passam de ${arredondaKcal(EX_12_3_30.kcal)} kcal.`,
+    answer: `Caminhando a 5 km/h no plano, uma pessoa de ${PESO_PADRAO} kg gasta cerca de ${arredondaKcal(EX_60.kcal)} kcal em uma hora. Com inclinação o número sobe bastante: a 4,8 km/h com 12% (o 12-3-30), 30 minutos já ficam perto de ${arredondaKcal(EX_12_3_30.kcal)} kcal.`,
   },
   {
     question: "10 mil passos queimam quantas calorias?",
@@ -136,7 +136,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto tempo de caminhada para queimar 300 calorias?",
-    answer: `Para ${PESO_PADRAO} kg em ritmo moderado, cerca de ${formataTempo(EX_300.minutos)} — em torno de ${formataKm(EX_300.km)}. Quanto maior o peso ou o ritmo, menos tempo leva, porque o gasto por minuto é proporcional aos dois.`,
+    answer: `Para ${PESO_PADRAO} kg em ritmo moderado, cerca de ${formataTempo(EX_300.minutos)} — em torno de ${formataKm(EX_300.km)}. Quanto maior o peso ou o ritmo, menos tempo leva, porque o gasto por minuto é proporcional ao peso e sobe com o ritmo.`,
   },
   {
     question: "Caminhada inclinada gasta mais calorias?",
@@ -164,7 +164,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Quanto tenho que caminhar para perder 1 quilo?",
-    answer: `Um quilo de gordura guarda cerca de 7.700 kcal: para ${PESO_PADRAO} kg em ritmo moderado, seriam perto de ${formataTempo(UM_QUILO.minutos)} de caminhada, ou ${formataKm(UM_QUILO.km)}. É conta teórica: a caminhada soma ao déficit da semana, e quem decide o resultado é o conjunto com a alimentação.`,
+    answer: `Um quilo de gordura guarda cerca de 7.700 kcal: para ${PESO_PADRAO} kg em ritmo moderado, seriam perto de ${formataTempo(UM_QUILO.minutos)} de caminhada, ou ${formataKm(UM_QUILO.km)}, já descontando o que você gastaria parado. É conta teórica: a caminhada soma ao déficit da semana, e quem decide o resultado é o conjunto com a alimentação.`,
   },
   {
     question: "Qual emagrece mais, academia ou caminhada?",
@@ -182,7 +182,7 @@ const faq: ItemFAQ[] = [
   {
     question: "Esteira ou rua: qual gasta mais calorias?",
     answer:
-      "Na mesma velocidade e no plano, o gasto é parecido; a rua costuma custar um pouco mais por causa do vento, do piso irregular e das pequenas subidas. A esteira ganha quando entra a inclinação, que na rua depende de existir ladeira. A calculadora trata os dois do mesmo jeito: velocidade e inclinação decidem, não o lugar.",
+      "Na mesma velocidade e no plano, o gasto é parecido: no Compêndio, a esteira e o piso firme têm o mesmo valor de 4,8 a 6,3 km/h. Vento, piso irregular e ladeira mudam a conta na rua. A esteira ganha quando entra a inclinação, que na rua depende de existir ladeira. A calculadora trata os dois do mesmo jeito: velocidade e inclinação decidem, não o lugar.",
   },
   {
     question: "Esse número é o que a caminhada acrescenta ao meu dia?",
@@ -227,7 +227,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Como queimar mais calorias caminhando?",
-    answer: `Três alavancas, nesta ordem: inclinação (a 4,8 km/h com 12%, 30 minutos passam de ${arredondaKcal(EX_12_3_30.kcal)} kcal), ritmo mais rápido e tempo. Alternar trechos rápidos com trechos leves também soma. Tênis, relógio ou aplicativo não mudam o gasto — só a forma de medir.`,
+    answer: `Três alavancas, nesta ordem: inclinação (a 4,8 km/h com 12%, 30 minutos ficam perto de ${arredondaKcal(EX_12_3_30.kcal)} kcal), ritmo mais rápido e tempo. Alternar trechos rápidos com trechos leves também soma. Tênis, relógio ou aplicativo não mudam o gasto — só a forma de medir.`,
   },
 ];
 
@@ -438,7 +438,7 @@ export default function CalculadoraCaminhadaPage() {
             <p className="text-gray-300 leading-relaxed mb-4">
               A inclinação é o que separa a esteira da rua. Andar no plano custa o deslocamento horizontal;
               inclinar acrescenta o custo de subir o próprio peso — e esse custo cresce em linha reta com a
-              porcentagem. A 4,8 km/h com 12% de inclinação (o método 12-3-30), 30 minutos passam de{" "}
+              porcentagem. A 4,8 km/h com 12% de inclinação (o método 12-3-30), 30 minutos gastam cerca de{" "}
               <strong className="text-white">{arredondaKcal(EX_12_3_30.kcal)} kcal</strong> para{" "}
               {PESO_PADRAO} kg, contra {arredondaKcal(deTempo(30, PESO_PADRAO, 4.8, 0, 100).kcal)} kcal no plano
               na mesma velocidade.
@@ -465,8 +465,8 @@ export default function CalculadoraCaminhadaPage() {
               </table>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              A ressalva que a esteira não mostra no painel: segurar no apoio anula boa parte disso, porque
-              transfere para os braços o peso que a conta supõe nas pernas. Se precisa segurar para acompanhar,
+              A ressalva que a esteira não mostra no painel: segurar no apoio reduz o gasto, porque
+              passa para os braços parte do peso que a conta supõe nas pernas. Se precisa segurar para acompanhar,
               a inclinação está alta demais para hoje —{" "}
               <Link href="/blog/caminhada-na-esteira-inclinada" className={ln}>
                 o que o 12-3-30 promete e o que entrega
@@ -527,7 +527,7 @@ export default function CalculadoraCaminhadaPage() {
               gordura corporal armazena cerca de {KCAL_POR_KG_GORDURA.toLocaleString("pt-BR")} kcal. Para{" "}
               {PESO_PADRAO} kg em ritmo moderado, essa energia corresponderia a aproximadamente{" "}
               <strong className="text-white">{formataTempo(UM_QUILO.minutos)}</strong> de caminhada — em torno de{" "}
-              {formataKm(UM_QUILO.km)}.
+              {formataKm(UM_QUILO.km)}, já descontando o que você gastaria parado nesse tempo.
             </p>
             <div className="border-l-2 pl-4 mb-4" style={{ borderColor: "#BA9E50" }}>
               <p className="text-gray-300 leading-relaxed">
@@ -563,8 +563,8 @@ export default function CalculadoraCaminhadaPage() {
               {FONTE_COMPENDIO_CAMINHADA.resumo} Na esteira, a velocidade digitada recebe o valor da{" "}
               <strong className="text-white">faixa do Compêndio em que cai</strong>, sem interpolar: o Compêndio
               mediu faixas, não cada décimo de km/h. Por isso o gasto dá um salto na virada de uma faixa para
-              outra (de 5,5 para 5,6 km/h, por exemplo), e abaixo de 3,9 km/h o valor é menor: 2,8 METs de 3,2 a
-              3,8 km/h e 2,3 abaixo de 3,2 km/h.
+              outra (de 5,5 para 5,6 km/h, por exemplo), e abaixo de 4 km/h o valor é menor: 2,8 METs de 3,2 a
+              3,9 km/h e 2,3 abaixo de 3,2 km/h.
             </p>
             <div className="overflow-x-auto mb-4">
               <table className="w-full text-sm border-collapse">
@@ -594,8 +594,9 @@ export default function CalculadoraCaminhadaPage() {
               A <strong className="text-white">inclinação</strong> entra pelo termo vertical da equação de
               caminhada da ACSM — 1,8 × velocidade (m/min) × inclinação, dividido por 3,5 para virar MET —
               somado ao MET do Compêndio para o plano. Os <strong className="text-white">passos</strong> viram
-              tempo pela cadência de cada ritmo, seguindo {FONTE_TUDOR_LOCKE.rotuloCurto}, que{" "}
-              {FONTE_TUDOR_LOCKE.resumo}
+              tempo pela cadência de cada ritmo. A referência é {FONTE_TUDOR_LOCKE.rotuloCurto}, que{" "}
+              {FONTE_TUDOR_LOCKE.resumo} Os valores dos ritmos leve e rápido são aproximações nossas em torno
+              dessas marcas; com velocidade digitada, a cadência fica entre a dos ritmos vizinhos.
             </p>
             <p className="text-gray-300 leading-relaxed mb-4">
               Os números são <strong className="text-white">brutos</strong>: incluem o que a pessoa gastaria
@@ -605,7 +606,7 @@ export default function CalculadoraCaminhadaPage() {
               esteiras mostram só o primeiro, e é o segundo que conta num déficit.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Revisado em 22 de setembro de 2026 por{" "}
+              Revisado em 1º de janeiro de 2027 por{" "}
               <Link href="/minha-historia" className={ln}>
                 Montinho
               </Link>

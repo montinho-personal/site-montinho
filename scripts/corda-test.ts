@@ -7,7 +7,7 @@ import { marked } from "marked";
 import { splitAtPrimeiraSecao } from "../lib/cta/placement";
 import {
   ARTIGOS_COM_CALCULADORA_CORDA, MET_DESCANSO, RITMOS, TREINOS, blocosValidos, calcula, descansoValido, kcalPor100Saltos,
-  kcalPorMinuto, kcalSeFosseContinuo, descansoEfetivo, parseNumero, MINUTOS_PULANDO_ALERTA, kgPorMes, pesoValido, pulandoValido, ritmo, ritmoPelaContagem, tabelaTreinos,
+  blocosTexto, kgMesTexto, tempoCorda, kcalPorMinuto, kcalSeFosseContinuo, descansoEfetivo, parseNumero, MINUTOS_PULANDO_ALERTA, kgPorMes, pesoValido, pulandoValido, ritmo, ritmoPelaContagem, tabelaTreinos,
 } from "../lib/corda";
 import { ARTIGOS_COM_LINK_ATIVIDADES, ATIVIDADES } from "../lib/atividades";
 import { CANONICA } from "../lib/ferramentas/canonica";
@@ -108,6 +108,19 @@ ok("alerta de volume acima de 1 h pulando", MINUTOS_PULANDO_ALERTA === 60 && /re
 ok("mensagem de limite com ponto de milhar (1.800)", /int\(PULANDO_MAX\)/.test(comp));
 
 ok("FAQ diz de onde vem a corrida a 10 km/h", /equação da ACSM, a mesma da calculadora de corrida/.test(readFileSync("app/ferramentas/calculadora-calorias-pular-corda/page.tsx", "utf8")));
+
+{
+  /* Auditoria de 01/01/2027 */
+  ok("90 s é 1 min 30 s, não 2 minutos", tempoCorda(1.5) === "1 min 30 s", tempoCorda(1.5));
+  ok("25,5 min é 25 min 30 s, como na tabela", tempoCorda(25.5) === "25 min 30 s");
+  ok("45 s, 60 s e 72 min", tempoCorda(0.75) === "45 s" && tempoCorda(1) === "1 min" && tempoCorda(72) === "1 h 12 min");
+  ok("sem 0,0 kg/mês: semanas 1 e 2, 1×", kgMesTexto(kgPorMes(calcula(70, "moderado", 10, 30, 60), 1)) === "menos de 0,1");
+  ok("1 bloco no singular", blocosTexto(1) === "1 bloco" && blocosTexto(2) === "2 blocos");
+  ok("1 bloco ignora o campo de descanso", descansoEfetivo("999", 1, parseNumero) === 0 && descansoEfetivo("abc", 1, parseNumero) === 0 && descansoEfetivo("", 2, parseNumero) === null);
+  const c = readFileSync("components/corda/CalculadoraCorda.tsx", "utf8");
+  ok("os 4 campos anunciam erro", (c.match(/aria-invalid=/g) ?? []).length === 4);
+  ok("evento de uso espera a pessoa parar de digitar", /setTimeout\(\(\) => \{\s*jaUsou/.test(c));
+}
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
 process.exit(falhas === 0 ? 0 : 1);

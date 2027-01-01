@@ -6,6 +6,7 @@ import Compartilhar from "@/components/share/Compartilhar";
 import PosResultado from "@/components/ferramentas/PosResultado";
 import { trackEvent, trackOncePerSession } from "@/lib/analytics";
 import {
+  kcalTexto as kcalNaTela,
   INCLINACAO_MAX,
   INCLINACAO_MIN,
   KCAL_MAX,
@@ -132,7 +133,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
   const pesoOk = pesoValido(peso);
   const minutos = useMemo(() => parseNumero(minutosTexto), [minutosTexto]);
   const minutosOk = minutosValidos(minutos);
-  const km = useMemo(() => parseNumero(kmTexto), [kmTexto]);
+  const km = useMemo(() => parseNumero(kmTexto, false), [kmTexto]);
   const kmOk = kmValidos(km);
   const passos = useMemo(() => parseInteiro(passosTexto), [passosTexto]);
   const passosOk = passosValidos(passos);
@@ -140,7 +141,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
   const kcalOk = kcalValida(alvoKcal);
 
   const rit = ritmoDe(ritmoId);
-  const velocidadeCustom = useMemo(() => parseNumero(velocidadeTexto), [velocidadeTexto]);
+  const velocidadeCustom = useMemo(() => parseNumero(velocidadeTexto, false), [velocidadeTexto]);
   /* A velocidade exata só entra se a esteira foi aberta, preenchida e válida. */
   const velocidade = mostrarEsteira && velocidadeValida(velocidadeCustom) ? velocidadeCustom : rit.velocidade;
   const incl = mostrarEsteira && inclinacaoValida(inclinacao) ? inclinacao : 0;
@@ -151,6 +152,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
   /* Conta barata: sem useMemo, recalcula a cada render. */
   /* Velocidade digitada e inválida: sem resultado, para não mostrar o do ritmo como se fosse o dela. */
   const velocidadeInvalida = mostrarEsteira && velocidadeTexto.trim() !== "" && !velocidadeValida(velocidadeCustom);
+  const velocidadeDigitada = mostrarEsteira && velocidadeTexto.trim() !== "";
   const resultado = (() => {
     if (!pesoOk || velocidadeInvalida) return null;
     if (modo === "tempo") return minutosOk ? deTempo(minutos, peso, velocidade, incl, cadencia) : null;
@@ -159,7 +161,9 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
     return kcalOk ? deKcal(alvoKcal, peso, velocidade, incl, cadencia) : null;
   })();
 
-  const volumeAlto = resultado !== null && resultado.minutos > MINUTOS_ALERTA;
+  const temResultado = resultado !== null;
+  const kcalTela = resultado ? kcalNaTela(resultado, modo === "meta") : "";
+  const volumeAlto = resultado !== null && Math.round(resultado.minutos) > MINUTOS_ALERTA;
 
   /** View: só quando o bloco entra de fato na tela. */
   useEffect(() => {
@@ -180,11 +184,14 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
 
   /** Uso: a primeira vez que sai um resultado. Sem o peso, sem o número. */
   useEffect(() => {
-    if (resultado && !jaUsou.current) {
+    if (!temResultado || jaUsou.current) return;
+    /* Espera a pessoa parar: no primeiro dígito o ritmo e a esteira ainda são os do começo. */
+    const t = window.setTimeout(() => {
       jaUsou.current = true;
       trackEvent("walking_calculator_use", { placement, mode: modo, pace: ritmoId, incline: incl > 0 ? "yes" : "no" });
-    }
-  }, [resultado, placement, modo, ritmoId, incl]);
+    }, 4000);
+    return () => window.clearTimeout(t);
+  }, [temResultado, placement, modo, ritmoId, incl]);
 
   function trocaModo(novo: Modo) {
     if (novo === modo) return;
@@ -193,10 +200,14 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
   }
 
   const linhasShare = resultado
-    ? [`${formataTempo(resultado.minutos)} de caminhada`, `≈ ${formataKm(resultado.km)}`, `≈ ${arredondaKcal(resultado.kcal).toLocaleString("pt-BR")} kcal`]
+    ? [
+        `${formataTempo(resultado.minutos)} de caminhada`,
+        modo === "passos" ? `${resultado.passos.toLocaleString("pt-BR")} passos` : `≈ ${formataKm(resultado.km)}`,
+        `≈ ${kcalTela} kcal`,
+      ]
     : [];
   const resumoWhats = resultado
-    ? `${formataTempo(resultado.minutos)} de caminhada ≈ ${arredondaKcal(resultado.kcal).toLocaleString("pt-BR")} kcal`
+    ? `${formataTempo(resultado.minutos)} de caminhada ≈ ${kcalTela} kcal`
     : null;
 
   const idc = (s: string) => `${s}-cam-${placement}`;
@@ -251,6 +262,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
             onChange={(e) => setPesoTexto(e.target.value)}
             className={`w-32 ${campo}`}
             aria-describedby={idc("peso-ajuda")}
+            aria-invalid={pesoTexto.trim() !== "" && !pesoOk}
           />
           <span className="text-gray-300 text-lg">kg</span>
         </div>
@@ -296,6 +308,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
               onChange={(e) => setMinutosTexto(e.target.value)}
               className={`w-32 ${campo}`}
               aria-describedby={idc("min-ajuda")}
+            aria-invalid={minutosTexto.trim() !== "" && !minutosOk}
             />
             <span className="text-gray-300 text-lg">minutos</span>
           </div>
@@ -337,6 +350,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
               onChange={(e) => setKmTexto(e.target.value)}
               className={`w-32 ${campo}`}
               aria-describedby={idc("km-ajuda")}
+            aria-invalid={kmTexto.trim() !== "" && !kmOk}
             />
             <span className="text-gray-300 text-lg">km</span>
           </div>
@@ -378,6 +392,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
               onChange={(e) => setPassosTexto(e.target.value)}
               className={`w-40 ${campo}`}
               aria-describedby={idc("passos-ajuda")}
+            aria-invalid={passosTexto.trim() !== "" && !passosOk}
             />
             <span className="text-gray-300 text-lg">passos</span>
           </div>
@@ -405,6 +420,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
               onChange={(e) => setKcalTexto(e.target.value)}
               className={`w-36 ${campo}`}
               aria-describedby={idc("kcal-ajuda")}
+            aria-invalid={kcalTexto.trim() !== "" && !kcalOk}
             />
             <span className="text-gray-300 text-lg">kcal</span>
           </div>
@@ -421,13 +437,17 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
         </span>
         <div role="group" aria-labelledby={idc("ritmo")} className="flex flex-wrap gap-2">
           {RITMOS.map((r) => (
-            <button key={r.id} type="button" onClick={() => setRitmoId(r.id)} aria-pressed={ritmoId === r.id} className={chip(ritmoId === r.id)}>
+            <button key={r.id} type="button" onClick={() => { setRitmoId(r.id); setVelocidadeTexto(""); }} aria-pressed={!velocidadeDigitada && ritmoId === r.id} className={chip(!velocidadeDigitada && ritmoId === r.id)}>
               {r.nome}
             </button>
           ))}
         </div>
         <p className="text-gray-400 text-sm mt-2 max-w-xl">
-          {rit.comoReconhecer} <span className="text-gray-500">{rit.faixa} · cerca de {rit.cadencia} passos por minuto.</span>
+          {velocidadeDigitada ? (
+            "Vale a velocidade da esteira que você digitou abaixo. Toque num ritmo para voltar a ele."
+          ) : (
+            <>{rit.comoReconhecer} <span className="text-gray-500">{rit.faixa} · cerca de {rit.cadencia} passos por minuto.</span></>
+          )}
         </p>
       </div>
 
@@ -462,12 +482,13 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
                   onChange={(e) => setVelocidadeTexto(e.target.value)}
                   className={`w-28 ${campo}`}
                   aria-describedby={idc("vel-ajuda")}
+                  aria-invalid={velocidadeInvalida}
                 />
                 <span className="text-gray-300 text-lg">km/h</span>
               </div>
               <p id={idc("vel-ajuda")} className="text-gray-400 text-sm mt-2 max-w-xl">
                 {velocidadeTexto.trim() !== "" && !velocidadeValida(velocidadeCustom)
-                  ? `Use um valor entre ${VELOCIDADE_MIN} e ${VELOCIDADE_MAX} km/h — acima disso já é corrida, e a conta é outra.`
+                  ? `Use um valor entre ${VELOCIDADE_MIN} e ${VELOCIDADE_MAX} km/h. Para correr, use a calculadora de corrida.`
                   : "Se preencher, a velocidade substitui o ritmo escolhido acima. Vazio, vale o ritmo."}
               </p>
             </div>
@@ -504,7 +525,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
               <div className={modo === "meta" ? "border border-white/15 p-5" : "border border-[#BA9E50]/60 bg-[#BA9E50]/[0.06] p-5"}>
                 <p className="text-gray-400 text-xs mb-1">Gasto estimado</p>
                 <p className="text-white font-bold text-4xl sm:text-5xl leading-none" style={h}>
-                  {arredondaKcal(resultado.kcal).toLocaleString("pt-BR")}
+                  {kcalTela}
                   <span className="text-lg font-normal text-gray-300"> kcal</span>
                 </p>
               </div>
@@ -517,7 +538,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
               <div className="border border-white/15 p-5">
                 <p className="text-gray-400 text-xs mb-1">{modo === "passos" ? "Cadência usada" : "Distância · passos"}</p>
                 <p className="text-white font-bold text-3xl sm:text-4xl leading-none" style={h}>
-                  {modo === "passos" ? <>{cadencia}<span className="text-lg font-normal text-gray-300"> passos/min</span></> : formataKm(resultado.km)}
+                  {modo === "passos" ? <>{Math.round(cadencia)}<span className="text-lg font-normal text-gray-300"> passos/min</span></> : formataKm(resultado.km)}
                 </p>
                 {modo !== "passos" && (
                   <p className="text-gray-400 text-sm mt-1">≈ {arredondaPassos(resultado.passos).toLocaleString("pt-BR")} passos</p>
@@ -525,7 +546,7 @@ export default function CalculadoraCaminhada({ placement }: { placement: string 
               </div>
             </div>
 
-            <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">{fraseContexto(peso, resultado)}</p>
+            <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl">{fraseContexto(peso, resultado, modo === "passos" ? "passos" : modo === "meta" ? "kcal" : undefined)}</p>
 
             {volumeAlto && (
               <p className="text-gray-300 leading-relaxed mb-4 max-w-2xl border-l-2 pl-4" style={{ borderColor: "#BA9E50" }}>

@@ -33044,6 +33044,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
   excerpt: "O mercado de termogênicos é enorme — mas a maioria dos produtos não entrega o que promete. Saiba quais ingredientes têm evidência real, quais são fumaça e quando faz sentido usar.",
   category: "Nutrição",
   date: "2026-06-27",
+  updatedAt: "2027-01-01",
   readTime: "9 min",
   author: "Montinho",
   tags: ["termogênicos", "suplementos", "emagrecimento", "cafeína", "queima de gordura"],
@@ -33121,7 +33122,7 @@ RIR 3 = parou com 3 reps sobrando.</p>
 
 <p>A pergunta correta não é "termogênicos funcionam?" — a pergunta é "funcionam o suficiente para justificar o custo e o risco?"</p>
 
-<p>O efeito real de um termogênico bem formulado é de 100-200 kcal extras por dia — o equivalente a uma caminhada de 20-30 minutos. Isso é real, mas marginal.</p>
+<p>O efeito real de um termogênico bem formulado é de 100-200 kcal extras por dia — o equivalente a uma caminhada moderada de 20 a 45 minutos para quem pesa 70 kg. Isso é real, mas marginal.</p>
 
 <p>Se você está usando termogênico mas não está dormindo bem, comendo com déficit adequado e treinando com consistência — o suplemento não vai compensar essas lacunas.</p>
 
@@ -76991,7 +76992,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
     excerpt: "Julho chegou e com ele as férias — mas seus resultados não precisam tirar férias junto. Veja como manter a consistência mesmo longe da sua rotina.",
     category: "Treinamento",
     date: "2026-07-01",
-    updatedAt: "2026-07-01",
+    updatedAt: "2027-01-01",
     readTime: "7 min",
     author: "Montinho",
     tags: ["treino nas férias", "manter exercícios férias", "treino julho", "exercícios viagem", "consistência treino"],
@@ -77036,7 +77037,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 
 <h3>Cidade e Viagem Internacional</h3>
 <ul>
-  <li><strong>Caminhe muito:</strong> turismo a pé é treino disfarçado. 10.000 passos explorando uma cidade nova queimam 300 a 400 calorias.</li>
+  <li><strong>Caminhe muito:</strong> turismo a pé é treino disfarçado. 10.000 passos explorando uma cidade nova em ritmo moderado gastam cerca de 400 kcal para quem pesa 60 kg e 530 para 80 kg.</li>
   <li><strong>Academia do hotel:</strong> 30 minutos antes do café da manhã, e o dia é todo seu.</li>
   <li><strong>Treino no quarto:</strong> sem desculpa — o roteiro completo sem academia está no artigo de treino em hotéis.</li>
 </ul>
@@ -88536,7 +88537,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
     excerpt: "O número 10 mil não nasceu na ciência — nasceu no marketing. Entenda o que os passos realmente fazem pelo seu emagrecimento e o que falta para o resultado aparecer.",
     category: "Emagrecimento",
     date: "2026-07-08",
-    updatedAt: "2026-07-08",
+    updatedAt: "2027-01-01",
     readTime: "9 min",
     author: "Montinho",
     tags: ["10 mil passos","caminhada","emagrecimento","déficit calórico","NEAT"],
@@ -88544,7 +88545,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       { question: "10 mil passos por dia emagrecem?", answer: "Ajudam, mas não garantem emagrecimento sozinhos. Os passos aumentam o gasto calórico diário, mas só há perda de gordura se existir déficit calórico — gastar mais do que se consome. Sem ajuste alimentar, o efeito tende a ser pequeno." },
       { question: "De onde veio o número de 10 mil passos?", answer: "De uma campanha de marketing japonesa dos anos 1960, que lançou um pedômetro chamado manpo-kei ('medidor de 10 mil passos'). O número foi escolhido por soar redondo e memorável, não por evidência científica." },
       { question: "Quantos passos por dia a ciência recomenda?", answer: "Estudos recentes mostram benefícios significativos para a saúde a partir de cerca de 7 mil passos diários, com ganhos adicionais decrescentes acima disso. Mais importante que o número exato é a consistência." },
-      { question: "Quantas calorias 10 mil passos queimam?", answer: "Em média, entre 300 e 500 kcal, variando com peso corporal, ritmo e terreno. É um gasto relevante, mas facilmente anulado por um lanche calórico — por isso a alimentação continua decisiva." },
+      { question: "Quantas calorias 10 mil passos queimam?", answer: "Em ritmo moderado, cerca de 330 kcal para quem pesa 50 kg, 465 para 70 kg e 600 para 90 kg, variando com ritmo e terreno. É um gasto relevante, mas facilmente anulado por um lanche calórico — por isso a alimentação continua decisiva." },
       { question: "Caminhar substitui a musculação para emagrecer?", answer: "Não. A caminhada aumenta o gasto calórico, mas é a musculação que preserva e constrói massa muscular durante o déficit, mantendo o metabolismo ativo e evitando o efeito sanfona." },
       { question: "Preciso fazer os 10 mil passos de uma vez?", answer: "Não. Passos acumulados ao longo do dia contam igualmente. Subir escadas, caminhar no trabalho e pequenos deslocamentos somam no chamado NEAT, o gasto de atividades não estruturadas." },
       { question: "O que é NEAT e por que importa?", answer: "NEAT é a termogênese de atividades não relacionadas ao exercício: caminhar, ficar de pé, tarefas domésticas. Ele pode representar centenas de calorias diárias e é uma das maiores diferenças entre pessoas magras e pessoas que engordam com facilidade." },
@@ -88560,7 +88561,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <p>Pior: você começa a duvidar de si. "Será que meu metabolismo é lento?" Enquanto isso, o anel de atividade fecha, mas a calça continua apertada.</p>
 <p>A boa notícia: o problema não é você. É que <strong>ninguém te contou a história completa dos 10 mil passos</strong> — e é isso que este artigo faz agora.</p>
 <h2>Resposta direta: 10 mil passos emagrecem?</h2>
-<p><strong>10 mil passos por dia ajudam a emagrecer, mas não emagrecem sozinhos.</strong> Eles aumentam seu gasto calórico em cerca de 300 a 500 kcal, mas a perda de gordura só acontece com <strong>déficit calórico</strong> — gastar mais do que se consome. Sem ajuste na alimentação e sem treino de força para preservar músculo, os passos viram apenas saúde (o que já é ótimo), não emagrecimento visível.</p>
+<p><strong>10 mil passos por dia ajudam a emagrecer, mas não emagrecem sozinhos.</strong> Em ritmo moderado, gastam cerca de 330 a 600 kcal (de 50 a 90 kg), mas a perda de gordura só acontece com <strong>déficit calórico</strong> — gastar mais do que se consome. Sem ajuste na alimentação e sem treino de força para preservar músculo, os passos viram apenas saúde (o que já é ótimo), não emagrecimento visível.</p>
 <h2>O segredo que ninguém conta: 10 mil é marketing, não ciência</h2>
 <p>O número nasceu no Japão dos anos 1960. Uma empresa lançou um pedômetro chamado <strong>manpo-kei</strong> — literalmente, "medidor de 10 mil passos". O número foi escolhido porque soava bem em uma campanha publicitária.</p>
 <p>Sessenta anos depois, a ciência foi verificar. Grandes estudos de coorte mostram que os benefícios para saúde e mortalidade crescem fortemente até cerca de <strong>7 mil passos diários</strong>, com ganhos adicionais menores acima disso.</p>
@@ -88570,7 +88571,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <p>Mas atenção: estamos falando de saúde. Para <strong>emagrecer</strong>, entra outra conta.</p>
 <h2>A matemática real do emagrecimento</h2>
 <p>Gordura corporal é energia armazenada. Ela só sai do corpo quando existe <strong>déficit calórico</strong> sustentado. Os passos são uma das ferramentas para criar esse déficit — não a única, nem a principal.</p>
-<p>Veja o problema na prática: 10 mil passos gastam ~400 kcal. Um pé de moleque e um copo de suco repõem tudo em 5 minutos. <strong>Você não anula na esteira o que assina no cardápio.</strong></p>
+<p>Veja o problema na prática: 10 mil passos gastam cerca de 465 kcal para quem pesa 70 kg. Um pé de moleque e um copo de suco repõem tudo em 5 minutos. <strong>Você não anula na esteira o que assina no cardápio.</strong></p>
 <p>Se você quer entender essa conta a fundo, leia nosso guia sobre <a href="/blog/deficit-calorico-como-calcular">como calcular seu déficit calórico</a>.</p>
 <h3>NEAT: a arma secreta dos passos</h3>
 <p>Aqui os passos brilham de verdade. Eles compõem o <strong>NEAT</strong> (termogênese de atividade não associada ao exercício): todo movimento do dia que não é treino formal.</p>
@@ -88620,7 +88621,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
     faq: [
       { question: "10 mil passos por dia emagrecem?", answer: "Ajudam, mas não sozinhos. Eles aumentam o gasto calórico, porém o emagrecimento só acontece com déficit calórico — o que depende principalmente da alimentação." },
       { question: "De onde veio o número de 10 mil passos?", answer: "De uma campanha publicitária japonesa dos anos 1960 para vender um pedômetro. Não foi uma descoberta científica; a ciência atual aponta benefícios fortes já a partir de cerca de 7 mil passos." },
-      { question: "Quantas calorias 10 mil passos queimam?", answer: "Entre 300 e 500 kcal em média, dependendo do peso, ritmo e terreno. Um único lanche calórico pode anular esse gasto." },
+      { question: "Quantas calorias 10 mil passos queimam?", answer: "Em ritmo moderado, cerca de 330 kcal para quem pesa 50 kg, 465 para 70 kg e 600 para 90 kg; mais devagar, um pouco menos. Um único lanche calórico pode anular esse gasto." },
       { question: "Caminhar substitui a musculação?", answer: "Não. A caminhada gera gasto calórico, mas é a musculação que preserva massa muscular no déficit e mantém o metabolismo protegido a longo prazo." }
     ],
   },
@@ -89829,7 +89830,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
     excerpt: "Pular corda tem um dos maiores gastos calóricos por minuto entre os exercícios acessíveis — mas é alto impacto e exige progressão. Veja como começar do zero.",
     category: "Emagrecimento",
     date: "2026-07-11",
-    updatedAt: "2026-09-23",
+    updatedAt: "2027-01-01",
     readTime: "9 min",
     author: "Montinho",
     tags: ["pular corda","emagrecimento","cardio","hiit","treino em casa"],
@@ -89859,7 +89860,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <table>
 <tr><th>Exercício</th><th>Gasto estimado (30 min)</th><th>Impacto</th><th>Indicado para</th></tr>
 <tr><td>Pular corda (lento a moderado, sem parar)</td><td>325-435 kcal</td><td>Alto</td><td>Quem já tem base e pouco tempo</td></tr>
-<tr><td>Corrida (9-10 km/h)</td><td>300-350 kcal</td><td>Alto</td><td>Quem gosta e tolera impacto</td></tr>
+<tr><td>Corrida (9-10 km/h)</td><td>350-385 kcal</td><td>Alto</td><td>Quem gosta e tolera impacto</td></tr>
 <tr><td>Caminhada rápida</td><td>130-180 kcal</td><td>Baixo</td><td>Iniciantes e sobrepeso</td></tr>
 </table>
 <p>O detalhe honesto: quase ninguém pula corda 30 minutos direto. Na prática, a corda funciona em <strong>intervalos</strong> — e o descanso entre eles gasta pouco. Por isso o treino em blocos gasta bem menos que a tabela sugere: é a conta que a calculadora acima faz. A corda funciona como prima do HIIT. Entenda essa lógica em <a href="/blog/hiit-funciona">HIIT funciona?</a>.</p>
@@ -102149,7 +102150,7 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "A dose prática fica entre 30 e 60 minutos por dia — mas o que decide o emagrecimento é o déficit calórico. Veja quanto a caminhada gasta de verdade, como usar os passos a seu favor e por que ela é porta de entrada, não teto.",
     category: "Emagrecimento",
     date: "2026-07-30",
-    updatedAt: "2026-08-12",
+    updatedAt: "2027-01-01",
     readTime: "10 min",
     author: "Montinho Personal Trainer",
     tags: ["caminhada", "emagrecimento", "cardio", "passos por dia", "déficit calórico"],
@@ -102205,11 +102206,11 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
 <p>Importante: dividir vale tanto quanto fazer de uma vez. Três caminhadas de 15 minutos somam o mesmo gasto de uma de 45. O corpo soma calorias, não sessões.</p>
 
 <h2>Quantas calorias a caminhada gasta de verdade?</h2>
-<p>Aqui é onde muita gente se frustra — e onde eu prefiro ser transparente. Uma pessoa de 80kg, caminhando em ritmo acelerado (uns 5,5-6 km/h), gasta por volta de 250 a 350 kcal por hora. Em números redondos:</p>
+<p>Aqui é onde muita gente se frustra — e onde eu prefiro ser transparente. Em ritmo moderado (4,5 a 5,5 km/h), no plano, quem pesa de 65 a 90 kg gasta cerca de 260 a 360 kcal por hora. Em números redondos:</p>
 <ul>
 <li>30 minutos: 130 a 180 kcal</li>
-<li>45 minutos: 200 a 260 kcal</li>
-<li>60 minutos: 250 a 350 kcal</li>
+<li>45 minutos: 195 a 270 kcal</li>
+<li>60 minutos: 260 a 360 kcal</li>
 </ul>
 <p>Um pão de queijo médio devolve a caminhada de 30 minutos. Por isso a regra de ouro: caminhada sem controle alimentar raramente emagrece; caminhada com <a href="/blog/deficit-calorico-como-calcular">déficit calórico bem calculado</a> emagrece de forma consistente. Uma amplia a outra.</p>
 <p>Para a resposta completa sobre o papel da caminhada na perda de peso, veja também <a href="/blog/caminhada-emagrece">caminhada emagrece?</a>.</p>
@@ -103605,13 +103606,13 @@ Flexões (regular, fechada, declinada), agachamento com peso corporal ou mochila
       "Caminhar na esteira inclinada virou febre com o metodo 12-3-30. Faz sentido? Faz — a inclinacao aumenta muito o gasto sem impacto. Mas nao e magica: veja como usar do jeito certo e adaptar ao seu nivel.",
     category: "Emagrecimento",
     date: "2026-07-30",
-    updatedAt: "2026-12-15",
+    updatedAt: "2027-01-01",
     readTime: "10 min",
     author: "Montinho Personal Trainer",
     tags: ["esteira inclinada", "12-3-30", "caminhada", "emagrecimento", "cardio"],
     faq: [
       { question: "O método 12-3-30 funciona para emagrecer?", answer: "Funciona como forma de gastar mais calorias com baixo impacto: 30 minutos gastam cerca de 320 kcal para 70 kg. O que emagrece é o déficit da semana; o 12-3-30 ajuda porque é fácil de repetir, não porque tem algo mágico." },
-      { question: "Quantos minutos de esteira para perder 1 kg?", answer: "Um quilo de gordura guarda cerca de 7.700 kcal. No 12-3-30, para 70 kg, isso dá perto de 720 minutos de esteira, ou cerca de 24 sessões de 30 minutos, sem mudar a alimentação." },
+      { question: "Quantos minutos de esteira para perder 1 kg?", answer: "Um quilo de gordura guarda cerca de 7.700 kcal. No 12-3-30, para 70 kg, isso dá perto de 810 minutos de esteira, ou cerca de 27 sessões de 30 minutos, já descontando o que você gastaria parado e sem mudar a alimentação." },
       { question: "O que acontece se eu fizer 30 minutos de esteira todo dia?", answer: "Soma um gasto real no mês e melhora o condicionamento. No 12-3-30 diário, para 70 kg, são por volta de 2.200 kcal por semana. Comece com inclinação menor e suba aos poucos para não sobrecarregar panturrilha e tendão de Aquiles." },
       { question: "Quantos minutos de esteira inclinada por dia?", answer: "De 20 a 30 minutos é o formato mais comum, e 30 minutos é o do 12-3-30. Quem está começando pode fazer 15 a 20 minutos com inclinação de 4 a 6% e aumentar aos poucos. Mais importante que o número de minutos de um dia é conseguir repetir na semana." },
       { question: "Qual a inclinação ideal para caminhada na esteira?", answer: "Depende do seu nível. Para começar, 4 a 6% numa velocidade confortável; quem já tem condicionamento chega a 8 a 10%, e o 12-3-30 usa 12%. A inclinação certa é a que você sustenta sem segurar no apoio e conseguindo falar frases curtas." },
