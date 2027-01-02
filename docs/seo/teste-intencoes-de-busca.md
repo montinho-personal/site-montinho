@@ -3413,3 +3413,21 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 **Fontes:** site oficial e regulamento da Yescom (PDF de 23/12/2026) e a galeria de campeões. O regulamento diz elite às 6h40 e o site, 6h45: o texto mostra os dois. A galeria traz 1h12min29s e 1h12min39s para o recorde feminino: o texto mostra os dois.
 
 **Pendente:** data e local da entrega do kit (a organização informa até 11/01); transmissão pela TV (não divulgada).
+
+### `arnold-classic-ohio-2027` e `resultado-arnold-classic-ohio-2027` (02/01/2027)
+
+Buscas (celular, São Paulo): "arnold classic 2027" e "arnold classic ohio 2027 brasileiros". Evidência em `docs/seo/serp/arnold-classic-ohio-2027-2027-01-02.json`. A visão de IA veio só como página à parte nas duas e não foi buscada.
+
+**Formato:** na busca geral, os primeiros lugares são da edição brasileira (site da organização, Instagram, venda de ingresso) e do site oficial americano; não há guia editorial em português. Na busca dos brasileiros em Ohio, rede social (TNT Sports) e um site pequeno (aopsports). Concorrência fraca para o evento de Ohio: texto com tabela entra.
+
+**Autocompletar:** ✅ ohio, data, schedule (tabela de horários de Brasília), lineup (listas por categoria), open, classic physique, columbus ohio, campeões, 2026 vencedores (tabela de campeões); ❌ brasil, ingressos, tickets price, expo (edição brasileira: vira E10); ❌ uk, europe (outras edições); ❌ Fabio Giga 2020 (pessoa, sem fonte oficial à mão).
+
+**As pessoas também perguntam:** ✅ "Onde vai ser o Arnold em 2027?", "Quando será o próximo Arnold Classic?", "Qual a premiação do Arnold Classic?", "Quem foi o campeão do Arnold Classic?" (H2 e FAQ); ✅ em uma seção: "Quando será o Arnold Brasil 2027?" (a página só diz que é outro evento, sem data, e manda para a edição brasileira); ❌ "Qual é o horário da Arnold 2026?" (edição passada).
+
+**Outras pesquisas:** ✅ Arnold Classic ao vivo (seção "onde assistir", hoje sem transmissão divulgada), próximo Arnold Classic; ❌ Arnold Classic Brasil 2027, ingressos, Arnold 2027 valor, Arnold Brasil ingressos (E10); ❌ Arnold Classic Rio de Janeiro (edição antiga, não cabe).
+
+**Fontes:** arnoldsports.com (programação, listas de atletas, campeões desde 1989 e premiação da Men's Open) e IFBB Pro League (datas, categorias e o país dos atletas na lista de classificados ao Olympia 2027). O site oficial não traz país: só entrou como brasileiro quem a IFBB registra pelo Brasil ou quem o próprio site já cobriu pelo Brasil no Mr. Olympia 2026. Diogo Montenegro, Raeli Dias, Daniele Mendonça e Camila Rodrigues ficaram fora da tabela até haver fonte.
+
+**Decisão de ferramenta:** sem ferramenta (guia de evento e resultado), registrado em `ARTIGOS_SEM_FERRAMENTA`.
+
+**Pendente:** transmissão de 2027, lista da Pro Wheelchair, premiação das outras categorias.
