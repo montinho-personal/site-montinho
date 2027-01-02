@@ -188,9 +188,9 @@ ok("whey: 30 g têm 23 g de proteína", Math.abs(macrosDe(A("whey-protein-concen
 secao("CORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
 {
   const d1 = trocaDireta(A("frango-peito-sem-pele-grelhado"), 150, A("iogurte-natural"), "proteina");
-  ok("troca direta sem teto: 150 g de frango por iogurte não devolve 1.180 g", d1.troca === null && d1.motivo === "destino-nao-e-fonte" && d1.pesoPorPeso !== null);
+  ok("troca direta sem teto: 150 g de frango por iogurte não devolve 1.180 g", d1.troca === null && d1.motivo === "destino-acima-do-teto" && d1.pesoPorPeso !== null);
   const d2 = trocaDireta(A("whey-protein-concentrado"), 100, A("feijao-carioca-cozido"), "proteina");
-  ok("100 g de whey por feijão não devolve 1.610 g", d2.troca === null && d2.motivo === "destino-nao-e-fonte");
+  ok("100 g de whey por feijão não devolve 1.610 g", d2.troca === null && d2.motivo === "destino-acima-do-teto");
   const d3 = trocaDireta(A("arroz-tipo-1-cozido"), 100, A("batata-doce-cozida"), "carboidrato");
   ok("troca direta normal continua: arroz 100 g por batata-doce", d3.troca !== null && d3.troca.gramas > 100 && d3.troca.gramas < 200);
   ok("biscoito recheado não é do grupo de carboidratos", grupoDe(A("biscoito-doce-recheado-com-chocolate"), "energia") === null && trocas(A("biscoito-doce-recheado-com-chocolate"), 100, "energia", B).recusa === "sem-grupo");
@@ -212,6 +212,45 @@ secao("CORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
   ok("patinho não mistura bife e fatia", !/fatia/.test(med("carne-bovina-patinho-sem-gordura-grelhado", 75)));
   ok("convite de cardápio trocado pela tabela de alimentos", !/Montar meu cardápio →/.test(comp) && /href="\/alimentos"/.test(comp));
   ok("texto da página: 'Arroz branco cru' e itens secos citados", /Arroz branco cru/.test(pag) && !/Todos os alimentos estão no estado em que são comidos/.test(pag));
+}
+
+secao("AUDITORIA DE 02/01/2027 (2ª volta)");
+{
+  const comp = readFileSync("components/alimentos/TrocaCerta.tsx", "utf8");
+  const pag = readFileSync("app/ferramentas/substituicao-de-alimentos/page.tsx", "utf8");
+  const foraDeGrupo = [
+    "biscoito-polvilho-doce", "pacoca-amendoim", "pe-de-moleque-amendoim", "goiaba-doce-em-pasta", "cereal-matinal-milho-acucar",
+    "batata-frita-tipo-chips-industrializada", "cafe-po-torrado", "fermento-em-po-quimico", "gelatina-sabores-variados-po",
+    "caldo-de-carne-tablete", "leite-condensado",
+  ];
+  for (const slug of foraDeGrupo) {
+    ok(`${slug} existe na base`, B.has(slug));
+    if (!B.has(slug)) continue;
+    const semGrupo = (["carboidrato", "proteina", "energia"] as Criterio[]).every((c) => grupoDe(A(slug), c) === null);
+    ok(`${slug} não cai em grupo de troca`, semGrupo);
+  }
+  ok("almôndegas cruas: estado cru (plural)", estadoDe(A("carne-bovina-almondegas-cruas")) === "cru");
+  ok("peixe 'fresca': estado cru", estadoDe(A("dourada-de-agua-doce-fresca")) === "cru");
+  ok("farinha de trigo: pesada seca", estadoDe(A("farinha-de-trigo")) === "cru");
+  ok("frango grelhado segue pronto", estadoDe(A("frango-peito-sem-pele-grelhado")) === "pronto");
+  const teto = trocaDireta(A("amendoim-grao-cru"), 200, A("castanha-do-brasil-crua"), "energia");
+  ok("teto barrando: motivo próprio, não 'tem pouco desse nutriente'", teto.troca !== null || teto.motivo === "destino-acima-do-teto", String(teto.motivo));
+  ok("'1½ unidade' no singular", /^1½ unidade$/.test(medidaCaseira(A("batata-inglesa-cozida"), 210)?.texto ?? "") , medidaCaseira(A("batata-inglesa-cozida"), 210)?.texto);
+  ok("2 ou mais segue no plural", /s$/.test(medidaCaseira(A("ovo-de-galinha-inteiro-cozido-10minutos"), 240)?.texto ?? "x"), medidaCaseira(A("ovo-de-galinha-inteiro-cozido-10minutos"), 240)?.texto);
+  ok("feijoada tem nome (era 'L' na planilha da TACO)", B.has("feijoada") && !B.has("l") && A("feijoada").nome === "Feijoada");
+  ok("'Ver mais 1 opção' e '1 troca' no singular", /"opção" : "opções"/.test(comp) && /"troca" : "trocas"/.test(comp));
+  ok("'1 g ... fornece'", /"fornece" : "fornecem"/.test(comp));
+  ok("última conta válida só é gravada ao sair do campo", /onBlur=\{\(\) => \{ if \(lida !== null\) ultimaValida\.current = lida; \}\}/.test(comp) && !/\n  if \(lida !== null\) ultimaValida\.current = lida;/.test(comp));
+  ok("campo só com espaço não é erro", /gramasInvalidas = texto\.trim\(\) !== ""/.test(comp));
+  ok("kcal e gramas com ponto de milhar", /comMilhar\(formataNumero\(v, "kcal"\)\)/.test(comp));
+  ok("peso por peso não marca '✓' no nutriente", /igualado=\{false\}/.test(comp) && /destaque && igualado/.test(comp));
+  ok("sem dado na TACO: a frase tem fim ('8 g de azeite.' ficava solta)", /sem dado desse nutriente na tabela/.test(comp));
+  ok("aviso para quem segue plano alimentar", /confirme as trocas com o seu nutricionista/.test(pag));
+  /* Contas refeitas à mão pelo nutricionista (regra de três pela TACO). */
+  const t = (o: string, g: number, d: string, c: Criterio) => trocaDireta(A(o), g, A(d), c).troca?.gramas;
+  ok("100 g arroz → 150 g batata-doce (carbo)", t("arroz-tipo-1-cozido", 100, "batata-doce-cozida", "carboidrato") === 150);
+  ok("100 g frango → 240 g ovo cozido (proteína)", t("frango-peito-sem-pele-grelhado", 100, "ovo-de-galinha-inteiro-cozido-10minutos", "proteina") === 240);
+  ok("8 g azeite → 9,5 g manteiga (calorias)", t("azeite-de-oliva-extra-virgem", 8, "manteiga-com-sal", "energia") === 9.5);
 }
 
 console.log(`\n${"=".repeat(64)}\n${falhas === 0 ? "TODOS OS TESTES PASSARAM" : `${falhas} FALHA(S)`}`);

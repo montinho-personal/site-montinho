@@ -338,7 +338,7 @@ export default function SubstituicaoDeAlimentosPage() {
             <p className="text-gray-300 leading-relaxed">
               Para ver todos os nutrientes de um alimento, use a <Link href="/alimentos" className={ln}>tabela nutricional</Link>; para
               colocar dois lado a lado em quantidades livres, o <Link href="/alimentos/comparar" className={ln}>comparador de alimentos</Link>.
-              As equivalências não substituem orientação de nutricionista em casos clínicos, como diabetes, doença renal ou alergias.
+              As equivalências não substituem orientação de nutricionista em casos clínicos, como diabetes, doença renal ou alergias. Se você segue um plano alimentar, confirme as trocas com o seu nutricionista.
             </p>
             <p className="text-gray-300 leading-relaxed mt-3">
               Para ir além da troca: <Link href="/blog/proteina-em-alimentos-tabela-completa" className={ln}>tabela de proteína nos alimentos</Link>,{" "}

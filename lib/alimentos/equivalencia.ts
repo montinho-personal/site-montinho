@@ -459,13 +459,26 @@ export function estadoDe(a: AlimentoEq): Estado {
   if (m) return m.estado;
   /* Verdura crua NÃO entra aqui: inhame cru e batata-baroa crua se pesam crus e se comem cozidos. */
   const comeCru: Categoria[] = ["frutas-e-derivados", "leite-e-derivados", "nozes-e-sementes", "gorduras-e-oleos"];
-  return /(^|-)crua?(-|$)/.test(a.slug) && !comeCru.includes(a.categoria) ? "cru" : "pronto";
+  /* Plural ("almondegas-cruas"), peixe "fresca/fresco" e farinha seca também são pesados antes do preparo (auditoria de 02/01/2027). */
+  if (/(^|-)farinha(-|$)/.test(a.slug) && a.categoria === "cereais-e-derivados") return "cru";
+  if (/(^|-)fresc[ao]s?(-|$)/.test(a.slug) && a.categoria === "pescados-e-frutos-do-mar") return "cru";
+  return /(^|-)crua?s?(-|$)/.test(a.slug) && !comeCru.includes(a.categoria) ? "cru" : "pronto";
 }
+
+/**
+ * Fora de qualquer grupo, seja qual for a categoria da TACO: biscoito de
+ * polvilho está em "verduras", paçoca em "leguminosas", leite condensado
+ * em "leite", e todos viravam arroz, feijão ou iogurte.
+ */
+export const FORA_DE_GRUPO =
+  /(^|-)(biscoito|bolo|wafer|doce|pacoca|pe-de-moleque|em-calda|cristalizad[ao]|chips|acucar|achocolatado|leite-condensado|cereal-matinal|gelatina|fermento|cafe|caldo-de-(carne|galinha)|tablete|tempero)(-|$)/;
 
 /** Grupo de um alimento fora da lista curada, pela categoria da TACO. */
 export function grupoDe(a: AlimentoEq, criterio: Criterio): GrupoTroca | null {
   const m = MEMBRO_POR_SLUG.get(a.slug);
   if (m) return m.grupo;
+  /* Doce, salgadinho, pó e tempero não são troca de prato em categoria nenhuma (auditoria de 02/01/2027). */
+  if (FORA_DE_GRUPO.test(a.slug)) return null;
   switch (a.categoria) {
     case "cereais-e-derivados":
       /* Biscoito e bolo não são troca de prato (auditoria de 28/11/2026): sem isso, biscoito recheado virava arroz. */
@@ -627,7 +640,8 @@ export function medidaCaseira(a: AlimentoEq, gramas: number): MedidaCaseira | nu
   }
   if (!melhor) return null;
   const [sing, plur] = NOMES[melhor.p.n];
-  return { texto: `${fracao(melhor.n)} ${melhor.n > 1 ? plur : sing}`, gramasCada: melhor.p.g };
+  /* "1½ unidade", no singular: plural só a partir de 2. */
+  return { texto: `${fracao(melhor.n)} ${melhor.n >= 2 ? plur : sing}`, gramasCada: melhor.p.g };
 }
 
 export type MotivoRecusa =
@@ -745,7 +759,7 @@ export function trocas(origem: AlimentoEq, gramas: number, criterio: Criterio, b
 /** Teto da troca direta quando o destino não tem grupo. */
 export const TETO_DIRETA = 600;
 
-export type MotivoDireta = MotivoRecusa | "destino-sem-dado" | "destino-nao-e-fonte" | "estados-diferentes";
+export type MotivoDireta = MotivoRecusa | "destino-sem-dado" | "destino-nao-e-fonte" | "destino-acima-do-teto" | "estados-diferentes";
 
 export interface ResultadoDireto {
   troca: Troca | null;
@@ -775,7 +789,7 @@ export function trocaDireta(origem: AlimentoEq, gramas: number, destino: Aliment
   const t = trocaPara(macrosOrigem, alvo, destino, criterio);
   if (!t) return { troca: null, pesoPorPeso, motivo: "destino-sem-dado" };
   /* Teto do grupo do destino (ou 600 g): 1.180 g de iogurte para igualar 150 g de frango não é troca (auditoria de 28/11/2026). */
-  if (t.gramas > (grupoDestino ? GRUPOS[grupoDestino].max : TETO_DIRETA)) return { troca: null, pesoPorPeso, motivo: "destino-nao-e-fonte" };
+  if (t.gramas > (grupoDestino ? GRUPOS[grupoDestino].max : TETO_DIRETA)) return { troca: null, pesoPorPeso, motivo: "destino-acima-do-teto" };
   const motivo = estadoDe(origem) !== estadoDe(destino) ? "estados-diferentes" : null;
   return { troca: t, pesoPorPeso: null, motivo };
 }
@@ -792,6 +806,8 @@ export const TEXTO_RECUSA: Record<MotivoDireta, string> = {
   "sem-troca-pratica": "Nenhum alimento do mesmo grupo entrega esse nutriente numa quantidade que alguém comeria. Experimente outro critério ou escolha um alimento específico.",
   "destino-sem-dado": "A tabela não traz esse nutriente analisado para o alimento escolhido.",
   "destino-nao-e-fonte": "O alimento escolhido tem pouco desse nutriente: para igualar, seria preciso uma quantidade que ninguém come. Veja abaixo o que muda trocando peso por peso.",
+  /* O teto barrava com a frase "tem pouco desse nutriente" até para castanha por calorias (auditoria de 02/01/2027). */
+  "destino-acima-do-teto": "Para igualar essa quantidade, a porção do alimento escolhido passaria do que a ferramenta considera prático. Diminua a quantidade ou veja abaixo o que muda trocando peso por peso.",
   "estados-diferentes": "Atenção: um alimento está pesado cru e o outro pronto. A conta está certa, mas confira se é assim que você vai pesar.",
 };
 

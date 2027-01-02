@@ -69,7 +69,8 @@ const um = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, 
 const int = (n: number) => Math.round(n).toLocaleString("pt-BR");
 /** Abaixo de 1 kg, gramas: "0,0 kg" esconderia que o hábito soma alguma coisa. */
 /* Abaixo de 10 g, "menos de 10 g"; antes saía "até 0 g" (auditoria de 28/11/2026). */
-const peso = (kg: number) => (kg < 0.01 ? "menos de 10 g" : kg < 1 ? `${int(Math.round(kg * 1000 / 10) * 10)} g` : `${um(kg)} kg`);
+/* 0,995 kg arredondava para "1.000 g"; a partir daí já sai em kg (auditoria de 02/01/2027). */
+const peso = (kg: number) => (kg < 0.01 ? "menos de 10 g" : kg < 0.995 ? `${int(Math.round(kg * 1000 / 10) * 10)} g` : `${um(kg)} kg`);
 
 export default function CalculadoraEscada({ placement }: { placement: string }) {
   const [pesoTexto, setPesoTexto] = useState("");
@@ -135,7 +136,7 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
     (s) => andaresTexto === String(s.andares) && subidasTexto === String(s.subidas) && rt === s.ritmo && desce === s.desceDeEscada,
   )?.id;
 
-  const nAnd = (n: number) => `${n} ${n === 1 ? "andar" : "andares"}`;
+  const nAnd = (n: number) => `${int(n)} ${n === 1 ? "andar" : "andares"}`;
   const resumoWhats = resultado ? `${nAnd(resultado.andaresTotais)} de escada por dia ≈ ${kc(resultado.kcal)} kcal` : null;
   const linhasShare = resultado ? [`${nAnd(resultado.andaresTotais)} por dia`, `≈ ${kc(resultado.kcal)} kcal`, `≈ ${int(mesKcal)} kcal líquidas por mês`] : [];
   const idc = (s: string) => `${s}-escada-${placement}`;
@@ -162,7 +163,11 @@ export default function CalculadoraEscada({ placement }: { placement: string }) 
           <span className="text-gray-300 text-lg">kg</span>
         </div>
         <p id={idc("peso-ajuda")} className="text-gray-400 text-sm mt-2 min-h-[20px]">
-          {pesoTexto.trim() !== "" && !pesoOk ? `Confira o peso informado (entre ${PESO_MIN} e ${PESO_MAX} kg).` : ""}
+          {pesoTexto.trim() !== "" && !pesoOk
+            ? `Confira o peso informado (entre ${PESO_MIN} e ${PESO_MAX} kg).`
+            : pesoTexto.trim() === "" && andaresOk && subidasOk
+              ? "Falta informar o peso."
+              : ""}
         </p>
       </div>
 

@@ -46,8 +46,10 @@ const VISIVEIS = 6;
 /** Gramas inteiras sem ",0": "100 g", não "100,0 g". */
 /* Gramas com vírgula e ponto de milhar: "9,5" e "1.200" (antes saía "9.5"). */
 const gr = (v: number) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-const g1 = (v: number | null) => (v === null ? "—" : `${formataNumero(v, "g")} g`);
-const kc = (v: number | null) => (v === null ? "—" : `${formataNumero(v, "kcal")} kcal`);
+/* Com ponto de milhar: "1.283 kcal" e "1.403,0 g" (antes "1283" ao lado de "1.000 g"; auditoria de 02/01/2027). */
+const comMilhar = (t: string) => { const [i, d] = t.split(","); return i.replace(/\B(?=(\d{3})+$)/g, ".") + (d !== undefined ? "," + d : ""); };
+const g1 = (v: number | null) => (v === null ? "—" : `${comMilhar(formataNumero(v, "g"))} g`);
+const kc = (v: number | null) => (v === null ? "—" : `${comMilhar(formataNumero(v, "kcal"))} kcal`);
 const fmt = (c: Criterio, v: number | null) => (c === "energia" ? kc(v) : g1(v));
 
 function Busca({
@@ -296,9 +298,13 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
   const ultimaValida = useRef<number | null>(null);
 
   const lida = leGramas(texto);
-  if (lida !== null) ultimaValida.current = lida;
+  /*
+   * A última válida só é gravada ao sair do campo: gravando a cada tecla,
+   * apagar "100" passava por "1" e a tela ficava na conta de 1 g
+   * (auditoria de 02/01/2027). Campo vazio ou só com espaço pede a quantidade.
+   */
   const gramas = lida ?? (texto.trim() === "" ? ultimaValida.current : null);
-  const gramasInvalidas = texto !== "" && lida === null;
+  const gramasInvalidas = texto.trim() !== "" && lida === null;
   const resultado = useMemo(
     () => (origem && gramas !== null ? trocas(origem, gramas, criterio, porSlug) : null),
     [origem, gramas, criterio, porSlug],
@@ -327,7 +333,7 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
     ? ""
     : resultado.recusa
       ? `${gr(resultado.gramas)} g: sem troca por ${nomeCriterio(criterio).curto}.`
-      : `${gr(resultado.gramas)} g: ${resultado.trocas.length} trocas por ${nomeCriterio(criterio).curto}.`;
+      : `${gr(resultado.gramas)} g: ${resultado.trocas.length} ${resultado.trocas.length === 1 ? "troca" : "trocas"} por ${nomeCriterio(criterio).curto}.`;
   const visiveis = resultado ? (verTodas ? resultado.trocas : resultado.trocas.slice(0, VISIVEIS)) : [];
   const nc = nomeCriterio(criterio);
 
@@ -352,6 +358,7 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
             ref={campoGramas}
             value={texto}
             onChange={(e) => { tocado.current = true; setTexto(e.target.value); }}
+            onBlur={() => { if (lida !== null) ultimaValida.current = lida; }}
             aria-invalid={gramasInvalidas}
             aria-describedby={gramasInvalidas ? "troca-gramas-erro" : undefined}
             className="w-full bg-black border border-white/25 focus:border-[#BA9E50] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#BA9E50] text-white px-4 py-3 min-h-[52px] tabular-nums"
@@ -415,9 +422,9 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
             <p className="text-gray-300 leading-relaxed mb-5">
               <strong className="text-white">{gr(resultado.gramas)} g de {nomeExibicao(origem!).toLowerCase()}</strong>
               {resultado.alvo !== null && resultado.recusa !== "origem-sem-dado" ? (
-                <> fornecem cerca de <strong style={{ color: OURO }}>{fmt(criterio, resultado.alvo)}</strong>{criterio === "energia" ? "" : ` de ${nc.curto}`}.</>
+                <> {resultado.gramas === 1 ? "fornece" : "fornecem"} cerca de <strong style={{ color: OURO }}>{fmt(criterio, resultado.alvo)}</strong>{criterio === "energia" ? "" : ` de ${nc.curto}`}.</>
               ) : (
-                "."
+                <>: sem dado desse nutriente na tabela.</>
               )}
             </p>
 
@@ -437,7 +444,7 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
                     onClick={() => { setVerTodas(true); trackEvent("food_swap_more_results", { criterion: criterio }); }}
                     className="mt-4 border border-white/25 text-gray-200 px-5 py-3 min-h-[48px] text-sm hover:border-white/50"
                   >
-                    Ver mais {resultado.trocas.length - VISIVEIS} opções
+                    Ver mais {resultado.trocas.length - VISIVEIS} {resultado.trocas.length - VISIVEIS === 1 ? "opção" : "opções"}
                   </button>
                 )}
               </>
@@ -486,7 +493,7 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
                       ) : (
                         <>
                           <p className="text-gray-300 border-l-2 pl-4 mb-4" style={{ borderColor: OURO }}>{TEXTO_RECUSA[direto.motivo!]}</p>
-                          {direto.pesoPorPeso && direto.motivo === "destino-nao-e-fonte" && (
+                          {direto.pesoPorPeso && (direto.motivo === "destino-nao-e-fonte" || direto.motivo === "destino-acima-do-teto") && (
                             <>
                               <p className="text-gray-300 mb-3">
                                 Trocando peso por peso ({gr(resultado.gramas)} g de cada):
@@ -495,6 +502,7 @@ export default function TrocaCerta({ alimentos, indexaveis }: { alimentos: Alime
                                 a={{ slug: origem!.slug, nome: origem!.nome, gramas: resultado.gramas, m: resultado.macrosOrigem }}
                                 b={{ slug: destino.slug, nome: destino.nome, gramas: resultado.gramas, m: macrosDe(destino, resultado.gramas) }}
                                 criterio={criterio}
+                                igualado={false}
                               />
                             </>
                           )}
@@ -531,10 +539,13 @@ function Comparacao({
   a,
   b,
   criterio,
+  igualado = true,
 }: {
   a: { slug: string; nome: string; gramas: number; m: Macros };
   b: { slug: string; nome: string; gramas: number; m: Macros };
   criterio: Criterio;
+  /** Peso por peso não iguala nada: sem o "✓" (auditoria de 02/01/2027). */
+  igualado?: boolean;
 }) {
   const linhas: [keyof Macros, string, boolean][] = [
     ["carboidrato", "Carbo", false],
@@ -562,7 +573,7 @@ function Comparacao({
             return (
               <tr key={id} className="border-b border-white/10">
                 <th scope="row" className={`text-left py-2 pr-3 font-medium ${destaque ? "" : "text-gray-400"}`} style={destaque ? { color: OURO } : undefined}>
-                  {rotulo}{destaque ? " ✓" : ""}
+                  {rotulo}{destaque && igualado ? " ✓" : ""}
                 </th>
                 <td className={`py-2 pr-3 tabular-nums ${destaque ? "text-white font-semibold" : "text-gray-300"}`}>{f(a.m[id])}</td>
                 <td className={`py-2 tabular-nums ${destaque ? "text-white font-semibold" : "text-gray-300"}`}>{f(b.m[id])}</td>

@@ -14,8 +14,8 @@ começou em 31/12/2026: siga pela data mais antiga da coluna.
 | 2 | `/ferramentas/calculadora-creatina` | 19150 | 55 | 31/12/2026 (2ª volta; 1ª em 26/11) | Contas certas (mais de 30 casos). 3 erros de fonte: link de Cribb abria estudo de câncer, Gann não é com homens treinados, e "menor dose estudada" era falso. Aviso novo na saturação acima de 25 g/dia. Pendente de decisão: teto da saturação e da dose alta |
 | 3 | `/ferramentas/calculadora-calorias-pular-corda` | 18909 | 109 | 01/01/2027 | 2ª volta. Conta certa (32 casos + 99 da grade do QA). 9 correções: tempo em min e s, "0,0 kg/mês", "1 blocos", volume absurdo sem kg/mês, descanso com 1 bloco, textos sem fonte, acessibilidade, evento |
 | 4 | `/ferramentas/calculadora-calorias-caminhada` | 16905 | 14 | 01/01/2027 | 2ª volta. Conta certa (42 casos + 48 do QA). 11 correções: cadência "127.00000000000001", aviso em 2 h exatas, 1 kg pelo gasto líquido (37 h 25 min), 3,9 km/h na faixa certa, km no modo passos, número digitado devolvido exato, textos e fontes |
-| 5 | `/ferramentas/calculadora-calorias-escada` | 16892 | 85 | 28/11/2026 | Contas certas (13 casos e tabelas; METs 4,0/8,8/3,5 do Compêndio 2011). 9 correções de texto e validação (mês líquido, descida líquida, '22% a mais por andar', alerta acima de 1 h, '1.000' andares, plural, 'até 0 g', falta de campos); METs passaram para o Compêndio 2024 (aprovado e aplicado em 28/11) |
-| 6 | `/ferramentas/substituicao-de-alimentos` | 16090 | 77 | 28/11/2026 | Contas certas (18 casos e 6 tabelas pela TACO). 8 correções (teto da troca direta, biscoito/açúcar/bebida fora de carboidratos, '1.000' g, vírgula decimal, conta antiga sob o erro, busca pelo nome exibido, textos); convite de cardápio trocado e medidas estranhas excluídas (aprovado e aplicado em 28/11) |
+| 5 | `/ferramentas/calculadora-calorias-escada` | 16892 | 85 | 02/01/2027 (2ª volta; 1ª em 28/11) | Conta certa (21 casos do fisiologista + 46 do QA; METs 4,5/9,3/3,5 e 9,3 do simulador conferidos no Compêndio 2024). 9 correções: "e12 descendo", FAQ dizia que o simulador gasta "um pouco mais" e "menos" (é igual), "até 1.000 g", aviso de peso faltando, milhar no compartilhar, chave duplicada nas referências, "pouco menos" na descida, comentários de 2011, data de revisão. Espera decisão: corrida pela ACSM (315) x Compêndio (310). |
+| 6 | `/ferramentas/substituicao-de-alimentos` | 16090 | 77 | 02/01/2027 (2ª volta; 1ª em 28/11) | Conta certa (26 trocas à mão + 75 linhas das tabelas + 30 do QA; 558 de 601 alimentos iguais à TACO, os outros são traço ou fonte declarada). 13 correções: feijoada aparecia como "L", doce/tempero/pó caíam em grupo de troca (paçoca virava feijão), "cruas" e farinha lidos como prontos, plural ("1 trocas", "Ver mais 1 opções", "1½ unidades", "1 g fornecem"), kcal sem milhar, campo apagado mostrava a conta de 1 g, recusa errada quando o teto barra, "✓" no peso por peso, frase solta do azeite, aviso do plano alimentar. Espera decisão: tolerância da medida caseira, iogurte abrindo com recusa. |
 | 7 | `/ferramentas/calculadora-whey` | 14463 | 173 | 03/12/2026 | Contas certas (6 casos e todas as tabelas da página; Morton e ISSN conferidos). 9 correções de texto e validação (ponto de milhar e R$, "meio da faixa", botão da estimativa acima de 400 g, plurais, "40.5", "cerca de 0%", avisos do inverso, do comparador e do campo "outros"); pendente de decisão: faixa e fonte de "emagrecer com treino" |
 | 8 | `/ferramentas/calculadora-polichinelos` | 14035 | 119 | 03/12/2026 | Contas certas pela fórmula da página (todos os casos e tabelas). 10 correções ("1.000" virava 1 polichinelo, quantidade digitada arredondada, "5.5 METs", milhar, peso 72,5→73, "quase o dobro", "não existe uma terceira medição", cadência inválida, singular e "0 kcal", tempo da metodologia); pendente de decisão: MET do moderado (5,5 interpolado x 3,8 do 02022) e da caminhada moderada (3,5 de 2011 x 3,8 de 2024) |
 | 9 | `/ferramentas/calculadora-calorias-natacao` | 6809 | 22 | 04/12/2026 | Contas certas (6 casos e as tabelas; os 6 METs e a borda conferidos no Compêndio 2011 e 2024). 7 correções de texto (concordância "Se os 1 h", compartilhar sem a borda, "quase o dobro", "600 kcal", "nado livre de lazer", "0,0 kg/mês", Wishnofsky nas fontes); pendente: título com 60 caracteres (teste pede até 58) |
@@ -77,6 +77,42 @@ começou em 31/12/2026: siga pela data mais antiga da coluna.
 
 Uma entrada por dia: o que foi conferido, contas refeitas (com a fonte da
 fórmula), erros achados e corrigidos, e o que ficou pendente de decisão do Montinho.
+
+### 02/01/2027 — Escada e Substituição de Alimentos (segunda volta)
+
+Especialistas: fisiologista e nutricionista (sem ver o código, com a página no ar e a fonte), QA e revisor de código em cópia local. METs lidos em pacompendium.com (páginas de 2024 e o guia oficial 1993–2024). A TACO oficial (nepa.unicamp.br) não abre neste ambiente: o nutricionista conferiu contra uma transcrição da 4ª edição, e a planilha oficial está em `data/alimentos/bruto/`.
+
+**Escada** (`lib/escada.ts`, teste `scripts/escada-test.ts`, bloco 8).
+
+| Caso | Esperado (à mão) | Tela |
+|---|---|---|
+| 70 kg, 2 andares × 4, dia a dia, desce a pé | 20,09 kcal, 4 min | 20 kcal, 4 minutos |
+| Idem, mês líquido 5× por semana | 329 | 329 |
+| 70 kg, 10 × 1, dia a dia, elevador | 16,54 | 17 |
+| 70 kg, 5 × 10, treino, desce a pé | 137,8, 18,3 min | 140, 18 minutos |
+| 90 kg, 5 × 10, treino, desce a pé | 177,2 | 175 (tabela) |
+| 1 andar, 70 kg | 1,65 e 1,90 | 1,7 e 1,9 |
+| 30 min de treino, 70 kg | 341,8 | 340 |
+
+METs: 17133 = 4,5, 17134 = 9,3, 17070 = 3,5, 02065 = 9,3 (2024), todos iguais aos da página. Corrigido: espaço em "treino e 12 descendo" (o JSX comia a quebra de linha); o FAQ dizia que o simulador gasta "um pouco mais" num lugar e "menos" em outro, e os dois têm o mesmo MET desde 28/11; "até 1.000 g" entre 0,995 e 1 kg; sem peso e com andares, a tela não dizia o que faltava; "1800 andares" no compartilhar; duas referências com a mesma chave (erro no console); "pouco menos que subir" na descida (são 3,5 contra 4,5); comentários do código ainda em 2011; "Revisado em" com a data de hoje.
+
+Ficou como está, para decisão do Montinho: a corrida a 8 km/h no FAQ sai da equação da ACSM (316,8 → "315"); pelo Compêndio 2024 (12030, 8,5 METs) seria 312 → "310". É escolha de referência, não erro. O Compêndio 2024 tem um código próprio para subir e descer sem parar (17138, 7,5 METs); a página pondera 9,3 e 3,5 pelo tempo (cerca de 6,1). Também sem mexer: "1,7" e "1,9" por andar com uma casa (a razão dá 12%, o texto diz 15%); dia bruto ao lado de mês líquido no compartilhar; o resultado fica abaixo da dobra no celular.
+
+**Substituição de Alimentos** (`lib/alimentos/equivalencia.ts`, `components/alimentos/TrocaCerta.tsx`, teste `scripts/equivalencia-test.ts`, bloco de 02/01/2027).
+
+| Troca | Esperado (à mão) | Tela |
+|---|---|---|
+| 100 g arroz → batata-doce (carboidrato) | 152,3 → 150 g, 115 kcal | 150 g, 115 kcal |
+| 100 g arroz → pão francês | 47,85 → 48 g, 144 kcal | 48 g, 144 kcal |
+| 100 g frango → ovo cozido (proteína) | 241 → 240 g, 350 kcal | 240 g, 350 kcal |
+| 100 g frango → whey | 41,8 → 42 g | 42 g |
+| 140 g feijão carioca → lentilha | 116,7 → 120 g | 120 g |
+| 8 g azeite → manteiga (calorias) | 9,74 → 9,5 g | 9,5 g |
+| 45 g queijo minas → iogurte (proteína) | 192,8 → 190 g | 190 g |
+
+Corrigido: o alimento nº 540 da TACO aparecia como "L" (a planilha oficial traz "L" no nome; a aba de ácidos graxos e a edição impressa dizem Feijoada), então buscar "feijoada" não achava nada; biscoito de polvilho, paçoca, pé de moleque, doce em pasta, cereal matinal, chips, café em pó, fermento, gelatina em pó, caldo em tablete e leite condensado caíam em grupo de troca (100 g de paçoca viravam 390 g de feijão); "almôndegas cruas", peixe "fresca" e farinha de trigo eram lidos como prontos; plural e concordância ("1 trocas", "Ver mais 1 opções", "1½ unidades", "1 g fornecem"); calorias e gramas de nutriente sem ponto de milhar ("1283 kcal"); apagar o campo deixava a conta de 1 g na tela; quando o teto barrava a troca, a frase dizia que o alimento "tem pouco desse nutriente" (castanha por calorias); "✓" no nutriente em tabela peso por peso, que não iguala nada; "8 g de azeite." sem verbo; e o aviso do nutricionista agora vale para quem segue plano alimentar, não só caso clínico.
+
+Para decisão do Montinho: (1) medida caseira aceita até 15% de diferença e as calorias saem das gramas (tapioca 44 g "≈ 1 unidade" de 50 g: 153 kcal na tela, 174 na medida); proposta: 10%. (2) Iogurte natural abre em 100 g por proteína e já recusa (4,1 g < 5 g); proposta: abrir em 1 copo (150 g). (3) Medidas pouco naturais na lista impressa (banana "≈ 5 pedaços", atum "≈ 7½ colheres de sopa"). (4) "Goma de tapioca" usa a fécula seca da TACO; quem pesa a goma hidratada pesa a menos. (5) Leite de vaca não está na lista de leite e derivados. (6) Busca sem navegação por teclado (seta e Enter).
 
 ### 01/01/2027: pular corda e caminhada (2ª volta)
 
