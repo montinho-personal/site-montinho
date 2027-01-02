@@ -3381,3 +3381,35 @@ Evidência em `docs/seo/serp/sao-silvestre-2026-horario-onde-assistir-2026-12-28
 - Antes: "Dormência ao Treinar: Causas e Quando se Preocupar" / "Mão formigando no supino, pé dormente na bike? Veja as causas comuns de dormência no treino, o que é banal, o que é túnel do carpo e quando ir ao médico."
 - Agora: "Formigamento ao Treinar: Causas e Quando é Preocupante" / "Formigamento na mão, no braço, na perna ou no pé durante o treino costuma ser nervo apertado. Veja como saber se é circulação e quais sinais pedem médico."
 - Linha de base do GSC (últimos 28 dias em 01/01): 1.772 impressões, 5 cliques, CTR 0,28%, posição 7,5. Medir em 29/01/2027. O texto foi revisado no mesmo dia: o efeito dos dois não se separa.
+
+## 02/01/2027 — cobertura de eventos de 2027: UFC Dallas (16/01) e Meia Maratona Internacional de São Paulo (24/01)
+
+**Pedido do Montinho:** cobertura completa dos eventos do começo do ano. Cada evento ganha o guia e a página de resultado, publicada antes (regra "Evento com resultado"). Quatro buscas no SerpApi (celular, São Paulo), mais 2 visões de IA em duas etapas. Evidência em `docs/seo/serp/*-2027-01-02.json`.
+
+### `ufc-dallas-rodriguez-garcia` e `resultado-ufc-dallas-2027`
+
+**Formato:** a primeira página de "ufc dallas" é toda de página oficial e agenda (ufc.com.br, ufc.com, Wikipédia em tradução, ESPN, Tapology, Ticketmaster). Nenhum veículo brasileiro com guia do evento: espaço para o guia em português. Sem mapa e sem vídeo.
+
+**Autocompletar:** ✅ card, main event (luta principal), jan 16 (data); ❌ tickets (ingresso nos EUA), tapology (marca), july 4 e 2025/2026 (outros eventos).
+
+**PAA:** ✅ que horas começa (H2), quem transmite (H2 "Onde assistir"), tem UFC neste sábado (H2 com o calendário de janeiro); ❌ que horas é o UFC BJJ (outro produto).
+
+**Outras pesquisas:** ✅ UFC janeiro 2027 (calendário); ❌ UFC Vegas 125 e UFC 336 (ganham página própria), UFC events.
+
+**"diego ferreira ufc":** ✅ quem é, cartel (record), idade (age), próxima luta (next fight), ranking (não aparece no ranking: dito no texto), equipe (gym); ❌ Billy Quarantillo, Darren Elkins, Diego Lopes, "lateral" e Facebook (outras pessoas), homem mais rico do UFC, "Deus da Guerra".
+
+**Visão de IA:** abre com data e local, lista de informações e o card em tabela; cita ufc.com.br, ufc.com, Wikipédia e Ticketmaster. O lead e a primeira seção respondem do mesmo jeito (data, local, horário de Brasília, card em tabela). Para Diego Ferreira, a visão de IA dá perfil, cartel e histórico em tabela, citando ESPN, Tapology e UFC.
+
+**Fora por falta de fonte conferida:** quem venceu as lutas anteriores de Yair Rodriguez e Steve Garcia (a página do atleta não deixa claro o vencedor) e a data de nascimento de Diego Ferreira.
+
+### `meia-maratona-internacional-de-sao-paulo-2027` e `resultado-meia-maratona-de-sao-paulo-2027`
+
+**Formato:** sites das duas organizadoras (Yescom e a prova de abril), Instagram, plataformas de inscrição e calendários. Nenhum guia editorial. A visão de IA abre dizendo que há duas provas de nome parecido: virou H2 com tabela no guia e aviso na página de resultado.
+
+**Autocompletar:** ✅ 20ª (esta prova), 27ª (a outra: tabela de diferença), resultado de 2026 e 2025 (tabela de campeões), resultado hoje; ✅ em uma frase: cupom de desconto (só o da organização); ❌ 2022, 2023 (sem fonte além da galeria de campeões, que já entra na tabela).
+
+**Outras pesquisas:** ✅ Yescom resultados (onde consultar); ❌ Maratona de São Paulo 2027 inscrições, Meia Maratona Internacional da Cidade de São Paulo 2027, Meia Maratona abril 2027 (outras provas: pauta).
+
+**Fontes:** site oficial e regulamento da Yescom (PDF de 23/12/2026) e a galeria de campeões. O regulamento diz elite às 6h40 e o site, 6h45: o texto mostra os dois. A galeria traz 1h12min29s e 1h12min39s para o recorde feminino: o texto mostra os dois.
+
+**Pendente:** data e local da entrega do kit (a organização informa até 11/01); transmissão pela TV (não divulgada).

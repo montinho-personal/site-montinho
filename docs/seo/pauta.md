@@ -27,6 +27,26 @@ Levantamento de 08/12/2026: acervo normalizado (slug e título) + Google Trends 
 | ~~F2b~~ | ~~Calculadora de calorias das bebidas (somar taças, latas e doses)~~ publicada em 09/12 como `/ferramentas/calculadora-calorias-bebidas`, embutida em `calorias-do-espumante`, `cerveja-engorda`, `vinho-engorda` e `como-manter-dieta-festas-fim-de-ano` | antes de 31/12 | `calorias-do-espumante` (08/12) | O artigo termina com uma conta na cabeça; hoje responde com tabela e fórmula. Motor simples: teor alcoólico × 0,789 × 7 + açúcar × 4, e TACO para cerveja. |
 | F6 | Método 12-3-3-30 (esteira inclinada): o que é e se funciona | — | PAA de "como não desistir da academia" (08/12) | Conferir antes com `caminhada-na-esteira-inclinada`: pode virar seção em vez de artigo. |
 
+### Eventos de 2027 (cobertura pedida pelo Montinho em 02/01/2027: guia + página de resultado, publicadas antes)
+
+Datas a confirmar em fonte oficial ou em dois veículos antes de cada página. Ordem pela data.
+
+| # | Evento | Data | Situação |
+|---|---|---|---|
+| ~~E1~~ | ~~UFC Dallas (Rodriguez x Garcia; Diego Ferreira no card principal)~~ publicado em 02/01 como `ufc-dallas-rodriguez-garcia` e `resultado-ufc-dallas-2027` | 16/01 | Resultado na noite de 16/01 |
+| ~~E2~~ | ~~20ª Meia Maratona Internacional de São Paulo (Yescom, Itaquera)~~ publicado em 02/01 como `meia-maratona-internacional-de-sao-paulo-2027` e `resultado-meia-maratona-de-sao-paulo-2027` | 24/01 | Kit até 11/01; resultado em 24/01 |
+| E3 | UFC Las Vegas, Brady x Gabriel Bonfim: página de resultado e hub de brasileiros (o guia já existe: `ufc-vegas-124-gabriel-bonfim-sean-brady`) | 23/01 | A fazer até 09/01 |
+| E4 | UFC 336 Toronto (Van x Kape; Prates x Morales): guia, brasileiros e resultado | 30/01 | A fazer até 16/01 |
+| E5 | CrossFit Open 2027 (datas divergem: 17 ou 18/02; confirmar no site oficial): guia e uma página por treino | fev. | A fazer até 05/02 |
+| E6 | UFC 337 Orlando (Strickland x Imavov 2; brasileiros a confirmar) | 20/02 | A fazer até 06/02 |
+| E7 | Arnold Classic Ohio: guia, brasileiros e resultado por categoria (modelo do Mr. Olympia) | 04 a 07/03 | A fazer até 15/02 |
+| E8 | 31ª Maratona Internacional de São Paulo (Yescom; 04/04 segundo a busca, confirmar) | abr. | A fazer até 12/03 |
+| E9 | 27ª Meia Maratona Internacional da Cidade de São Paulo (busca "27ª meia maratona internacional da cidade de são paulo", 02/01) | 25/04 | A fazer até 02/04 |
+| E10 | Arnold Classic Brasil, em São Paulo | 23 a 25/04 | A fazer até 02/04 |
+| E11 | Hyrox São Paulo: página de resultado de 2027 | 08 e 09/05 | A fazer até 16/04 |
+
+Buscas que ficaram de fora em 02/01 e não cabem: ingresso do UFC Dallas (compra nos EUA), Tapology (marca), UFC BJJ (outro produto), "homem mais rico do UFC", Billy Quarantillo e Darren Elkins (outras pessoas). Vira FAQ de artigo existente: "qual a posição do Diego Lopes no UFC" em `ufc-335-charles-oliveira-diego-lopes` (ranking oficial de 02/01: 2º do peso-pena e 3º do peso-leve).
+
 ### Musculação e alimentos
 
 | # | Artigo sugerido | Volume/mês | Veio de | Por que vale |
