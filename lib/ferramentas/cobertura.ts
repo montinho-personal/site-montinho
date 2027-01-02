@@ -153,6 +153,8 @@ export const ARTIGOS_SEM_FERRAMENTA: Record<string, string> = {
     "A pergunta que sobra é 'já posso parar?', e a resposta são três condições — peso estável, treino de força há dois meses, comida que se sustenta — nenhuma delas um número que se calcule. Quem quiser a conta de proteína encontra a calculadora no artigo irmão, sobre parar de tomar; repeti-la aqui responderia uma pergunta que este leitor ainda não fez.",
   "resultado-mr-olympia-brasil-2026":
     "Página de resultado de evento: a pessoa chega com 'quem ganhou' e sai com um fato. Mesma decisão do cluster Mr. Olympia 2026.",
+  "arnold-classic-ohio-2027": "Guia de evento de fisiculturismo (data, horário, atletas, premiação): o leitor não sai com conta na cabeça.",
+  "resultado-arnold-classic-ohio-2027": "Página de resultado: o leitor sai sabendo quem venceu cada categoria, sem conta.",
   "resultado-ufc-dallas-2027": "Página de resultado: o leitor sai sabendo quem venceu, sem conta na cabeça; a calculadora de boxe fica no guia do evento.",
   "resultado-meia-maratona-de-sao-paulo-2027":
     "Página de resultado de evento: a busca é 'quem ganhou' e o tempo individual sai na cronometragem. A tabela de pace e a calculadora ficam no guia da prova.",

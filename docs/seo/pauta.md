@@ -39,10 +39,10 @@ Datas a confirmar em fonte oficial ou em dois veículos antes de cada página. O
 | E4 | UFC 336 Toronto (Van x Kape; Prates x Morales): guia, brasileiros e resultado | 30/01 | A fazer até 16/01 |
 | E5 | CrossFit Open 2027 (datas divergem: 17 ou 18/02; confirmar no site oficial): guia e uma página por treino | fev. | A fazer até 05/02 |
 | E6 | UFC 337 Orlando (Strickland x Imavov 2; brasileiros a confirmar) | 20/02 | A fazer até 06/02 |
-| E7 | Arnold Classic Ohio: guia, brasileiros e resultado por categoria (modelo do Mr. Olympia) | 04 a 07/03 | A fazer até 15/02 |
+| ~~E7~~ | ~~Arnold Classic Ohio: guia, brasileiros e resultado por categoria~~ | 04 a 07/03 | Publicado em 02/01/2027: `arnold-classic-ohio-2027` e `resultado-arnold-classic-ohio-2027`. Falta: transmissão (não divulgada), lista da Pro Wheelchair e país de 4 atletas; tarefas de 15/02, 05/03 e 06/03 |
 | E8 | 31ª Maratona Internacional de São Paulo (Yescom; 04/04 segundo a busca, confirmar) | abr. | A fazer até 12/03 |
 | E9 | 27ª Meia Maratona Internacional da Cidade de São Paulo (busca "27ª meia maratona internacional da cidade de são paulo", 02/01) | 25/04 | A fazer até 02/04 |
-| E10 | Arnold Classic Brasil, em São Paulo | 23 a 25/04 | A fazer até 02/04 |
+| E10 | Arnold Classic Brasil (Arnold Sports Festival South America), em São Paulo. **Prioridade subiu em 02/01/2027:** a busca "arnold classic 2027" no Brasil é dominada pela edição brasileira (site da organização, ingressos, Expo Center Norte); autocompletar e outras pesquisas pedem "brasil", "ingressos", "data", "valor". Data, local e ingresso só do site oficial | 23 a 25/04 (confirmar no site oficial) | A fazer em janeiro, bem antes do prazo antigo de 02/04 |
 | E11 | Hyrox São Paulo: página de resultado de 2027 | 08 e 09/05 | A fazer até 16/04 |
 
 Buscas que ficaram de fora em 02/01 e não cabem: ingresso do UFC Dallas (compra nos EUA), Tapology (marca), UFC BJJ (outro produto), "homem mais rico do UFC", Billy Quarantillo e Darren Elkins (outras pessoas). Vira FAQ de artigo existente: "qual a posição do Diego Lopes no UFC" em `ufc-335-charles-oliveira-diego-lopes` (ranking oficial de 02/01: 2º do peso-pena e 3º do peso-leve).
