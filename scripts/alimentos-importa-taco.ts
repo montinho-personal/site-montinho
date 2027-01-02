@@ -198,7 +198,9 @@ const numeros = [...planilha.keys()].sort((a, b) => a - b);
 for (const num of numeros) {
   const linha: Linha = planilha.get(num)!;
   const A = linha.get("A")?.texto ?? "";
-  const B = linha.get("B")?.texto ?? "";
+  /* TACO-540: a planilha oficial traz "L" no nome; a aba de ácidos graxos e a edição impressa dizem "Feijoada". */
+  const Bbruto = linha.get("B")?.texto ?? "";
+  const B = Bbruto === "L" ? "Feijoada" : Bbruto;
 
   /* Cabeçalho de categoria: só a coluna A preenchida, e ela é uma categoria. */
   if (A && CATEGORIAS[A]) { categoriaAtual = CATEGORIAS[A]; continue; }

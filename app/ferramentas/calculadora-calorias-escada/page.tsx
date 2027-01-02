@@ -110,7 +110,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "30 minutos ou 1 hora de escada queimam quantas calorias?",
-    answer: `Subindo sem parar em ritmo de treino, para ${PESO} kg: ${TEMPOS.map((x) => `${x.m} min ≈ ${kc(x.kcal)} kcal`).join("; ")}. Na vida real quase ninguém sobe 30 minutos direto: o simulador de escada da academia ou um prédio alto com descidas no meio gastam menos que isso.`,
+    answer: `Subindo sem parar em ritmo de treino, para ${PESO} kg: ${TEMPOS.map((x) => `${x.m} min ≈ ${kc(x.kcal)} kcal`).join("; ")}. Na vida real quase ninguém sobe 30 minutos direto: num prédio, as descidas no meio baixam esse total.`,
   },
   {
     question: "Quantas calorias gasta subir 5, 8, 10, 12 ou 18 andares?",
@@ -134,7 +134,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "Descer escada também gasta caloria?",
-    answer: `Gasta: o Compêndio mede descer escada em ${metF(MET_DESCIDA)} METs, pouco menos que subir no passo do dia a dia. Por isso a calculadora pergunta se você desce de escada ou de elevador.`,
+    answer: `Gasta: o Compêndio mede descer escada em ${metF(MET_DESCIDA)} METs, menos que os ${metF(ritmo("dia").met)} de subir no passo do dia a dia. Por isso a calculadora pergunta se você desce de escada ou de elevador.`,
   },
   {
     question: "Subir escada perde barriga?",
@@ -146,7 +146,7 @@ const faq: ItemFAQ[] = [
   },
   {
     question: "5, 20 e 25 minutos de escada queimam quantas calorias?",
-    answer: `Subindo sem parar em ritmo de treino, para ${PESO} kg: 5 minutos ≈ ${kc(MIN_TREINO_70 * 5)} kcal, 20 minutos ≈ ${kc(MIN_TREINO_70 * 20)} kcal e 25 minutos ≈ ${kc(MIN_TREINO_70 * 25)} kcal. No simulador de escada da academia, um pouco mais por minuto (≈ ${kc(SIM_MIN)} kcal); no passo do dia a dia, menos da metade.`,
+    answer: `Subindo sem parar em ritmo de treino, para ${PESO} kg: 5 minutos ≈ ${kc(MIN_TREINO_70 * 5)} kcal, 20 minutos ≈ ${kc(MIN_TREINO_70 * 20)} kcal e 25 minutos ≈ ${kc(MIN_TREINO_70 * 25)} kcal. No simulador de escada da academia, o mesmo por minuto (≈ ${kc(SIM_MIN)} kcal); no passo do dia a dia, menos da metade.`,
   },
   {
     question: "40, 45 e 50 minutos de escada queimam quantas calorias?",
@@ -301,11 +301,11 @@ export default function CalculadoraEscadaPage() {
             </div>
             <p className="text-gray-300 leading-relaxed mb-4">
               Os METs vêm do {FONTE_COMPENDIO_ESCADA.rotuloCurto}, que {FONTE_COMPENDIO_ESCADA.resumo} O tempo por andar é estimativa —
-              cerca de {ritmo("dia").segundosPorAndar} segundos no passo do dia a dia, {ritmo("treino").segundosPorAndar} em ritmo de treino e
+              cerca de {ritmo("dia").segundosPorAndar} segundos no passo do dia a dia, {ritmo("treino").segundosPorAndar} em ritmo de treino e{" "}
               {SEGUNDOS_DESCIDA_POR_ANDAR} descendo, para um andar de uns 17 degraus — e é a parte mais incerta da conta.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Revisado em 23 de setembro de 2026 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
+              Revisado em 2 de janeiro de 2027 por <Link href="/minha-historia" className={ln}>Montinho</Link>, personal
               trainer em Alphaville. Estimativas de gasto energético, não orientação médica.
             </p>
           </div>
@@ -319,7 +319,7 @@ export default function CalculadoraEscadaPage() {
             <h3 className="text-xl font-bold text-white mb-3" style={h}>Referências</h3>
             <ul className="space-y-2 text-sm text-gray-400 leading-relaxed">
               {FONTES_ESCADA.map((f) => (
-                <li key={f.rotulo}>
+                <li key={f.url}>
                   <a href={f.url} target="_blank" rel="noopener noreferrer" className={ln}>{f.rotulo}</a> — {f.resumo}
                 </li>
               ))}

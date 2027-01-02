@@ -17,9 +17,9 @@
  *
  *     kcal/min = MET × 3,5 × peso(kg) ÷ 200
  *
- * Compêndio de Atividades Físicas de 2011, confirmado por busca pelos
- * códigos, sem valor informado: 17133, subir escada devagar, 4,0; 17134,
- * subir escada rápido, 8,8; 17070, descer escada, 3,5.
+ * Compêndio de Atividades Físicas de 2024 (desde 28/11/2026; antes, 2011):
+ * 17133, subir escada devagar, 4,5; 17134, subir escada rápido, 9,3;
+ * 17070, descer escada, 3,5; 02065, simulador de escada, 9,3.
  *
  * O TEMPO POR ANDAR É ESTIMATIVA
  *
@@ -111,7 +111,7 @@ export const MINUTOS_ALERTA_ESCADA = 60;
 export const NOTA_VOLUME_ALTO_ESCADA =
   "Mais de uma hora de escada por dia é muito acima do que se costuma fazer: confira os andares e as subidas. Quanto mais longe do comum, mais otimista fica a conta linear do mês.";
 
-/** Quanto o ritmo de treino gasta a mais por andar do que o passo do dia a dia, em % (sai das constantes: ~22%). */
+/** Quanto o ritmo de treino gasta a mais por andar do que o passo do dia a dia, em % (sai das constantes: 15%). */
 export const PCT_TREINO_POR_ANDAR = Math.round(((ritmo("treino").met * ritmo("treino").segundosPorAndar) / (ritmo("dia").met * ritmo("dia").segundosPorAndar) - 1) * 100);
 
 /**

@@ -20,7 +20,7 @@ const ok = (n: string, c: boolean, d = "") => { if (!c) { falhas++; console.log(
 const bloco = (t: string) => console.log("\n" + "=".repeat(64) + "\n" + t + "\n" + "=".repeat(64));
 const perto = (a: number, b: number, t = 0.01) => Math.abs(a - b) <= t;
 
-bloco("1. OS METs (Compêndio de 2011), TRAVADOS");
+bloco("1. OS METs (Compêndio de 2024), TRAVADOS");
 ok("subir no passo do dia a dia = 4,5 (17133, Compêndio 2024)", ritmo("dia").met === 4.5);
 ok("subir rápido = 9,3 (17134, Compêndio 2024)", ritmo("treino").met === 9.3);
 ok("descer = 3,5 (17070)", MET_DESCIDA === 3.5);
@@ -109,6 +109,26 @@ console.log("\nCORREÇÕES DA AUDITORIA DE 28/11/2026 (travadas)");
   ok("'1 andar' no singular e 'menos de 10 g' no lugar de 'até 0 g'", /"andar" : "andares"/.test(comp) && /menos de 10 g/.test(comp));
   ok("100 degraus: ~6 andares com 17 degraus", /100 \/ 17/.test(pag));
   ok("descida na página vem da constante", /\{SEGUNDOS_DESCIDA_POR_ANDAR\} descendo/.test(pag) && SEGUNDOS_DESCIDA_POR_ANDAR === 12);
+}
+
+bloco("8. AUDITORIA DE 02/01/2027 (2ª volta)");
+{
+  const pag = readFileSync("app/ferramentas/calculadora-calorias-escada/page.tsx", "utf8");
+  const comp = readFileSync("components/escada/CalculadoraEscada.tsx", "utf8");
+  ok("'treino e 12 descendo': o JSX não cola o 'e' no número", !/treino e\n\s*\{/.test(pag) && /treino e\{" "\}/.test(pag));
+  ok("simulador = ritmo de treino (9,3 METs): o FAQ não diz 'um pouco mais' nem 'gastam menos'", !/um pouco mais por minuto/.test(pag) && !/simulador de escada da academia ou um prédio/.test(pag) && /o mesmo por minuto/.test(pag));
+  ok("descer (3,5) não é 'pouco menos' que subir devagar (4,5)", !/pouco menos que subir/.test(pag));
+  ok("referências com chave única (duas entradas do mesmo Compêndio)", new Set(FONTES_ESCADA.map((f) => f.url)).size === FONTES_ESCADA.length && /key=\{f\.url\}/.test(pag));
+  ok("0,995 kg já sai em kg, não '1.000 g'", /kg < 0\.995/.test(comp));
+  ok("sem peso e com andares preenchidos, a ajuda diz que falta o peso", /Falta informar o peso/.test(comp));
+  ok("andares com ponto de milhar também no texto de compartilhar", /nAnd = \(n: number\) => `\$\{int\(n\)\}/.test(comp));
+  /* Casos refeitos à mão pelo fisiologista (MET × 3,5 × kg ÷ 200 por minuto). */
+  ok("70 kg, 2×4, dia, desce a pé → 20,09 kcal em 4 min", perto(calcula(70, "dia", 2, 4, true).kcal, 20.09, 0.02));
+  ok("90 kg, 10×1, dia, elevador → 21,26 kcal", perto(calcula(90, "dia", 10, 1, false).kcal, 21.26, 0.02));
+  ok("70 kg, 5×10, treino, desce a pé → 137,8 kcal", perto(calcula(70, "treino", 5, 10, true).kcal, 137.81, 0.05));
+  ok("90 kg, 5×10, treino, desce a pé → 177,2 kcal", perto(calcula(90, "treino", 5, 10, true).kcal, 177.19, 0.05));
+  ok("150 kg, 50×1, treino, desce a pé → 295,3 kcal", perto(calcula(150, "treino", 50, 1, true).kcal, 295.31, 0.05));
+  ok("40 kg, 1×1, dia, elevador → 0,945 kcal", perto(calcula(40, "dia", 1, 1, false).kcal, 0.945, 0.005));
 }
 
 console.log(`\n${falhas === 0 ? "TUDO OK" : `${falhas} FALHA(S)`}\n`);
