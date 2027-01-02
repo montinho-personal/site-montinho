@@ -1,0 +1,98 @@
+{
+ "busca": "resultado meia maratona de são paulo",
+ "data": "2027-01-02",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "resultado meia maratona de sao paulo 2026",
+  "resultado meia maratona de sao paulo",
+  "resultado meia maratona de são paulo 2025",
+  "resultado meia maratona internacional de são paulo 2026",
+  "resultado meia maratona internacional de são paulo 2025",
+  "resultado meia maratona internacional de sao paulo",
+  "resultado corrida meia maratona de sao paulo",
+  "resultado da meia maratona de são paulo hoje",
+  "resultado meia maratona internacional de são paulo 2023",
+  "resultado 26 meia maratona internacional de são paulo 2026",
+  "resultado meia maratona internacional da cidade de sao paulo"
+ ],
+ "perguntas": [],
+ "outras_pesquisas": [
+  "Meia Maratona São Paulo 2027",
+  "27 Meia Maratona Internacional de São Paulo",
+  "Meia Maratona de SP",
+  "Meia Maratona Internacional da cidade de São Paulo 2027",
+  "Maratona Internacional de São Paulo 2027",
+  "Yescom resultados meia maratona"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "Para consultar o resultado da Meia Maratona de São Paulo, o caminho depende de qual prova você quer ver (já que a cidade tem mais de uma edição/organização), mas você pode acessar direto pela página de resultados da 19ª Meia Maratona Internacional de São Paulo (Yescom 2026) ou pela central de resultados da 25ª Meia Maratona Internacional de SP (RunKing) .",
+   "Onde consultar por prova e edição:",
+   "- 19ª Meia Maratona Internacional de São Paulo (2026 — Yescom): busca completa na Yescom ou espelho na ChipTiming (com tempos bruto/líquido e pace).",
+   "- 25ª Meia Maratona Internacional da Cidade de São Paulo: filtro por modalidade (21K, 16K/15K, 5K), gênero e categoria no RunKing ou listagens no O2Corre.",
+   "- Próxima edição (2027): informações e inscrições no site oficial da MMSP 2027 (prevista para 25 de abril de 2027).",
+   "Se você também quiser um resumo de pódio/destaques (como os números divulgados da meia maratona da SP City Marathon em 2026, com 21.478 concluintes e vitórias de Lemo Bachila Ragaça no masculino e Tigis Guirmacefa no feminino), vale conferir o recorte específico daquela prova.",
+   "Se você quiser que eu localize um tempo ou colocação específica, me diga:",
+   "- Nome completo ou número de peito",
+   "- Ano e organizadora da prova (ex.: Yescom 2026 ou 25ª edição)",
+   "- Distância (21K, 15K/16K, 10K ou 5K)",
+   "Assim eu te ajudo a filtrar o painel certo e conferir os detalhes disponíveis."
+  ],
+  "fontes": [
+   "https://www.yescom.com.br/meiasp/2026/resultados.asp",
+   "https://resultados.runking.com.br/o2-correbrasil/25-meia-maratona-internacional-de-sp",
+   "https://www.meiamaratonasaopaulo.com.br/",
+   "https://www.o2corre.com.br/resultado/39595/",
+   "https://resultado.chiptiming.com.br/resultados/2026/iframe/19meiamaratonadesaopaulo",
+   "https://www.youtube.com/watch?t=527&v=YtLOj5edrFE&vl=pt-BR"
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "19ª Meia Maratona Int'l de São Paulo",
+   "endereco": "https://www.yescom.com.br/meiasp/2026/resultados.asp"
+  },
+  {
+   "posicao": 2,
+   "titulo": "Meia Maratona Internacional da Cidade de São Paulo",
+   "endereco": "https://www.meiamaratonasaopaulo.com.br/"
+  },
+  {
+   "posicao": 3,
+   "titulo": "O2Corre Resultado",
+   "endereco": "https://www.o2corre.com.br/resultado/39595/"
+  },
+  {
+   "posicao": 4,
+   "titulo": "19ª meia maratona intl de são paulo",
+   "endereco": "https://resultado.chiptiming.com.br/resultados/2026/iframe/19meiamaratonadesaopaulo"
+  },
+  {
+   "posicao": 5,
+   "titulo": "18ª Meia Maratona Int'l de São Paulo",
+   "endereco": "https://www.yescom.com.br/meiasp/2025/resultados.asp"
+  },
+  {
+   "posicao": 6,
+   "titulo": "Meia de Sampa",
+   "endereco": "https://www.meiadesampa.com.br/index.html"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Brasileiro vence a Meia Maratona Internacional de São Paulo",
+   "endereco": "https://prefeitura.sp.gov.br/w/noticia/brasileiro-vence-meia-maratona-internacional-de-sao-paulo"
+  },
+  {
+   "posicao": 8,
+   "titulo": "25° Meia Maratona Internacional de SP - RunKing Resultados",
+   "endereco": "https://resultados.runking.com.br/o2-correbrasil/25-meia-maratona-internacional-de-sp"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Busque o resultado da sua prova",
+   "endereco": "https://www.cronoserv.com.br/resultados"
+  }
+ ]
+}

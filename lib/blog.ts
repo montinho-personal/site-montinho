@@ -155,6 +155,7 @@ import { OLYMPIA_BRASIL_EXPO_2026_POSTS } from "./olympia-brasil-expo-2026";
 import { CATEGORIAS_FISICULTURISMO_POSTS } from "./categorias-fisiculturismo";
 import { MARATONA_CURITIBA_2026_POSTS } from "./maratona-curitiba-2026";
 import { MARATONA_BRASILIA_2026_POSTS } from "./maratona-brasilia-2026";
+import { EVENTOS_2027_POSTS } from "./eventos-2027";
 import { FABRICA_PREMIUM_POSTS } from "./fabrica-premium";
 import { SIX_ALPHAVILLE_POSTS } from "./six-alphaville";
 import { LUTAS_BARUERI_POSTS } from "./lutas-barueri";
@@ -217,6 +218,7 @@ export const blogPosts = ([
   ...CATEGORIAS_FISICULTURISMO_POSTS,
   ...MARATONA_CURITIBA_2026_POSTS,
   ...MARATONA_BRASILIA_2026_POSTS,
+  ...EVENTOS_2027_POSTS,
   ...FABRICA_PREMIUM_POSTS,
   ...SIX_ALPHAVILLE_POSTS,
   ...LUTAS_BARUERI_POSTS,

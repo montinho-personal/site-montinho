@@ -412,4 +412,5 @@ export const ARTIGOS_COM_CALCULADORA_CORRIDA: string[] = [
   "como-melhorar-o-pace-na-corrida",
   "maratona-de-curitiba-2026",
   "maratona-de-brasilia-2026",
+  "meia-maratona-internacional-de-sao-paulo-2027",
 ];

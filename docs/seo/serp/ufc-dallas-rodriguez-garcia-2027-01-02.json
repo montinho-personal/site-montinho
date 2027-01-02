@@ -1,0 +1,120 @@
+{
+ "busca": "ufc dallas",
+ "data": "2027-01-02",
+ "aparelho": "mobile",
+ "local": "Sao Paulo,State of Sao Paulo,Brazil",
+ "autocompletar": [
+  "ufc dallas 2027",
+  "ufc dallas 2026",
+  "ufc dallas 2027 card",
+  "ufc dallas card",
+  "ufc dallas tapology",
+  "ufc dallas 2027 main event",
+  "ufc dallas tickets",
+  "ufc dallas fight night",
+  "ufc dallas main event",
+  "ufc dallas july 4",
+  "ufc dallas july 4th",
+  "ufc dallas fight night card",
+  "ufc dallas jan 16",
+  "ufc dallas 2025",
+  "ufc dallas card 2026"
+ ],
+ "perguntas": [
+  "Que horas começa o UFC nos EUA?",
+  "Quem vai transmitir UFC 2026?",
+  "Tem UFC neste sábado?",
+  "Que horas é o UFC BJJ?"
+ ],
+ "outras_pesquisas": [
+  "UFC Dallas 2027",
+  "UFC Dallas tapology",
+  "UFC Vegas 125",
+  "UFC janeiro 2027",
+  "UFC 336",
+  "UFC events"
+ ],
+ "visao_de_ia": {
+  "texto": [
+   "O UFC Dallas (UFC Fight Night: Rodriguez vs. Garcia / UFC Fight Night 296) acontece no sábado, 16 de janeiro de 2027, no American Airlines Center, em Dallas (EUA) , com transmissão anunciada no Paramount+.",
+   "Informações principais",
+   "- Data: 16 de janeiro de 2027",
+   "- Local: American Airlines Center, Dallas, TX",
+   "- Horários oficiais listados: Preliminares às 14:00 PST e Card Principal às 17:00 PST (equivalente a 19:00 e 22:00 no horário de Brasília, em UTC-3, caso não haja ajuste de grade local)",
+   "- Ingressos: disponíveis via Ticketmaster UFC Fight Night Dallas, com entradas padrão listadas a partir de US$ 193,20 e revenda a partir de US$ 217,80 (sujeito a taxas e disponibilidade).",
+   "Card principal",
+   "Categoria | Luta",
+   "Peso-pena (luta principal) | Yair Rodriguez vs. Steve Garcia",
+   "Peso meio-médio | Daniel Rodriguez vs. Roberto Soldić",
+   "Peso meio-médio | Chidi Njokuani vs. Ignacio Bahamondes",
+   "Peso meio-médio | Geoff Neal vs. Chris Curtis",
+   "Peso-leve | Diego Ferreira vs. MarQuel Mederos",
+   "Peso-leve | Magomed Zaynukov vs. Piero Guaylupo",
+   "Preliminares anunciadas",
+   "Categoria | Luta",
+   "Peso-mosca | Alden Coria vs. Michael Aljarouj",
+   "Peso-pesado | Kennedy Nzechukwu vs. Elisha Ellison",
+   "Peso-palha feminino | Sam Hughes vs. Karolina Kowalkiewicz",
+   "Peso-galo | John Garza vs. Toshiomi Kazama",
+   "Peso-pesado | Steven Asplund vs. Gökhan Saricam",
+   "Peso-pesado | Ryan Spann vs. Louie Sutherland",
+   "Para acompanhar mudanças de última hora no card ou conferir a página oficial, veja o UFC.com.br — UFC Dallas.",
+   "Se você quiser focar em algum ponto específico, me diga:",
+   "- Luta ou atleta de interesse para ver retrospecto e odds",
+   "- Assistir em casa ou viajar para o evento, para eu priorizar detalhes de transmissão ou logística"
+  ],
+  "fontes": [
+   "https://www.ufc.com.br/event/ufc-fight-night-january-16-2027",
+   "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
+   "https://translate.google.com/translate?client=sge&hl=pt&sl=en&tl=pt&u=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FUFC_Fight_Night%3A_Rodr%25C3%25ADguez_vs._Garcia",
+   "https://www.ticketmaster.com/ufc-fight-night-dallas-texas-01-16-2027/event/0C00655797D55BC0"
+  ]
+ },
+ "organicos": [
+  {
+   "posicao": 1,
+   "titulo": "UFC Dallas: Rodriguez x Garcia",
+   "endereco": "https://www.ufc.com.br/event/ufc-fight-night-january-16-2027"
+  },
+  {
+   "posicao": 2,
+   "titulo": "UFC Fight Night: Rodriguez vs Garcia | UFC Dallas",
+   "endereco": "https://www.ufc.com/event/ufc-fight-night-january-16-2027"
+  },
+  {
+   "posicao": 3,
+   "titulo": "UFC Fight Night: Rodríguez x Garcia",
+   "endereco": "https://translate.google.com/translate?u=https://en.wikipedia.org/wiki/UFC_Fight_Night:_Rodr%25C3%25ADguez_vs._Garcia"
+  },
+  {
+   "posicao": 4,
+   "titulo": "UFC Fight Night: Rodriguez vs. Garcia Ao Vivo",
+   "endereco": "https://www.espn.com.br/mma/fightcenter/_/id/600062421/liga/ufc"
+  },
+  {
+   "posicao": 5,
+   "titulo": "UFC Fight Night: Rodriguez vs. Garcia | MMA Event",
+   "endereco": "https://www.tapology.com/fightcenter/events/149712-ufc-fight-night"
+  },
+  {
+   "posicao": 6,
+   "titulo": "UFC Fight Night Tickets Sat, Jan 16, 2027 Dallas, TX",
+   "endereco": "https://www.ticketmaster.com/ufc-fight-night-dallas-texas-01-16-2027/event/0C00655797D55BC0"
+  },
+  {
+   "posicao": 7,
+   "titulo": "Cards completos, horários e estatísticas em tempo real",
+   "endereco": "https://www.ufc.com.br/events"
+  },
+  {
+   "posicao": 8,
+   "titulo": "Heavy Hitters Invade Dallas",
+   "endereco": "https://www.ufc.com/video/36441"
+  },
+  {
+   "posicao": 9,
+   "titulo": "Official UFC Event Tickets",
+   "endereco": "https://www.ufc.com/tickets"
+  }
+ ]
+}
